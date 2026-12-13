@@ -14,7 +14,7 @@
 
 ## Előszó
 
-A Kombinatorika 1 előadáshoz nincs hivatalos jegyzet. Ez a könyv **Sziklai Péter** (ELTE TTK, Számítógéptudományi Tanszék) előadásainak kézírásos jegyzeteiből született, és ugyanazt az utat járja be, **ugyanabban a sorrendben**, ahogyan az előadás haladt: a leszámlálás alapelveitől a binomiális együtthatókon, a logikai szitán, a rekurziókon és a Catalan-számokon át a gráfelmélet fejezeteiig (fák, feszítőfák, Prüfer-kód, fokszámsorozatok, Euler-séták, Hamilton-körök, csúcs- és élszínezések, a síkbarajzolható gráfok és az Euler-formula, a gömbre és tóruszra rajzolt gráfok, a szabályos testek, a tartományok színezése és a duális gráf, a független és lefogó csúcs- és élhalmazok, a párosítások: a Hall-, a Frobenius-, a Tutte- és a Kőnig-tétel, a deficites Hall-tétel és a stabil párosítások), majd a negyedik részben a többszörös összefüggőség és Menger tételei (irányított és irányítatlan változatban is), a Ramsey-tételkör (beleértve az alsó és aszimmetrikus becsléseket, a végtelen és a többszínű esetet, valamint a Schur-tételt) és a Turán-tételkör, végül a halmazrendszerek (Sperner, Erdős–Ko–Rado) és a lineáris algebrai módszer. Az anyag felépítése, a tárgyalás rendje, a tételek és bizonyítások az ő előadásait követik; az érdem az övé, az esetleges hibák a feldolgozásból erednek.
+A Kombinatorika 1 előadáshoz nincs hivatalos jegyzet. Ez a könyv **Sziklai Péter** (ELTE TTK, Számítógéptudományi Tanszék) előadásainak kézírásos jegyzeteiből született, és ugyanazt az utat járja be, **ugyanabban a sorrendben**, ahogyan az előadás haladt: a leszámlálás alapelveitől a binomiális együtthatókon, a logikai szitán, a rekurziókon és a Catalan-számokon át a gráfelmélet fejezeteiig (fák, feszítőfák, Prüfer-kód, fokszámsorozatok, Euler-séták, Hamilton-körök, csúcs- és élszínezések, a síkbarajzolható gráfok és az Euler-formula, a gömbre és tóruszra rajzolt gráfok, a szabályos testek, a tartományok színezése és a duális gráf, a független és lefogó csúcs- és élhalmazok, a párosítások: a Hall-, a Frobenius-, a Tutte- és a Kőnig-tétel, a deficites Hall-tétel és a stabil párosítások), majd a negyedik részben a többszörös összefüggőség és Menger tételei (irányított és irányítatlan változatban is), a Ramsey-tételkör (beleértve az alsó és aszimmetrikus becsléseket, a végtelen és a többszínű esetet, valamint a Schur-tételt) és a Turán-tételkör, végül a halmazrendszerek (Sperner, Erdős–Ko–Rado, Bollobás) és a lineáris algebrai módszer. Az anyag felépítése, a tárgyalás rendje, a tételek és bizonyítások az ő előadásait követik; az érdem az övé, az esetleges hibák a feldolgozásból erednek.
 
 A könyv azonban nem csupán a jegyzet letisztázott változata. Az előadáson sok minden szóban hangzik el, vagy csak egy rajz utal rá; itt ezeket a lépéseket kiírtuk. Minden új fogalom előtt igyekeztünk megmutatni, milyen kérdés teszi szükségessé, utána pedig példákon kipróbáltuk.
 
@@ -5503,59 +5503,88 @@ Ezek a háromszög három élének színét viselik, tehát egyszínűek, és $x
 
 ## 54. Extremális kérdések: a Mantel-tétel
 
-A Ramsey-tétel azt mondja, hogy elég nagy gráfban (vagy a komplementerében) **mindig** van nagy teljes részgráf. Most egy rokon, de másfajta kérdést teszünk fel: **hány éle lehet** egy $n$ csúcsú egyszerű gráfnak, ha nem tartalmaz egy adott $H$ részgráfot? Ezt a maximumot $\mathrm{ex}(n, H)$-val jelöljük, és az ilyen kérdéseket **extremális gráfelméleti** kérdéseknek nevezzük. Az első és legegyszerűbb eset: $H$ a háromszög.
+A Ramsey-tétel azt mondja, hogy elég nagy gráfban (vagy a komplementerében) **mindig** van nagy teljes részgráf. Most egy rokon, de másfajta kérdést teszünk fel: adottak a $H_1, H_2, \dots$ **tiltott részgráfok**; legfeljebb **hány éle lehet** egy $n$ csúcsú egyszerű gráfnak, ha egyiket sem tartalmazza? (Hasonló kérdéssel már találkoztunk a fáknál, ahol a kör volt a tiltott részgráf, és a maximum $n - 1$ volt.) Az ilyen kérdéseket **extremális gráfelméleti** (Turán-típusú) kérdéseknek nevezzük, a maximális élszámot pedig $\mathrm{ex}(n, H)$-val jelöljük — azt vizsgáljuk, milyen ez a maximum a teljes gráf $\binom{n}{2} \approx \frac{1}{2}n^2$ élszámához képest. Az első és legegyszerűbb eset: a tiltott részgráf a háromszög ($\triangle$).
 
-Egy háromszögmentes gráfra jó példa a páros gráf; közülük a legtöbb éle a lehető legkiegyensúlyozottabb teljes páros gráfnak, a $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$-nek van, összesen $\lfloor n/2 \rfloor \cdot \lceil n/2 \rceil = \lfloor n^2/4 \rfloor$. Kiderül, hogy ennél jobb nincs.
+Egy háromszögmentes gráfra természetes példa a páros gráf; közülük páros $n$ esetén a $K_{n/2, n/2}$ teljes páros gráfnak $(n/2)^2 = \frac{n^2}{4}$ éle van (általánosan a $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$-nek $\lfloor n/2 \rfloor \cdot \lceil n/2 \rceil = \lfloor n^2/4 \rfloor$ éle van), és háromszög biztosan nincs benne. Kiderül, hogy ennél több él nem lehet, és az egyenlőség is lényegében csak ekkor áll fenn.
 
-> **Tétel (Mantel, 1907).** Egy $n$ csúcsú, háromszöget nem tartalmazó egyszerű gráfnak legfeljebb $\left\lfloor \dfrac{n^2}{4} \right\rfloor$ éle van. Egyenlőség csak a $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$ teljes páros gráfra áll fenn.
+> **Tétel (Mantel, 1907).** Ha egy $n$ csúcsú egyszerű $G$ gráf nem tartalmaz háromszöget ($\triangle$), akkor élszáma
+> $$|E(G)| \le \frac{n^2}{4}$$
+> (mivel $|E(G)|$ egész, $|E(G)| \le \left\lfloor \dfrac{n^2}{4} \right\rfloor$). Páros $n$ esetén egyenlőség pontosan a $K_{n/2, n/2}$ teljes páros gráfra áll fenn (általános $n$-re a $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$-re).
 
-*Bizonyítás.* Legyen $G$ háromszögmentes, $v$ egy maximális, $\Delta$ fokú csúcsa, és $N(v)$ a szomszédainak halmaza. Az $N(v)$ csúcsai között nincs él, mert egy ilyen él $v$-vel háromszöget alkotna. Legyen $A = V \setminus N(v)$; ekkor $|A| = n - \Delta$. Mivel $N(v)$ független, **minden élnek van végpontja $A$-ban**, így
-$$e(G) \le \sum_{a \in A} \deg(a) \le (n - \Delta)\,\Delta \le \frac{n^2}{4},$$
-ahol az utolsó lépés a számtani és mértani közép közötti egyenlőtlenség: $\sqrt{(n - \Delta)\Delta} \le \frac{n}{2}$. Mivel $e(G)$ egész, $e(G) \le \lfloor n^2/4 \rfloor$.
+A bizonyítás előtt emlékeztetünk a **számtani és négyzetes közép közötti egyenlőtlenségre** ($\mathrm{Sz} \le \mathrm{N}$): bármely $a_1, \dots, a_n \ge 0$ számokra
+$$\frac{\sum_{i=1}^n a_i}{n} \le \sqrt{\frac{\sum_{i=1}^n a_i^2}{n}},$$
+ahonnan négyzetre emelve és $n$-nel szorozva, illetve osztva:
+$$\left(\sum_{i=1}^n a_i\right)^2 \le n \sum_{i=1}^n a_i^2, \qquad \frac{1}{n}\left(\sum_{i=1}^n a_i\right)^2 \le \sum_{i=1}^n a_i^2. \qquad (*)$$
+Egyenlőség pontosan akkor áll fenn, ha az $a_i$ számok mind egyenlők.
 
-*Az egyenlőség esete (kiegészítés Mantel tételéhez).* Ha $e(G) = \lfloor n^2/4 \rfloor$, akkor a fenti láncban mindenhol egyenlőség áll (az utolsó lépésben az egész részre). Az első egyenlőtlenség csak úgy lehet egyenlőség, ha **$A$-n belül sincs él** (egy ilyen élt kétszer számoltunk volna). A második csak úgy, ha minden $a \in A$ foka $\Delta = |N(v)|$. Tehát $G$ páros gráf az $A$ és $N(v)$ osztályokkal, és minden $A$-beli csúcs $N(v)$ összes csúcsával szomszédos: $G = K_{n-\Delta, \Delta}$. Végül $(n - \Delta)\Delta = \lfloor n^2/4 \rfloor$ csak $\Delta \in \{\lfloor n/2 \rfloor, \lceil n/2 \rceil\}$ esetén teljesül. $\blacksquare$
+*Bizonyítás.* Legyen $G$ egy $n$ csúcsú, $e = |E(G)|$ élű gráf, amelyben nincs háromszög. Ha két $x \ne y$ csúcs össze van kötve egy éllel, akkor **nincs közös szomszédjuk** (egy közös szomszéd $x$-szel és $y$-nal háromszöget alkotna), tehát a szomszédaik száma együtt legfeljebb $n$:
+$$\deg(x) + \deg(y) \le n \qquad \text{minden } xy \in E(G) \text{ élre.}$$
+Annyi ilyen egyenlőtlenségünk van, ahány él ($e$ darab). Adjuk össze ezeket az összes $xy \in E(G)$ élre! A jobb oldalon $e \cdot n$ áll. A bal oldalon minden egyes $x \in V(G)$ csúcs $\deg(x)$ pontosan annyiszor fordul elő, ahány él illeszkedik $x$-re, vagyis $\deg(x)$-szer! Így a bal oldal összege $\sum_{x \in V(G)} \deg(x)^2$.
+
+Alkalmazzuk most a $(*)$ számtani–négyzetes közép egyenlőtlenséget a $a_x = \deg(x)$ számokra, és használjuk a kézfogási lemmát ($\sum_{x \in V(G)} \deg(x) = 2e$):
+$$\frac{1}{n}(2e)^2 = \frac{1}{n}\left(\sum_{x \in V(G)} \deg(x)\right)^2 \le \sum_{x \in V(G)} \deg(x)^2 \le e \cdot n.$$
+Ebből
+$$\frac{4e^2}{n} \le e \cdot n \implies 4e^2 \le e n^2 \implies e \le \frac{n^2}{4}.$$
+Mivel $e$ egész, $e \le \lfloor n^2/4 \rfloor$.
+
+*Mikor áll fenn egyenlőség ($e = n^2/4$, azaz $n$ páros)?* Ha $e = n^2/4 > 0$, akkor a fenti lánc mindkét egyenlőtlenségében egyenlőségnek kell teljesülnie:
+
+1. A számtani–négyzetes közép egyenlőtlenségnél csak akkor van egyenlőség, ha **minden csúcs foka egyenlő**.
+2. Az élekre felírt összegezésnél csak akkor van egyenlőség, ha minden $xy \in E(G)$ élre $\deg(x) + \deg(y) = n$.
+
+Mivel van legalább egy él (hiszen $e = n^2/4 \ge 1$) és minden fok egyenlő, szükségképpen **minden $v \in V(G)$ csúcsra $\deg(v) = \frac{n}{2}$**. Válasszunk egy tetszőleges $xy \in E(G)$ élt. Ekkor $x$-nek $y$-on kívül még $\frac{n}{2} - 1 = \frac{n-2}{2}$ szomszédja van, és $y$-nak $x$-en kívül szintén $\frac{n-2}{2}$ szomszédja van. Mivel nincs háromszög, ez a két szomszédhalmaz diszjunkt (és egyik sem tartalmazza $x$-et vagy $y$-t), elemszámuk összege pedig
+$$1 + \frac{n-2}{2} + 1 + \frac{n-2}{2} = \frac{n}{2} + \frac{n}{2} = n,$$
+tehát felosztják $V(G)$-t két $\frac{n}{2}$ méretű osztályra: $X = \{x\} \cup \big(N(y) \setminus \{x\}\big)$ és $Y = \{y\} \cup \big(N(x) \setminus \{y\}\big)$. Az $Y$-beli csúcsok között nem lehet él, mert mindegyikük szomszédja $x$-nek (háromszög volna); ugyanígy az $X$-beli csúcsok között sem lehet él, mert mindegyikük szomszédja $y$-nak. Így minden csúcsnak csak a másik $\frac{n}{2}$ elemű osztályba futhat éle; mivel pedig minden fok $\frac{n}{2}$, az összes lehetséges keresztél be van húzva, tehát $G = K_{n/2, n/2}$. $\blacksquare$
 
 ::: kiegeszites
-**Kiegészítés — egy második bizonyítás fokszámokkal.** Ha $uv$ él, akkor $u$-nak és $v$-nek nincs közös szomszédja (különben háromszög volna), tehát $\deg(u) + \deg(v) \le n$. Ezt minden élre összeadva a bal oldalon minden $w$ csúcs $\deg(w)$-szer szerepel (egyszer minden rá illeszkedő élnél):
-$$\sum_{w \in V} \deg(w)^2 = \sum_{uv \in E}\big(\deg(u) + \deg(v)\big) \le n \cdot e.$$
-A számtani és négyzetes közép közötti egyenlőtlenség (Cauchy–Schwarz) szerint
-$$\sum_{w}\deg(w)^2 \ge \frac{1}{n}\Big(\sum_w \deg(w)\Big)^2 = \frac{4e^2}{n}.$$
-Összevetve $\frac{4e^2}{n} \le ne$, azaz $e \le \frac{n^2}{4}$. $\blacksquare$
+**Kiegészítés — a páratlan $n$ eset és egy másik bizonyítás.** A Mantel-tétel és az egyenlőségi feltétel általános $n$-re (páratlan $n$-re is) gyorsan látható egy maximális fokú csúcsból indulva. Legyen $v$ egy maximális, $\Delta$ fokú csúcsa a háromszögmentes $G$ gráfnak, és $N(v)$ a szomszédainak halmaza. Az $N(v)$ csúcsai között nincs él (különben $v$-vel háromszöget alkotnának). Legyen $A = V \setminus N(v)$; ekkor $|A| = n - \Delta$, és mivel $N(v)$ független, minden élnek van végpontja $A$-ban, így
+$$e(G) \le \sum_{a \in A} \deg(a) \le (n - \Delta)\,\Delta \le \left\lfloor \frac{n^2}{4} \right\rfloor.$$
+Ha $e(G) = \lfloor n^2/4 \rfloor$, akkor az első egyenlőtlenség miatt $A$-n belül sincs él (különben egy élt kétszer számoltunk volna), a második miatt minden $a \in A$ foka $\Delta = |N(v)|$, tehát $G = K_{n-\Delta, \Delta}$; végül $(n - \Delta)\Delta = \lfloor n^2/4 \rfloor$ csak $\Delta \in \{\lfloor n/2 \rfloor, \lceil n/2 \rceil\}$ esetén teljesül, így $G = K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$. $\blacksquare$
 :::
 
 ### Négy hosszú kört nem tartalmazó gráfok
 
-Ha háromszög helyett a $C_4$-et tiltjuk, a kép gyökeresen megváltozik: a teljes páros gráf már tele van négyszögekkel, és kiderül, hogy a $C_4$-mentes gráfoknak nagyságrendileg kevesebb élük lehet.
+A háromszög ($\triangle$) kétféleképpen is természetesen általánosítható: egyrészt mint a $3$ hosszú kör ($C_3$), másrészt mint a $3$ csúcsú teljes gráf ($K_3$). Ennek megfelelően két irányban mehetünk tovább: tilthatjuk például a $C_4$-et ($4$ hosszú kört), vagy általánosabban a $K_r$ teljes gráfokat. Előbb nézzük a $C_4$ esetét! Itt a kép gyökeresen megváltozik: a teljes páros gráf már tele van négyszögekkel, és kiderül, hogy a $C_4$-mentes gráfoknak nagyságrendileg kevesebb élük lehet.
 
-> **Tétel.** Ha egy $n$ csúcsú egyszerű gráf nem tartalmaz $4$ hosszú kört, akkor élszáma
-> $$e \le \frac{n}{4}\left(1 + \sqrt{4n - 3}\right).$$
+> **Tétel.** Ha egy $n$ csúcsú egyszerű $G$ gráf nem tartalmaz $C_4$-et ($4$ hosszú kört) részgráfként, akkor élszáma
+> $$|E(G)| \le \frac{n}{4}\left(1 + \sqrt{4n - 3}\right) \approx \frac{n^{3/2}}{2}.$$
 
-*Bizonyítás (kettős leszámlálás).* Számoljuk meg a „cseresznyéket”: az olyan $(w, \{x, y\})$ párokat, ahol $x \ne y$ a $w$ csúcs két szomszédja (egy $2$ hosszú út, $w$ a közepe). Egy $w$ csúcsnál $\binom{\deg(w)}{2}$ cseresznye van. Másrészt egy $\{x, y\}$ párhoz legfeljebb **egy** $w$ tartozhat: ha két különböző $w$ és $w'$ is szomszédja volna $x$-nek és $y$-nak is, akkor $x\,w\,y\,w'$ egy $4$ hosszú kör volna. Tehát
-$$\sum_{w \in V}\binom{\deg(w)}{2} \le \binom{n}{2}.$$
-A bal oldal $\frac12\big(\sum \deg(w)^2 - \sum \deg(w)\big)$, ahol $\sum \deg(w) = 2e$ (kézfogási lemma), és a számtani és négyzetes közép közötti (Cauchy–Schwarz-) egyenlőtlenség szerint $\sum \deg(w)^2 \ge \frac1n\big(\sum \deg(w)\big)^2 = \frac{4e^2}{n}$. A bal oldal tehát legalább $\frac12\left(\frac{4e^2}{n} - 2e\right)$, így
-$$\frac{4e^2}{n} - 2e \le n(n-1), \qquad 4e^2 - 2ne - n^2(n-1) \le 0.$$
-Ez $e$-ben másodfokú egyenlőtlenség; a nagyobbik gyöknél nem lehet nagyobb:
-$$e \le \frac{2n + \sqrt{4n^2 + 16n^2(n-1)}}{8} = \frac{n}{4}\left(1 + \sqrt{4n - 3}\right). \ \blacksquare$$
+*Bizonyítás (cseresznye-számlálás).* Számoljuk meg a **cseresznyéket**: az olyan élpárokat, amelyeknek egy csúcsuk közös (vagyis az olyan $(x, \{u, v\})$ elrendezéseket, ahol $u \ne v$ az $x$ csúcs két szomszédja). Számoljuk össze a cseresznyék számát kétféleképpen!
 
-Tehát $\mathrm{ex}(n, C_4)$ nagyságrendje legfeljebb $\frac12 n^{3/2}$, szemben a háromszögmentes gráfok $\frac14 n^2$-ével. (Ismert, hogy ez a nagyságrend helyes: vannak $C_4$-mentes gráfok körülbelül $\frac12 n^{3/2}$ éllel.)
+1. **Csúcsokként számolva:** egy $x \in V(G)$ csúcsnál pontosan $\binom{\deg(x)}{2}$ cseresznye található (ennyiféleképpen választható ki két szomszédja). A cseresznyék száma tehát pontosan
+   $$\sum_{x \in V(G)} \binom{\deg(x)}{2}.$$
+2. **Csúcspáronként számolva:** négyszögmentes gráfban egy $\{u, v\}$ csúcspárnak **legfeljebb egy** közös szomszédja lehet — ha ugyanis két különböző $x$ és $x'$ is szomszédja volna $u$-nak és $v$-nek is, akkor $u\,x\,v\,x'$ egy $4$ hosszú kör volna. Így minden csúcspárhoz legfeljebb egy cseresznye tartozik, tehát a cseresznyék száma legfeljebb $\binom{n}{2}$.
+
+A kettőt összevetve:
+$$\sum_{x \in V(G)} \binom{\deg(x)}{2} \le \binom{n}{2}.$$
+Szorozzuk meg mindkét oldalt $2$-vel:
+$$\sum_{x \in V(G)} \big(\deg(x)^2 - \deg(x)\big) \le n(n - 1), \qquad \sum_{x \in V(G)} \deg(x)^2 - \sum_{x \in V(G)} \deg(x) \le n(n - 1).$$
+A kézfogási lemma szerint $\sum_{x \in V(G)} \deg(x) = 2e$, a számtani–négyzetes közép egyenlőtlenség $(*)$ szerint pedig $\sum_{x \in V(G)} \deg(x)^2 \ge \frac{1}{n}\left(\sum_{x \in V(G)} \deg(x)\right)^2 = \frac{1}{n}(2e)^2$. Így
+$$\frac{1}{n}(2e)^2 - 2e \le \sum_{x \in V(G)} \deg(x)^2 - 2e \le n(n - 1),$$
+ahonnan $n$-nel szorozva és rendezve egy $e$-ben másodfokú egyenlőtlenséget kapunk:
+$$4e^2 - 2ne - n^2(n - 1) \le 0.$$
+A másodfokú egyenlőtlenségből $e$ nem lehet nagyobb a nagyobbik gyöknél:
+$$e \le \frac{2n + \sqrt{4n^2 + 16n^2(n - 1)}}{8} = \frac{n}{4}\left(1 + \sqrt{4n - 3}\right). \ \blacksquare$$
+
+*Mikor áll fenn egyenlőség?* Egyenlőség előfordulhat (például bizonyos projektív síkokból szerkesztett gráfokra), de nehéz ilyen konstrukciót adni — a nagyságrend mindenesetre pontos, vannak $C_4$-mentes gráfok körülbelül $\frac12 n^{3/2}$ éllel (szemben a háromszögmentes gráfok $\frac14 n^2$-ével).
 
 ## 55. Turán tétele
 
-Mantel tétele a háromszögről, vagyis a $K_3$-ról szólt. Turán Pál 1941-ben megválaszolta a kérdést tetszőleges teljes gráfra: hány éle lehet egy $n$ csúcsú gráfnak, ha nem tartalmaz $K_{r+1}$-et? Ehhez a páros gráfok általánosítására van szükség.
+Most térjünk át a másik általánosításra: a $K_3$ helyett a $K_{r+1}$ teljes részgráfot tiltjuk meg. Turán Pál 1941-ben válaszolta meg a kérdést: hány éle lehet egy $n$ csúcsú gráfnak, ha nem tartalmaz $K_{r+1}$-et? Ehhez a páros gráfok általánosítására van szükség.
 
 > **Definíció.**
 >
-> - Egy gráf **$r$ osztályú** (vagy $r$-osztályú), ha a csúcshalmaza felbontható $r$ (esetleg üres) diszjunkt **osztályra** úgy, hogy azonos osztályba tartozó csúcsok között nincs él. (A $2$ osztályú gráfok éppen a páros gráfok.)
-> - Egy $r$ osztályú gráf **teljes $r$ osztályú**, ha bármely két **különböző** osztályba tartozó csúcs össze van kötve.
-> - A **Turán-gráf**, $T(n, r)$, az az $n$ csúcsú teljes $r$ osztályú gráf, amelyben az osztályok mérete a lehető legkiegyenlítettebb: mindegyik $\lfloor n/r \rfloor$ vagy $\lceil n/r \rceil$ elemű.
+> - Egy gráf **$r$ osztályú** (vagy $r$-osztályú), ha a csúcshalmaza felbontható $r$ (esetleg üres) diszjunkt **osztályra** úgy, hogy az osztályokon belül nincs él. (Ekvivalensen: $\chi(G) \le r$, azaz $G$ csúcsszínezhető $r$ színnel; a $2$ osztályú gráfok éppen a páros gráfok.)
+> - Egy $r$ osztályú gráf **teljes $r$ osztályú**, ha bármely két **különböző** osztályba tartozó csúcs között be van húzva az él.
+> - A **Turán-gráf**, $T(n, r)$, az az $n$ csúcsú teljes $r$ osztályú gráf, amelyben az osztályok mérete a lehető legkiegyenlítettebb: $n$-et $r$-rel maradékosan osztjuk, és a maradékot $1$-esével elosztjuk az osztályok között, így minden osztály mérete $\lfloor n/r \rfloor$ vagy $\lceil n/r \rceil$.
 
-Egy gráf pontosan akkor $r$ osztályú, ha $\chi(G) \le r$: az osztályok éppen a színosztályok. Egy $r$ osztályú gráf **nem tartalmaz $K_{r+1}$-et**, hiszen $r + 1$ csúcs közül a skatulyaelv szerint kettő azonos osztályba esik, és azok nincsenek összekötve.
+A $T(n, r)$ Turán-gráf **nem tartalmaz $K_{r+1}$-et**: egy $K_{r+1}$ teljes részgráf csúcsai között minden pár össze volna kötve, így az osztályokon belül nem futhat él, vagyis a $K_{r+1}$ minden csúcsának különböző osztályba kellene esnie — de csak $r$ darab osztály van!
 
 A $T(n, r)$ élszáma: ha az osztályok mérete $n_1, \dots, n_r$, akkor
 $$e\big(T(n, r)\big) = \binom{n}{2} - \sum_{i=1}^{r}\binom{n_i}{2},$$
 hiszen a teljes gráfból éppen az osztályokon belüli éleket hagyjuk el.
 
-*Példák.* A $T(10, 5)$ öt kételemű osztályból áll: élszáma $\binom{10}{2} - 5 \cdot 1 = 45 - 5 = 40$. A $T(11, 4)$ osztályai $3, 3, 3, 2$ eleműek: élszáma $\binom{11}{2} - 3\binom{3}{2} - \binom{2}{2} = 55 - 9 - 1 = 45$. A $T(n, 2)$ a $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$, a Mantel-tétel extremális gráfja.
+*Példák.* A $T(n, 2)$ éppen a $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$, a Mantel-tétel ($r = 2$) extremális gráfja. A $T(10, 5)$ öt kételemű osztályból áll: élszáma $\binom{10}{2} - 5 \cdot 1 = 45 - 5 = 40$. A $T(11, 4)$ osztályai $3, 3, 3, 2$ eleműek: élszáma $\binom{11}{2} - 3\binom{3}{2} - \binom{2}{2} = 55 - 9 - 1 = 45$.
 
 \begin{center}
 \begin{adjustbox}{max width=\linewidth}
@@ -5588,19 +5617,27 @@ hiszen a teljes gráfból éppen az osztályokon belüli éleket hagyjuk el.
 \end{adjustbox}
 \end{center}
 
-> **Állítás.** Az $n$ csúcsú $r$ osztályú gráfok közül a $T(n, r)$ Turán-gráfnak van a legtöbb éle.
+> **Tétel (Turán, 1941).** Ha $G$ egy $n$ csúcsú, $K_{r+1}$-mentes egyszerű gráf, akkor élszáma
+> $$|E(G)| \le |E\big(T(n, r)\big)|,$$
+> és egyenlőség csak a $T(n, r)$ Turán-gráfra áll fenn. Speciálisan $|E(G)| \le \left(1 - \dfrac{1}{r}\right)\dfrac{n^2}{2}$.
 
-*Bizonyítás.* Legyen $G$ egy maximális élszámú $n$ csúcsú $r$ osztályú gráf. $G$ teljes $r$ osztályú, hiszen ha két különböző osztálybeli csúcs nem volna összekötve, az élt hozzávéve $r$ osztályú gráf maradna, több éllel. Tegyük fel, hogy van két osztály, amelyek mérete $a$ és $b$, ahol $a \ge b + 2$. Tegyünk át egy $x$ csúcsot a nagyobbik osztályból a kisebbikbe (és kössük össze a régi osztálytársaival). Az $x$ elveszíti a $b$ elemű osztály felé futó $b$ élét, és nyer $a - 1$ új élt a régi osztálya felé; a többi él nem változik. Az élszám tehát $(a - 1) - b \ge 1$-gyel nő — ellentmondás. Így bármely két osztály mérete legfeljebb $1$-gyel tér el, vagyis $G = T(n, r)$. (Az ilyen kiegyenlített osztálymérethalmaz egyértelmű: $n$-et $r$ részre osztva a maradéknyi osztály $\lceil n/r \rceil$, a többi $\lfloor n/r \rfloor$ elemű.) $\blacksquare$
+*Megjegyzés.* Az $r = 2$ eset a Mantel-tétel. A bizonyítás két részből áll: (1) belátni, hogy az extremális $K_{r+1}$-mentes gráf szükségszerűen $r$ osztályú — ezt az előadáson nem bizonyítottuk —; (2) ha már tudjuk, hogy $G$ $r$ osztályú, megmutatni, hogy élszáma legfeljebb $|E(T(n, r))|$. Ezt a második lépést az alábbi állításban igazoljuk.
 
-Ez az állítás az $r$ osztályú gráfok között adja meg a maximumot. A meglepő az, hogy a $K_{r+1}$-et nem tartalmazó gráfok között is ez a maximum — pedig ezek sokkal többen vannak (például az ötszög háromszögmentes, de nem páros).
+> **Állítás.** Az $n$ csúcsú $r$ osztályú gráfok közül a $T(n, r)$ Turán-gráfnak van a legtöbb éle (és az egyetlen maximális élszámú ilyen gráf a $T(n, r)$).
 
-> **Tétel (Turán, 1941).** Ha egy $n$ csúcsú egyszerű gráf nem tartalmaz $K_{r+1}$-et, akkor élszáma legfeljebb $e\big(T(n, r)\big)$, és egyenlőség csak a $T(n, r)$ Turán-gráfra áll fenn. Speciálisan
-> $$e(G) \le \left(1 - \frac{1}{r}\right)\frac{n^2}{2}.$$
+*Bizonyítás.* Maximalizáljuk egy $n$ csúcsú, $r$ osztályú $G$ gráf élszámát!
 
-Az $r = 2$ eset a Mantel-tétel. A tételt az előadáson nem bizonyítottuk.
+- Bárhogy osztottuk szét a csúcsokat az $r$ osztály között, két különböző osztály közötti minden lehetséges élt be kell húzni (különben új élt behúzva $r$ osztályú gráf maradna, több éllel). Tehát $G$ teljes $r$ osztályú.
+- Tegyük fel, hogy van két olyan osztály, amelyek mérete $n_1$ és $n_2$, és legalább $2$-vel eltérnek, vagyis $n_2 \ge n_1 + 2$. **Állítás: megéri áttenni egy csúcsot a nagyobb ($n_2$ méretű) osztályból a kisebb ($n_1$ méretű) osztályba** (a többi $r - 2$ osztály és az ő feléjük futó élek nem változnak, hiszen a teljes $r$ osztályú gráfban az áthelyezett csúcs továbbra is minden másik osztály összes csúcsával össze van kötve). Csak az e két osztály egymás közötti éleiben lesz változás:
+  - eddig $n_1 \cdot n_2$ darab él volt a két osztály között;
+  - áthelyezés után $(n_1 + 1)(n_2 - 1) = n_1 n_2 + (n_2 - n_1) - 1$ darab él van.
+
+Mivel $n_2 \ge n_1 + 2$, fennáll, hogy $n_2 - n_1 \ge 2$, tehát $(n_2 - n_1) - 1 \ge 1$, vagyis az élszám **legalább eggyel nőtt**.
+
+Ezt ismételve elérhető, hogy az osztályok közötti méretkülönbség legfeljebb $1$ legyen, miközben az élszám minden lépésben szigorúan nő — ez a kiegyenlített osztályelosztás pedig éppen a $T(n, r)$ Turán-gráf. $\blacksquare$
 
 ::: kiegeszites
-**Kiegészítés — a felső korlát bizonyítása** (indukció $n$ szerint, $r$ rögzített). Ha $n \le r$, akkor $T(n, r) = K_n$, és nincs mit bizonyítani. Legyen $n > r$, és $G$ egy $K_{r+1}$-mentes, $n$ csúcsú gráf **maximális** élszámmal. Ekkor $G$ tartalmaz $K_r$-et: $G$ nem teljes (hiszen $n \ge r + 1$), és bármely új élt hozzávéve keletkezne egy $K_{r+1}$, amelyből az új él egyik végpontját elhagyva egy $G$-beli $K_r$ marad.
+**Kiegészítés — a Turán-tétel felső korlátjának bizonyítása** (az 1. lépés, indukcióval $n$ szerint, $r$ rögzített). Ha $n \le r$, akkor $T(n, r) = K_n$, és nincs mit bizonyítani. Legyen $n > r$, és $G$ egy $K_{r+1}$-mentes, $n$ csúcsú gráf **maximális** élszámmal. Ekkor $G$ tartalmaz $K_r$-et: $G$ nem teljes (hiszen $n \ge r + 1$), és bármely új élt hozzávéve keletkezne egy $K_{r+1}$, amelyből az új él egyik végpontját elhagyva egy $G$-beli $K_r$ marad.
 
 Legyen $Q$ egy $K_r$ csúcshalmaza. A $G$ éleit három csoportba osztjuk:
 
@@ -5617,83 +5654,166 @@ A tétel ellenőrzéseképpen: $n = 11$, $r = 4$ esetén $\left(1 - \frac14\righ
 
 ## 56. Halmazrendszerek: a Sperner-tétel és az LYM-egyenlőtlenség
 
-Az utolsó szakaszokban a gráfok helyett **halmazrendszerekkel** foglalkozunk. Egy $[n]$ alaphalmaz részhalmazaiból álló $\mathcal{F}$ családot **halmazrendszernek** nevezünk. (Ha minden tag kételemű, ez éppen egy gráf élhalmaza — a halmazrendszer a gráf általánosítása.) Az extremális kérdés itt: legfeljebb hány tagja lehet egy halmazrendszernek, ha a tagok bizonyos tiltott viszonyban nem állhatnak egymással?
+Az utolsó szakaszokban a gráfok helyett **halmazrendszerekkel** (**hipergráfokkal**) foglalkozunk — ez a gráfok természetes általánosítása. Legyen $V = \{1, 2, \dots, n\} = [n]$ az alaphalmaz (képzeljük el egy város $n$ lakosának), és legyen $\mathcal{F} = \{C_1, C_2, \dots, C_m\}$ ($C_i \subseteq V$) egy részhalmazokból álló család (**halmazrendszer**; a $C_i$ halmazokat tekinthetjük **kluboknak** vagy **hiperéleknek**). Ha minden $C_i$ kételemű, éppen egy gráf élhalmazát kapjuk.
 
-> **Definíció (Sperner-rendszer).** Az $\mathcal{F}$ halmazrendszer **Sperner-rendszer** (antilánc), ha egyik tagja sem része egy másiknak: bármely két különböző $A, B \in \mathcal{F}$ esetén $A \not\subseteq B$.
+A fő kérdés: **adott városban bizonyos feltételek mellett legfeljebb hány klub alakítható?** Ha semmilyen feltétel nincs, akkor $V$-nek összesen $2^n$ részhalmaza van, így $|\mathcal{F}| = m \le 2^n$. Az alábbiakban azt vizsgáljuk, hogyan csökken ez a korlát, ha a klubokra valamilyen megszorítást teszünk.
 
-*Példa.* Egy $k$ elemű halmaz nem lehet része egy másik $k$ eleműnek, ezért az $[n]$ **összes $k$ elemű részhalmaza** Sperner-rendszert alkot; ennek $\binom{n}{k}$ tagja van. Ez $k = \lfloor n/2 \rfloor$ esetén a legnagyobb: a Pascal-háromszög sorai közepén állnak a legnagyobb számok.
+> **Definíció (Sperner-rendszer).** Az $\mathcal{F} = \{C_1, C_2, \dots, C_m\}$ halmazrendszer **Sperner-rendszer** (antilánc), ha egyik tagja sem tartalmazza a másikat (egyik klub sem része egy másiknak): bármely két különböző $i \ne j$ esetén $C_i \not\subseteq C_j$.
 
-> **Tétel (Sperner, 1928).** Ha $\mathcal{F}$ az $[n]$ részhalmazaiból álló Sperner-rendszer, akkor
-> $$|\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}.$$
+*Példa.* Ha a klubok **azonos létszámúak** ($|C_i| = k$ minden $i$-re), akkor biztosan egyik sem tartalmazza a másikat; ekkor az $[n]$ **összes $k$ elemű részhalmaza** Sperner-rendszert alkot, $\binom{n}{k}$ taggal. Ez $k = \lfloor n/2 \rfloor$ esetén a legnagyobb: a Pascal-háromszög sorai közepén állnak a legnagyobb binomiális együtthatók.
 
-A tétel tehát azt mondja, hogy a fenti „középső szint” a lehető legjobb. Például
+> **Tétel (Sperner, 1928).** Ha $\mathcal{F} = \{C_1, \dots, C_m\}$ az $[n]$ részhalmazaiból álló Sperner-rendszer, akkor
+> $$m = |\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}.$$
+> Egyenlőség pontosan akkor áll fenn, ha minden $i$-re $|C_i| = \lfloor n/2 \rfloor$, vagy (páratlan $n$ esetén) minden $i$-re $|C_i| = \lceil n/2 \rceil$.
 
-- **páros, $2m$ elemű** alaphalmaz esetén a maximális méretű Sperner-rendszer az összes $m$ elemű részhalmaz családja, $\binom{2m}{m}$ taggal;
-- **páratlan, $2m + 1$ elemű** alaphalmaz esetén az összes $m$ elemű, vagy az összes $m + 1$ elemű részhalmaz családja, $\binom{2m+1}{m} = \binom{2m+1}{m+1}$ taggal.
+Például **páros, $2k$ elemű** alaphalmaz esetén a maximális méretű Sperner-rendszer az összes $k$ elemű részhalmaz családja ($\binom{2k}{k}$ taggal), **páratlan, $2k + 1$ elemű** alaphalmaz esetén pedig az összes $k$ elemű vagy az összes $k + 1$ elemű részhalmaz családja ($\binom{2k+1}{k} = \binom{2k+1}{k+1}$ taggal). (Az egyenlőségi állítást az előadáson tényként mondtuk ki, nem bizonyítottuk.)
 
-(Ismert, hogy más maximális méretű Sperner-rendszer nincs; ezt nem bizonyítjuk.)
+Az első bizonyítás egy erősebb egyenlőtlenségen alapul, amely a különböző méretű tagokat „súlyozva” számolja.
 
-A tételt egy erősebb egyenlőtlenségből vezetjük le, amely a különböző méretű tagokat „súlyozva” számolja.
+> **Tétel (LYM-egyenlőtlenség; Lubell, Yamamoto, Meshalkin).** Ha $\mathcal{F} = \{C_1, \dots, C_m\}$ az $[n]$ részhalmazaiból álló Sperner-rendszer, akkor
+> $$\sum_{i=1}^{m} \frac{1}{\binom{n}{|C_i|}} \le 1.$$
 
-> **Tétel (LYM-egyenlőtlenség; Lubell, Yamamoto, Meshalkin).** Ha $\mathcal{F}$ az $[n]$ részhalmazaiból álló Sperner-rendszer, akkor
-> $$\sum_{A \in \mathcal{F}} \frac{1}{\binom{n}{|A|}} \le 1.$$
+*Bizonyítás (permutációs módszerrel).* Sorakoztassuk fel a város $n$ lakosát ($V$ elemeit) egy sorba! $V$ olyan sorba rendezéseit számoljuk, amelyeknél valamely $i \in \{1, \dots, m\}$-re a sor első $|C_i|$ tagja éppen a $C_i$ klub tagjaiból áll (azaz a sor elején egy klub tagjai állnak).
 
-*Bizonyítás (kettős leszámlálás).* Az $[n]$ elemeinek egy $\pi = (\pi_1, \pi_2, \dots, \pi_n)$ permutációjának **kezdőszeletei** az
-$$\emptyset \subset \{\pi_1\} \subset \{\pi_1, \pi_2\} \subset \dots \subset \{\pi_1, \dots, \pi_n\} = [n]$$
-halmazok. Számoljuk meg azokat a $(\pi, A)$ párokat, ahol $\pi$ permutáció, $A \in \mathcal{F}$, és $A$ a $\pi$ egy kezdőszelete.
+- *Permutációnként:* ha $C_i$ rögzített, egy sorrendben egyértelmű, hogy a sor elején $C_i$ áll-e. A **Sperner-tulajdonság** ($C_i \not\subseteq C_j$ minden $i \ne j$-re) miatt egy ilyen sorbaállás **legfeljebb egy** $i$ indexre fordulhat elő: ha ugyanabban a sorban az első $|C_i|$ elem $C_i$-t, az első $|C_j|$ elem pedig $C_j$-t adná ki, akkor a rövidebb halmaz része volna a hosszabbnak. Így egyetlen permutációt sem számoltunk kétszer, vagyis az ilyen sorbaállások száma legfeljebb az összes sorbaállás száma, $n!$.
+- *Klubonként:* egy konkrét $i$-hez hány olyan sorrend tartozik, amely $C_i$ elemeivel kezdődik? Az első $|C_i|$ helyen $C_i$ elemei állnak tetszőleges sorrendben ($|C_i|!$ lehetőség), a fennmaradó $n - |C_i|$ helyen pedig a többi lakos ($(n - |C_i|)!$ lehetőség). Így az összes jó sorrend száma $\sum_{i=1}^m |C_i|!\,(n - |C_i|)!$.
 
-- *Permutációnként:* egy $\pi$ kezdőszeletei közül bármely kettő közül az egyik része a másiknak, így $\mathcal{F}$-ből **legfeljebb egy** lehet köztük. A párok száma tehát legfeljebb $n!$.
-- *Halmazonként:* egy $|A| = k$ elemű halmaz pontosan azoknak a permutációknak kezdőszelete, amelyek először $A$ elemeit sorolják fel valamilyen sorrendben ($k!$ lehetőség), aztán a többit ($(n-k)!$ lehetőség). A párok száma tehát $\sum_{A \in \mathcal{F}} |A|!\,(n - |A|)!$.
+Összevetve:
+$$\sum_{i=1}^{m} |C_i|!\,(n - |C_i|)! \le n!.$$
+Mindkét oldalt $n!$-sal elosztva:
+$$\frac{\sum_{i=1}^m |C_i|!\,(n - |C_i|)!}{n!} = \sum_{i=1}^{m} \frac{|C_i|!\,(n - |C_i|)!}{n!} = \sum_{i=1}^{m} \frac{1}{\binom{n}{|C_i|}} \le 1. \ \blacksquare$$
 
-Így $\sum_{A \in \mathcal{F}} |A|!\,(n - |A|)! \le n!$, és $n!$-sal osztva éppen az állítást kapjuk. $\blacksquare$
+*A Sperner-tétel bizonyítása az LYM-egyenlőtlenségből.* Legyen $\mathcal{F} = \{C_1, \dots, C_m\}$ Sperner-rendszer. A Pascal-háromszög egy sorában a középső elem(ek) a legnagyobb(ak), így minden $k$-ra $\binom{n}{k} \le \binom{n}{\lfloor n/2 \rfloor}$, ezért a reciprokoknál az irány megfordul:
+$$1 \ge \sum_{i=1}^{m} \frac{1}{\binom{n}{|C_i|}} \ge \sum_{i=1}^{m} \frac{1}{\binom{n}{\lfloor n/2 \rfloor}} = m \cdot \frac{1}{\binom{n}{\lfloor n/2 \rfloor}},$$
+ahonnan $\binom{n}{\lfloor n/2 \rfloor} \ge m$. $\blacksquare$
 
-*A Sperner-tétel bizonyítása az LYM-ből.* Minden $k$-ra $\binom{n}{k} \le \binom{n}{\lfloor n/2 \rfloor}$, ezért
-$$\frac{|\mathcal{F}|}{\binom{n}{\lfloor n/2 \rfloor}} = \sum_{A \in \mathcal{F}} \frac{1}{\binom{n}{\lfloor n/2 \rfloor}} \le \sum_{A \in \mathcal{F}} \frac{1}{\binom{n}{|A|}} \le 1. \ \blacksquare$$
-
-Az LYM-egyenlőtlenség ennél többet is mond: ha egy Sperner-rendszerben vannak „szélső” (nagyon kicsi vagy nagyon nagy) tagok, azok a kis $\binom{n}{|A|}$ nevező miatt sokkal többet „fogyasztanak” a rendelkezésre álló $1$-ből, mint a középsők.
+Az LYM-egyenlőtlenség ennél többet is mond: ha egy Sperner-rendszerben vannak „szélső” (nagyon kicsi vagy nagyon nagy) tagok, azok a kis $\binom{n}{|C_i|}$ nevező miatt sokkal többet „fogyasztanak” a rendelkezésre álló $1$-ből, mint a középsők.
 
 ## 57. A Sperner-tétel második bizonyítása: láncok és párosítások
 
-Az előző bizonyításban a permutációk kezdőszeletei **láncot** alkottak.
+A Sperner-tétel második bizonyításához bevezetőként nézzünk egy klasszikus számelméleti feladatot, amelyben a **láncokra bontás** gondolata tiszta formában jelenik meg.
+
+> **Feladat.** A $\{1, 2, \dots, 2n\}$ halmazból legfeljebb hány szám választható ki úgy, hogy semelyik kettő közül egyik se ossza a másikat?
+
+*Megoldás.* $n$ szám könnyen kiválasztható: például a $\{n + 1, n + 2, \dots, 2n\}$ számok közül egyik sem oszthatja a másikat, hiszen a legkisebb többszörös is legalább $2(n + 1) > 2n$.
+
+Skatulyaelvvel igazoljuk, hogy $n$-nél több nem választható. Írjuk fel az $1, 2, \dots, 2n$ számok mindegyikét $(2k - 1) \cdot 2^t$ alakban, ahol $2k - 1$ páratlan és $t \ge 0$ egész (azaz válasszuk le a szám legnagyobb $2$-hatvány osztóját). Csoportosítsuk a számokat a páratlan részük ($a = 2k - 1$) szerint oszlopokba (láncokba):
+
+$$\begin{array}{cccc}
+a = 1: & a = 3: & \cdots & a = 2n - 1: \\[4pt]
+1 = 1 \cdot 2^0 & 3 = 3 \cdot 2^0 & & 2n - 1 \\
+2 = 1 \cdot 2^1 & 6 = 3 \cdot 2^1 & & \\
+4 = 1 \cdot 2^2 & 12 = 3 \cdot 2^2 & & \\
+\vdots & \vdots & &
+\end{array}$$
+
+Egy csoporton (láncon) belül bármely két szám közül a kisebb biztosan osztja a nagyobbat, ezért **minden láncból legfeljebb egy szám** választható ki. Mivel $1$ és $2n$ között pontosan **$n$ darab páratlan szám** van ($1, 3, 5, \dots, 2n - 1$), pontosan $n$ darab láncunk van — és mindegyikből legfeljebb $1$-et választhatunk, tehát összesen legfeljebb $n$ szám választható ki. $\blacksquare$
+
+### Láncfelbontás a Boole-hálón
+
+Ugyanezt a láncokra bontó ötletet alkalmazzuk most a $V = \{1, 2, \dots, n\}$ halmaz összesen $2^n$ darab részhalmazára (az úgynevezett **Boole-hálóra**)!
 
 > **Definíció.** Egy $A_1 \subset A_2 \subset \dots \subset A_t$ halmazsorozatot **láncnak** nevezünk.
 
-A kulcsmegfigyelés: **egy Sperner-rendszernek egy lánccal legfeljebb egy közös tagja lehet**, hiszen a lánc bármely két tagja közül az egyik része a másiknak. Ha tehát az $[n]$ összes részhalmazát fel tudjuk osztani $L$ darab diszjunkt láncra, akkor minden Sperner-rendszernek legfeljebb $L$ tagja van. A Sperner-tételhez elég tehát a következő.
+A kulcsmegfigyelés: **egy Sperner-rendszer minden láncból legfeljebb egy tagot tartalmazhat**, hiszen a lánc bármely két tagja közül az egyik része a másiknak. Ha tehát a $V$ összes részhalmazát fel tudjuk bontani $\binom{n}{\lfloor n/2 \rfloor}$ darab láncra (amelyek lefedik az összes részhalmazt), akkor a Sperner-tétel azonnal következik.
 
-> **Tétel.** Az $[n]$ összes részhalmaza felosztható $\binom{n}{\lfloor n/2 \rfloor}$ darab diszjunkt láncra.
+> **Tétel.** A $V = \{1, 2, \dots, n\}$ halmaz összes $2^n$ részhalmaza felosztható legfeljebb $\binom{n}{\lfloor n/2 \rfloor}$ darab diszjunkt láncra (valójában pontosan ennyire).
 
-*Bizonyítás (a Hall-tétellel).* Jelölje $\mathcal{L}_k$ a $k$ elemű részhalmazok családját (a $k$-adik **szintet**), és legyen $m = \lfloor n/2 \rfloor$. Tekintsük azt a páros gráfot, amelynek két osztálya $\mathcal{L}_k$ és $\mathcal{L}_{k+1}$, és egy $A \in \mathcal{L}_k$ és $B \in \mathcal{L}_{k+1}$ akkor szomszédos, ha $A \subset B$.
+*Bizonyítás (a Hall-tétellel).* Készítsünk gráfot a $V$ részhalmazaiból! A gráfnak $n + 1$ **szintje** van: a $0$-adik szinten az üres halmaz ($\binom{n}{0} = 1$ darab), az $1$. szinten az egyeleműek ($\binom{n}{1}$), és általában az $i$-edik szinten az $i$ elemű részhalmazok találhatók ($\binom{n}{i}$ darab), egészen az $n$-edik szintig ($V$, $\binom{n}{n} = 1$ darab). Két szomszédos szint ($i$-edik szinten $A$, $(i+1)$-edik szinten $B$) között pontosan akkor húzunk be élt, ha $B \supset A$.
 
-*Ha $k < m$, akkor van $\mathcal{L}_k$-t fedő párosítás.* Egy $k$ elemű halmaznak $n - k$ darab $(k+1)$ elemű bővítése van, egy $(k+1)$ elemű halmaznak $k + 1$ darab $k$ elemű része. Ha $\mathcal{X} \subseteq \mathcal{L}_k$, akkor az $\mathcal{X}$-ből induló élek száma $|\mathcal{X}|(n - k)$, és ezek mind $N(\mathcal{X})$-be futnak, amelynek minden eleme legfeljebb $k + 1$ élt fogad. Így
-$$|\mathcal{X}|(n - k) \le |N(\mathcal{X})|(k + 1), \qquad |N(\mathcal{X})| \ge \frac{n - k}{k + 1}|\mathcal{X}| \ge |\mathcal{X}|,$$
-mert $k \le m - 1$ miatt $k + 1 \le n - k$. A Hall-feltétel teljesül, tehát a Hall-tétel szerint van $\mathcal{L}_k$-t fedő párosítás. (Ugyanez a gondolatmenet, mint az $r$-reguláris páros gráfoknál a 47. szakaszban.)
+Tekintsük a két szomszédos szint közötti páros gráfot, és keressünk benne **a kisebbik szintet fedő maximális párosítást**:
 
-*Ha $k > m$, akkor van $\mathcal{L}_k$-t fedő párosítás $\mathcal{L}_{k-1}$-be.* Ez komplementerképzéssel ($A \mapsto [n] \setminus A$) a $k' = n - k$-adik és $(k'+1)$-edik szint közötti, $\mathcal{L}_{k'}$-t fedő párosításra vezethető vissza. Mivel $k \ge m + 1$, teljesül, hogy $k' = n - k \le \lceil n/2 \rceil - 1 \le \frac{n-1}{2}$, így $k' + 1 \le n - k'$, és a fenti számolás erre is működik.
+- *Az alsó félben ($i < n/2$):* az $i$-edik szint kisebb (vagy egyenlő) méretű, mint az $(i+1)$-edik. Azt állítjuk, hogy a Hall-tétel szerint létezik az $i$-edik szintet fedő párosítás. Legyen ugyanis $X$ az $i$-edik szint egy tetszőleges részhalmaza, és $N(X)$ a szomszédainak halmaza az $(i+1)$-edik szinten. Számoljuk össze az $X$ és $N(X)$ közötti éleket kétféleképpen:
+  - *felfelé:* $X$ minden $i$ elemű halmaza $(n - i)$ darab $(i+1)$-elemű részhalmazba bővíthető, tehát az élek száma $|X| \cdot (n - i)$;
+  - *lefelé:* $N(X)$ minden $(i+1)$ elemű halmazának pontosan $i + 1$ darab $i$ elemű részhalmaza van (amelyekből legfeljebb ennyi eshet $X$-be), így az élek száma legfeljebb $|N(X)| \cdot (i + 1)$.
 
-Vegyük ezeknek a párosításoknak az unióját: minden $k < m$-re egy $\mathcal{L}_k \to \mathcal{L}_{k+1}$, minden $k > m$-re egy $\mathcal{L}_k \to \mathcal{L}_{k-1}$ párosítást. A kapott gráfban minden él két szomszédos szint között fut, és minden halmaznak **legfeljebb egy** szomszédja van a felette és legfeljebb egy az alatta levő szinten. A komponensek tehát a szinteken monoton haladó utak, vagyis **láncok**. Minden komponens pontosan egy $\mathcal{L}_m$-beli halmazt tartalmaz: egy $m$ alatti halmazból mindig van lépés felfelé, egy $m$ feletti halmazból mindig van lépés lefelé, így minden komponens eléri az $m$-edik szintet, egy monoton lánc pedig csak egyszer. A láncok száma tehát $|\mathcal{L}_m| = \binom{n}{m}$. $\blacksquare$
+  Tehát
+  $$|X| \cdot (n - i) \le |N(X)| \cdot (i + 1), \qquad |N(X)| \ge |X| \cdot \frac{n - i}{i + 1} \ge |X|,$$
+  hiszen az alsó félben voltunk ($i < n/2$, vagyis $i \le \frac{n-1}{2}$, így $i + 1 \le n - i$, azaz $\frac{n - i}{i + 1} \ge 1$). A Hall-feltétel teljesül, tehát létezik az $i$-edik szintet fedő párosítás felfelé.
+- *A felső félben ($i > n/2$, azaz az $(i-1)$-edik és $i$-edik szint között, ha $i > \lfloor n/2 \rfloor$):* szimmetriából (komplementerképzéssel, $A \mapsto V \setminus A$) ugyanígy létezik az $i$-edik szintet fedő párosítás lefelé, a kisebbik szint irányába.
 
-*Példa ($n = 3$).* Az $\emptyset \to \{1\}$ párosítás, a $\{1,2\} \to \{1\}$, $\{2,3\} \to \{2\}$, $\{1,3\} \to \{3\}$ párosítás és a $\{1,2,3\} \to \{1,2\}$ párosítás a következő $3 = \binom{3}{1}$ láncot adja:
-$$\emptyset \subset \{1\} \subset \{1,2\} \subset \{1,2,3\}, \qquad \{2\} \subset \{2,3\}, \qquad \{3\} \subset \{1,3\}.$$
+Most **csak a párosítások éleit nézzük** (minden szomszédos szintpár között vegyük az egy-egy kiválasztott párosítást)! Ebben a részgráfban minden csúcsból **legfeljebb két él indul** (legfeljebb egy felfelé és legfeljebb egy lefelé, hiszen két különböző párosításból jöhet rá él), és mivel az élek csak szomszédos szintek között felfelé haladnak, a gráf komponensei **láncokra bomlanak**.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, thick, inner sep=1.8pt},
+  match/.style={draw=blue!70!black, very thick},
+  singleton/.style={draw=red!75!black, thick, rounded corners=2pt}
+]
+  % Boole-halo szintek n=4-re: 1, 4, 6, 4, 1
+  % 0. szint
+  \node[pt] (l0) at (0, 0) {};
+  % 1. szint (4 pont)
+  \node[pt] (l1a) at (-1.8, 1.0) {};
+  \node[pt] (l1b) at (-0.6, 1.0) {};
+  \node[pt] (l1c) at (0.6, 1.0) {};
+  \node[pt] (l1d) at (1.8, 1.0) {};
+  % 2. szint (6 pont: 2 szelso egyelemu lanc + 4 kozepso)
+  \node[pt] (l2s1) at (-3.0, 2.0) {};
+  \node[pt] (l2a) at (-1.8, 2.0) {};
+  \node[pt] (l2b) at (-0.6, 2.0) {};
+  \node[pt] (l2c) at (0.6, 2.0) {};
+  \node[pt] (l2d) at (1.8, 2.0) {};
+  \node[pt] (l2s2) at (3.0, 2.0) {};
+  % 3. szint (4 pont)
+  \node[pt] (l3a) at (-1.8, 3.0) {};
+  \node[pt] (l3b) at (-0.6, 3.0) {};
+  \node[pt] (l3c) at (0.6, 3.0) {};
+  \node[pt] (l3d) at (1.8, 3.0) {};
+  % 4. szint
+  \node[pt] (l4) at (0, 4.0) {};
+
+  % Parositas elei (lancok)
+  \draw[match] (l0) -- (l1a) -- (l2a) -- (l3a) -- (l4);
+  \draw[match] (l1b) -- (l2b) -- (l3b);
+  \draw[match] (l1c) -- (l2c) -- (l3c);
+  \draw[match] (l1d) -- (l2d) -- (l3d);
+
+  % Egyelemu lancok bekeretezve a kozepso szinten
+  \draw[singleton] (-3.25, 1.75) rectangle (-2.75, 2.25);
+  \draw[singleton] (2.75, 1.75) rectangle (3.25, 2.25);
+
+  % Szintmeretek jobbra
+  \node[right, font=\scriptsize] at (3.6, 0) {$1$};
+  \node[right, font=\scriptsize] at (3.6, 1.0) {$4$};
+  \node[right, font=\scriptsize] at (3.6, 2.0) {$6$};
+  \node[right, font=\scriptsize] at (3.6, 3.0) {$4$};
+  \node[right, font=\scriptsize] at (3.6, 4.0) {$1$};
+
+  \node[align=center] at (0, -0.7) {\footnotesize A Boole-háló ($n = 4$) párosításokkal kapott láncfelbontása: \\ \footnotesize minden lánc tartalmaz egy csúcsot a középső szinten (két lánc egyelemű).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+Hány lánc van így?
+
+- A középső ($\lfloor n/2 \rfloor$-edik) szintig **bárhonnan el tudunk jutni** a láncokon haladva: a középső szint alatti minden csúcsnak van párja felfelé, a fölötte levő minden csúcsnak pedig van párja lefelé. Így minden lánc eléri a középső szintet (a láncok egy része pedig csupán $1$ darab pont a középső szinten).
+- Egy lánc egy szintből **legfeljebb egy** csúcsot tartalmazhat, így a középső szintből is pontosan egyet (illetve legfeljebb egyet) tartalmaz.
+
+Következésképpen a középső szint mérete felső korlát a láncok számára: legfeljebb (és pontosan) $\binom{n}{\lfloor n/2 \rfloor}$ darab lánc van! Mivel pedig a Sperner-rendszer minden láncból legfeljebb egy halmazt tartalmazhat, $|\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}$. $\blacksquare$
 
 ## 58. Metsző halmazrendszerek: az Erdős–Ko–Rado-tétel
 
-A Sperner-rendszereknél a tiltott viszony a tartalmazás volt. Most egy másik természetes megszorítást vizsgálunk: a tagok közül semelyik kettő ne legyen **diszjunkt**. Ha például egy bizottságrendszerben bármely két bizottságnak kell legyen közös tagja (hogy információt cserélhessenek), legfeljebb hány bizottság lehet?
+A Sperner-rendszereknél a tiltott viszony a tartalmazás volt. Most egy másik természetes megszorítást vizsgálunk: egy $n$ lakosú városban ($V = \{1, 2, \dots, n\}$) szeretnénk $m$ darab klubot ($\mathcal{F} = \{C_1, \dots, C_m\}$) alakítani úgy, hogy **bármely két klubnak kell legyen közös tagja**!
 
-> **Definíció.** Az $\mathcal{F}$ halmazrendszer **metsző**, ha bármely két tagjának van közös eleme: $A \cap B \ne \emptyset$ minden $A, B \in \mathcal{F}$-re.
+> **Definíció.** Az $\mathcal{F} = \{C_1, \dots, C_m\}$ halmazrendszer **metsző halmazrendszer**, ha bármely két tagjának van közös eleme: $C_i \cap C_j \ne \emptyset$ minden $i, j$-re.
 
-Ha a tagok mérete tetszőleges, a kérdés könnyű. Az $[n]$ részhalmazai $2^{n-1}$ darab $\{A, [n] \setminus A\}$ komplementerpárba rendezhetők, és egy metsző rendszer minden párból legfeljebb egy halmazt tartalmazhat (a két halmaz diszjunkt). Tehát $|\mathcal{F}| \le 2^{n-1}$, és ezt például az $1$-et tartalmazó összes részhalmaz el is éri.
+Ha a klubok létszámára nincs megkötés (azaz $\forall |C_i| = k$ nem követelmény), akkor akár $m = 2^{n-1}$ klub is alakítható — például kiválasztunk egy lakost, aki minden klubnak tagja. Ennél több pedig a skatulyaelv miatt nem lehet: a $2^n$ darab részhalmazt $2^n / 2 = 2^{n-1}$ darab $\{A, V \setminus A\}$ komplementerpárba rendezhetjük (egy részhalmaz és a komplementere nem metszik egymást), és egy metsző rendszer minden párból legfeljebb $1$ darabot tartalmazhat.
 
-Érdekesebb a kérdés, ha minden tag **ugyanakkora**, $k$ elemű. Ha $k > n/2$, akkor bármely két $k$ elemű halmaz metszi egymást, így az összes, $\binom{n}{k}$ darab $k$ elemű halmaz metsző rendszert alkot. Ha $k \le n/2$, egy természetes metsző rendszer a **csillag**: egy rögzített elemet tartalmazó összes $k$ elemű halmaz. Ennek $\binom{n-1}{k-1}$ tagja van.
+Érdekesebb a kérdés, ha adott $k$ esetén **csak pontosan $k$ tagú klubokat** lehet alakítani, vagyis $\forall |C_i| = k$ (**$k$-uniform halmazrendszer**). Ha a $k \le \frac{n}{2}$ feltételt elhagyjuk, azaz $k > \frac{n}{2}$ is megengedett, akkor bármely két $k$ elemű részhalmaz biztosan metszi egymást, így az összes $\binom{n}{k}$ darab $k$ elemű halmaz jó: $m \le \binom{n}{k}$. Ha viszont $k \le \frac{n}{2}$, akkor a természetes konstrukció az, hogy $1$ darab elemet kiválasztunk, aki mindegyik klubban benne van (**csillag**): ennek $\binom{n-1}{k-1}$ tagja van. Kiderül, hogy ennél jobb nincs!
 
-> **Tétel (Erdős–Ko–Rado, 1961).** Ha $1 \le k \le n/2$, és $\mathcal{F}$ az $[n]$ halmaz $k$ elemű részhalmazaiból álló metsző rendszer, akkor
-> $$|\mathcal{F}| \le \binom{n-1}{k-1}.$$
+> **Tétel (Erdős–Ko–Rado, 1961).** Ha $1 \le k \le \dfrac{n}{2}$, és $\mathcal{F} = \{C_1, \dots, C_m\}$ az $[n]$ halmaz $k$ elemű részhalmazaiból álló metsző halmazrendszer, akkor
+> $$m = |\mathcal{F}| \le \binom{n-1}{k-1}.$$
 > ($k = 0$ esetén $\emptyset \cap \emptyset = \emptyset$, így $\mathcal{F} = \emptyset$ és $|\mathcal{F}| = 0$.)
 
-*Bizonyítás (Katona Gyula ciklikus módszere).* Helyezzük el az $[n]$ elemeit egy kör mentén valamilyen sorrendben; az ilyen **ciklikus sorrendek** száma $(n-1)!$. Egy ciklikus sorrendben **ívnek** nevezünk egy $k$ egymást követő elemből álló halmazt; ív pontosan $n$ darab van.
+*Bizonyítás (Katona Gyula ciklikus módszere).* Tekintsük a $V = \{1, \dots, n\}$ halmaz elemeinek (a város $n$ emberének) az összes **ciklikus sorrendjét** (körbeültetését egy kerekasztal körül); ezek száma $(n - 1)!$. Számoljuk meg kétféleképpen azokat az $(\sigma, C_i)$ párokat, ahol $\sigma$ egy ciklikus sorrend, $C_i \in \mathcal{F}$, és ebben a ciklikus sorrendben $C_i$ tagjai **egymás mellett ülnek** (azaz $C_i$ egy $k$ hosszú **ív** a körön)!
 
-*Lemma.* Egy rögzített ciklikus sorrendben legfeljebb $k$ ív tartozhat $\mathcal{F}$-hez.
+- **Klubonként számolva:** egy rögzített $C_i \in \mathcal{F}$ klub tagjai hány ciklikus sorrendben ülnek egymás mellett? A $C_i$ klub tagjai egymás közt $k!$-féleképpen ülhetnek le az íven, a maradék $n - k$ ember pedig a kör többi helyén $(n - k)!$-féleképpen rendezhető el (a körbeültetésnél az egymás mellett ülő $C_i$-blokkot rögzített kezdőpontnak tekintve). Így minden klubhoz $k!\,(n - k)!$ jó ciklikus sorrend tartozik, tehát az összes jó $(\sigma, C_i)$ pár száma pontosan
+  $$m \cdot k!\,(n - k)!.$$
+- **Ciklikus sorrendenként számolva ($*$):** állítjuk, hogy egy rögzített ciklikus sorrendben **legfeljebb $k$** darab egymás mellett ülő $\mathcal{F}$-beli $C_i$ klub lehet!
 
-Ha egy ív sincs $\mathcal{F}$-ben, kész vagyunk. Különben legyen $I \in \mathcal{F}$ egy ív, elemei a körön az $1., 2., \dots, k.$ helyen. Minden más $\mathcal{F}$-beli ív metszi $I$-t, tehát vagy a $2., \dots, k.$ helyek valamelyikén kezdődik, vagy az $1., \dots, k - 1.$ helyek valamelyikén végződik. Minden $i = 1, \dots, k - 1$-re tekintsük azt az ívet, amely az $i$-edik helyen **végződik**, és azt, amely az $(i+1)$-edik helyen **kezdődik**. Ez a kettő együtt $2k \le n$ egymást követő helyet fed le, tehát **diszjunkt**, így közülük legfeljebb egy lehet $\mathcal{F}$-ben. Az $I$-n kívül minden $I$-t metsző ív ilyen párok valamelyikébe tartozik, így $\mathcal{F}$-ben legfeljebb $1 + (k - 1) = k$ ív van. $\square$
+  Valóban: ha egyetlen ilyen klub sincs a körön, akkor $0 \le k$, készen vagyunk. Különben legyen egy rögzített $I \in \mathcal{F}$ klub a körön az $1., 2., \dots, k.$ helyen. Minden más jó $C_j \in \mathcal{F}$ ívnek metszenie kell $I$-t (nem lehet diszjunkt tőle), tehát vagy a $2., 3., \dots, k.$ helyek valamelyikén kezdődik, vagy az $1., 2., \dots, k - 1.$ helyek valamelyikén végződik. Ez látszólag $2(k - 1)$ lehetőséget adna, de párosítsuk őket! Minden $i = 1, \dots, k - 1$-re nézzük az $i$-edik helyen **végződő** ívet és az $(i + 1)$-edik helyen **kezdődő** ívet: ez a két ív együtt $2k$ egymást követő helyet fed le, és mivel $2k \le n$, ez a két ív **diszjunkt** (nem metszi egymást)! Így az ilyen párok mindegyikéből legfeljebb az **egyik** ív lehet $\mathcal{F}$-ben! A $k - 1$ párból legfeljebb $k - 1$ ív jön, meg maga a rögzített $I$ ($+1$), tehát együtt **legfeljebb $k$** darab klub ülhet egymás mellett egy körön.
 
 \begin{center}
 \begin{adjustbox}{max width=\linewidth}
@@ -5719,17 +5839,83 @@ Ha egy ív sincs $\mathcal{F}$-ben, kész vagyunk. Különben legyen $I \in \mat
 \end{adjustbox}
 \end{center}
 
-*A kettős leszámlálás.* Számoljuk meg azokat a $(\sigma, A)$ párokat, ahol $\sigma$ ciklikus sorrend és $A \in \mathcal{F}$ egy íve.
+Összevetve a két leszámlálást:
+$$(n - 1)! \cdot k \ge m \cdot k!\,(n - k)!,$$
+ahonnan osztással:
+$$m \le \frac{(n - 1)!\,k}{k!\,(n - k)!} = \frac{(n - 1)!}{(k - 1)!\,(n - k)!} = \binom{n - 1}{k - 1}. \ \blacksquare$$
 
-- A lemma szerint ez legfeljebb $k \cdot (n-1)!$.
-- Egy rögzített $k$ elemű $A$ halmaz pontosan $k!\,(n-k)!$ ciklikus sorrendben ív: $A$ elemeit egy blokkba rendezzük ($k!$-féleképpen), majd a blokkot és a maradék $n - k$ elemet körbe rendezzük ($(n - k)!$-féleképpen).
+($k < n/2$ esetén a csillagok az egyetlen maximális rendszerek; $n = 4$, $k = 2$ esetén viszont a korlátot ($\binom{3}{1} = 3$) a $\{12, 13, 14\}$ csillag mellett a $\{12, 13, 23\}$ „háromszög” is eléri.)
 
-Tehát $|\mathcal{F}| \cdot k!\,(n-k)! \le k\,(n-1)!$, ahonnan
-$$|\mathcal{F}| \le \frac{k\,(n-1)!}{k!\,(n-k)!} = \frac{(n-1)!}{(k-1)!\,(n-k)!} = \binom{n-1}{k-1}. \ \blacksquare$$
+## 59. Keresztben metsző halmazrendszerek: Bollobás tétele
 
-A $k \le n/2$ feltétel a lemmában kellett: ott használtuk, hogy két ív, amely együtt $2k$ helyet fed le, diszjunkt. *Példa:* $n = 4$, $k = 2$ esetén a korlát $\binom{3}{1} = 3$; ezt a $\{12, 13, 14\}$ csillag, de a $\{12, 13, 23\}$ „háromszög” is eléri. ($k < n/2$ esetén a csillagok az egyetlen maximális rendszerek; ezt nem bizonyítjuk.)
+Az Erdős–Ko–Rado-tételben egyetlen halmazrendszer tagjai metszették egymást. Most **két** halmazrendszert vizsgálunk egyszerre, amelyek tagjai párba vannak állítva, és **keresztben** metszik egymást.
 
-## 59. Lineáris algebrai bizonyítások
+Legyen $V$ egy $n$ elemű alaphalmaz, valamint adott két $m$ tagú halmazcsalád:
+$$\mathcal{A} = \{A_1, A_2, \dots, A_m\}, \qquad \mathcal{B} = \{B_1, B_2, \dots, B_m\} \qquad (A_i, B_i \subseteq V).$$
+Tegyük fel, hogy
+
+- **minden $i$-re** $A_i \cap B_i = \emptyset$, és
+- **minden $i \ne j$-re** $A_i \cap B_j \ne \emptyset$
+
+(azaz minden $i$-re az egyik család $i$-edik tagja diszjunkt a saját párjától, de metszi a másik család minden más tagját). Ekkor a halmazpárok számára a LYM-egyenlőtlenséghez hasonló gyönyörű egyenlőtlenség teljesül.
+
+> **Tétel (Bollobás, 1965).** Ha az $\mathcal{A} = \{A_1, \dots, A_m\}$ és $\mathcal{B} = \{B_1, \dots, B_m\}$ halmazrendszerekre minden $i$-re $A_i \cap B_i = \emptyset$ és minden $i \ne j$-re $A_i \cap B_j \ne \emptyset$, akkor
+> $$\sum_{i=1}^{m} \frac{1}{\binom{|A_i| + |B_i|}{|A_i|}} \le 1.$$
+
+*Megjegyzés (az uniform eset).* Ha minden $i$-re $|A_i| = r$ és $|B_i| = s$, akkor minden összeadandó azonos, így
+$$\sum_{i=1}^{m} \frac{1}{\binom{r + s}{r}} = m \cdot \frac{1}{\binom{r + s}{r}} \le 1 \implies m \le \binom{r + s}{r}.$$
+Ez becslést ad az ilyen halmazpárok számára — és ez a korlát éles: egy $r + s$ elemű alaphalmaz összes $r$ elemű $A_i$ részhalmaza a $B_i = V \setminus A_i$ komplementerével pontosan $\binom{r+s}{r}$ ilyen párt alkot.
+
+*Bizonyítás (permutációs módszerrel).* Nézzük a $V$ halmaz összesen $n!$ darab sorbaállását (permutációját)! Számoljuk meg kétféleképpen azokat a $(\pi, i)$ párokat, ahol $\pi$ egy sorbaállás, $1 \le i \le m$, és $\pi$-ben **$A_i$ minden eleme megelőzi $B_i$ minden elemét**.
+
+- **Sorbaállásonként számolva ($*$):** állítjuk, hogy minden egyes sorbaállásban **legfeljebb egy** olyan $i$ index lehet, amelyre $A_i$ minden eleme megelőzi $B_i$ minden elemét.
+
+  Tegyük fel ugyanis indirekt, hogy egy rögzített sorbaállásban két különböző indexre, $i \ne j$-re is teljesül: $A_i$ minden eleme megelőzi $B_i$ minden elemét, **és** $A_j$ minden eleme is megelőzi $B_j$ minden elemét. A keresztben metsző feltétel szerint
+  - $A_i \cap B_j \ne \emptyset$, tehát van egy olyan elem — mondjuk $b$ —, amely benne van $A_i$-ben és $B_j$-ben is ($b \in A_i \cap B_j$);
+  - $A_j \cap B_i \ne \emptyset$, tehát van egy olyan elem — mondjuk $a$ —, amely benne van $A_j$-ben és $B_i$-ben is ($a \in A_j \cap B_i$).
+
+  Mivel $b \in A_i$ és $a \in B_i$, az $i$-edik pár tulajdonsága szerint **$b$ előbb van a sorban, mint $a$**. Másrészt viszont $a \in A_j$ és $b \in B_j$, így a $j$-edik pár tulajdonsága miatt **$a$-nak kellene megelőznie $b$-t** — ellentmondás!
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black!15, inner sep=1.4pt},
+  ai/.style={circle, draw=red!75!black, fill=red!30, thick, inner sep=1.8pt},
+  bi/.style={circle, draw=blue!70!black, fill=blue!25, thick, inner sep=1.8pt}
+]
+  \draw[draw=black!30, thick] (-4.5, 0) -- (4.5, 0);
+  \node[pt] at (-4.0, 0) {};
+  \node[ai] at (-3.2, 0) {};
+  \node[ai, label=above:{\footnotesize $b \in A_i \cap B_j$}] (b) at (-2.1, 0) {};
+  \node[pt] at (-1.1, 0) {};
+  \node[ai] at (-0.2, 0) {};
+  \node[pt] at (0.8, 0) {};
+  \node[bi] at (1.7, 0) {};
+  \node[bi, label=above:{\footnotesize $a \in A_j \cap B_i$}] (a) at (2.7, 0) {};
+  \node[pt] at (3.6, 0) {};
+  \node[bi] at (4.2, 0) {};
+
+  \draw[red!75!black, thick] (-3.4, -0.3) -- (-3.4, -0.45) -- (0.0, -0.45) -- (0.0, -0.3);
+  \node[red!75!black] at (-1.7, -0.78) {\footnotesize $A_i$ elemei elöl};
+  \draw[blue!70!black, thick] (1.5, -0.3) -- (1.5, -0.45) -- (4.35, -0.45) -- (4.35, -0.3);
+  \node[blue!70!black] at (2.925, -0.78) {\footnotesize $B_i$ elemei hátul};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+  Így minden sorbaállásban legfeljebb egy ilyen pár lehet, azaz a $(\pi, i)$ párok száma legfeljebb $n! \cdot 1$.
+
+- **Indexenként ($i$-nként) számolva:** egy rögzített $i$ esetén $A_i \cap B_i = \emptyset$, ezért $A_i \cup B_i$ mérete pontosan $|A_i| + |B_i|$. Hány sorbaállásban előzi meg $A_i$ minden eleme $B_i$ minden elemét?
+  - Válasszuk ki a sor $n$ helyéből azt az $|A_i| + |B_i|$ darab helyet, ahová $A_i \cup B_i$ elemei kerülnek — ez $\binom{n}{|A_i| + |B_i|}$-féleképpen tehető meg.
+  - E kiválasztott helyek közül az első $|A_i|$ helyre kerülnek $A_i$ elemei ($|A_i|!$ egymás közti sorrend), a hátsó $|B_i|$ helyre pedig $B_i$ elemei ($|B_i|!$ egymás közti sorrend).
+  - A többi $n - (|A_i| + |B_i|)$ elem a maradék helyekre $\big(n - |A_i| - |B_i|\big)!$-féleképpen kerülhet.
+
+Összevetve a két leszámlálást:
+$$n! \ge \sum_{i=1}^{m} \binom{n}{|A_i| + |B_i|} \cdot |A_i|! \cdot |B_i|! \cdot \big(n - |A_i| - |B_i|\big)! = \sum_{i=1}^{m} \frac{n!}{\big(n - |A_i| - |B_i|\big)!\,(|A_i| + |B_i|)!} \cdot |A_i|!\,|B_i|!\,\big(n - |A_i| - |B_i|\big)!.$$
+Egyszerűsítve $(n - |A_i| - |B_i|)!$-sal és mindkét oldalt $n!$-sal elosztva:
+$$1 \ge \sum_{i=1}^{m} \frac{|A_i|!\,|B_i|!}{(|A_i| + |B_i|)!} = \sum_{i=1}^{m} \frac{1}{\binom{|A_i| + |B_i|}{|A_i|}}. \ \blacksquare$$
+
+## 60. Lineáris algebrai bizonyítások
 
 A 11. szakaszban már láttuk, hogy a lineáris algebra a kombinatorikában is hasznos: a rekurzió megoldásai alteret alkottak, és a dimenzió megmondta, hány szabad paraméter van. Most egy másik, nagyon erős alkalmazást mutatunk be: a **dimenzióérvet**.
 
@@ -5760,8 +5946,9 @@ A két bizonyítás közös gondolata: a kombinatorikus feltételek (méretek, m
 - **Többszörös összefüggőség:** $G$ $k$-szorosan csúcsösszefüggő, ha legalább $k+1$ csúcsú, és bármely $k - 1$ csúcs törlése után összefüggő marad; $k$-szorosan élösszefüggő, ha legalább $2$ csúcsú, és legfeljebb $k - 1$ él törlése után összefüggő marad ($k = 1$ mindkettőnél a közönséges összefüggőség). $\kappa(G)$ és $\kappa'(G)$ a legnagyobb ilyen $k$ (nem teljes gráfra: a legkisebb elvágó csúcs-, illetve élhalmaz mérete). A csúcsösszefüggőség erősebb: $\kappa \le \kappa' \le \delta$ (**Whitney**), fordítva nem igaz (pl. három $K_4$ egy közös csúccsal: $\kappa = 1$, $\kappa' = 3$, vagy két $K_6$ egy közös csúccsal: $\kappa = 1$, $\kappa' = 5$; híd megléte kizárja a $2$-él- és a $2$-csúcsösszefüggőséget is). Páros fokú gráfban $\kappa'$ páros. Menger tételéből: $k$-szorosan élösszefüggő $\iff$ bármely két csúcs között $k$ éldiszjunkt út; $k$-szorosan csúcsösszefüggő $\iff$ legalább $k+1$ csúcsú és bármely két csúcs között $k$ belsőleg csúcsdiszjunkt út. $n \ge 3$-ra: $2$-szeresen összefüggő $\iff$ bármely két csúcs (bármely két él) közös körön van.
 - **Ramsey:** $R(k, l)$ a legkisebb $n$, amelyre a $K_n$ bármely kétszínezésében van piros $K_k$ vagy kék $K_l$. $R(3,3) = 6$, $R(3,4) = 9$ ($K_8$ színezése, ill. $18 \le 2 R(3,4)$), $R(3,6) = 18$ (Kéry Gerzson), $R(4,4) = 18$ (alsó korlát: $17$-csúcsú Paley-gráf). Felső becslés: $R(k,l) \le R(k-1,l) + R(k,l-1) \le \binom{k+l-2}{k-1}$. Erdős alsó becslése: $R(k, k) > 2^{\frac{k-1}{2}}$, összességében $(\sqrt{2})^k < R(k, k) < 4^k$. Aszimmetrikus eset: $R(3, t) < t^2$ (Ajtai–Komlós–Szemerédi és Kim: $\Theta(t^2 / \log t)$), $R(4, t) < t^3$ (Mattheus–Verstraete: $\Omega(t^3 / \log^4 t)$), $R(s, t) \lesssim t^{s-1}$ ($s \ge 5$: Bradač). Végtelen Ramsey-tétel ($K_\infty$, Komjáth Péter) és gráf-Ramsey ($F \to (H, H)$). Egy konkrét színezés csak alsó becslést ad.
 - **Többszínű Ramsey:** $R(k_1,\dots,k_s)$ létezése színösszevonással: $R(k_1, k_2, \dots, k_s) \le R\big(R(k_1, k_2), k_3, \dots, k_s\big)$. $R(3,3,3) = 17$; $R_t \le t(R_{t-1} - 1) + 2 = t R_{t-1} - t + 2$, $R_t \le 1 + \lfloor e \cdot t! \rfloor$ (az előadáson biz. nélkül). Általános felső becslés: $R(k_1, \dots, k_s) \le \sum_i R(\dots, k_i - 1, \dots) - s + 2$. **Schur:** $[n]$ bármely $t$-színezésében van egyszínű $x + y = z$, ha $n \ge R_t - 1$.
-- **Mantel:** háromszögmentes gráfnak legfeljebb $\lfloor n^2/4 \rfloor$ éle van, egyenlőség csak $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$-re. $C_4$-mentes gráfnak legfeljebb $\frac{n}{4}(1 + \sqrt{4n-3})$ éle van (cseresznyék kettős leszámlálása).
+- **Mantel:** háromszögmentes gráfnak legfeljebb $\lfloor n^2/4 \rfloor$ éle van (bizonyítás: $\deg(x)+\deg(y)\le n$ összegezve és $\mathrm{Sz} \le \mathrm{N}$), egyenlőség csak $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$-re. $C_4$-mentes gráfnak legfeljebb $\frac{n}{4}(1 + \sqrt{4n-3})$ éle van (cseresznyék kettős leszámlálása).
 - **Turán:** $T(n, r)$ a kiegyenlített teljes $r$ osztályú gráf, $e(T(n,r)) = \binom{n}{2} - \sum_i \binom{n_i}{2} \le (1 - \frac1r)\frac{n^2}{2}$; az $r$ osztályú gráfok között ennek a legtöbb az éle. Turán tétele: $K_{r+1}$-mentes $n$ csúcsú gráfnak legfeljebb $e(T(n,r))$ éle van. $e(T(10,5)) = 40$, $e(T(11,4)) = 45$.
-- **Sperner:** Sperner-rendszer (egyik tag sem része a másiknak) legfeljebb $\binom{n}{\lfloor n/2 \rfloor}$ tagú; LYM: $\sum_{A \in \mathcal{F}} 1/\binom{n}{|A|} \le 1$ (bizonyítás: permutációk kezdőszeletei). Második bizonyítás: a részhalmazok $\binom{n}{\lfloor n/2 \rfloor}$ láncra bonthatók (Hall-tétel a szomszédos szintek között).
-- **Erdős–Ko–Rado:** $k \le n/2$ esetén egy $k$ elemű halmazokból álló metsző rendszer legfeljebb $\binom{n-1}{k-1}$ tagú (Katona ciklikus bizonyítása); éles a csillagra. Tetszőleges méretű tagokra a korlát $2^{n-1}$.
+- **Sperner:** Sperner-rendszer (egyik tag sem része a másiknak) legfeljebb $\binom{n}{\lfloor n/2 \rfloor}$ tagú; LYM: $\sum_{A \in \mathcal{F}} 1/\binom{n}{|A|} \le 1$ (bizonyítás: permutációk). Második bizonyítás (előtte: $\{1, \dots, 2n\}$-ből legfeljebb $n$ osztásmentes szám választható ki $(2k-1)\cdot 2^t$ láncokkal): a részhalmazok $\binom{n}{\lfloor n/2 \rfloor}$ láncra bonthatók a Boole-hálón (Hall-tétel a szomszédos szintek között).
+- **Erdős–Ko–Rado:** $k \le n/2$ esetén egy $k$ elemű halmazokból álló metsző rendszer legfeljebb $\binom{n-1}{k-1}$ tagú (Katona ciklikus bizonyítása); éles a csillagra. Tetszőleges méretű tagokra a korlát $2^{n-1}$, $k > n/2$-re $\binom{n}{k}$.
+- **Bollobás tétele (keresztben metsző halmazrendszerek):** ha $A_i \cap B_i = \emptyset$ és $A_i \cap B_j \ne \emptyset$ ($i \ne j$), akkor $\sum_{i=1}^m 1/\binom{|A_i|+|B_i|}{|A_i|} \le 1$ (permutációs bizonyítás); uniform esetben ($|A_i|=r, |B_i|=s$) $m \le \binom{r+s}{r}$.
 - **Lineáris algebrai módszer:** független vektorok száma legfeljebb a dimenzió. Páratlan város: páratlan méretű klubok páros metszetekkel — legfeljebb $n$ klub ($\mathbb{Z}_2$ fölött). Fisher: ha bármely két halmaz metszete pontosan $\lambda \ge 1$ elemű, legfeljebb $n$ halmaz van.
