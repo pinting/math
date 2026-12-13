@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Jacobi-szimbólum algoritmus</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc;
     --surface: #ffffff;
     --surface-alt: #f1f5f9;
@@ -126,60 +125,10 @@
 </style>
 </head>
 <body>
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2007.%20VII.%20R%C3%89SZ%20-%20M%C3%81SODFOK%C3%9A%20KONGRUENCI%C3%81K%20%C3%89S%20TITKOS%C3%8DT%C3%81S.md">Jegyzet: Jacobi-szimbólum algoritmus</a>
-  <h1>Jacobi-szimbólum algoritmus</h1>
-</div>
-
-<main class="container">
-  <div class="grid-2">
-    <div>
-      <div class="card">
-        <div class="card-title">
-          <span>Jacobi-szimbólum kiértékelő: (a / P)</span>
-          <span id="jacPrimePill" class="pill"></span>
-        </div>
-        <div class="presets">
-          <button class="preset-chip" data-jac="-42,61">(−42 / 61) — jegyzet példa</button>
-          <button class="preset-chip" data-jac="1001,9907">(1001 / 9907) — jegyzet feladat</button>
-          <button class="preset-chip" data-jac="2,15">(2 / 15) — összetett P csapda!</button>
-          <button class="preset-chip" data-jac="19,45">(19 / 45)</button>
-          <button class="preset-chip" data-jac="21,61">(21 / 61)</button>
-        </div>
-        <div class="controls-row">
-          <label class="ctrl-group">a = <input type="number" id="jacA" value="-42" min="-999999" max="999999"></label>
-          <label class="ctrl-group">P (páratlan &gt; 1) = <input type="number" id="jacP" value="61" min="3" max="999999" step="2"></label>
-          <button class="btn btn-primary" id="jacEvalBtn" type="button">Számítás</button>
-        </div>
-        <div class="playback-bar">
-          <button class="btn btn-sm" id="jFirst">⏮ Első</button>
-          <button class="btn btn-sm" id="jPrev">◀ Előző</button>
-          <button class="btn btn-sm btn-primary" id="jPlay">▶ Lejátszás</button>
-          <button class="btn btn-sm" id="jNext">Következő ▶</button>
-          <button class="btn btn-sm" id="jLast">Vége ⏭</button>
-          <label class="speed-wrap">Sebesség
-            <input type="range" id="jSpeed" min="350" max="2000" step="150" value="950">
-          </label>
-        </div>
-        <div id="jacBanner" class="banner"></div>
-        <div id="jacCompositeNote" class="info-box"></div>
-      </div>
-    </div>
-
-    <div>
-      <div class="card">
-        <div class="card-title">
-          <span>Lépésről lépésre levezetés (P faktorizálása nélkül!)</span>
-          <span id="jacStepLabel" class="muted"></span>
-        </div>
-        <div id="jacStepsList" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
-      </div>
-    </div>
-  </div>
-</main>
-
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2007.%20VII.%20R%C3%89SZ%20-%20M%C3%81SODFOK%C3%9A%20KONGRUENCI%C3%81K%20%C3%89S%20TITKOS%C3%8DT%C3%81S.md">Jegyzet: Jacobi-szimbólum algoritmus</a> <h1>Jacobi-szimbólum algoritmus</h1>
+</div> <main class="container"> <div class="grid-2"> <div> <div class="card"> <div class="card-title"> <span>Jacobi-szimbólum kiértékelő: (a / P)</span> <span id="jacPrimePill"class="pill"></span> </div> <div class="presets"> <button class="preset-chip"data-jac="-42,61">(−42 / 61) — jegyzet példa</button> <button class="preset-chip"data-jac="1001,9907">(1001 / 9907) — jegyzet feladat</button> <button class="preset-chip"data-jac="2,15">(2 / 15) — összetett P csapda!</button> <button class="preset-chip"data-jac="19,45">(19 / 45)</button> <button class="preset-chip"data-jac="21,61">(21 / 61)</button> </div> <div class="controls-row"> <label class="ctrl-group">a = <input type="number"id="jacA"value="-42"min="-999999"max="999999"></label> <label class="ctrl-group">P (páratlan &gt; 1) = <input type="number"id="jacP"value="61"min="3"max="999999"step="2"></label> <button class="btn btn-primary"id="jacEvalBtn"type="button">Számítás</button> </div> <div class="playback-bar"> <button class="btn btn-sm"id="jFirst">Első</button> <button class="btn btn-sm"id="jPrev">Előző</button> <button class="btn btn-sm btn-primary"id="jPlay">Lejátszás</button> <button class="btn btn-sm"id="jNext">Következő </button> <button class="btn btn-sm"id="jLast">Vége </button> <label class="speed-wrap">Sebesség
+            <input type="range"id="jSpeed"min="350"max="2000"step="150"value="950"> </label> </div> <div id="jacBanner"class="banner"></div> <div id="jacCompositeNote"class="info-box"></div> </div> </div> <div> <div class="card"> <div class="card-title"> <span>Lépésről lépésre levezetés (P faktorizálása nélkül!)</span> <span id="jacStepLabel"class="muted"></span> </div> <div id="jacStepsList"style="display:flex;flex-direction:column;gap:0.5rem;"></div> </div> </div> </div>
+</main> <script>document.documentElement.setAttribute('data-theme', 'dark');
 (function() {
   const root = document.documentElement;
   
@@ -191,12 +140,12 @@ document.documentElement.setAttribute('data-theme', 'dark');
     for (let p = 2; p * p <= rem; p++) {
       if (rem % p === 0) { let e = 0; while (rem % p === 0) { rem /= p; e++; } f.push({ p, e }); }
     }
-    if (rem > 1) f.push({ p: rem, e: 1 });
+    if (rem >1) f.push({ p: rem, e: 1 });
     return f;
   }
   function modPow(base, exp, m) {
     let b = BigInt(mod(base, m)), e = BigInt(exp), bm = BigInt(m), r = 1n;
-    while (e > 0n) { if (e & 1n) r = (r * b) % bm; b = (b * b) % bm; e >>= 1n; }
+    while (e >0n) { if (e & 1n) r = (r * b) % bm; b = (b * b) % bm; e >>= 1n; }
     return Number(r);
   }
   function legendre(a, p) { const r = modPow(a, (p - 1) / 2, p); return r === p - 1 ? -1 : r; }
@@ -204,23 +153,23 @@ document.documentElement.setAttribute('data-theme', 'dark');
   const jacState = { steps: [], stepIdx: 0, timer: null };
   function stopJac() {
     if (jacState.timer) { clearInterval(jacState.timer); jacState.timer = null; }
-    document.getElementById('jPlay').textContent = '▶ Lejátszás';
+    document.getElementById('jPlay').textContent = ' Lejátszás';
   }
 
   function computeJacobiTrace(aIn, PIn) {
     const steps = [];
     let a = aIn, P = PIn, sign = 1;
-    const signStr = s => s === 1 ? '' : '−';
+    const signStr = s =>s === 1 ? '' : '−';
 
     steps.push({
       rule: 'Indítás', badge: 'pill-info', expr: `(${a} / ${P})`,
       why: `Kiinduló Jacobi-szimbólum. A nevező P = ${P} páratlan egész.`
     });
 
-    if (gcd(Math.abs(a), P) > 1) {
+    if (gcd(Math.abs(a), P) >1) {
       steps.push({
         rule: 'Közös osztó', badge: 'pill-bad', expr: `0`,
-        why: `Mivel gcd(${a}, ${P}) = ${gcd(Math.abs(a), P)} > 1, a szimbólum értéke 0.`
+        why: `Mivel gcd(${a}, ${P}) = ${gcd(Math.abs(a), P)} >1, a szimbólum értéke 0.`
       });
       return { steps, val: 0 };
     }
@@ -256,7 +205,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       let k = 0, oddA = a;
       while (oddA % 2 === 0) { oddA /= 2; k++; }
-      if (k > 0) {
+      if (k >0) {
         const pMod8 = P % 8, twoVal = (pMod8 === 1 || pMod8 === 7) ? 1 : -1;
         const factor = k % 2 === 0 ? 1 : twoVal;
         sign *= factor;
@@ -321,8 +270,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
     } else {
       const pf = factorize(P);
       const legList = pf.map(f => `(${a}/${f.p})^${f.e} = ${Math.pow(legendre(a, f.p), f.e)}`).join(' · ');
-      const solvable = pf.every(f => legendre(a, f.p) === 1 || mod(a, f.p) === 0);
-      compBox.innerHTML = `<strong>Figyelem, P = ${P} összetett (${pf.map(f => f.e > 1 ? f.p + '^' + f.e : f.p).join('·')})!</strong><br>` +
+      const solvable = pf.every(f =>legendre(a, f.p) === 1 || mod(a, f.p) === 0);
+      compBox.innerHTML = `<strong>Figyelem, P = ${P} összetett (${pf.map(f =>f.e >1 ? f.p + '^' + f.e : f.p).join('·')})!</strong><br>` +
         `Definíció szerint: <span class="math">${legList} = ${val}</span>.<br>` +
         (val === 1 && !solvable
           ? `<span style="color:var(--danger);font-weight:700;">Csapda! Bár (${a}/${P}) = +1, az x² ≡ ${a} (mod ${P}) kongruencia NEM oldható meg (mert két −1 szorzata +1)!</span>`
@@ -335,19 +284,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
       const div = document.createElement('div');
       div.className = 'step-card' + (idx === stepIdx ? ' active' : '');
       div.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <span class="pill ${st.badge}">${idx + 1}. ${st.rule}</span>
-          <span class="math" style="font-size:1.02rem;">${st.expr}</span>
-        </div>
-        <div class="muted" style="margin-top:0.25rem;">${st.why}</div>
-      `;
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;"> <span class="pill ${st.badge}">${idx + 1}. ${st.rule}</span> <span class="math"style="font-size:1.02rem;">${st.expr}</span> </div> <div class="muted"style="margin-top:0.25rem;">${st.why}</div> `;
       div.addEventListener('click', () => { stopJac(); jacState.stepIdx = idx; renderJacobi(); });
       list.appendChild(div);
     });
   }
 
   document.getElementById('jacEvalBtn').addEventListener('click', () => { stopJac(); runJacobi(); });
-  document.querySelectorAll('[data-jac]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-jac]').forEach(btn =>btn.addEventListener('click', () => {
     stopJac(); const [a, P] = btn.dataset.jac.split(',').map(Number);
     document.getElementById('jacA').value = a; document.getElementById('jacP').value = P;
     runJacobi(); jacState.stepIdx = 0; renderJacobi();
@@ -360,7 +304,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     if (jacState.timer) { stopJac(); return; }
     if (jacState.stepIdx >= jacState.steps.length - 1) jacState.stepIdx = 0;
     renderJacobi();
-    document.getElementById('jPlay').textContent = '⏸ Szünet';
+    document.getElementById('jPlay').textContent = ' Szünet';
     const sp = Number(document.getElementById('jSpeed').value);
     jacState.timer = setInterval(() => {
       if (jacState.stepIdx < jacState.steps.length - 1) { jacState.stepIdx++; renderJacobi(); }

@@ -1,11 +1,6 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prüfer-kód és a Cayley-tétel</title>
-  <style>
-    :root {
+<html lang="hu"data-theme="dark">
+<head> <meta charset="UTF-8" /> <meta name="viewport"content="width=device-width, initial-scale=1.0" /> <title>Prüfer-kód és a Cayley-tétel</title> <style> :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
@@ -191,186 +186,10 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-  <div class="plain-top">
-  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md">Jegyzet: Prüfer-kód és a Cayley-tétel</a>
-  <h1>Prüfer-kód és a Cayley-tétel</h1>
-</div>
-
-  <main class="container">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="encodeTab" type="button">🌲 1. Kódolás: Fa → Prüfer-kód</button>
-      <button class="tab-btn" data-tab="decodeTab" type="button">🧩 2. Dekódolás: Prüfer-kód → Fa</button>
-    </div>
-
-    <!-- MODE 1: ENCODE -->
-    <section id="encodeTab" class="tab-panel active">
-      <div class="card">
-        <div class="card-header">
-          <div class="controls-row">
-            <strong>Mintafák:</strong>
-            <button class="btn enc-preset preset-active" data-preset="note" type="button">📖 Jegyzetbeli példa (n=9)</button>
-            <button class="btn enc-preset" data-preset="star" type="button">⭐ Csillag (n=6)</button>
-            <button class="btn enc-preset" data-preset="path" type="button">➖ Útgráf (n=6)</button>
-            <button class="btn enc-preset" data-preset="random" type="button">🎲 Véletlen fa</button>
-            <label class="controls-row" style="font-size:0.82rem; color:var(--muted);">
-              n = <input class="num-input" id="randTreeN" type="number" min="4" max="10" value="7" />
-            </label>
-          </div>
-          <div class="controls-row">
-            <strong>Fa szerkesztése:</strong>
-            <button class="btn enc-tool preset-active" data-tool="move" type="button">✋ Mozgatás</button>
-            <button class="btn enc-tool" data-tool="addLeaf" type="button">🌱 + Levél csúcshoz</button>
-            <button class="btn enc-tool" data-tool="delLeaf" type="button">✂️ Levél törlése</button>
-            <button class="btn btn-accent" id="sendToDecodeBtn" type="button">➡ Dekódolásba küld</button>
-          </div>
-        </div>
-
-        <div class="controls-row" style="justify-content:space-between; margin-bottom:0.75rem;">
-          <div class="controls-row">
-            <button class="btn" id="encFirst" type="button">⏮ Első</button>
-            <button class="btn" id="encPrev" type="button">◀ Előző</button>
-            <button class="btn btn-primary" id="encPlay" type="button">▶ Lejátszás</button>
-            <button class="btn" id="encNext" type="button">Következő ▶</button>
-            <button class="btn" id="encLast" type="button">Vége ⏭</button>
-            <label class="controls-row" style="font-size:0.82rem; color:var(--muted);">
-              Sebesség: <input type="range" id="encSpeed" min="350" max="1800" step="100" value="950" style="width:85px;" />
-            </label>
-          </div>
-          <div class="controls-row">
-            <span style="font-family:var(--mono); font-size:0.86rem; font-weight:700;" id="encCayleyBadge">Cayley: 9⁷ = 4 782 969 fa</span>
-          </div>
-        </div>
-
-        <div class="banner" id="encBanner"></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Címkézett fa (csúcsok: 1 … <span id="encNLabel">9</span>)</h2>
-            <span style="font-size:0.8rem; color:var(--muted);" id="encStepBadge">Lépés: 0 / 7</span>
-          </div>
-          <div class="svg-wrap">
-            <svg id="encSvg" viewBox="0 0 580 380"></svg>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">„Mit / Hova” táblázat &amp; Prüfer-kód</h2>
-          </div>
-
-          <div style="margin-bottom:0.7rem;">
-            <div style="font-size:0.8rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Prüfer-kód (n − 2 = <span id="encCodeLen">7</span> elem):</div>
-            <div class="chip-strip" id="encCodeStrip"></div>
-          </div>
-
-          <div class="tbl-scroll">
-            <table class="data-tbl" id="mitHovaTable"></table>
-          </div>
-
-          <div class="card-header" style="margin-top:0.4rem; margin-bottom:0.45rem;">
-            <h3 class="card-title" style="font-size:0.92rem;">Fokszám-ellenőrzés: deg(i) − 1 = előfordulás a kódban</h3>
-          </div>
-          <div class="tbl-scroll" style="max-height:210px; overflow-y:auto;">
-            <table class="data-tbl">
-              <thead>
-                <tr><th>Csúcs (i)</th><th>Eredeti deg(i)</th><th>Aktuális deg</th><th>Kódban szerepel</th><th>deg(i) − 1</th></tr>
-              </thead>
-              <tbody id="encDegTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MODE 2: DECODE -->
-    <section id="decodeTab" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div class="controls-row" style="flex:1;">
-            <strong>Prüfer-kód:</strong>
-            <input class="text-input" id="decInput" type="text" value="1, 3, 1, 4, 3, 4, 1" placeholder="pl. 1, 3, 1, 4, 3, 4, 1" />
-            <button class="btn btn-primary" id="decApplyBtn" type="button">✓ Betöltés</button>
-          </div>
-          <div class="controls-row">
-            <button class="btn dec-preset" data-code="1, 3, 1, 4, 3, 4, 1" type="button">📖 Jegyzet (9)</button>
-            <button class="btn dec-preset" data-code="4, 4, 4, 4" type="button">⭐ Csillag (6)</button>
-            <button class="btn dec-preset" data-code="2, 3, 4, 5" type="button">➖ Út (6)</button>
-            <button class="btn" id="decRandBtn" type="button">🎲 Véletlen kód</button>
-            <label class="controls-row" style="font-size:0.82rem; color:var(--muted);">
-              n = <input class="num-input" id="decRandN" type="number" min="4" max="10" value="7" />
-            </label>
-          </div>
-        </div>
-
-        <div class="controls-row" style="justify-content:space-between; margin-bottom:0.75rem;">
-          <div class="controls-row">
-            <button class="btn" id="decFirst" type="button">⏮ Első</button>
-            <button class="btn" id="decPrev" type="button">◀ Előző</button>
-            <button class="btn btn-success" id="decPlay" type="button">▶ Lejátszás</button>
-            <button class="btn" id="decNext" type="button">Következő ▶</button>
-            <button class="btn" id="decLast" type="button">Vége ⏭</button>
-            <label class="controls-row" style="font-size:0.82rem; color:var(--muted);">
-              Sebesség: <input type="range" id="decSpeed" min="350" max="1800" step="100" value="950" style="width:85px;" />
-            </label>
-          </div>
-          <span style="font-family:var(--mono); font-size:0.86rem; font-weight:700;" id="decCayleyBadge">n = 9 → 9⁷ fa</span>
-        </div>
-
-        <div class="banner" id="decBanner"></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Lépésről lépésre visszaállított fa</h2>
-            <span style="font-size:0.8rem; color:var(--muted);" id="decStepBadge">Lépés: 0 / 8</span>
-          </div>
-          <div class="svg-wrap">
-            <svg id="decSvg" viewBox="0 0 580 380"></svg>
-          </div>
-          <p style="font-size:0.8rem; color:var(--muted); margin:0.45rem 0 0;">
-            Tipp: a csúcsok egérrel/ujjal szabadon áthúzhatók!
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Hátralevő kód &amp; el nem használt csúcsok</h2>
-          </div>
-
-          <div style="margin-bottom:0.75rem;">
-            <div style="font-size:0.8rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Hátralevő kód:</div>
-            <div class="chip-strip" id="decRemCodeStrip"></div>
-          </div>
-
-          <div style="margin-bottom:0.85rem;">
-            <div style="font-size:0.8rem; font-weight:700; color:var(--muted); text-transform:uppercase;">
-              Még fel nem használt csúcsok V<sub>maradék</sub> (zöld = nincs a hátralevő kódban, piros = min):
-            </div>
-            <div class="chip-strip" id="decUnusedStrip"></div>
-          </div>
-
-          <div class="card-header" style="margin-bottom:0.45rem;">
-            <h3 class="card-title" style="font-size:0.92rem;">Fokszám-ellenőrző táblázat</h3>
-          </div>
-          <div class="tbl-scroll" style="max-height:240px; overflow-y:auto;">
-            <table class="data-tbl">
-              <thead>
-                <tr><th>Csúcs (i)</th><th>Db a kódban</th><th>Elvárt deg = db + 1</th><th>Aktuális deg(i)</th></tr>
-              </thead>
-              <tbody id="decDegTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md">Jegyzet: Prüfer-kód és a Cayley-tétel</a> <h1>Prüfer-kód és a Cayley-tétel</h1>
+</div> <main class="container"> <div class="tabs"> <button class="tab-btn active"data-tab="encodeTab"type="button">1. Kódolás: Fa → Prüfer-kód</button> <button class="tab-btn"data-tab="decodeTab"type="button">2. Dekódolás: Prüfer-kód → Fa</button> </div> <!-- MODE 1: ENCODE --> <section id="encodeTab"class="tab-panel active"> <div class="card"> <div class="card-header"> <div class="controls-row"> <strong>Mintafák:</strong> <button class="btn enc-preset preset-active"data-preset="note"type="button">Jegyzetbeli példa (n=9)</button> <button class="btn enc-preset"data-preset="star"type="button">⭐ Csillag (n=6)</button> <button class="btn enc-preset"data-preset="path"type="button">Útgráf (n=6)</button> <button class="btn enc-preset"data-preset="random"type="button">Véletlen fa</button> <label class="controls-row"style="font-size:0.82rem; color:var(--muted);">n = <input class="num-input"id="randTreeN"type="number"min="4"max="10"value="7" /> </label> </div> <div class="controls-row"> <strong>Fa szerkesztése:</strong> <button class="btn enc-tool preset-active"data-tool="move"type="button">Mozgatás</button> <button class="btn enc-tool"data-tool="addLeaf"type="button"> + Levél csúcshoz</button> <button class="btn enc-tool"data-tool="delLeaf"type="button">Levél törlése</button> <button class="btn btn-accent"id="sendToDecodeBtn"type="button">Dekódolásba küld</button> </div> </div> <div class="controls-row"style="justify-content:space-between; margin-bottom:0.75rem;"> <div class="controls-row"> <button class="btn"id="encFirst"type="button">Első</button> <button class="btn"id="encPrev"type="button">Előző</button> <button class="btn btn-primary"id="encPlay"type="button">Lejátszás</button> <button class="btn"id="encNext"type="button">Következő </button> <button class="btn"id="encLast"type="button">Vége </button> <label class="controls-row"style="font-size:0.82rem; color:var(--muted);">Sebesség: <input type="range"id="encSpeed"min="350"max="1800"step="100"value="950"style="width:85px;" /> </label> </div> <div class="controls-row"> <span style="font-family:var(--mono); font-size:0.86rem; font-weight:700;"id="encCayleyBadge">Cayley: 9⁷ = 4 782 969 fa</span> </div> </div> <div class="banner"id="encBanner"></div> </div> <div class="grid-2"> <div class="card"> <div class="card-header"> <h2 class="card-title">Címkézett fa (csúcsok: 1 … <span id="encNLabel">9</span>)</h2> <span style="font-size:0.8rem; color:var(--muted);"id="encStepBadge">Lépés: 0 / 7</span> </div> <div class="svg-wrap"> <svg id="encSvg"viewBox="0 0 580 380"></svg> </div> </div> <div class="card"> <div class="card-header"> <h2 class="card-title">„Mit / Hova” táblázat &amp; Prüfer-kód</h2> </div> <div style="margin-bottom:0.7rem;"> <div style="font-size:0.8rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Prüfer-kód (n − 2 = <span id="encCodeLen">7</span>elem):</div> <div class="chip-strip"id="encCodeStrip"></div> </div> <div class="tbl-scroll"> <table class="data-tbl"id="mitHovaTable"></table> </div> <div class="card-header"style="margin-top:0.4rem; margin-bottom:0.45rem;"> <h3 class="card-title"style="font-size:0.92rem;">Fokszám-ellenőrzés: deg(i) − 1 = előfordulás a kódban</h3> </div> <div class="tbl-scroll"style="max-height:210px; overflow-y:auto;"> <table class="data-tbl"> <thead> <tr><th>Csúcs (i)</th><th>Eredeti deg(i)</th><th>Aktuális deg</th><th>Kódban szerepel</th><th>deg(i) − 1</th></tr> </thead> <tbody id="encDegTable"></tbody> </table> </div> </div> </div> </section> <!-- MODE 2: DECODE --> <section id="decodeTab"class="tab-panel"> <div class="card"> <div class="card-header"> <div class="controls-row"style="flex:1;"> <strong>Prüfer-kód:</strong> <input class="text-input"id="decInput"type="text"value="1, 3, 1, 4, 3, 4, 1"placeholder="pl. 1, 3, 1, 4, 3, 4, 1" /> <button class="btn btn-primary"id="decApplyBtn"type="button">✓ Betöltés</button> </div> <div class="controls-row"> <button class="btn dec-preset"data-code="1, 3, 1, 4, 3, 4, 1"type="button">Jegyzet (9)</button> <button class="btn dec-preset"data-code="4, 4, 4, 4"type="button">⭐ Csillag (6)</button> <button class="btn dec-preset"data-code="2, 3, 4, 5"type="button">Út (6)</button> <button class="btn"id="decRandBtn"type="button">Véletlen kód</button> <label class="controls-row"style="font-size:0.82rem; color:var(--muted);">n = <input class="num-input"id="decRandN"type="number"min="4"max="10"value="7" /> </label> </div> </div> <div class="controls-row"style="justify-content:space-between; margin-bottom:0.75rem;"> <div class="controls-row"> <button class="btn"id="decFirst"type="button">Első</button> <button class="btn"id="decPrev"type="button">Előző</button> <button class="btn btn-success"id="decPlay"type="button">Lejátszás</button> <button class="btn"id="decNext"type="button">Következő </button> <button class="btn"id="decLast"type="button">Vége </button> <label class="controls-row"style="font-size:0.82rem; color:var(--muted);">Sebesség: <input type="range"id="decSpeed"min="350"max="1800"step="100"value="950"style="width:85px;" /> </label> </div> <span style="font-family:var(--mono); font-size:0.86rem; font-weight:700;"id="decCayleyBadge">n = 9 → 9⁷ fa</span> </div> <div class="banner"id="decBanner"></div> </div> <div class="grid-2"> <div class="card"> <div class="card-header"> <h2 class="card-title">Lépésről lépésre visszaállított fa</h2> <span style="font-size:0.8rem; color:var(--muted);"id="decStepBadge">Lépés: 0 / 8</span> </div> <div class="svg-wrap"> <svg id="decSvg"viewBox="0 0 580 380"></svg> </div> <p style="font-size:0.8rem; color:var(--muted); margin:0.45rem 0 0;">Tipp: a csúcsok egérrel/ujjal szabadon áthúzhatók!
+          </p> </div> <div class="card"> <div class="card-header"> <h2 class="card-title">Hátralevő kód &amp; el nem használt csúcsok</h2> </div> <div style="margin-bottom:0.75rem;"> <div style="font-size:0.8rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Hátralevő kód:</div> <div class="chip-strip"id="decRemCodeStrip"></div> </div> <div style="margin-bottom:0.85rem;"> <div style="font-size:0.8rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Még fel nem használt csúcsok V<sub>maradék</sub> (zöld = nincs a hátralevő kódban, piros = min):
+            </div> <div class="chip-strip"id="decUnusedStrip"></div> </div> <div class="card-header"style="margin-bottom:0.45rem;"> <h3 class="card-title"style="font-size:0.92rem;">Fokszám-ellenőrző táblázat</h3> </div> <div class="tbl-scroll"style="max-height:240px; overflow-y:auto;"> <table class="data-tbl"> <thead> <tr><th>Csúcs (i)</th><th>Db a kódban</th><th>Elvárt deg = db + 1</th><th>Aktuális deg(i)</th></tr> </thead> <tbody id="decDegTable"></tbody> </table> </div> </div> </div> </section> </main> <script>document.documentElement.setAttribute('data-theme', 'dark');
     (function () {
       'use strict';
 
@@ -398,8 +217,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
       const tabPanels = document.querySelectorAll('.tab-panel');
       tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-          tabBtns.forEach(b => b.classList.remove('active'));
-          tabPanels.forEach(p => p.classList.remove('active'));
+          tabBtns.forEach(b =>b.classList.remove('active'));
+          tabPanels.forEach(p =>p.classList.remove('active'));
           btn.classList.add('active');
           document.getElementById(btn.dataset.tab).classList.add('active');
           renderEncode();
@@ -463,7 +282,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             disp[i].y += (cy - pos[i].y) * 0.06;
             const d = Math.hypot(disp[i].x, disp[i].y);
             const maxStep = 14 * (1 - iter / 160);
-            if (d > 0) {
+            if (d >0) {
               pos[i].x += (disp[i].x / d) * Math.min(d, maxStep);
               pos[i].y += (disp[i].y / d) * Math.min(d, maxStep);
             }
@@ -491,13 +310,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
           unused.delete(minLeaf);
           edges.push([minLeaf, neighbor]);
         }
-        const lastTwo = Array.from(unused).sort((a, b) => a - b);
+        const lastTwo = Array.from(unused).sort((a, b) =>a - b);
         edges.push([lastTwo[0], lastTwo[1]]);
         return edges;
       }
 
       // ==========================================================
-      // MODE 1: ENCODE (TREE -> PRUFER CODE)
+      // MODE 1: ENCODE (TREE ->PRUFER CODE)
       // ==========================================================
       let encN = 9;
       let encEdges = []; // array of [u, v]
@@ -510,7 +329,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       function stopEncPlay() {
         if (encPlayTimer) { clearInterval(encPlayTimer); encPlayTimer = null; }
-        document.getElementById('encPlay').textContent = '▶ Lejátszás';
+        document.getElementById('encPlay').textContent = ' Lejátszás';
       }
 
       function computeEncodeTrace() {
@@ -538,13 +357,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
             deg[i] = alive.has(i) ? adj.get(i).size : 0;
             if (alive.has(i) && deg[i] === 1) leaves.push(i);
           }
-          leaves.sort((a, b) => a - b);
+          leaves.sort((a, b) =>a - b);
           trace.push({
             alive: new Set(alive),
             deg,
             leaves,
-            nextLeaf: leaves.length > 0 && code.length < encN - 2 ? leaves[0] : null,
-            nextNeighbor: leaves.length > 0 && code.length < encN - 2 ? Array.from(adj.get(leaves[0]))[0] : null,
+            nextLeaf: leaves.length >0 && code.length < encN - 2 ? leaves[0] : null,
+            nextNeighbor: leaves.length >0 && code.length < encN - 2 ? Array.from(adj.get(leaves[0]))[0] : null,
             peeledLeaf,
             neighbor,
             code: code.slice(),
@@ -560,7 +379,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           for (const v of alive) {
             if (adj.get(v).size === 1) leaves.push(v);
           }
-          leaves.sort((a, b) => a - b);
+          leaves.sort((a, b) =>a - b);
           const leaf = leaves[0];
           const nb = Array.from(adj.get(leaf))[0];
           alive.delete(leaf);
@@ -572,13 +391,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const isLast = step === encN - 3;
           let extra = '';
           if (isLast) {
-            const rem = Array.from(alive).sort((a, b) => a - b);
+            const rem = Array.from(alive).sort((a, b) =>a - b);
             extra = ` A végén két csúcs maradt (${rem[0]}–${rem[1]} él), kész a Prüfer-kód!`;
           }
           snap(leaf, nb, `${step + 1}. lépés: A legkisebb levél a(z) ${leaf}, szomszédja a(z) ${nb}. Letépjük ${leaf}-t, és ${nb}-t írjuk a kódba.${extra}`);
         }
 
-        const remTwo = Array.from(alive).sort((a, b) => a - b);
+        const remTwo = Array.from(alive).sort((a, b) =>a - b);
         encTrace = { initDeg, finalEdge: remTwo, steps: trace, fullCode: code };
         encStep = Math.min(encStep, trace.length - 1);
       }
@@ -614,7 +433,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         } else if (type === 'random') {
           encN = Math.max(4, Math.min(10, Math.floor(Number(document.getElementById('randTreeN').value) || 7)));
           document.getElementById('randTreeN').value = encN;
-          const randCode = Array.from({ length: encN - 2 }, () => 1 + Math.floor(Math.random() * encN));
+          const randCode = Array.from({ length: encN - 2 }, () =>1 + Math.floor(Math.random() * encN));
           encEdges = decodePruferEdges(randCode);
           encPos = computeTreeLayout(encN, encEdges, 580, 380);
         }
@@ -689,12 +508,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const c = counts[i];
           const match = encStep === maxS && c === orig - 1;
           tr.innerHTML = `
-            <td><strong>${i}</strong></td>
-            <td>${orig}</td>
-            <td>${st.alive.has(i) ? cur : '— (letépve)'}</td>
-            <td style="${match ? 'color:var(--success); font-weight:800;' : ''}">${c}</td>
-            <td>${orig - 1}</td>
-          `;
+            <td><strong>${i}</strong></td> <td>${orig}</td> <td>${st.alive.has(i) ? cur : '— (letépve)'}</td> <td style="${match ? 'color:var(--success); font-weight:800;' : ''}">${c}</td> <td>${orig - 1}</td> `;
           dBody.appendChild(tr);
         }
 
@@ -730,7 +544,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             stroke = P.primary; width = 3;
           }
 
-          svg += `<line x1="${pu.x}" y1="${pu.y}" x2="${pv.x}" y2="${pv.y}" stroke="${stroke}" stroke-width="${width}" stroke-opacity="${opacity}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`;
+          svg += `<line x1="${pu.x}"y1="${pu.y}"x2="${pv.x}"y2="${pv.y}"stroke="${stroke}"stroke-width="${width}"stroke-opacity="${opacity}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`;
         }
 
         for (let i = 1; i <= encN; i++) {
@@ -757,11 +571,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
           }
 
           const txtCol = isNextLeaf ? '#ffffff' : P.text;
-          svg += `<g class="enc-node" data-nid="${i}" style="cursor:${encTool === 'move' ? 'grab' : 'pointer'}; opacity:${opacity};">
-            <circle cx="${p.x}" cy="${p.y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
-            <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" fill="${txtCol}" font-size="14" font-weight="800" font-family="monospace">${i}</text>
-            ${isNextLeaf ? `<text x="${p.x}" y="${p.y - 23}" text-anchor="middle" fill="${P.danger}" font-size="11" font-weight="800">min levél</text>` : ''}
-            ${isNextNb ? `<text x="${p.x}" y="${p.y - 23}" text-anchor="middle" fill="${P.success}" font-size="11" font-weight="800">szomszéd</text>` : ''}
+          svg += `<g class="enc-node"data-nid="${i}"style="cursor:${encTool === 'move' ? 'grab' : 'pointer'}; opacity:${opacity};"> <circle cx="${p.x}"cy="${p.y}"r="18"fill="${fill}"stroke="${stroke}"stroke-width="${sw}"/> <text x="${p.x}"y="${p.y + 5}"text-anchor="middle"fill="${txtCol}"font-size="14"font-weight="800"font-family="monospace">${i}</text> ${isNextLeaf ? `<text x="${p.x}"y="${p.y - 23}"text-anchor="middle"fill="${P.danger}"font-size="11"font-weight="800">min levél</text>` : ''}
+            ${isNextNb ? `<text x="${p.x}"y="${p.y - 23}"text-anchor="middle"fill="${P.success}"font-size="11"font-weight="800">szomszéd</text>` : ''}
           </g>`;
         }
 
@@ -803,13 +614,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
         } else if (encTool === 'delLeaf') {
           if (encN <= 2) return;
           // Only delete if nid is a leaf in full tree
-          const deg = encEdges.filter(([u, v]) => u === nid || v === nid).length;
+          const deg = encEdges.filter(([u, v]) =>u === nid || v === nid).length;
           if (deg !== 1) return;
           stopEncPlay();
-          // Remove vertex and relabel vertices > nid down by 1
+          // Remove vertex and relabel vertices >nid down by 1
           const newEdges = [];
           const newPos = {};
-          const remap = (x) => (x > nid ? x - 1 : x);
+          const remap = (x) => (x >nid ? x - 1 : x);
           for (const [u, v] of encEdges) {
             if (u !== nid && v !== nid) newEdges.push([remap(u), remap(v)]);
           }
@@ -834,14 +645,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       document.querySelectorAll('.enc-preset').forEach(b => {
         b.addEventListener('click', () => {
-          document.querySelectorAll('.enc-preset').forEach(x => x.classList.remove('preset-active'));
+          document.querySelectorAll('.enc-preset').forEach(x =>x.classList.remove('preset-active'));
           b.classList.add('preset-active');
           loadEncPreset(b.dataset.preset);
         });
       });
       document.querySelectorAll('.enc-tool').forEach(b => {
         b.addEventListener('click', () => {
-          document.querySelectorAll('.enc-tool').forEach(x => x.classList.remove('preset-active'));
+          document.querySelectorAll('.enc-tool').forEach(x =>x.classList.remove('preset-active'));
           b.classList.add('preset-active');
           encTool = b.dataset.tool;
           renderEncode();
@@ -857,7 +668,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const maxS = encTrace.steps.length - 1;
         if (encStep >= maxS) encStep = 0;
         renderEncode();
-        document.getElementById('encPlay').textContent = '⏸ Szünet';
+        document.getElementById('encPlay').textContent = ' Szünet';
         encPlayTimer = setInterval(() => {
           if (encStep >= encTrace.steps.length - 1) { stopEncPlay(); return; }
           encStep++;
@@ -871,13 +682,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const codeStr = encTrace.fullCode.join(', ');
         document.getElementById('decInput').value = codeStr;
         loadDecodeFromInput();
-        tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === 'decodeTab'));
-        tabPanels.forEach(p => p.classList.toggle('active', p.id === 'decodeTab'));
+        tabBtns.forEach(b =>b.classList.toggle('active', b.dataset.tab === 'decodeTab'));
+        tabPanels.forEach(p =>p.classList.toggle('active', p.id === 'decodeTab'));
         renderDecode();
       });
 
       // ==========================================================
-      // MODE 2: DECODE (PRUFER CODE -> TREE)
+      // MODE 2: DECODE (PRUFER CODE ->TREE)
       // ==========================================================
       let decCode = [1, 3, 1, 4, 3, 4, 1];
       let decN = 9;
@@ -890,7 +701,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       function stopDecPlay() {
         if (decPlayTimer) { clearInterval(decPlayTimer); decPlayTimer = null; }
-        document.getElementById('decPlay').textContent = '▶ Lejátszás';
+        document.getElementById('decPlay').textContent = ' Lejátszás';
       }
 
       function computeDecodeTrace() {
@@ -911,13 +722,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
           for (const v of unused) {
             if (!remSet.has(v)) candLeaves.push(v);
           }
-          candLeaves.sort((a, b) => a - b);
+          candLeaves.sort((a, b) =>a - b);
           trace.push({
             rem: rem.slice(),
             unused: new Set(unused),
             candLeaves,
-            nextLeaf: rem.length > 0 && candLeaves.length > 0 ? candLeaves[0] : null,
-            nextNb: rem.length > 0 ? rem[0] : null,
+            nextLeaf: rem.length >0 && candLeaves.length >0 ? candLeaves[0] : null,
+            nextNb: rem.length >0 ? rem[0] : null,
             builtEdges: builtEdges.slice(),
             newEdge,
             chosenLeaf,
@@ -935,7 +746,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           for (const v of unused) {
             if (!remSet.has(v)) cand.push(v);
           }
-          cand.sort((a, b) => a - b);
+          cand.sort((a, b) =>a - b);
           const leaf = cand[0];
           const nb = rem.shift();
           unused.delete(leaf);
@@ -945,7 +756,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           pushSnap([leaf, nb], leaf, nb, `${i + 1}. lépés: A hátralevő kódban nem szereplő legkisebb még szabad csúcs a(z) ${leaf}, a kód első eleme ${nb} → behúzzuk a ${leaf}–${nb} élt!`);
         }
 
-        const lastTwo = Array.from(unused).sort((a, b) => a - b);
+        const lastTwo = Array.from(unused).sort((a, b) =>a - b);
         builtEdges.push([lastTwo[0], lastTwo[1]]);
         deg[lastTwo[0]]++;
         deg[lastTwo[1]]++;
@@ -961,7 +772,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         stopDecPlay();
         const raw = document.getElementById('decInput').value.trim();
         let nums = [];
-        if (raw.length > 0) {
+        if (raw.length >0) {
           const parts = raw.split(/[\s,;]+/).filter(Boolean);
           for (const p of parts) {
             if (!/^\d+$/.test(p)) {
@@ -973,13 +784,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
           }
         }
         const n = nums.length + 2;
-        if (n > 14) {
+        if (n >14) {
           decError = `Túl hosszú kód (${nums.length} elem → n = ${n}). Legfeljebb 12 elemű (n ≤ 14) kódot adj meg a jó átláthatósághoz!`;
           renderDecode();
           return;
         }
         for (const x of nums) {
-          if (x < 1 || x > n) {
+          if (x < 1 || x >n) {
             decError = `Hibás csúcscímke: ${x}. Egy ${nums.length} elemű Prüfer-kód minden tagjának 1 és n = ${n} közé kell esnie!`;
             renderDecode();
             return;
@@ -996,7 +807,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const db = document.getElementById('decBanner');
         if (decError) {
           db.className = 'banner danger';
-          db.textContent = '❌ ' + decError;
+          db.textContent = ' ' + decError;
           return;
         }
 
@@ -1053,11 +864,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const cur = st.deg[i];
           const ok = cur === exp;
           tr.innerHTML = `
-            <td><strong>${i}</strong></td>
-            <td>${counts[i]}</td>
-            <td>${exp}</td>
-            <td style="color:${ok ? 'var(--success)' : 'var(--text)'}; font-weight:${ok ? '800' : '600'};">${cur} ${ok ? '✓' : ''}</td>
-          `;
+            <td><strong>${i}</strong></td> <td>${counts[i]}</td> <td>${exp}</td> <td style="color:${ok ? 'var(--success)' : 'var(--text)'}; font-weight:${ok ? '800' : '600'};">${cur} ${ok ? '✓' : ''}</td> `;
           dBody.appendChild(tr);
         }
 
@@ -1069,7 +876,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const isNew = st.newEdge && ((u === st.newEdge[0] && v === st.newEdge[1]) || (v === st.newEdge[0] && u === st.newEdge[1]));
           const stroke = isNew ? P.success : P.primary;
           const width = isNew ? 4.4 : 3;
-          svg += `<line x1="${pu.x}" y1="${pu.y}" x2="${pv.x}" y2="${pv.y}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"/>`;
+          svg += `<line x1="${pu.x}"y1="${pu.y}"x2="${pv.x}"y2="${pv.y}"stroke="${stroke}"stroke-width="${width}"stroke-linecap="round"/>`;
         }
 
         for (let i = 1; i <= decN; i++) {
@@ -1087,11 +894,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
           else if (isNewEnd) { stroke = P.success; sw = 3.5; }
           else if (isUsed) { stroke = P.muted; }
 
-          svg += `<g class="dec-node" data-nid="${i}" style="cursor:grab;">
-            <circle cx="${p.x}" cy="${p.y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
-            <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" fill="${P.text}" font-size="14" font-weight="800" font-family="monospace">${i}</text>
-            ${isNextLeaf ? `<text x="${p.x}" y="${p.y - 23}" text-anchor="middle" fill="${P.danger}" font-size="10.5" font-weight="800">köv. levél</text>` : ''}
-            ${isNextNb ? `<text x="${p.x}" y="${p.y + 31}" text-anchor="middle" fill="${P.accent}" font-size="10.5" font-weight="800">köv. szomszéd</text>` : ''}
+          svg += `<g class="dec-node"data-nid="${i}"style="cursor:grab;"> <circle cx="${p.x}"cy="${p.y}"r="18"fill="${fill}"stroke="${stroke}"stroke-width="${sw}"/> <text x="${p.x}"y="${p.y + 5}"text-anchor="middle"fill="${P.text}"font-size="14"font-weight="800"font-family="monospace">${i}</text> ${isNextLeaf ? `<text x="${p.x}"y="${p.y - 23}"text-anchor="middle"fill="${P.danger}"font-size="10.5"font-weight="800">köv. levél</text>` : ''}
+            ${isNextNb ? `<text x="${p.x}"y="${p.y + 31}"text-anchor="middle"fill="${P.accent}"font-size="10.5"font-weight="800">köv. szomszéd</text>` : ''}
           </g>`;
         }
         decSvg.innerHTML = svg;
@@ -1125,7 +929,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       document.getElementById('decRandBtn').addEventListener('click', () => {
         const n = Math.max(4, Math.min(10, Math.floor(Number(document.getElementById('decRandN').value) || 7)));
         document.getElementById('decRandN').value = n;
-        const arr = Array.from({ length: n - 2 }, () => 1 + Math.floor(Math.random() * n));
+        const arr = Array.from({ length: n - 2 }, () =>1 + Math.floor(Math.random() * n));
         document.getElementById('decInput').value = arr.join(', ');
         loadDecodeFromInput();
       });
@@ -1140,7 +944,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const maxS = decTrace.steps.length - 1;
         if (decStep >= maxS) decStep = 0;
         renderDecode();
-        document.getElementById('decPlay').textContent = '⏸ Szünet';
+        document.getElementById('decPlay').textContent = ' Szünet';
         decPlayTimer = setInterval(() => {
           if (decStep >= decTrace.steps.length - 1) { stopDecPlay(); return; }
           decStep++;

@@ -1,11 +1,6 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minimális feszítőfa: Kruskal vs. Pesszimista algoritmus</title>
-  <style>
-    :root {
+<html lang="hu"data-theme="dark">
+<head> <meta charset="UTF-8" /> <meta name="viewport"content="width=device-width, initial-scale=1.0" /> <title>Minimális feszítőfa: Kruskal vs. Pesszimista algoritmus</title> <style> :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
@@ -180,132 +175,8 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-  <div class="plain-top">
-  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md">Jegyzet: Minimális feszítőfa: Kruskal vs. Pesszimista algoritmus</a>
-  <h1>Minimális feszítőfa: Kruskal vs. Pesszimista algoritmus</h1>
-</div>
-
-  <main class="container">
-    <div class="card">
-      <div class="card-header">
-        <div class="controls-row">
-          <strong>Példagráf:</strong>
-          <button class="btn preset-btn preset-active" data-preset="note" type="button">📖 Jegyzetbeli példa</button>
-          <button class="btn preset-btn" data-preset="ties" type="button">⚖️ Egyenlő súlyú élek esete</button>
-          <button class="btn preset-btn" data-preset="cube" type="button">🧊 Kocka-gráf (Q₃)</button>
-          <button class="btn preset-btn" data-preset="bridge" type="button">🌉 Hidak &amp; körök</button>
-        </div>
-        <div class="controls-row">
-          <strong>Nézet:</strong>
-          <button class="btn view-btn preset-active" data-view="both" type="button">⚡ Egymás mellett</button>
-          <button class="btn view-btn" data-view="kruskal" type="button">📈 Csak Kruskal</button>
-          <button class="btn view-btn" data-view="pess" type="button">📉 Csak Pesszimista</button>
-        </div>
-      </div>
-
-      <div class="controls-row" style="justify-content:space-between; margin-bottom:0.75rem;">
-        <div class="controls-row">
-          <strong>Szerkesztés:</strong>
-          <button class="btn tool-btn preset-active" data-tool="move" type="button">✋ Mozgatás / Súly</button>
-          <button class="btn tool-btn" data-tool="addNode" type="button">➕ Csúcs</button>
-          <button class="btn tool-btn" data-tool="addEdge" type="button">🔗 Él húzása</button>
-          <button class="btn tool-btn" data-tool="delete" type="button">🗑 Törlés</button>
-          <label class="controls-row" style="font-size:0.82rem; color:var(--muted); margin-left:0.25rem;">
-            Új él súlya: <input class="num-input" id="newEdgeWeight" type="number" min="0" max="99" value="3" />
-          </label>
-        </div>
-
-        <div class="controls-row">
-          <button class="btn" id="btnFirst" type="button">⏮ Első</button>
-          <button class="btn" id="btnPrev" type="button">◀ Előző</button>
-          <button class="btn btn-primary" id="btnPlay" type="button">▶ Lejátszás</button>
-          <button class="btn" id="btnNext" type="button">Következő ▶</button>
-          <button class="btn" id="btnLast" type="button">Vége ⏭</button>
-          <label class="controls-row" style="font-size:0.82rem; color:var(--muted);">
-            Sebesség: <input type="range" id="speedSlider" min="350" max="1800" step="100" value="950" style="width:85px;" />
-          </label>
-        </div>
-      </div>
-
-      <div id="weightEditorBar" class="weight-editor" style="display:none;">
-        <span id="weightEditLabel"><strong>Él súlyának szerkesztése:</strong></span>
-        <input class="num-input" id="weightEditInput" type="number" min="0" max="99" />
-        <button class="btn btn-primary" id="weightSaveBtn" type="button">Mentés</button>
-        <button class="btn" id="weightCancelBtn" type="button">Mégse</button>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Csúcsok / Élek</div>
-          <div class="stat-val" id="statGraphSize">4 / 5</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Aktuális lépés</div>
-          <div class="stat-val" id="statStep">0 / 5</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Kruskal összsúly</div>
-          <div class="stat-val" id="statKruskalW" style="color:var(--primary);">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Pesszimista összsúly</div>
-          <div class="stat-val" id="statPessW" style="color:var(--accent);">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Összehasonlítás</div>
-          <div class="stat-val" id="statCompare" style="font-size:0.95rem;">Folyamatban…</div>
-        </div>
-      </div>
-
-      <div class="banner" id="globalBanner"></div>
-    </div>
-
-    <div class="side-by-side" id="panelsGrid">
-      <!-- KRUSKAL PANEL -->
-      <div class="card" id="kruskalCard">
-        <div class="card-header">
-          <h2 class="card-title">📈 Optimista algoritmus (Kruskal)</h2>
-          <span style="font-size:0.8rem; color:var(--muted);" id="kruskalSub">Növekvő élsúly: legolcsóbb kört nem záró él hozzáadása</span>
-        </div>
-        <div class="banner" id="kruskalBanner" style="margin-bottom:0.65rem; font-size:0.86rem;"></div>
-        <div class="svg-wrap">
-          <svg id="kruskalSvg" viewBox="0 0 560 360"></svg>
-        </div>
-        <div class="edge-list">
-          <table class="edge-tbl">
-            <thead>
-              <tr><th>#</th><th>Él</th><th>Súly</th><th>Státusz / Indoklás</th></tr>
-            </thead>
-            <tbody id="kruskalTable"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- PESSIMIST PANEL -->
-      <div class="card" id="pessCard">
-        <div class="card-header">
-          <h2 class="card-title">📉 Pesszimista algoritmus</h2>
-          <span style="font-size:0.8rem; color:var(--muted);" id="pessSub">Csökkenő élsúly: legdrágább nem-híd él törlése</span>
-        </div>
-        <div class="banner" id="pessBanner" style="margin-bottom:0.65rem; font-size:0.86rem;"></div>
-        <div class="svg-wrap">
-          <svg id="pessSvg" viewBox="0 0 560 360"></svg>
-        </div>
-        <div class="edge-list">
-          <table class="edge-tbl">
-            <thead>
-              <tr><th>#</th><th>Él</th><th>Súly</th><th>Státusz / Indoklás</th></tr>
-            </thead>
-            <tbody id="pessTable"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md">Jegyzet: Minimális feszítőfa: Kruskal vs. Pesszimista algoritmus</a> <h1>Minimális feszítőfa: Kruskal vs. Pesszimista algoritmus</h1>
+</div> <main class="container"> <div class="card"> <div class="card-header"> <div class="controls-row"> <strong>Példagráf:</strong> <button class="btn preset-btn preset-active"data-preset="note"type="button">Jegyzetbeli példa</button> <button class="btn preset-btn"data-preset="ties"type="button">Egyenlő súlyú élek esete</button> <button class="btn preset-btn"data-preset="cube"type="button">Kocka-gráf (Q₃)</button> <button class="btn preset-btn"data-preset="bridge"type="button">Hidak &amp; körök</button> </div> <div class="controls-row"> <strong>Nézet:</strong> <button class="btn view-btn preset-active"data-view="both"type="button">Egymás mellett</button> <button class="btn view-btn"data-view="kruskal"type="button">Csak Kruskal</button> <button class="btn view-btn"data-view="pess"type="button">Csak Pesszimista</button> </div> </div> <div class="controls-row"style="justify-content:space-between; margin-bottom:0.75rem;"> <div class="controls-row"> <strong>Szerkesztés:</strong> <button class="btn tool-btn preset-active"data-tool="move"type="button">Mozgatás / Súly</button> <button class="btn tool-btn"data-tool="addNode"type="button">Csúcs</button> <button class="btn tool-btn"data-tool="addEdge"type="button">Él húzása</button> <button class="btn tool-btn"data-tool="delete"type="button">Törlés</button> <label class="controls-row"style="font-size:0.82rem; color:var(--muted); margin-left:0.25rem;">Új él súlya: <input class="num-input"id="newEdgeWeight"type="number"min="0"max="99"value="3" /> </label> </div> <div class="controls-row"> <button class="btn"id="btnFirst"type="button">Első</button> <button class="btn"id="btnPrev"type="button">Előző</button> <button class="btn btn-primary"id="btnPlay"type="button">Lejátszás</button> <button class="btn"id="btnNext"type="button">Következő </button> <button class="btn"id="btnLast"type="button">Vége </button> <label class="controls-row"style="font-size:0.82rem; color:var(--muted);">Sebesség: <input type="range"id="speedSlider"min="350"max="1800"step="100"value="950"style="width:85px;" /> </label> </div> </div> <div id="weightEditorBar"class="weight-editor"style="display:none;"> <span id="weightEditLabel"><strong>Él súlyának szerkesztése:</strong></span> <input class="num-input"id="weightEditInput"type="number"min="0"max="99" /> <button class="btn btn-primary"id="weightSaveBtn"type="button">Mentés</button> <button class="btn"id="weightCancelBtn"type="button">Mégse</button> </div> <div class="stats-grid"> <div class="stat-box"> <div class="stat-label">Csúcsok / Élek</div> <div class="stat-val"id="statGraphSize">4 / 5</div> </div> <div class="stat-box"> <div class="stat-label">Aktuális lépés</div> <div class="stat-val"id="statStep">0 / 5</div> </div> <div class="stat-box"> <div class="stat-label">Kruskal összsúly</div> <div class="stat-val"id="statKruskalW"style="color:var(--primary);">0</div> </div> <div class="stat-box"> <div class="stat-label">Pesszimista összsúly</div> <div class="stat-val"id="statPessW"style="color:var(--accent);">0</div> </div> <div class="stat-box"> <div class="stat-label">Összehasonlítás</div> <div class="stat-val"id="statCompare"style="font-size:0.95rem;">Folyamatban…</div> </div> </div> <div class="banner"id="globalBanner"></div> </div> <div class="side-by-side"id="panelsGrid"> <!-- KRUSKAL PANEL --> <div class="card"id="kruskalCard"> <div class="card-header"> <h2 class="card-title">Optimista algoritmus (Kruskal)</h2> <span style="font-size:0.8rem; color:var(--muted);"id="kruskalSub">Növekvő élsúly: legolcsóbb kört nem záró él hozzáadása</span> </div> <div class="banner"id="kruskalBanner"style="margin-bottom:0.65rem; font-size:0.86rem;"></div> <div class="svg-wrap"> <svg id="kruskalSvg"viewBox="0 0 560 360"></svg> </div> <div class="edge-list"> <table class="edge-tbl"> <thead> <tr><th>#</th><th>Él</th><th>Súly</th><th>Státusz / Indoklás</th></tr> </thead> <tbody id="kruskalTable"></tbody> </table> </div> </div> <!-- PESSIMIST PANEL --> <div class="card"id="pessCard"> <div class="card-header"> <h2 class="card-title">Pesszimista algoritmus</h2> <span style="font-size:0.8rem; color:var(--muted);"id="pessSub">Csökkenő élsúly: legdrágább nem-híd él törlése</span> </div> <div class="banner"id="pessBanner"style="margin-bottom:0.65rem; font-size:0.86rem;"></div> <div class="svg-wrap"> <svg id="pessSvg"viewBox="0 0 560 360"></svg> </div> <div class="edge-list"> <table class="edge-tbl"> <thead> <tr><th>#</th><th>Él</th><th>Súly</th><th>Státusz / Indoklás</th></tr> </thead> <tbody id="pessTable"></tbody> </table> </div> </div> </div> </main> <script>document.documentElement.setAttribute('data-theme', 'dark');
     (function () {
       'use strict';
 
@@ -351,7 +222,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       function stopPlay() {
         if (playTimer) { clearInterval(playTimer); playTimer = null; }
-        document.getElementById('btnPlay').textContent = '▶ Lejátszás';
+        document.getElementById('btnPlay').textContent = ' Lejátszás';
       }
 
       function labelForIndex(idx) {
@@ -436,7 +307,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       // ---------- Graph Connectivity & Algorithms ----------
       function getAdjList(activeEdgeIds) {
         const adj = new Map();
-        nodes.forEach(n => adj.set(n.id, []));
+        nodes.forEach(n =>adj.set(n.id, []));
         edges.forEach(e => {
           if (activeEdgeIds.has(e.id)) {
             adj.get(e.u).push({ to: e.v, eid: e.id });
@@ -449,7 +320,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       function findPath(adj, src, dst) {
         const q = [src];
         const parent = new Map([[src, null]]);
-        while (q.length > 0) {
+        while (q.length >0) {
           const cur = q.shift();
           if (cur === dst) break;
           for (const nxt of (adj.get(cur) || [])) {
@@ -475,7 +346,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const adj = getAdjList(activeEdgeIds);
         const vis = new Set([nodes[0].id]);
         const q = [nodes[0].id];
-        while (q.length > 0) {
+        while (q.length >0) {
           const cur = q.shift();
           for (const nxt of (adj.get(cur) || [])) {
             if (!vis.has(nxt.to)) {
@@ -488,22 +359,22 @@ document.documentElement.setAttribute('data-theme', 'dark');
       }
 
       function edgeName(e) {
-        const nu = nodes.find(n => n.id === e.u);
-        const nv = nodes.find(n => n.id === e.v);
+        const nu = nodes.find(n =>n.id === e.u);
+        const nv = nodes.find(n =>n.id === e.v);
         return (nu ? nu.label : '?') + (nv ? nv.label : '?');
       }
 
       function buildKruskalTrace() {
         const sorted = edges.slice().sort((a, b) => (a.w - b.w) || edgeName(a).localeCompare(edgeName(b)));
         const parent = new Map();
-        nodes.forEach(n => parent.set(n.id, n.id));
+        nodes.forEach(n =>parent.set(n.id, n.id));
         const find = (x) => {
           while (parent.get(x) !== x) x = parent.get(x);
           return x;
         };
         const snapComps = () => {
           const map = new Map();
-          nodes.forEach(n => map.set(n.id, find(n.id)));
+          nodes.forEach(n =>map.set(n.id, find(n.id)));
           return map;
         };
 
@@ -560,7 +431,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       function buildPessTrace() {
         const sorted = edges.slice().sort((a, b) => (b.w - a.w) || edgeName(a).localeCompare(edgeName(b)));
-        const remaining = new Set(edges.map(e => e.id));
+        const remaining = new Set(edges.map(e =>e.id));
         const kept = new Set();
         const deleted = new Set();
         const origConn = isConnectedGraph(remaining);
@@ -575,7 +446,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           done: !origConn || remaining.size <= Math.max(0, nodes.length - 1),
           msg: origConn
             ? 'Kezdeti állapot: az összes él bent van a H gráfban. A legdrágább éllel kezdjük.'
-            : '⚠️ A kiindulási gráf nem összefüggő — egy élt törölve sem lenne feszítőfa.'
+            : ' A kiindulási gráf nem összefüggő — egy élt törölve sem lenne feszítőfa.'
         }];
 
         if (!origConn) return { sorted, steps };
@@ -648,8 +519,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
         // Draw edges
         for (const e of edges) {
-          const nu = nodes.find(n => n.id === e.u);
-          const nv = nodes.find(n => n.id === e.v);
+          const nu = nodes.find(n =>n.id === e.u);
+          const nv = nodes.find(n =>n.id === e.v);
           if (!nu || !nv) continue;
 
           let stroke = P.border;
@@ -690,17 +561,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
             }
           }
 
-          svg += `<line class="edge-hit" data-eid="${e.id}" x1="${nu.x}" y1="${nu.y}" x2="${nv.x}" y2="${nv.y}" stroke="transparent" stroke-width="16" style="cursor:pointer;"/>`;
-          svg += `<line x1="${nu.x}" y1="${nu.y}" x2="${nv.x}" y2="${nv.y}" stroke="${stroke}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-opacity="${opacity}" stroke-linecap="round" style="pointer-events:none;"/>`;
+          svg += `<line class="edge-hit"data-eid="${e.id}"x1="${nu.x}"y1="${nu.y}"x2="${nv.x}"y2="${nv.y}"stroke="transparent"stroke-width="16"style="cursor:pointer;"/>`;
+          svg += `<line x1="${nu.x}"y1="${nu.y}"x2="${nv.x}"y2="${nv.y}"stroke="${stroke}"stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-opacity="${opacity}"stroke-linecap="round"style="pointer-events:none;"/>`;
 
           const mx = (nu.x + nv.x) / 2;
           const my = (nu.y + nv.y) / 2;
           const isEditing = editingEdgeId === e.id;
           const badgeStroke = isEditing ? P.warn : stroke;
-          svg += `<g class="edge-hit" data-eid="${e.id}" style="cursor:pointer;">
-            <rect x="${mx - 13}" y="${my - 11}" width="26" height="22" rx="6" fill="${P.surface}" stroke="${badgeStroke}" stroke-width="${isEditing ? 2.5 : 1.6}" opacity="${opacity < 0.4 ? 0.55 : 0.96}"/>
-            <text x="${mx}" y="${my + 4}" text-anchor="middle" fill="${P.text}" font-size="12" font-weight="800" font-family="monospace">${e.w}</text>
-          </g>`;
+          svg += `<g class="edge-hit"data-eid="${e.id}"style="cursor:pointer;"> <rect x="${mx - 13}"y="${my - 11}"width="26"height="22"rx="6"fill="${P.surface}"stroke="${badgeStroke}"stroke-width="${isEditing ? 2.5 : 1.6}"opacity="${opacity < 0.4 ? 0.55 : 0.96}"/> <text x="${mx}"y="${my + 4}"text-anchor="middle"fill="${P.text}"font-size="12"font-weight="800"font-family="monospace">${e.w}</text> </g>`;
         }
 
         // Map components to distinct colors in Kruskal
@@ -731,10 +599,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             stroke = P.warn;
           }
 
-          svg += `<g class="node-hit" data-nid="${n.id}" style="cursor:${tool === 'move' ? 'grab' : 'pointer'};">
-            <circle cx="${n.x}" cy="${n.y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="${isEdgeStart ? 4 : 3}"/>
-            <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" fill="${P.text}" font-size="14" font-weight="800" font-family="monospace">${n.label}</text>
-          </g>`;
+          svg += `<g class="node-hit"data-nid="${n.id}"style="cursor:${tool === 'move' ? 'grab' : 'pointer'};"> <circle cx="${n.x}"cy="${n.y}"r="18"fill="${fill}"stroke="${stroke}"stroke-width="${isEdgeStart ? 4 : 3}"/> <text x="${n.x}"y="${n.y + 5}"text-anchor="middle"fill="${P.text}"font-size="14"font-weight="800"font-family="monospace">${n.label}</text> </g>`;
         }
 
         svgEl.innerHTML = svg;
@@ -770,13 +635,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
           let status = 'Maradt (függőben)';
           if (pState.inspectEid === e.id) {
             tr.className = 'row-active';
-            status = pState.decision === 'delete' ? '🗑 Törölve (most)' : '🌉 Híd — megtartva (most)';
+            status = pState.decision === 'delete' ? ' Törölve (most)' : ' Híd — megtartva (most)';
           } else if (pState.deleted.has(e.id)) {
             tr.className = 'row-drop';
-            status = '🗑 Törölve';
+            status = ' Törölve';
           } else if (pState.kept.has(e.id) || (pState.done && pState.remaining.has(e.id))) {
             tr.className = 'row-keep';
-            status = pState.kept.has(e.id) ? '🌉 Híd — megtartva' : '✓ Feszítőfa éle';
+            status = pState.kept.has(e.id) ? ' Híd — megtartva' : '✓ Feszítőfa éle';
           }
           tr.innerHTML = `<td>${idx + 1}</td><td><strong>${edgeName(e)}</strong></td><td>${e.w}</td><td style="font-family:var(--sans);">${status}</td>`;
           pBody.appendChild(tr);
@@ -811,30 +676,30 @@ document.documentElement.setAttribute('data-theme', 'dark');
         pb.textContent = pState.msg;
 
         const bothDone = kState.done && pState.done;
-        const conn = isConnectedGraph(new Set(edges.map(e => e.id)));
+        const conn = isConnectedGraph(new Set(edges.map(e =>e.id)));
         const compBox = document.getElementById('statCompare');
         const gb = document.getElementById('globalBanner');
 
-        if (!conn && nodes.length > 1) {
+        if (!conn && nodes.length >1) {
           compBox.textContent = 'Nem összefüggő!';
           gb.className = 'banner danger';
-          gb.innerHTML = '⚠️ A gráf <strong>nem összefüggő</strong>, ezért nincs feszítőfája. Adj hozzá összekötő élt a <strong>🔗 Él húzása</strong> eszközzel!';
+          gb.innerHTML = ' A gráf <strong>nem összefüggő</strong>, ezért nincs feszítőfája. Adj hozzá összekötő élt a <strong>Él húzása</strong>eszközzel!';
         } else if (bothDone) {
           const sameSet = kState.accepted.size === pState.remaining.size &&
-            Array.from(kState.accepted).every(id => pState.remaining.has(id));
+            Array.from(kState.accepted).every(id =>pState.remaining.has(id));
           if (sameSet) {
             compBox.textContent = `Azonos fa (${kw})`;
             gb.className = 'banner success';
-            gb.innerHTML = `✅ <strong>Mindkét algoritmus végzett!</strong> Ugyanazt a minimális feszítőfát találták, összsúlya <strong>${kw}</strong>.`;
+            gb.innerHTML = ` <strong>Mindkét algoritmus végzett!</strong>Ugyanazt a minimális feszítőfát találták, összsúlya <strong>${kw}</strong>.`;
           } else {
             compBox.textContent = `Eltérő fák, azonos súly (${kw} = ${pw})`;
             gb.className = 'banner success';
-            gb.innerHTML = `⚖️ <strong>Különböző feszítőfák, azonos optimális összsúly (${kw} = ${pw})!</strong> Egyenlő súlyú élek esetén több minimális feszítőfa is létezhet: az egyik algoritmus a sorrend elejéről tart meg élt, a másik onnan töröl — mégis mindkettő minimális összsúlyú fát ad!`;
+            gb.innerHTML = ` <strong>Különböző feszítőfák, azonos optimális összsúly (${kw} = ${pw})!</strong>Egyenlő súlyú élek esetén több minimális feszítőfa is létezhet: az egyik algoritmus a sorrend elejéről tart meg élt, a másik onnan töröl — mégis mindkettő minimális összsúlyú fát ad!`;
           }
         } else {
           compBox.textContent = 'Folyamatban…';
           gb.className = 'banner';
-          gb.innerHTML = `Használd a <strong>Következő ▶ / Lejátszás</strong> gombokat a két mohó stratégia párhuzamos összehasonlításához, vagy szerkeszd szabadon a gráfot (csúcsok húzása, él súlyára kattintás)!`;
+          gb.innerHTML = `Használd a <strong>Következő  / Lejátszás</strong>gombokat a két mohó stratégia párhuzamos összehasonlításához, vagy szerkeszd szabadon a gráfot (csúcsok húzása, él súlyára kattintás)!`;
         }
 
         document.getElementById('btnFirst').disabled = curStep === 0;
@@ -887,13 +752,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
           if (tool === 'delete') {
             if (nodeG) {
               const nid = Number(nodeG.dataset.nid);
-              nodes = nodes.filter(n => n.id !== nid);
-              edges = edges.filter(ed => ed.u !== nid && ed.v !== nid);
+              nodes = nodes.filter(n =>n.id !== nid);
+              edges = edges.filter(ed =>ed.u !== nid && ed.v !== nid);
               if (edgeStartNode === nid) edgeStartNode = null;
               recomputeTraces(true);
             } else if (edgeG) {
               const eid = Number(edgeG.dataset.eid);
-              edges = edges.filter(ed => ed.id !== eid);
+              edges = edges.filter(ed =>ed.id !== eid);
               recomputeTraces(true);
             }
             return;
@@ -929,7 +794,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
               svgEl.setPointerCapture(e.pointerId);
             } else if (edgeG) {
               const eid = Number(edgeG.dataset.eid);
-              const ed = edges.find(x => x.id === eid);
+              const ed = edges.find(x =>x.id === eid);
               if (ed) {
                 editingEdgeId = eid;
                 document.getElementById('weightEditLabel').innerHTML = `<strong>${edgeName(ed)} él új súlya:</strong>`;
@@ -945,7 +810,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         svgEl.addEventListener('pointermove', (e) => {
           if (!dragInfo || dragInfo.svgEl !== svgEl) return;
           const p = svgPt(svgEl, e);
-          const n = nodes.find(x => x.id === dragInfo.nodeId);
+          const n = nodes.find(x =>x.id === dragInfo.nodeId);
           if (n) {
             n.x = Math.round(p.x);
             n.y = Math.round(p.y);
@@ -964,7 +829,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       // Weight editor buttons
       document.getElementById('weightSaveBtn').addEventListener('click', () => {
-        const ed = edges.find(x => x.id === editingEdgeId);
+        const ed = edges.find(x =>x.id === editingEdgeId);
         if (ed) {
           ed.w = Math.max(0, Math.min(99, Math.round(Number(document.getElementById('weightEditInput').value) || 0)));
           editingEdgeId = null;
@@ -981,14 +846,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
       // Presets, tools, view buttons
       document.querySelectorAll('.preset-btn').forEach(b => {
         b.addEventListener('click', () => {
-          document.querySelectorAll('.preset-btn').forEach(x => x.classList.remove('preset-active'));
+          document.querySelectorAll('.preset-btn').forEach(x =>x.classList.remove('preset-active'));
           b.classList.add('preset-active');
           loadPreset(b.dataset.preset);
         });
       });
       document.querySelectorAll('.tool-btn').forEach(b => {
         b.addEventListener('click', () => {
-          document.querySelectorAll('.tool-btn').forEach(x => x.classList.remove('preset-active'));
+          document.querySelectorAll('.tool-btn').forEach(x =>x.classList.remove('preset-active'));
           b.classList.add('preset-active');
           tool = b.dataset.tool;
           edgeStartNode = null;
@@ -997,7 +862,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       });
       document.querySelectorAll('.view-btn').forEach(b => {
         b.addEventListener('click', () => {
-          document.querySelectorAll('.view-btn').forEach(x => x.classList.remove('preset-active'));
+          document.querySelectorAll('.view-btn').forEach(x =>x.classList.remove('preset-active'));
           b.classList.add('preset-active');
           viewMode = b.dataset.view;
           renderAll();
@@ -1014,7 +879,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const maxS = maxStepCount();
         if (curStep >= maxS) curStep = 0;
         renderAll();
-        document.getElementById('btnPlay').textContent = '⏸ Szünet';
+        document.getElementById('btnPlay').textContent = ' Szünet';
         playTimer = setInterval(() => {
           if (curStep >= maxStepCount()) { stopPlay(); return; }
           curStep++;

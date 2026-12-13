@@ -1,6 +1,6 @@
 ## 14. Rácsutak és a tükrözési elv
 
-> **Interaktív animáció:** [Rácsutak, Tükrözési elv & Folyó-probléma](../../animations/racsutak-tukrozes.html)
+> **Algoritmikus példa:** [Rácsutak, Tükrözési elv & Folyó-probléma](../../animations/racsutak-tukrozes.html)
 
 A Catalan-számok előkészítéseként két, első ránézésre egymástól távoli feladatot vizsgálunk.
 

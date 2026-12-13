@@ -1,6 +1,6 @@
 ## 16. A Catalan-számok rekurziója és alkalmazásai
 
-> **Interaktív animáció:** [Catalan-rekurzió & bijekciók (háromszögelés, zárójelezés, bináris fa)](../../animations/catalan-bijekciok.html)
+> **Algoritmikus példa:** [Catalan-rekurzió & bijekciók (háromszögelés, zárójelezés, bináris fa)](../../animations/catalan-bijekciok.html)
 
 ### Rekurzió
 

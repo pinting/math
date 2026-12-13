@@ -4,7 +4,7 @@ Az ötödik rész olyan függvényekkel foglalkozik, amelyek minden pozitív eg�
 
 ## 17. Számelméleti függvények
 
-> **Interaktív animáció:** [φ(ab)=φ(a)φ(b) táblázat & ∑φ(d)=n törtek](../../../animations/phi-multiplikativitas.html)
+> **Algoritmikus példa:** [φ(ab)=φ(a)φ(b) táblázat & ∑φ(d)=n törtek](../../../animations/phi-multiplikativitas.html)
 
 Számelméleti függvényekkel már sokszor találkoztunk, csak nem neveztük őket így.
 

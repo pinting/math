@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Körző–vonalzó szerkesztések &amp; Gauss–Wantzel-tétel</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9; --border: #e2e8f0;
     --text: #0f172a; --muted: #475569; --primary: #2563eb; --accent: #7c3aed;
     --success: #16a34a; --danger: #dc2626; --warn: #d97706;
@@ -57,79 +56,9 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2006.%20VI.%20R%C3%89SZ%20-%20GEOMETRIAI%20SZERKESZT%C3%89SEK.md">Jegyzet: Körző–vonalzó szerkesztések &amp; Gauss–Wantzel-tétel</a>
-  <h1>Körző–vonalzó szerkesztések &amp; Gauss–Wantzel-tétel</h1>
-</div>
-
-<main class="container">
-  <div class="grid-2">
-    <div class="card">
-      <h2>(a) Műveletek körzővel és vonalzóval</h2>
-      <div class="controls-row">
-        <button class="btn btn-sm btn-primary" id="rcOpAdd" onclick="setRcOp('add')">a + b</button>
-        <button class="btn btn-sm" id="rcOpMul" onclick="setRcOp('mul')">a ⋅ b (párhuzamos)</button>
-        <button class="btn btn-sm" id="rcOpDiv" onclick="setRcOp('div')">a / b (párhuzamos)</button>
-        <button class="btn btn-sm" id="rcOpSqrt" onclick="setRcOp('sqrt')">√a (Thalész-kör)</button>
-      </div>
-      <div class="controls-row">
-        <label>a = <span id="rcAVal">2.5</span></label>
-        <input type="range" id="rcA" min="0.6" max="4.5" step="0.1" value="2.5" style="width:100px;">
-        <label id="rcBLabel">b = <span id="rcBVal">1.6</span></label>
-        <input type="range" id="rcB" min="0.6" max="3.5" step="0.1" value="1.6" style="width:100px;">
-      </div>
-      <div class="controls-row">
-        <button class="btn btn-sm" onclick="rcStepGo(0)">⏮ Első</button>
-        <button class="btn btn-sm" onclick="rcStepGo(rcStep - 1)">◀ Előző</button>
-        <button class="btn btn-sm btn-primary" id="rcPlayBtn" onclick="toggleRcPlay()">▶ Lejátszás</button>
-        <button class="btn btn-sm" onclick="rcStepGo(rcStep + 1)">Következő ▶</button>
-        <button class="btn btn-sm" onclick="rcStepGo(99)">Vége ⏭</button>
-      </div>
-      <div id="rcBanner" class="banner"></div>
-      <div class="svg-box">
-        <svg id="rcSvg" viewBox="0 0 460 300" width="460" height="300"></svg>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>(b) Gauss–Wantzel tesztelő &amp; 5-, 17-szög szerkesztés</h2>
-      <div class="controls-row">
-        <label for="gwInput">n =</label>
-        <input type="number" id="gwInput" value="17" min="3" max="10000" style="width:88px;">
-        <button class="btn btn-primary" onclick="testGaussWantzel()">Tesztelés</button>
-        <button class="btn btn-sm" onclick="setGw(3)">3</button>
-        <button class="btn btn-sm" onclick="setGw(5)">5</button>
-        <button class="btn btn-sm" onclick="setGw(7)">7</button>
-        <button class="btn btn-sm" onclick="setGw(9)">9</button>
-        <button class="btn btn-sm" onclick="setGw(17)">17</button>
-        <button class="btn btn-sm" onclick="setGw(51)">51</button>
-        <button class="btn btn-sm" onclick="setGw(257)">257</button>
-      </div>
-      <div id="gwResult" class="banner"></div>
-
-      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
-      <h3>Szabályos sokszög szerkesztési animáció (n = 5 vagy n = 17)</h3>
-      <div class="controls-row">
-        <button class="btn btn-sm btn-accent" id="polyBtn5" onclick="setPolyAnim(5)">n = 5 (ötszög)</button>
-        <button class="btn btn-sm" id="polyBtn17" onclick="setPolyAnim(17)">n = 17 (Gauss 17-szög)</button>
-        <button class="btn btn-sm" onclick="polyStepGo(0)">⏮</button>
-        <button class="btn btn-sm" onclick="polyStepGo(polyStep - 1)">◀</button>
-        <button class="btn btn-sm btn-primary" id="polyPlayBtn" onclick="togglePolyPlay()">▶ Lejátszás</button>
-        <button class="btn btn-sm" onclick="polyStepGo(polyStep + 1)">▶</button>
-        <button class="btn btn-sm" onclick="polyStepGo(99)">⏭</button>
-      </div>
-      <div id="polyBanner" class="banner"></div>
-      <div class="svg-box">
-        <svg id="polySvg" viewBox="0 0 380 340" width="380" height="340"></svg>
-      </div>
-    </div>
-  </div>
-</main>
-
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2006.%20VI.%20R%C3%89SZ%20-%20GEOMETRIAI%20SZERKESZT%C3%89SEK.md">Jegyzet: Körző–vonalzó szerkesztések &amp; Gauss–Wantzel-tétel</a> <h1>Körző–vonalzó szerkesztések &amp; Gauss–Wantzel-tétel</h1>
+</div> <main class="container"> <div class="grid-2"> <div class="card"> <h2>(a) Műveletek körzővel és vonalzóval</h2> <div class="controls-row"> <button class="btn btn-sm btn-primary"id="rcOpAdd"onclick="setRcOp('add')">a + b</button> <button class="btn btn-sm"id="rcOpMul"onclick="setRcOp('mul')">a ⋅ b (párhuzamos)</button> <button class="btn btn-sm"id="rcOpDiv"onclick="setRcOp('div')">a / b (párhuzamos)</button> <button class="btn btn-sm"id="rcOpSqrt"onclick="setRcOp('sqrt')">√a (Thalész-kör)</button> </div> <div class="controls-row"> <label>a = <span id="rcAVal">2.5</span></label> <input type="range"id="rcA"min="0.6"max="4.5"step="0.1"value="2.5"style="width:100px;"> <label id="rcBLabel">b = <span id="rcBVal">1.6</span></label> <input type="range"id="rcB"min="0.6"max="3.5"step="0.1"value="1.6"style="width:100px;"> </div> <div class="controls-row"> <button class="btn btn-sm"onclick="rcStepGo(0)">Első</button> <button class="btn btn-sm"onclick="rcStepGo(rcStep - 1)">Előző</button> <button class="btn btn-sm btn-primary"id="rcPlayBtn"onclick="toggleRcPlay()">Lejátszás</button> <button class="btn btn-sm"onclick="rcStepGo(rcStep + 1)">Következő </button> <button class="btn btn-sm"onclick="rcStepGo(99)">Vége </button> </div> <div id="rcBanner"class="banner"></div> <div class="svg-box"> <svg id="rcSvg"viewBox="0 0 460 300"width="460"height="300"></svg> </div> </div> <div class="card"> <h2>(b) Gauss–Wantzel tesztelő &amp; 5-, 17-szög szerkesztés</h2> <div class="controls-row"> <label for="gwInput">n =</label> <input type="number"id="gwInput"value="17"min="3"max="10000"style="width:88px;"> <button class="btn btn-primary"onclick="testGaussWantzel()">Tesztelés</button> <button class="btn btn-sm"onclick="setGw(3)">3</button> <button class="btn btn-sm"onclick="setGw(5)">5</button> <button class="btn btn-sm"onclick="setGw(7)">7</button> <button class="btn btn-sm"onclick="setGw(9)">9</button> <button class="btn btn-sm"onclick="setGw(17)">17</button> <button class="btn btn-sm"onclick="setGw(51)">51</button> <button class="btn btn-sm"onclick="setGw(257)">257</button> </div> <div id="gwResult"class="banner"></div> <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;"> <h3>Szabályos sokszög szerkesztési animáció (n = 5 vagy n = 17)</h3> <div class="controls-row"> <button class="btn btn-sm btn-accent"id="polyBtn5"onclick="setPolyAnim(5)">n = 5 (ötszög)</button> <button class="btn btn-sm"id="polyBtn17"onclick="setPolyAnim(17)">n = 17 (Gauss 17-szög)</button> <button class="btn btn-sm"onclick="polyStepGo(0)"></button> <button class="btn btn-sm"onclick="polyStepGo(polyStep - 1)"></button> <button class="btn btn-sm btn-primary"id="polyPlayBtn"onclick="togglePolyPlay()">Lejátszás</button> <button class="btn btn-sm"onclick="polyStepGo(polyStep + 1)"></button> <button class="btn btn-sm"onclick="polyStepGo(99)"></button> </div> <div id="polyBanner"class="banner"></div> <div class="svg-box"> <svg id="polySvg"viewBox="0 0 380 340"width="380"height="340"></svg> </div> </div> </div>
+</main> <script>document.documentElement.setAttribute('data-theme', 'dark');
 let rcOp = 'sqrt', rcA = 2.5, rcB = 1.6, rcStep = 0, rcTimer = null;
 
 function setRcOp(op) {
@@ -172,13 +101,13 @@ function rcStepGo(s) {
   drawRc();
 }
 function toggleRcPlay() {
-  if (rcTimer) { clearInterval(rcTimer); rcTimer = null; document.getElementById('rcPlayBtn').textContent = '▶ Lejátszás'; return; }
+  if (rcTimer) { clearInterval(rcTimer); rcTimer = null; document.getElementById('rcPlayBtn').textContent = ' Lejátszás'; return; }
   rcStep = 0; drawRc();
-  document.getElementById('rcPlayBtn').textContent = '⏸ Szünet';
+  document.getElementById('rcPlayBtn').textContent = ' Szünet';
   rcTimer = setInterval(() => {
     const steps = getRcSteps();
     if (rcStep < steps.length - 1) { rcStep++; drawRc(); }
-    else { clearInterval(rcTimer); rcTimer = null; document.getElementById('rcPlayBtn').textContent = '▶ Lejátszás'; }
+    else { clearInterval(rcTimer); rcTimer = null; document.getElementById('rcPlayBtn').textContent = ' Lejátszás'; }
   }, 1400);
 }
 
@@ -194,17 +123,17 @@ function drawRc() {
 
   if (rcOp === 'add') {
     const u = 45, ox = 40, oy = 180, ax = ox + rcA * u, bx = ax + rcB * u;
-    h += `<line x1="20" y1="${oy}" x2="440" y2="${oy}" stroke="${muted}" stroke-width="1.5"/>`;
-    h += `<line x1="${ox}" y1="${oy}" x2="${ax}" y2="${oy}" stroke="${pri}" stroke-width="4"/>`;
-    h += `<circle cx="${ox}" cy="${oy}" r="4.5" fill="${txt}"/><text x="${ox}" y="${oy+18}" fill="${txt}" font-size="12">O</text>`;
-    h += `<circle cx="${ax}" cy="${oy}" r="4.5" fill="${pri}"/><text x="${ax}" y="${oy+18}" fill="${pri}" font-size="12">A (a=${rcA.toFixed(1)})</text>`;
+    h += `<line x1="20"y1="${oy}"x2="440"y2="${oy}"stroke="${muted}"stroke-width="1.5"/>`;
+    h += `<line x1="${ox}"y1="${oy}"x2="${ax}"y2="${oy}"stroke="${pri}"stroke-width="4"/>`;
+    h += `<circle cx="${ox}"cy="${oy}"r="4.5"fill="${txt}"/><text x="${ox}"y="${oy+18}"fill="${txt}"font-size="12">O</text>`;
+    h += `<circle cx="${ax}"cy="${oy}"r="4.5"fill="${pri}"/><text x="${ax}"y="${oy+18}"fill="${pri}"font-size="12">A (a=${rcA.toFixed(1)})</text>`;
     if (rcStep >= 1) {
       const r = rcB * u;
-      h += `<path d="M ${ax + r * Math.cos(-0.6)} ${oy + r * Math.sin(-0.6)} A ${r} ${r} 0 0 1 ${ax + r * Math.cos(0.6)} ${oy + r * Math.sin(0.6)}" fill="none" stroke="${acc}" stroke-width="2" stroke-dasharray="4,3"/>`;
+      h += `<path d="M ${ax + r * Math.cos(-0.6)} ${oy + r * Math.sin(-0.6)} A ${r} ${r} 0 0 1 ${ax + r * Math.cos(0.6)} ${oy + r * Math.sin(0.6)}"fill="none"stroke="${acc}"stroke-width="2"stroke-dasharray="4,3"/>`;
     }
     if (rcStep >= 2) {
-      h += `<line x1="${ax}" y1="${oy}" x2="${bx}" y2="${oy}" stroke="${ok}" stroke-width="4"/>`;
-      h += `<circle cx="${bx}" cy="${oy}" r="5" fill="${ok}"/><text x="${bx-10}" y="${oy-12}" fill="${ok}" font-weight="700" font-size="12">B (a+b=${(rcA+rcB).toFixed(2)})</text>`;
+      h += `<line x1="${ax}"y1="${oy}"x2="${bx}"y2="${oy}"stroke="${ok}"stroke-width="4"/>`;
+      h += `<circle cx="${bx}"cy="${oy}"r="5"fill="${ok}"/><text x="${bx-10}"y="${oy-12}"fill="${ok}"font-weight="700"font-size="12">B (a+b=${(rcA+rcB).toFixed(2)})</text>`;
     }
   } else if (rcOp === 'mul' || rcOp === 'div') {
     const ox = 45, oy = 250, ang = -0.58, u = rcOp === 'mul' ? 34 : 52;
@@ -214,31 +143,31 @@ function drawRc() {
     const val = rcOp === 'mul' ? rcA * rcB : rcA / rcB;
     const C = { x: ox + val * u * Math.cos(ang), y: oy + val * u * Math.sin(ang) };
 
-    h += `<line x1="${ox}" y1="${oy}" x2="435" y2="${oy}" stroke="${muted}" stroke-width="1.6"/>`;
-    h += `<line x1="${ox}" y1="${oy}" x2="${ox + 380*Math.cos(ang)}" y2="${oy + 380*Math.sin(ang)}" stroke="${muted}" stroke-width="1.6"/>`;
-    h += `<circle cx="${ox}" cy="${oy}" r="4.5" fill="${txt}"/><text x="${ox-14}" y="${oy+16}" fill="${txt}" font-size="12">O</text>`;
-    h += `<circle cx="${p1.x}" cy="${p1.y}" r="4.5" fill="${pri}"/><text x="${p1.x-5}" y="${p1.y+18}" fill="${pri}" font-size="11">${rcOp==='mul'?'E(1)':'B(b)'}</text>`;
-    h += `<circle cx="${p2.x}" cy="${p2.y}" r="4.5" fill="${acc}"/><text x="${p2.x-5}" y="${p2.y+18}" fill="${acc}" font-size="11">${rcOp==='mul'?'B(b)':'E(1)'}</text>`;
-    h += `<circle cx="${A.x}" cy="${A.y}" r="4.5" fill="${pri}"/><text x="${A.x-8}" y="${A.y-10}" fill="${pri}" font-size="11">A(a)</text>`;
-    if (rcStep >= 1) h += `<line x1="${p1.x}" y1="${p1.y}" x2="${A.x}" y2="${A.y}" stroke="${pri}" stroke-width="2.2"/>`;
+    h += `<line x1="${ox}"y1="${oy}"x2="435"y2="${oy}"stroke="${muted}"stroke-width="1.6"/>`;
+    h += `<line x1="${ox}"y1="${oy}"x2="${ox + 380*Math.cos(ang)}"y2="${oy + 380*Math.sin(ang)}"stroke="${muted}"stroke-width="1.6"/>`;
+    h += `<circle cx="${ox}"cy="${oy}"r="4.5"fill="${txt}"/><text x="${ox-14}"y="${oy+16}"fill="${txt}"font-size="12">O</text>`;
+    h += `<circle cx="${p1.x}"cy="${p1.y}"r="4.5"fill="${pri}"/><text x="${p1.x-5}"y="${p1.y+18}"fill="${pri}"font-size="11">${rcOp==='mul'?'E(1)':'B(b)'}</text>`;
+    h += `<circle cx="${p2.x}"cy="${p2.y}"r="4.5"fill="${acc}"/><text x="${p2.x-5}"y="${p2.y+18}"fill="${acc}"font-size="11">${rcOp==='mul'?'B(b)':'E(1)'}</text>`;
+    h += `<circle cx="${A.x}"cy="${A.y}"r="4.5"fill="${pri}"/><text x="${A.x-8}"y="${A.y-10}"fill="${pri}"font-size="11">A(a)</text>`;
+    if (rcStep >= 1) h += `<line x1="${p1.x}"y1="${p1.y}"x2="${A.x}"y2="${A.y}"stroke="${pri}"stroke-width="2.2"/>`;
     if (rcStep >= 2) {
-      h += `<line x1="${p2.x}" y1="${p2.y}" x2="${C.x}" y2="${C.y}" stroke="${ok}" stroke-width="2.4" stroke-dasharray="5,3"/>`;
-      h += `<circle cx="${C.x}" cy="${C.y}" r="5.5" fill="${ok}"/><text x="${C.x-10}" y="${C.y-12}" fill="${ok}" font-weight="700" font-size="12">C (${val.toFixed(2)})</text>`;
+      h += `<line x1="${p2.x}"y1="${p2.y}"x2="${C.x}"y2="${C.y}"stroke="${ok}"stroke-width="2.4"stroke-dasharray="5,3"/>`;
+      h += `<circle cx="${C.x}"cy="${C.y}"r="5.5"fill="${ok}"/><text x="${C.x-10}"y="${C.y-12}"fill="${ok}"font-weight="700"font-size="12">C (${val.toFixed(2)})</text>`;
     }
   } else {
     const u = 62, ax = 55, oy = 245, bx = ax + u, cx = bx + rcA * u, rad = (cx - ax) / 2, dy = oy - Math.sqrt(rcA) * u;
-    h += `<line x1="25" y1="${oy}" x2="440" y2="${oy}" stroke="${muted}" stroke-width="1.6"/>`;
-    h += `<line x1="${ax}" y1="${oy}" x2="${bx}" y2="${oy}" stroke="${pri}" stroke-width="4"/>`;
-    h += `<line x1="${bx}" y1="${oy}" x2="${cx}" y2="${oy}" stroke="${acc}" stroke-width="4"/>`;
-    h += `<circle cx="${ax}" cy="${oy}" r="4" fill="${txt}"/><text x="${ax-4}" y="${oy+18}" fill="${txt}" font-size="12">A</text>`;
-    h += `<circle cx="${bx}" cy="${oy}" r="4" fill="${txt}"/><text x="${bx-4}" y="${oy+18}" fill="${txt}" font-size="12">B (1 | a)</text>`;
-    h += `<circle cx="${cx}" cy="${oy}" r="4" fill="${txt}"/><text x="${cx-4}" y="${oy+18}" fill="${txt}" font-size="12">C</text>`;
-    if (rcStep >= 1) h += `<path d="M ${ax} ${oy} A ${rad} ${rad} 0 0 1 ${cx} ${oy}" fill="none" stroke="${pri}" stroke-width="2.2"/>`;
+    h += `<line x1="25"y1="${oy}"x2="440"y2="${oy}"stroke="${muted}"stroke-width="1.6"/>`;
+    h += `<line x1="${ax}"y1="${oy}"x2="${bx}"y2="${oy}"stroke="${pri}"stroke-width="4"/>`;
+    h += `<line x1="${bx}"y1="${oy}"x2="${cx}"y2="${oy}"stroke="${acc}"stroke-width="4"/>`;
+    h += `<circle cx="${ax}"cy="${oy}"r="4"fill="${txt}"/><text x="${ax-4}"y="${oy+18}"fill="${txt}"font-size="12">A</text>`;
+    h += `<circle cx="${bx}"cy="${oy}"r="4"fill="${txt}"/><text x="${bx-4}"y="${oy+18}"fill="${txt}"font-size="12">B (1 | a)</text>`;
+    h += `<circle cx="${cx}"cy="${oy}"r="4"fill="${txt}"/><text x="${cx-4}"y="${oy+18}"fill="${txt}"font-size="12">C</text>`;
+    if (rcStep >= 1) h += `<path d="M ${ax} ${oy} A ${rad} ${rad} 0 0 1 ${cx} ${oy}"fill="none"stroke="${pri}"stroke-width="2.2"/>`;
     if (rcStep >= 2) {
-      h += `<line x1="${bx}" y1="${oy}" x2="${bx}" y2="${dy}" stroke="${ok}" stroke-width="3.6"/>`;
-      h += `<line x1="${ax}" y1="${oy}" x2="${bx}" y2="${dy}" stroke="${muted}" stroke-width="1.3" stroke-dasharray="4,3"/>`;
-      h += `<line x1="${cx}" y1="${oy}" x2="${bx}" y2="${dy}" stroke="${muted}" stroke-width="1.3" stroke-dasharray="4,3"/>`;
-      h += `<circle cx="${bx}" cy="${dy}" r="5" fill="${ok}"/><text x="${bx+8}" y="${dy-6}" fill="${ok}" font-weight="700" font-size="12">D (BD = √a = ${Math.sqrt(rcA).toFixed(3)})</text>`;
+      h += `<line x1="${bx}"y1="${oy}"x2="${bx}"y2="${dy}"stroke="${ok}"stroke-width="3.6"/>`;
+      h += `<line x1="${ax}"y1="${oy}"x2="${bx}"y2="${dy}"stroke="${muted}"stroke-width="1.3"stroke-dasharray="4,3"/>`;
+      h += `<line x1="${cx}"y1="${oy}"x2="${bx}"y2="${dy}"stroke="${muted}"stroke-width="1.3"stroke-dasharray="4,3"/>`;
+      h += `<circle cx="${bx}"cy="${dy}"r="5"fill="${ok}"/><text x="${bx+8}"y="${dy-6}"fill="${ok}"font-weight="700"font-size="12">D (BD = √a = ${Math.sqrt(rcA).toFixed(3)})</text>`;
     }
   }
   svg.innerHTML = h;
@@ -251,23 +180,20 @@ function testGaussWantzel() {
   let m = n;
   const factors = {};
   for (let p = 2; p * p <= m; p++) while (m % p === 0) { factors[p] = (factors[p] || 0) + 1; m /= p; }
-  if (m > 1) factors[m] = (factors[m] || 0) + 1;
+  if (m >1) factors[m] = (factors[m] || 0) + 1;
 
   let phi = 1, oddOk = true;
   const fStr = [], fermatSet = new Set([3, 5, 17, 257, 65537]);
   for (const [pStr, exp] of Object.entries(factors)) {
     const p = parseInt(pStr, 10);
     phi *= (p - 1) * Math.pow(p, exp - 1);
-    fStr.push(exp > 1 ? `${p}<sup>${exp}</sup>` : `${p}`);
-    if (p > 2 && (exp > 1 || !fermatSet.has(p))) oddOk = false;
+    fStr.push(exp >1 ? `${p}<sup>${exp}</sup>` : `${p}`);
+    if (p >2 && (exp >1 || !fermatSet.has(p))) oddOk = false;
   }
   const phiPow2 = (phi & (phi - 1)) === 0;
   res.className = oddOk ? 'banner success' : 'banner danger';
   res.innerHTML = `
-    <div><b>n = ${n}</b> prímtényezős felbontása: <span class="mono">${fStr.join(' ⋅ ')}</span></div>
-    <div>Euler-függvény: <b>φ(${n}) = ${phi}</b> (${phiPow2 ? '2-hatvány ✓' : 'NEM 2-hatvány ✗'})</div>
-    <div><b>Eredmény:</b> A szabályos ${n}-szög körzővel és vonalzóval <b>${oddOk ? 'SZERKESZTHETŐ ✓' : 'NEM SZERKESZTHETŐ ✗'}</b>.</div>
-  `;
+    <div><b>n = ${n}</b>prímtényezős felbontása: <span class="mono">${fStr.join(' ⋅ ')}</span></div> <div>Euler-függvény: <b>φ(${n}) = ${phi}</b> (${phiPow2 ? '2-hatvány ✓' : 'NEM 2-hatvány ✗'})</div> <div><b>Eredmény:</b>A szabályos ${n}-szög körzővel és vonalzóval <b>${oddOk ? 'SZERKESZTHETŐ ✓' : 'NEM SZERKESZTHETŐ ✗'}</b>.</div> `;
 }
 
 let polyN = 5, polyStep = 0, polyTimer = null;
@@ -293,13 +219,13 @@ function getPolySteps() {
 }
 function polyStepGo(s) { const st = getPolySteps(); polyStep = Math.max(0, Math.min(st.length - 1, s)); drawPolyAnim(); }
 function togglePolyPlay() {
-  if (polyTimer) { clearInterval(polyTimer); polyTimer = null; document.getElementById('polyPlayBtn').textContent = '▶ Lejátszás'; return; }
+  if (polyTimer) { clearInterval(polyTimer); polyTimer = null; document.getElementById('polyPlayBtn').textContent = ' Lejátszás'; return; }
   polyStep = 0; drawPolyAnim();
-  document.getElementById('polyPlayBtn').textContent = '⏸ Szünet';
+  document.getElementById('polyPlayBtn').textContent = ' Szünet';
   polyTimer = setInterval(() => {
     const st = getPolySteps();
     if (polyStep < st.length - 1) { polyStep++; drawPolyAnim(); }
-    else { clearInterval(polyTimer); polyTimer = null; document.getElementById('polyPlayBtn').textContent = '▶ Lejátszás'; }
+    else { clearInterval(polyTimer); polyTimer = null; document.getElementById('polyPlayBtn').textContent = ' Lejátszás'; }
   }, 1500);
 }
 
@@ -313,21 +239,21 @@ function drawPolyAnim() {
   const muted = isDark ? '#64748b' : '#94a3b8', pri = isDark ? '#60a5fa' : '#2563eb';
   const acc = isDark ? '#a78bfa' : '#7c3aed', ok = isDark ? '#4ade80' : '#16a34a', txt = isDark ? '#f1f5f9' : '#0f172a';
 
-  let h = `<line x1="25" y1="${cy}" x2="355" y2="${cy}" stroke="${muted}" stroke-width="1.2"/>`;
-  h += `<line x1="${cx}" y1="20" x2="${cx}" y2="320" stroke="${muted}" stroke-width="1.2"/>`;
-  h += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${muted}" stroke-width="1.6"/>`;
-  h += `<circle cx="${cx + R}" cy="${cy}" r="4.5" fill="${txt}"/><text x="${cx + R + 6}" y="${cy - 5}" fill="${txt}" font-size="11">P₀</text>`;
+  let h = `<line x1="25"y1="${cy}"x2="355"y2="${cy}"stroke="${muted}"stroke-width="1.2"/>`;
+  h += `<line x1="${cx}"y1="20"x2="${cx}"y2="320"stroke="${muted}"stroke-width="1.2"/>`;
+  h += `<circle cx="${cx}"cy="${cy}"r="${R}"fill="none"stroke="${muted}"stroke-width="1.6"/>`;
+  h += `<circle cx="${cx + R}"cy="${cy}"r="4.5"fill="${txt}"/><text x="${cx + R + 6}"y="${cy - 5}"fill="${txt}"font-size="11">P₀</text>`;
 
   if (polyN === 5) {
     const mx = cx, my = cy - R / 2;
     if (polyStep >= 1) {
-      h += `<circle cx="${mx}" cy="${my}" r="4" fill="${acc}"/><text x="${mx - 22}" y="${my}" fill="${acc}" font-size="11">M</text>`;
-      h += `<line x1="${mx}" y1="${my}" x2="${cx + R}" y2="${cy}" stroke="${acc}" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+      h += `<circle cx="${mx}"cy="${my}"r="4"fill="${acc}"/><text x="${mx - 22}"y="${my}"fill="${acc}"font-size="11">M</text>`;
+      h += `<line x1="${mx}"y1="${my}"x2="${cx + R}"y2="${cy}"stroke="${acc}"stroke-width="1.6"stroke-dasharray="4,3"/>`;
     }
     if (polyStep >= 2) {
       const rM = Math.hypot(R, R / 2), hxLeft = cx - R * ((Math.sqrt(5) - 1) / 2);
-      h += `<circle cx="${hxLeft}" cy="${cy}" r="4" fill="${pri}"/><text x="${hxLeft - 12}" y="${cy + 15}" fill="${pri}" font-size="11">H</text>`;
-      h += `<path d="M ${cx + R} ${cy} A ${rM} ${rM} 0 0 1 ${hxLeft} ${cy}" fill="none" stroke="${pri}" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+      h += `<circle cx="${hxLeft}"cy="${cy}"r="4"fill="${pri}"/><text x="${hxLeft - 12}"y="${cy + 15}"fill="${pri}"font-size="11">H</text>`;
+      h += `<path d="M ${cx + R} ${cy} A ${rM} ${rM} 0 0 1 ${hxLeft} ${cy}"fill="none"stroke="${pri}"stroke-width="1.6"stroke-dasharray="4,3"/>`;
     }
     if (polyStep >= 3) {
       const pts = [];
@@ -335,19 +261,19 @@ function drawPolyAnim() {
         const a = -(2 * Math.PI * k) / 5;
         pts.push(`${(cx + R * Math.cos(a)).toFixed(1)},${(cy + R * Math.sin(a)).toFixed(1)}`);
       }
-      h += `<polygon points="${pts.join(' ')}" fill="color-mix(in srgb, ${ok} 15%, transparent)" stroke="${ok}" stroke-width="2.5"/>`;
-      pts.forEach(pt => { const [x, y] = pt.split(','); h += `<circle cx="${x}" cy="${y}" r="4.5" fill="${ok}"/>`; });
+      h += `<polygon points="${pts.join(' ')}"fill="color-mix(in srgb, ${ok} 15%, transparent)"stroke="${ok}"stroke-width="2.5"/>`;
+      pts.forEach(pt => { const [x, y] = pt.split(','); h += `<circle cx="${x}"cy="${y}"r="4.5"fill="${ok}"/>`; });
     }
   } else {
     if (polyStep >= 1) {
       const qx = cx, qy = cy - R / 4;
-      h += `<circle cx="${qx}" cy="${qy}" r="4" fill="${acc}"/><text x="${qx + 6}" y="${qy - 4}" fill="${acc}" font-size="11">J (0, ¼)</text>`;
-      h += `<line x1="${qx}" y1="${qy}" x2="${cx + R}" y2="${cy}" stroke="${acc}" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+      h += `<circle cx="${qx}"cy="${qy}"r="4"fill="${acc}"/><text x="${qx + 6}"y="${qy - 4}"fill="${acc}"font-size="11">J (0, ¼)</text>`;
+      h += `<line x1="${qx}"y1="${qy}"x2="${cx + R}"y2="${cy}"stroke="${acc}"stroke-width="1.5"stroke-dasharray="4,3"/>`;
     }
     if (polyStep >= 2) {
       const x1 = cx + R * Math.cos(2 * Math.PI / 17), y1 = cy - R * Math.sin(2 * Math.PI / 17);
-      h += `<line x1="${x1}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="${pri}" stroke-width="2" stroke-dasharray="4,3"/>`;
-      h += `<circle cx="${x1}" cy="${y1}" r="5" fill="${pri}"/><text x="${x1 + 6}" y="${y1 - 6}" fill="${pri}" font-size="11">P₁</text>`;
+      h += `<line x1="${x1}"y1="${cy}"x2="${x1}"y2="${y1}"stroke="${pri}"stroke-width="2"stroke-dasharray="4,3"/>`;
+      h += `<circle cx="${x1}"cy="${y1}"r="5"fill="${pri}"/><text x="${x1 + 6}"y="${y1 - 6}"fill="${pri}"font-size="11">P₁</text>`;
     }
     if (polyStep >= 3) {
       const pts = [];
@@ -355,8 +281,8 @@ function drawPolyAnim() {
         const a = -(2 * Math.PI * k) / 17;
         pts.push(`${(cx + R * Math.cos(a)).toFixed(1)},${(cy + R * Math.sin(a)).toFixed(1)}`);
       }
-      h += `<polygon points="${pts.join(' ')}" fill="color-mix(in srgb, ${ok} 15%, transparent)" stroke="${ok}" stroke-width="2.2"/>`;
-      pts.forEach(pt => { const [x, y] = pt.split(','); h += `<circle cx="${x}" cy="${y}" r="3.5" fill="${ok}"/>`; });
+      h += `<polygon points="${pts.join(' ')}"fill="color-mix(in srgb, ${ok} 15%, transparent)"stroke="${ok}"stroke-width="2.2"/>`;
+      pts.forEach(pt => { const [x, y] = pt.split(','); h += `<circle cx="${x}"cy="${y}"r="3.5"fill="${ok}"/>`; });
     }
   }
   svg.innerHTML = h;

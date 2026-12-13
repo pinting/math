@@ -16,6 +16,7 @@ PDF_ENGINE ?= xelatex
 HEADER     := header.tex
 FILTER     := extension.lua
 SIZES      ?= a4 a5 a6
+HASH_FILE  := out/.pdf_hashes.sha256
 
 # Proportional margins per paper size:
 # Side margins ≈ 7.5% of width, top ≈ 5.3%, bottom ≈ 6.1% of height.
@@ -112,16 +113,28 @@ else
 	    a6) geom="$(GEOMETRY_a6)" ;; \
 	    *)  geom="$${size}paper" ;; \
 	  esac; \
-	  find . -name '*.md' -not -path './.*' -not -path './out/*' -not -name 'README.md' -not -path '*/Gyakorlat/*' -not -path '*/Tankönyv/*' -not -path '*/Jegyzet/*' | LC_ALL=C sort -V | while IFS= read -r src; do \
+	  mkdir -p out; \
+	  touch "$(HASH_FILE)"; \
+	  find . -name '*.md' -not -path './.*' -not -path './out/*' -not -name 'README.md' -not -name 'index.md' -not -path '*/Gyakorlat/*' -not -path '*/Tankönyv/*' -not -path '*/Jegyzet/*' | LC_ALL=C sort -V | while IFS= read -r src; do \
 	    src="$${src#./}"; \
 	    dest="out/$$size/$${src%.md}.pdf"; \
+	    hash="$$(sha256sum "$$src" | awk '{print $$1}')"; \
+	    key="$$size:$$src"; \
+	    prev="$$(awk -F'\t' -v k="$$key" '$$1 == k {print $$2}' "$(HASH_FILE)")"; \
+	    if [ -f "$$dest" ] && [ "$$prev" = "$$hash" ]; then \
+	      echo "==> SKIP (unchanged) $$dest"; \
+	      continue; \
+	    fi; \
 	    echo "==> $$dest"; \
 	    mkdir -p "$$(dirname "$$dest")"; \
 	    $(PANDOC) "$$src" -o "$$dest" \
 	      --resource-path="$$(dirname "$$src")" \
 	      -V title-meta="$$(basename "$$src" .md)" \
 	      -V geometry:"$$geom" \
-	      $(PANDOC_FLAGS); \
+	      $(PANDOC_FLAGS) && \
+	    { awk -F'\t' -v k="$$key" '$$1 != k' "$(HASH_FILE)" > "$(HASH_FILE).tmp"; \
+	      printf '%s\t%s\n' "$$key" "$$hash" >> "$(HASH_FILE).tmp"; \
+	      mv "$(HASH_FILE).tmp" "$(HASH_FILE)"; }; \
 	  done; \
 	done
 endif

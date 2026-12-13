@@ -4,7 +4,7 @@ Az eddigiekben sokféle „számolható” objektummal találkoztunk: egész sz�
 
 ## 11. Csoportok, gyűrűk, testek
 
-> **Interaktív animáció:** [Diédercsoport (Dₙ) & ℤₘ művelettábla](../../../animations/csoportok-dn-zm.html)
+> **Algoritmikus példa:** [Diédercsoport (Dₙ) & ℤₘ művelettábla](../../../animations/csoportok-dn-zm.html)
 
 ### Történeti áttekintés
 
@@ -219,7 +219,7 @@ ahol az utolsó előtti lépésben a kis Fermat-tételt ($c_k^p = c_k$ $\mathbb{
 
 ## 13. A Schönemann–Eisenstein-féle irreducibilitási kritérium
 
-> **Interaktív animáció:** [Schönemann–Eisenstein: ferde átló & x ↦ x+1](../../../animations/schonemann-eisenstein.html)
+> **Algoritmikus példa:** [Schönemann–Eisenstein: ferde átló & x ↦ x+1](../../../animations/schonemann-eisenstein.html)
 
 Az irreducibilitási kritériumok közül a leghíresebb a **Schönemann–Eisenstein-kritérium**. Elsőként Theodor Schönemann publikálta 1846-ban (egy általánosabb formában), később azonban sokáig a tőle függetlenül publikáló Gotthold Eisenstein nevén vált ismertté. Eisenstein az eredményt 1850-ben közölte — ugyanabban a folyóiratban (*Crelle-féle Journal*), mint Schönemann —, és az Schönemann tételének speciális esete volt; nagyobb ismertsége miatt mégis az „Eisenstein-kritérium” elnevezés terjedt el. Az elsőbbség Schönemanné, ezért a XX. században egyre gyakoribbá vált a történelmileg pontosabb Schönemann–Eisenstein-kritérium elnevezés.
 
@@ -267,7 +267,7 @@ Ez a polinom a 18. fejezetben a $\Phi_p(x)$ körosztási polinomként tér vissz
 
 ## 14. Az euklideszi gyűrűk (faktorizáció és a számelmélet alaptétele)
 
-> **Interaktív animáció:** [Gauss-egészek (ℤ[i]) maradékos osztása](../../../animations/gauss-egeszek.html)
+> **Algoritmikus példa:** [Gauss-egészek (ℤ[i]) maradékos osztása](../../../animations/gauss-egeszek.html)
 
 A *Számelmélet* tárgyban láttuk, hogy az egész számok körében a számelmélet alaptétele (az egyértelmű prímfaktorizáció) a maradékos osztáson és az euklideszi algoritmuson múlik. Most megmutatjuk, hogy **minden olyan gyűrűben, amelyben „jó” maradékos osztás van, ugyanez a gondolatmenet működik.**
 

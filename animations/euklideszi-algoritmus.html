@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Euklideszi &amp; Kiterjesztett euklideszi algoritmus</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9; --border: #e2e8f0;
     --text: #0f172a; --muted: #475569; --primary: #2563eb; --accent: #7c3aed;
     --success: #16a34a; --danger: #dc2626; --warn: #d97706;
@@ -62,67 +61,9 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2001.%20I.%20R%C3%89SZ%20-%20ALAPOK.md">Jegyzet: Euklideszi &amp; Kiterjesztett euklideszi algoritmus</a>
-  <h1>Euklideszi &amp; Kiterjesztett euklideszi algoritmus</h1>
-</div>
-
-<main class="container">
-  <div class="card">
-    <h2>Euklideszi algoritmus, geometriai csempézés és visszahelyettesítés</h2>
-    <div class="controls-row">
-      <label>Példák:</label>
-      <button class="btn btn-sm" onclick="loadEuclid(252, 198)">(252, 198) — jegyzet példa</button>
-      <button class="btn btn-sm" onclick="loadEuclid(1071, 462)">(1071, 462)</button>
-      <button class="btn btn-sm" onclick="loadEuclid(89, 55)">Fibonacci (89, 55) — legrosszabb eset</button>
-      <button class="btn btn-sm" onclick="loadEuclid(144, 89)">Fibonacci (144, 89)</button>
-    </div>
-    <div class="controls-row">
-      <label>a =</label><input type="number" id="euA" value="252" min="1" max="5000" style="width:86px;">
-      <label>b =</label><input type="number" id="euB" value="198" min="1" max="5000" style="width:86px;">
-      <button class="btn btn-primary" onclick="runEuclid()">Számítás</button>
-      <span style="margin-left:10px;"></span>
-      <button class="btn btn-sm" onclick="euStepGo(0)">⏮ Első</button>
-      <button class="btn btn-sm" onclick="euStepGo(euStep - 1)">◀ Előző</button>
-      <button class="btn btn-sm btn-primary" id="euPlayBtn" onclick="toggleEuPlay()">▶ Lejátszás</button>
-      <button class="btn btn-sm" onclick="euStepGo(euStep + 1)">Következő ▶</button>
-      <button class="btn btn-sm" onclick="euStepGo(euTimeline.length - 1)">Vége ⏭</button>
-      <input type="range" id="euSpeed" min="400" max="2200" value="1100" style="width:80px;">
-    </div>
-    <div id="euBanner" class="banner"></div>
-  </div>
-
-  <div class="grid-2">
-    <div class="card">
-      <h3>(a) Geometriai csempézés: a × b téglalap kitöltése négyzetekkel</h3>
-      <div class="svg-box">
-        <svg id="euTileSvg" viewBox="0 0 460 320" width="460" height="320"></svg>
-      </div>
-      <h3 style="margin-top:14px;">Maradékok csökkenése (rₖ &lt; rₖ₋₂ / 2)</h3>
-      <div class="svg-box">
-        <svg id="euBarSvg" viewBox="0 0 460 170" width="460" height="170"></svg>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>(b) Osztási egyenletek</h3>
-      <div id="euEqList" style="margin-bottom:14px;"></div>
-
-      <h3>(c) Kiterjesztett euklideszi táblázat (rₖ = a⋅xₖ + b⋅yₖ)</h3>
-      <div style="overflow-x:auto; margin-bottom:14px;">
-        <table class="euclid-tbl" id="euTable"></table>
-      </div>
-
-      <h3>(d) Visszahelyettesítés alulról felfelé (Bézout-azonosság)</h3>
-      <div id="euBacksub" class="backsub-box"></div>
-    </div>
-  </div>
-</main>
-
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2001.%20I.%20R%C3%89SZ%20-%20ALAPOK.md">Jegyzet: Euklideszi &amp; Kiterjesztett euklideszi algoritmus</a> <h1>Euklideszi &amp; Kiterjesztett euklideszi algoritmus</h1>
+</div> <main class="container"> <div class="card"> <h2>Euklideszi algoritmus, geometriai csempézés és visszahelyettesítés</h2> <div class="controls-row"> <label>Példák:</label> <button class="btn btn-sm"onclick="loadEuclid(252, 198)">(252, 198) — jegyzet példa</button> <button class="btn btn-sm"onclick="loadEuclid(1071, 462)">(1071, 462)</button> <button class="btn btn-sm"onclick="loadEuclid(89, 55)">Fibonacci (89, 55) — legrosszabb eset</button> <button class="btn btn-sm"onclick="loadEuclid(144, 89)">Fibonacci (144, 89)</button> </div> <div class="controls-row"> <label>a =</label><input type="number"id="euA"value="252"min="1"max="5000"style="width:86px;"> <label>b =</label><input type="number"id="euB"value="198"min="1"max="5000"style="width:86px;"> <button class="btn btn-primary"onclick="runEuclid()">Számítás</button> <span style="margin-left:10px;"></span> <button class="btn btn-sm"onclick="euStepGo(0)">Első</button> <button class="btn btn-sm"onclick="euStepGo(euStep - 1)">Előző</button> <button class="btn btn-sm btn-primary"id="euPlayBtn"onclick="toggleEuPlay()">Lejátszás</button> <button class="btn btn-sm"onclick="euStepGo(euStep + 1)">Következő </button> <button class="btn btn-sm"onclick="euStepGo(euTimeline.length - 1)">Vége </button> <input type="range"id="euSpeed"min="400"max="2200"value="1100"style="width:80px;"> </div> <div id="euBanner"class="banner"></div> </div> <div class="grid-2"> <div class="card"> <h3>(a) Geometriai csempézés: a × b téglalap kitöltése négyzetekkel</h3> <div class="svg-box"> <svg id="euTileSvg"viewBox="0 0 460 320"width="460"height="320"></svg> </div> <h3 style="margin-top:14px;">Maradékok csökkenése (rₖ &lt; rₖ₋₂ / 2)</h3> <div class="svg-box"> <svg id="euBarSvg"viewBox="0 0 460 170"width="460"height="170"></svg> </div> </div> <div class="card"> <h3>(b) Osztási egyenletek</h3> <div id="euEqList"style="margin-bottom:14px;"></div> <h3>(c) Kiterjesztett euklideszi táblázat (rₖ = a⋅xₖ + b⋅yₖ)</h3> <div style="overflow-x:auto; margin-bottom:14px;"> <table class="euclid-tbl"id="euTable"></table> </div> <h3>(d) Visszahelyettesítés alulról felfelé (Bézout-azonosság)</h3> <div id="euBacksub"class="backsub-box"></div> </div> </div>
+</main> <script>document.documentElement.setAttribute('data-theme', 'dark');
 let euData = null, euTimeline = [], euStep = 0, euTimer = null;
 
 function loadEuclid(a, b) {
@@ -132,7 +73,7 @@ function loadEuclid(a, b) {
 }
 
 function runEuclid() {
-  if (euTimer) { clearInterval(euTimer); euTimer = null; document.getElementById('euPlayBtn').textContent = '▶ Lejátszás'; }
+  if (euTimer) { clearInterval(euTimer); euTimer = null; document.getElementById('euPlayBtn').textContent = ' Lejátszás'; }
   let a = Math.max(1, parseInt(document.getElementById('euA').value, 10) || 252);
   let b = Math.max(1, parseInt(document.getElementById('euB').value, 10) || 198);
   if (a < b) [a, b] = [b, a];
@@ -153,7 +94,7 @@ function runEuclid() {
   }
 
   const gcdRow = rows[rows.length - 2], d = gcdRow.r;
-  const nonZeroEqs = eqs.filter(e => e.r > 0), backSteps = [];
+  const nonZeroEqs = eqs.filter(e =>e.r >0), backSteps = [];
   if (nonZeroEqs.length === 0) {
     backSteps.push(`${d} = 0⋅${a} + 1⋅${b}  (mivel ${b} ∣ ${a})`);
   } else {
@@ -178,13 +119,13 @@ function runEuclid() {
 
 function euStepGo(s) { euStep = Math.max(0, Math.min(euTimeline.length - 1, s)); renderEuStep(); }
 function toggleEuPlay() {
-  if (euTimer) { clearInterval(euTimer); euTimer = null; document.getElementById('euPlayBtn').textContent = '▶ Lejátszás'; return; }
+  if (euTimer) { clearInterval(euTimer); euTimer = null; document.getElementById('euPlayBtn').textContent = ' Lejátszás'; return; }
   if (euStep >= euTimeline.length - 1) euStep = 0;
-  document.getElementById('euPlayBtn').textContent = '⏸ Szünet';
+  document.getElementById('euPlayBtn').textContent = ' Szünet';
   const spd = parseInt(document.getElementById('euSpeed').value, 10);
   euTimer = setInterval(() => {
     if (euStep < euTimeline.length - 1) { euStep++; renderEuStep(); }
-    else { clearInterval(euTimer); euTimer = null; document.getElementById('euPlayBtn').textContent = '▶ Lejátszás'; }
+    else { clearInterval(euTimer); euTimer = null; document.getElementById('euPlayBtn').textContent = ' Lejátszás'; }
   }, spd);
 }
 
@@ -201,23 +142,16 @@ function renderEuStep() {
     banner.innerHTML = `<b>Osztási lépés (${cur.idx + 1}/${eqs.length}):</b> ${e.rPrev2} = ${e.rPrev1} ⋅ <b>${e.q}</b> + <b>${e.r}</b>. ${e.r === 0 ? `A maradék 0, ezért <b>(${a}, ${b}) = ${d}</b>!` : `Kivágunk ${e.q} db ${e.rPrev1}×${e.rPrev1}-es négyzetet, marad egy ${e.rPrev1}×${e.r}-es téglalap.`}`;
   } else {
     banner.className = 'banner success';
-    banner.innerHTML = `<b>Visszahelyettesítés (${cur.idx + 1}/${backSteps.length}):</b> Alulról felfelé kifejezzük (${a}, ${b}) = <b>${d}</b>-t ${a} és ${b} lineáris kombinációjaként: <b>${d} = ${a}⋅(${gcdRow.x}) + ${b}⋅(${gcdRow.y})</b>.`;
+    banner.innerHTML = `<b>Visszahelyettesítés (${cur.idx + 1}/${backSteps.length}):</b>Alulról felfelé kifejezzük (${a}, ${b}) = <b>${d}</b>-t ${a} és ${b} lineáris kombinációjaként: <b>${d} = ${a}⋅(${gcdRow.x}) + ${b}⋅(${gcdRow.y})</b>.`;
   }
 
-  document.getElementById('euEqList').innerHTML = eqs.slice(0, divCount).map((e, i) =>
-    `<div class="eq-item ${cur.phase === 'div' && cur.idx === i ? 'active' : ''}" onclick="euStepGo(${i})" style="cursor:pointer;">
-      (${i + 1}) &nbsp; ${e.rPrev2} = ${e.rPrev1} ⋅ ${e.q} + <b>${e.r}</b>
-    </div>`
+  document.getElementById('euEqList').innerHTML = eqs.slice(0, divCount).map((e, i) => `<div class="eq-item ${cur.phase === 'div' && cur.idx === i ? 'active' : ''}"onclick="euStepGo(${i})"style="cursor:pointer;"> (${i + 1}) &nbsp; ${e.rPrev2} = ${e.rPrev1} ⋅ ${e.q} + <b>${e.r}</b> </div>`
   ).join('');
 
   let tbl = '<tr><th>k</th><th>rₖ</th><th>qₖ</th><th>xₖ</th><th>yₖ</th><th>rₖ = axₖ + byₖ</th></tr>';
   rows.slice(0, divCount + 2).forEach((row, idx) => {
     const isHl = (cur.phase === 'div' && idx === cur.idx + 2) || (cur.phase === 'back' && row.r === d && row.q !== '—');
-    tbl += `<tr class="${isHl ? 'hl-row' : ''}">
-      <td>${row.k}</td><td class="mono">${row.r}</td><td class="mono">${row.q}</td>
-      <td class="mono">${row.x}</td><td class="mono">${row.y}</td>
-      <td class="mono">${a}⋅(${row.x}) + ${b}⋅(${row.y}) = ${a*row.x + b*row.y}</td>
-    </tr>`;
+    tbl += `<tr class="${isHl ? 'hl-row' : ''}"> <td>${row.k}</td><td class="mono">${row.r}</td><td class="mono">${row.q}</td> <td class="mono">${row.x}</td><td class="mono">${row.y}</td> <td class="mono">${a}⋅(${row.x}) + ${b}⋅(${row.y}) = ${a*row.x + b*row.y}</td> </tr>`;
   });
   document.getElementById('euTable').innerHTML = tbl;
 
@@ -240,14 +174,14 @@ function drawEuclidTiling(divCount, activeDivIdx) {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   const strokeCol = isDark ? '#0b1120' : '#ffffff', txtCol = isDark ? '#f1f5f9' : '#0f172a';
 
-  let h = `<rect x="${ox}" y="${oy}" width="${a*scale}" height="${b*scale}" fill="none" stroke="${txtCol}" stroke-width="2"/>`;
+  let h = `<rect x="${ox}"y="${oy}"width="${a*scale}"height="${b*scale}"fill="none"stroke="${txtCol}"stroke-width="2"/>`;
   let rx = ox, ry = oy, horiz = true;
   for (let i = 0; i < divCount; i++) {
     const e = eqs[i], side = e.rPrev1, col = colors[i % colors.length], isAct = i === activeDivIdx;
     for (let q = 0; q < e.q; q++) {
       const sPx = side * scale;
-      h += `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${sPx.toFixed(1)}" height="${sPx.toFixed(1)}" fill="${col}" fill-opacity="${isAct ? 0.55 : 0.30}" stroke="${isAct ? txtCol : strokeCol}" stroke-width="${isAct ? 2 : 1.2}"/>`;
-      if (sPx > 22) h += `<text x="${(rx + sPx/2).toFixed(1)}" y="${(ry + sPx/2 + 4).toFixed(1)}" text-anchor="middle" fill="${txtCol}" font-size="${Math.min(13, sPx * 0.32).toFixed(0)}" font-weight="700">${side}</text>`;
+      h += `<rect x="${rx.toFixed(1)}"y="${ry.toFixed(1)}"width="${sPx.toFixed(1)}"height="${sPx.toFixed(1)}"fill="${col}"fill-opacity="${isAct ? 0.55 : 0.30}"stroke="${isAct ? txtCol : strokeCol}"stroke-width="${isAct ? 2 : 1.2}"/>`;
+      if (sPx >22) h += `<text x="${(rx + sPx/2).toFixed(1)}"y="${(ry + sPx/2 + 4).toFixed(1)}"text-anchor="middle"fill="${txtCol}"font-size="${Math.min(13, sPx * 0.32).toFixed(0)}"font-weight="700">${side}</text>`;
       if (horiz) rx += sPx; else ry += sPx;
     }
     horiz = !horiz;
@@ -267,9 +201,9 @@ function drawEuclidBars(divCount) {
   shown.forEach((row, idx) => {
     const x = padL + idx * (barW + 8), barH = (row.r / maxR) * (H - padB - padT), y = H - padB - barH;
     const col = row.r === 0 ? '#94a3b8' : (row.r === euData.d ? ok : pri);
-    h += `<rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="${Math.max(2, barH).toFixed(1)}" fill="${col}" rx="4"/>`;
-    h += `<text x="${x + barW/2}" y="${(y - 4).toFixed(1)}" text-anchor="middle" fill="${txt}" font-size="10" font-weight="700">${row.r}</text>`;
-    h += `<text x="${x + barW/2}" y="${H - 8}" text-anchor="middle" fill="${txt}" font-size="10">r${row.k}</text>`;
+    h += `<rect x="${x}"y="${y.toFixed(1)}"width="${barW}"height="${Math.max(2, barH).toFixed(1)}"fill="${col}"rx="4"/>`;
+    h += `<text x="${x + barW/2}"y="${(y - 4).toFixed(1)}"text-anchor="middle"fill="${txt}"font-size="10"font-weight="700">${row.r}</text>`;
+    h += `<text x="${x + barW/2}"y="${H - 8}"text-anchor="middle"fill="${txt}"font-size="10">r${row.k}</text>`;
   });
   svg.innerHTML = h;
 }

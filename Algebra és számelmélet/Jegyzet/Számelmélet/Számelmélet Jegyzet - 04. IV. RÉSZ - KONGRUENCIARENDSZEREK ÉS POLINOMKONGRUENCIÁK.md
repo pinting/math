@@ -4,7 +4,7 @@ Eddig egyetlen, lineáris kongruenciával foglalkoztunk. A negyedik részben el�
 
 ## 13. Kínai maradéktétel
 
-> **Interaktív animáció:** [Kínai maradéktétel (CRT) & Tóruszrács](../../../animations/kinai-maradektetel.html)
+> **Algoritmikus példa:** [Kínai maradéktétel (CRT) & Tóruszrács](../../../animations/kinai-maradektetel.html)
 
 A számelmélet egyik legrégebbi tétele a **kínai maradéktétel**. Első ismert megfogalmazása a *Szun Cu* (Sunzi) nevéhez kötött kínai matematikai kézikönyvben, a *Sunzi Suanjing*-ben található, amely a Kr. u. 3–5. századból származik. A tétel több kongruenciából álló, úgynevezett **szimultán kongruenciarendszerek** megoldhatóságára ad választ, sőt van olyan változata is, amelynek bizonyítása meg is konstruálja a megoldást — mi is ilyet mutatunk. A kézikönyv híres feladata így szól:
 
@@ -90,7 +90,7 @@ típusú kongruenciák vizsgálatára, ahol $p$ prím és $\alpha \ge 1$.
 
 ### 14.1. Prímhatvány modulusú kongruenciák
 
-> **Interaktív animáció:** [Prímhatvány modulus & Hensel-felemelés](../../../animations/hensel-felemeles.html)
+> **Algoritmikus példa:** [Prímhatvány modulus & Hensel-felemelés](../../../animations/hensel-felemeles.html)
 
 A prímhatvány modulusú kongruencia egyszerűen visszavezethető prím modulusúra. Ezt egy példán mutatjuk be.
 
@@ -176,7 +176,7 @@ Az indukciós feltevés szerint a $g(x) \equiv 0 \pmod p$ kongruenciának legfel
 
 ## 15. Wilson tétele
 
-> **Interaktív animáció:** [Wilson tétele: (p−1)! ≡ −1 (mod p) párosítás](../../../animations/wilson-tetele.html)
+> **Algoritmikus példa:** [Wilson tétele: (p−1)! ≡ −1 (mod p) párosítás](../../../animations/wilson-tetele.html)
 
 A Wilson-tétel első írásos formája Ibn al-Hajszamtól (latinosan Alhazen, kb. 965–1040), arab matematikustól, fizikustól és csillagásztól származik. A történet szerint az egyiptomi kalifa megbízta, hogy a Nílus — a terméshez szükséges — évenkénti áradását folyamszabályozással biztosítsa. Amikor a munka nem járt sikerrel, Ibn al-Hajszam a kalifa haragjától tartva őrültséget színlelt; a kalifa halála után elkobzott vagyonát visszakapta, és haláláig Egyiptomban élt.
 

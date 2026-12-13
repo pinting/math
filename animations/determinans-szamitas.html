@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Determinánsok: 2×2 Geometria, Sarrus, Leibniz, Laplace &amp; Gauss</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc;
     --surface: #ffffff;
     --surface-alt: #f1f5f9;
@@ -216,126 +215,20 @@
 </style>
 </head>
 <body>
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2003.%20III.%20R%C3%89SZ%20-%20DETERMIN%C3%81NSOK%20%C3%89S%20LINE%C3%81RIS%20ALGEBRA.md">Jegyzet: Determinánsok: 2×2 Geometria, Sarrus, Leibniz, Laplace &amp; Gauss</a>
-  <h1>Determinánsok: 2×2 Geometria, Sarrus, Leibniz, Laplace &amp; Gauss</h1>
+<div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2003.%20III.%20R%C3%89SZ%20-%20DETERMIN%C3%81NSOK%20%C3%89S%20LINE%C3%81RIS%20ALGEBRA.md">Jegyzet: Determinánsok: 2×2 Geometria, Sarrus, Leibniz, Laplace &amp; Gauss</a> <h1>Determinánsok: 2×2 Geometria, Sarrus, Leibniz, Laplace &amp; Gauss</h1>
 </div>
-<main class="container">
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="tab2">1. 2×2 Geometria &amp; Sarrus-szabály</button>
-    <button class="tab-btn" data-tab="tab3">2. Leibniz-bástyák, Laplace-kifejtés &amp; Gauss-det</button>
-  </div>
-  <section id="tab2" class="tab-panel active">
-    <div class="grid-equal">
-      <!-- Left: 2x2 Geometry -->
-      <div class="card">
-        <div class="card-title">
-          <span>2×2 determináns = előjeles paralelogramma-terület</span>
-          <button class="btn btn-sm" id="g2ResetBtn" type="button">↺ Alap vektorok</button>
-        </div>
-        <div class="svg-box">
-          <svg id="g2Svg" viewBox="0 0 520 380"></svg>
-        </div>
-        <div class="controls-row" style="margin-top:12px;">
-          <label style="flex:1; display:flex; align-items:center; gap:8px;">
-            <strong>Nyírás (b → b + λ·a): λ = <span id="g2LamVal">0</span></strong>
-            <input type="range" id="g2Lam" min="-2.5" max="2.5" step="0.25" value="0" style="flex:1;">
-          </label>
-        </div>
-        <div class="banner" id="g2Banner"></div>
-        <div class="stat-box" id="g2Stats"></div>
-      </div>
-
-      <!-- Right: Sarrus -->
-      <div class="card">
-        <div class="card-title">
-          <span>3×3 Sarrus-szabály animátor (csak 3×3-ra!)</span>
-          <button class="btn btn-sm" id="sarPresetBtn" type="button">Jegyzet példa</button>
-        </div>
-        <div id="sarInputs" style="display:flex; justify-content:center; margin-bottom:12px;"></div>
-        <div class="playback-bar">
-          <button class="btn btn-sm" id="sarFirst">⏮ Mind</button>
-          <button class="btn btn-sm" id="sarPrev">◀ Előző</button>
-          <button class="btn btn-primary btn-sm" id="sarPlay">▶ Lejátszás</button>
-          <button class="btn btn-sm" id="sarNext">Következő ▶</button>
-          <span class="step-counter" id="sarCounter">Összeg</span>
-        </div>
-        <div class="svg-box">
-          <svg id="sarSvg" viewBox="0 0 500 250"></svg>
-        </div>
-        <div class="banner" id="sarBanner" style="margin-top:10px;"></div>
-        <div class="stat-box" id="sarSumBox"></div>
-      </div>
-    </div>
-  </section>
-  <section id="tab3" class="tab-panel">
-    <div class="card">
-      <div class="controls-row">
-        <label><strong>Méret:</strong>
-          <select id="dSize">
-            <option value="3" selected>3 × 3 (6 tag)</option>
-            <option value="4">4 × 4 (24 tag)</option>
-          </select>
-        </label>
-        <button class="btn btn-sm" id="dPresetLap" type="button">Jegyzet: sok 0-s mátrix (Laplace-barát)</button>
-        <button class="btn btn-sm" id="dPresetSarrus" type="button">3×3 általános mátrix</button>
-        <button class="btn btn-sm" id="dRandBtn" type="button">🎲 Véletlen egész mátrix</button>
-        <div style="margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-sm btn-active" data-dmode="leibniz">a) Leibniz-bástyák</button>
-          <button class="btn btn-sm" data-dmode="laplace">b) Laplace-kifejtés</button>
-          <button class="btn btn-sm" data-dmode="gauss">c) Gauss-elimináció</button>
-        </div>
-      </div>
-      <details>
-        <summary style="cursor:pointer; font-weight:700;">Mátrix elemeinek szerkesztése (törtek is beírhatók)</summary>
-        <div id="dInputWrap" style="margin-top:10px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;"></div>
-      </details>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span id="dMainTitle">Leibniz-definíció: bástyaelhelyezések a sakktáblán</span>
-            <span class="muted" id="dDetBadge"></span>
-          </div>
-
-          <div class="playback-bar" id="dPlaybackBar">
-            <button class="btn btn-sm" id="dFirst">⏮ Első</button>
-            <button class="btn btn-sm" id="dPrev">◀ Előző</button>
-            <button class="btn btn-primary btn-sm" id="dPlay">▶ Lejátszás</button>
-            <button class="btn btn-sm" id="dNext">Következő ▶</button>
-            <button class="btn btn-sm" id="dLast">Vége ⏭</button>
-            <label class="muted" style="display:flex;align-items:center;gap:5px;">Sebesség:
-              <input type="range" id="dSpeed" min="300" max="1800" step="150" value="800" style="width:90px;">
-            </label>
-            <span class="step-counter" id="dCounter">1 / 6</span>
-          </div>
-
-          <div class="banner" id="dBanner"></div>
-          <div id="dBoardWrap" style="overflow-x:auto; padding:6px 0;"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <div class="card-title" id="dSideTitle">Tagok és részszámítás</div>
-          <div id="dSideBody"></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<main class="container"> <div class="tabs"> <button class="tab-btn active"data-tab="tab2">1. 2×2 Geometria &amp; Sarrus-szabály</button> <button class="tab-btn"data-tab="tab3">2. Leibniz-bástyák, Laplace-kifejtés &amp; Gauss-det</button> </div> <section id="tab2"class="tab-panel active"> <div class="grid-equal"> <!-- Left: 2x2 Geometry --> <div class="card"> <div class="card-title"> <span>2×2 determináns = előjeles paralelogramma-terület</span> <button class="btn btn-sm"id="g2ResetBtn"type="button">↺ Alap vektorok</button> </div> <div class="svg-box"> <svg id="g2Svg"viewBox="0 0 520 380"></svg> </div> <div class="controls-row"style="margin-top:12px;"> <label style="flex:1; display:flex; align-items:center; gap:8px;"> <strong>Nyírás (b → b + λ·a): λ = <span id="g2LamVal">0</span></strong> <input type="range"id="g2Lam"min="-2.5"max="2.5"step="0.25"value="0"style="flex:1;"> </label> </div> <div class="banner"id="g2Banner"></div> <div class="stat-box"id="g2Stats"></div> </div> <!-- Right: Sarrus --> <div class="card"> <div class="card-title"> <span>3×3 Sarrus-szabály animátor (csak 3×3-ra!)</span> <button class="btn btn-sm"id="sarPresetBtn"type="button">Jegyzet példa</button> </div> <div id="sarInputs"style="display:flex; justify-content:center; margin-bottom:12px;"></div> <div class="playback-bar"> <button class="btn btn-sm"id="sarFirst">Mind</button> <button class="btn btn-sm"id="sarPrev">Előző</button> <button class="btn btn-primary btn-sm"id="sarPlay">Lejátszás</button> <button class="btn btn-sm"id="sarNext">Következő </button> <span class="step-counter"id="sarCounter">Összeg</span> </div> <div class="svg-box"> <svg id="sarSvg"viewBox="0 0 500 250"></svg> </div> <div class="banner"id="sarBanner"style="margin-top:10px;"></div> <div class="stat-box"id="sarSumBox"></div> </div> </div> </section> <section id="tab3"class="tab-panel"> <div class="card"> <div class="controls-row"> <label><strong>Méret:</strong> <select id="dSize"> <option value="3"selected>3 × 3 (6 tag)</option> <option value="4">4 × 4 (24 tag)</option> </select> </label> <button class="btn btn-sm"id="dPresetLap"type="button">Jegyzet: sok 0-s mátrix (Laplace-barát)</button> <button class="btn btn-sm"id="dPresetSarrus"type="button">3×3 általános mátrix</button> <button class="btn btn-sm"id="dRandBtn"type="button">Véletlen egész mátrix</button> <div style="margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;"> <button class="btn btn-sm btn-active"data-dmode="leibniz">a) Leibniz-bástyák</button> <button class="btn btn-sm"data-dmode="laplace">b) Laplace-kifejtés</button> <button class="btn btn-sm"data-dmode="gauss">c) Gauss-elimináció</button> </div> </div> <details> <summary style="cursor:pointer; font-weight:700;">Mátrix elemeinek szerkesztése (törtek is beírhatók)</summary> <div id="dInputWrap"style="margin-top:10px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;"></div> </details> </div> <div class="grid-2"> <div> <div class="card"> <div class="card-title"> <span id="dMainTitle">Leibniz-definíció: bástyaelhelyezések a sakktáblán</span> <span class="muted"id="dDetBadge"></span> </div> <div class="playback-bar"id="dPlaybackBar"> <button class="btn btn-sm"id="dFirst">Első</button> <button class="btn btn-sm"id="dPrev">Előző</button> <button class="btn btn-primary btn-sm"id="dPlay">Lejátszás</button> <button class="btn btn-sm"id="dNext">Következő </button> <button class="btn btn-sm"id="dLast">Vége </button> <label class="muted"style="display:flex;align-items:center;gap:5px;">Sebesség:
+              <input type="range"id="dSpeed"min="300"max="1800"step="150"value="800"style="width:90px;"> </label> <span class="step-counter"id="dCounter">1 / 6</span> </div> <div class="banner"id="dBanner"></div> <div id="dBoardWrap"style="overflow-x:auto; padding:6px 0;"></div> </div> </div> <div> <div class="card"> <div class="card-title"id="dSideTitle">Tagok és részszámítás</div> <div id="dSideBody"></div> </div> </div> </div> </section>
 </main>
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<script>document.documentElement.setAttribute('data-theme', 'dark');
 (() => {
   // ---- Theme ----
   
   // ---- Tabs ----
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b =>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p =>p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(btn.dataset.tab).classList.add('active');
       stopSarPlay(); stopDPlay();
@@ -411,7 +304,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const res = [];
     for (let i = 0; i < arr.length; i++) {
       for (let j = i + 1; j < arr.length; j++) {
-        if (arr[i] > arr[j]) res.push([i, j, arr[i], arr[j]]);
+        if (arr[i] >arr[j]) res.push([i, j, arr[i], arr[j]]);
       }
     }
     return res;
@@ -428,48 +321,45 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const vbShear = { x: vb.x + lam * va.x, y: vb.y + lam * va.y };
 
     const W = 520, H = 380, cx = W / 2, cy = H / 2, sc = 34;
-    const toX = p => cx + p.x * sc;
-    const toY = p => cy - p.y * sc;
+    const toX = p =>cx + p.x * sc;
+    const toY = p =>cy - p.y * sc;
 
-    let out = `<defs>
-      <marker id="g2A" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${col.primary}"/></marker>
-      <marker id="g2B" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${col.accent}"/></marker>
-    </defs>`;
-    for (let x = -7; x <= 7; x++) out += `<line x1="${cx+x*sc}" y1="0" x2="${cx+x*sc}" y2="${H}" stroke="${col.border}"/>`;
-    for (let y = -5; y <= 5; y++) out += `<line x1="0" y1="${cy-y*sc}" x2="${W}" y2="${cy-y*sc}" stroke="${col.border}"/>`;
-    out += `<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="${col.muted}" stroke-width="1.5"/>`;
-    out += `<line x1="${cx}" y1="0" x2="${cx}" y2="${H}" stroke="${col.muted}" stroke-width="1.5"/>`;
+    let out = `<defs> <marker id="g2A"markerWidth="8"markerHeight="8"refX="6"refY="3"orient="auto"><path d="M0,0 L6,3 L0,6 Z"fill="${col.primary}"/></marker> <marker id="g2B"markerWidth="8"markerHeight="8"refX="6"refY="3"orient="auto"><path d="M0,0 L6,3 L0,6 Z"fill="${col.accent}"/></marker> </defs>`;
+    for (let x = -7; x <= 7; x++) out += `<line x1="${cx+x*sc}"y1="0"x2="${cx+x*sc}"y2="${H}"stroke="${col.border}"/>`;
+    for (let y = -5; y <= 5; y++) out += `<line x1="0"y1="${cy-y*sc}"x2="${W}"y2="${cy-y*sc}"stroke="${col.border}"/>`;
+    out += `<line x1="0"y1="${cy}"x2="${W}"y2="${cy}"stroke="${col.muted}"stroke-width="1.5"/>`;
+    out += `<line x1="${cx}"y1="0"x2="${cx}"y2="${H}"stroke="${col.muted}"stroke-width="1.5"/>`;
 
     const detOrig = va.x * vb.y - va.y * vb.x;
     const detShear = va.x * vbShear.y - va.y * vbShear.x;
-    const pCol = Math.abs(detOrig) < 1e-6 ? col.muted : detOrig > 0 ? col.success : col.danger;
+    const pCol = Math.abs(detOrig) < 1e-6 ? col.muted : detOrig >0 ? col.success : col.danger;
 
     // Original parallelogram (dashed if sheared)
-    if (Math.abs(lam) > 1e-6) {
-      out += `<polygon points="${cx},${cy} ${toX(va)},${toY(va)} ${toX({x:va.x+vb.x,y:va.y+vb.y})},${toY({x:va.x+vb.x,y:va.y+vb.y})} ${toX(vb)},${toY(vb)}" fill="none" stroke="${col.muted}" stroke-dasharray="5 4" stroke-width="1.6"/>`;
+    if (Math.abs(lam) >1e-6) {
+      out += `<polygon points="${cx},${cy} ${toX(va)},${toY(va)} ${toX({x:va.x+vb.x,y:va.y+vb.y})},${toY({x:va.x+vb.x,y:va.y+vb.y})} ${toX(vb)},${toY(vb)}"fill="none"stroke="${col.muted}"stroke-dasharray="5 4"stroke-width="1.6"/>`;
       // Shear line along direction a through b
-      out += `<line x1="${toX({x:vb.x-3*va.x,y:vb.y-3*va.y})}" y1="${toY({x:vb.x-3*va.x,y:vb.y-3*va.y})}" x2="${toX({x:vb.x+3*va.x,y:vb.y+3*va.y})}" y2="${toY({x:vb.x+3*va.x,y:vb.y+3*va.y})}" stroke="${col.warn}" stroke-dasharray="3 3"/>`;
+      out += `<line x1="${toX({x:vb.x-3*va.x,y:vb.y-3*va.y})}"y1="${toY({x:vb.x-3*va.x,y:vb.y-3*va.y})}"x2="${toX({x:vb.x+3*va.x,y:vb.y+3*va.y})}"y2="${toY({x:vb.x+3*va.x,y:vb.y+3*va.y})}"stroke="${col.warn}"stroke-dasharray="3 3"/>`;
     }
     // Sheared parallelogram
-    out += `<polygon points="${cx},${cy} ${toX(va)},${toY(va)} ${toX({x:va.x+vbShear.x,y:va.y+vbShear.y})},${toY({x:va.x+vbShear.x,y:va.y+vbShear.y})} ${toX(vbShear)},${toY(vbShear)}" fill="${pCol}" fill-opacity="0.22" stroke="${pCol}" stroke-width="2.2"/>`;
+    out += `<polygon points="${cx},${cy} ${toX(va)},${toY(va)} ${toX({x:va.x+vbShear.x,y:va.y+vbShear.y})},${toY({x:va.x+vbShear.x,y:va.y+vbShear.y})} ${toX(vbShear)},${toY(vbShear)}"fill="${pCol}"fill-opacity="0.22"stroke="${pCol}"stroke-width="2.2"/>`;
 
     // Vectors
-    out += `<line x1="${cx}" y1="${cy}" x2="${toX(va)}" y2="${toY(va)}" stroke="${col.primary}" stroke-width="3" marker-end="url(#g2A)"/>`;
-    out += `<circle cx="${toX(va)}" cy="${toY(va)}" r="7" fill="${col.primary}" stroke="#fff" stroke-width="2" style="cursor:grab;"/>`;
-    out += `<text x="${toX(va)+9}" y="${toY(va)-7}" fill="${col.primary}" font-size="13" font-weight="800">a</text>`;
+    out += `<line x1="${cx}"y1="${cy}"x2="${toX(va)}"y2="${toY(va)}"stroke="${col.primary}"stroke-width="3"marker-end="url(#g2A)"/>`;
+    out += `<circle cx="${toX(va)}"cy="${toY(va)}"r="7"fill="${col.primary}"stroke="#fff"stroke-width="2"style="cursor:grab;"/>`;
+    out += `<text x="${toX(va)+9}"y="${toY(va)-7}"fill="${col.primary}"font-size="13"font-weight="800">a</text>`;
 
-    out += `<line x1="${cx}" y1="${cy}" x2="${toX(vbShear)}" y2="${toY(vbShear)}" stroke="${col.accent}" stroke-width="3" marker-end="url(#g2B)"/>`;
+    out += `<line x1="${cx}"y1="${cy}"x2="${toX(vbShear)}"y2="${toY(vbShear)}"stroke="${col.accent}"stroke-width="3"marker-end="url(#g2B)"/>`;
     if (Math.abs(lam) < 1e-6) {
-      out += `<circle cx="${toX(vb)}" cy="${toY(vb)}" r="7" fill="${col.accent}" stroke="#fff" stroke-width="2" style="cursor:grab;"/>`;
+      out += `<circle cx="${toX(vb)}"cy="${toY(vb)}"r="7"fill="${col.accent}"stroke="#fff"stroke-width="2"style="cursor:grab;"/>`;
     } else {
-      out += `<circle cx="${toX(vb)}" cy="${toY(vb)}" r="6" fill="none" stroke="${col.accent}" stroke-width="2" style="cursor:grab;"/>`;
-      out += `<circle cx="${toX(vbShear)}" cy="${toY(vbShear)}" r="5" fill="${col.accent}"/>`;
+      out += `<circle cx="${toX(vb)}"cy="${toY(vb)}"r="6"fill="none"stroke="${col.accent}"stroke-width="2"style="cursor:grab;"/>`;
+      out += `<circle cx="${toX(vbShear)}"cy="${toY(vbShear)}"r="5"fill="${col.accent}"/>`;
     }
-    out += `<text x="${toX(vbShear)+9}" y="${toY(vbShear)-7}" fill="${col.accent}" font-size="13" font-weight="800">${Math.abs(lam)<1e-6?'b':'b + λa'}</text>`;
+    out += `<text x="${toX(vbShear)+9}"y="${toY(vbShear)-7}"fill="${col.accent}"font-size="13"font-weight="800">${Math.abs(lam)<1e-6?'b':'b + λa'}</text>`;
 
     svg.innerHTML = out;
 
-    const orient = Math.abs(detOrig) < 1e-6 ? 'Elfajult (kollineáris, terület = 0)' : detOrig > 0 ? 'Pozitív körüljárás (a → b óramutatóval ellentétes)' : 'Negatív körüljárás (a → b óramutatóval egyező)';
+    const orient = Math.abs(detOrig) < 1e-6 ? 'Elfajult (kollineáris, terület = 0)' : detOrig >0 ? 'Pozitív körüljárás (a → b óramutatóval ellentétes)' : 'Negatív körüljárás (a → b óramutatóval egyező)';
     document.getElementById('g2Banner').className = `banner ${Math.abs(detOrig)<1e-6?'warn':detOrig>0?'success':'danger'}`;
     document.getElementById('g2Banner').innerHTML = `<strong>${orient}</strong><br>Nyíráskor a paralelogramma alapja (|a|) és magassága is változatlan, ezért <strong>det(a, b + λa) = det(a, b)</strong>!`;
     document.getElementById('g2Stats').innerHTML = `det = (${va.x.toFixed(1)})·(${vbShear.y.toFixed(2)}) − (${va.y.toFixed(1)})·(${vbShear.x.toFixed(2)}) = <strong>${detShear.toFixed(2)}</strong> &nbsp; (terület = ${Math.abs(detShear).toFixed(2)})`;
@@ -514,14 +404,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   function stopSarPlay() {
     if (sarTimer) { clearInterval(sarTimer); sarTimer = null; }
-    document.getElementById('sarPlay').textContent = '▶ Lejátszás';
+    document.getElementById('sarPlay').textContent = ' Lejátszás';
   }
 
   function buildSarInputs() {
-    let h = '<div class="mat-grid" style="grid-template-columns:repeat(3,auto);">';
+    let h = '<div class="mat-grid"style="grid-template-columns:repeat(3,auto);">';
     for (let r = 0; r < 3; r++) {
       for (let c = 0; c < 3; c++) {
-        h += `<input type="number" class="mat-input sar-in" data-r="${r}" data-c="${c}" value="${sarM[r][c]}">`;
+        h += `<input type="number"class="mat-input sar-in"data-r="${r}"data-c="${c}"value="${sarM[r][c]}">`;
       }
     }
     h += '</div>';
@@ -551,7 +441,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     let out = '';
     // Extended grid 3x5
     // Divider between col 2 and col 3
-    out += `<line x1="${x0 + 3*cw}" y1="${y0 - 8}" x2="${x0 + 3*cw}" y2="${y0 + 3*ch + 8}" stroke="${col.muted}" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+    out += `<line x1="${x0 + 3*cw}"y1="${y0 - 8}"x2="${x0 + 3*cw}"y2="${y0 + 3*ch + 8}"stroke="${col.muted}"stroke-dasharray="4 3"stroke-width="1.5"/>`;
 
     // Diagonal highlight lines
     terms.forEach((t, idx) => {
@@ -561,19 +451,19 @@ document.documentElement.setAttribute('data-theme', 'dark');
       const cCol = t.sign === 1 ? col.success : col.danger;
       const op = sarStep === 0 ? 0.35 : 0.85;
       const sw = sarStep === 0 ? 6 : 12;
-      out += `<line x1="${x0+p0[1]*cw+cw/2}" y1="${y0+p0[0]*ch+ch/2}" x2="${x0+p2[1]*cw+cw/2}" y2="${y0+p2[0]*ch+ch/2}" stroke="${cCol}" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round"/>`;
+      out += `<line x1="${x0+p0[1]*cw+cw/2}"y1="${y0+p0[0]*ch+ch/2}"x2="${x0+p2[1]*cw+cw/2}"y2="${y0+p2[0]*ch+ch/2}"stroke="${cCol}"stroke-opacity="${op}"stroke-width="${sw}"stroke-linecap="round"/>`;
     });
 
     for (let r = 0; r < 3; r++) {
       for (let c = 0; c < 5; c++) {
         const val = sarM[r][c % 3];
         const isCopy = c >= 3;
-        out += `<text x="${x0 + c*cw + cw/2}" y="${y0 + r*ch + ch/2 + 6}" text-anchor="middle" fill="${isCopy ? col.muted : col.text}" font-size="18" font-weight="${isCopy ? '600' : '800'}">${val}</text>`;
+        out += `<text x="${x0 + c*cw + cw/2}"y="${y0 + r*ch + ch/2 + 6}"text-anchor="middle"fill="${isCopy ? col.muted : col.text}"font-size="18"font-weight="${isCopy ? '600' : '800'}">${val}</text>`;
       }
     }
     svg.innerHTML = out;
 
-    const vals = terms.map(t => t.cells.map(([r, c]) => sarM[r][c % 3]).reduce((a, b) => a * b, 1));
+    const vals = terms.map(t =>t.cells.map(([r, c]) =>sarM[r][c % 3]).reduce((a, b) =>a * b, 1));
     const posSum = vals[0] + vals[1] + vals[2];
     const negSum = vals[3] + vals[4] + vals[5];
     const det = posSum - negSum;
@@ -582,7 +472,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const ban = document.getElementById('sarBanner');
     if (sarStep === 0) {
       ban.className = 'banner';
-      ban.innerHTML = '<strong>Sarrus-szabály:</strong> A zöld főátlókkal párhuzamos szorzatokat összeadjuk (+), a piros mellékátlókkal párhuzamosakat kivonjuk (−). (Csak 3×3-ra működik!)';
+      ban.innerHTML = '<strong>Sarrus-szabály:</strong>A zöld főátlókkal párhuzamos szorzatokat összeadjuk (+), a piros mellékátlókkal párhuzamosakat kivonjuk (−). (Csak 3×3-ra működik!)';
     } else {
       const t = terms[sarStep - 1];
       const fStr = t.cells.map(([r, c]) => `(${sarM[r][c % 3]})`).join('·');
@@ -602,7 +492,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
   document.getElementById('sarPlay').addEventListener('click', () => {
     if (sarTimer) { stopSarPlay(); return; }
     sarStep = 1; renderSarrus();
-    document.getElementById('sarPlay').textContent = '⏸ Szünet';
+    document.getElementById('sarPlay').textContent = ' Szünet';
     sarTimer = setInterval(() => {
       if (sarStep < 6) { sarStep++; renderSarrus(); }
       else { sarStep = 0; renderSarrus(); stopSarPlay(); }
@@ -611,7 +501,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   // ==================== TAB 3: LEIBNIZ, LAPLACE, GAUSS ====================
   let dN = 3;
-  let dM = [[2, 0, 1], [3, 1, 2], [0, 4, 5]].map(r => r.map(v => new Frac(v)));
+  let dM = [[2, 0, 1], [3, 1, 2], [0, 4, 5]].map(r =>r.map(v =>new Frac(v)));
   let dMode = 'leibniz'; // 'leibniz' | 'laplace' | 'gauss'
   let dIdx = 0;
   let dTimer = null;
@@ -620,12 +510,12 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   function stopDPlay() {
     if (dTimer) { clearInterval(dTimer); dTimer = null; }
-    document.getElementById('dPlay').textContent = '▶ Lejátszás';
+    document.getElementById('dPlay').textContent = ' Lejátszás';
   }
 
   function allPerms(n) {
     const res = [];
-    const arr = Array.from({ length: n }, (_, i) => i);
+    const arr = Array.from({ length: n }, (_, i) =>i);
     function gen(k) {
       if (k === n) { res.push(arr.slice()); return; }
       for (let i = k; i < n; i++) {
@@ -645,7 +535,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     let sum = ZERO;
     for (let c = 0; c < n; c++) {
       if (M[0][c].isZero()) continue;
-      const sub = M.slice(1).map(row => row.filter((_, j) => j !== c));
+      const sub = M.slice(1).map(row =>row.filter((_, j) =>j !== c));
       const term = M[0][c].mul(exactDet(sub));
       sum = c % 2 === 0 ? sum.add(term) : sum.sub(term);
     }
@@ -654,10 +544,10 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   function buildGaussDetSteps(M0) {
     const n = M0.length;
-    let M = M0.map(r => r.slice());
-    let multFactor = ONE; // det(M) = multFactor * det(M0) => det(M0) = det(M) / multFactor
+    let M = M0.map(r =>r.slice());
+    let multFactor = ONE; // det(M) = multFactor * det(M0) =>det(M0) = det(M) / multFactor
     const steps = [{
-      M: M.map(r => r.slice()),
+      M: M.map(r =>r.slice()),
       factor: multFactor,
       piv: null,
       desc: 'Kiinduló mátrix. Sorműveletekkel felső háromszög alakra hozzuk, miközben követjük a determináns szorzóját!',
@@ -671,7 +561,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       }
       if (piv === -1) {
         steps.push({
-          M: M.map(r => r.slice()),
+          M: M.map(r =>r.slice()),
           factor: multFactor,
           piv: null,
           desc: `A(z) ${c + 1}. oszlopban a főátlón és alatta csupa 0 van → a háromszög alak főátlójában 0 lesz, így <strong>det A = 0</strong>!`,
@@ -683,7 +573,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         [M[c], M[piv]] = [M[piv], M[c]];
         multFactor = multFactor.neg();
         steps.push({
-          M: M.map(r => r.slice()),
+          M: M.map(r =>r.slice()),
           factor: multFactor,
           piv: { r: c, c },
           desc: `Sorcsere S${c+1} ↔ S${piv+1}: két sor felcserélésekor a determináns <strong>előjelet vált (× −1)</strong>!`,
@@ -693,10 +583,10 @@ document.documentElement.setAttribute('data-theme', 'dark');
       for (let r = c + 1; r < n; r++) {
         if (!M[r][c].isZero()) {
           const lam = M[r][c].div(M[c][c]).neg();
-          M[r] = M[r].map((v, j) => v.add(lam.mul(M[c][j])));
+          M[r] = M[r].map((v, j) =>v.add(lam.mul(M[c][j])));
           const sgn = lam.isNeg() ? `− ${lam.neg().toText()}` : `+ ${lam.toText()}`;
           steps.push({
-            M: M.map(row => row.slice()),
+            M: M.map(row =>row.slice()),
             factor: multFactor,
             piv: { r: c, c },
             desc: `S${r+1} ← S${r+1} ${sgn}·S${c+1}: egy sorhoz másik sor többszörösét adva a determináns <strong>változatlan marad (× 1)</strong>!`,
@@ -709,7 +599,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     for (let i = 0; i < n; i++) diagProd = diagProd.mul(M[i][i]);
     const finalDet = diagProd.div(multFactor);
     steps.push({
-      M: M.map(r => r.slice()),
+      M: M.map(r =>r.slice()),
       factor: multFactor,
       piv: null,
       isFinal: true,
@@ -722,17 +612,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
   }
 
   function buildDInputs() {
-    let h = `<div class="mat-grid" style="grid-template-columns:repeat(${dN}, auto);">`;
+    let h = `<div class="mat-grid"style="grid-template-columns:repeat(${dN}, auto);">`;
     for (let r = 0; r < dN; r++) {
       for (let c = 0; c < dN; c++) {
-        h += `<input type="text" class="mat-input d-in" data-r="${r}" data-c="${c}" value="${dM[r][c].toText()}">`;
+        h += `<input type="text"class="mat-input d-in"data-r="${r}"data-c="${c}"value="${dM[r][c].toText()}">`;
       }
     }
-    h += '</div><button class="btn btn-primary btn-sm" id="dApplyBtn" type="button">Alkalmaz</button>';
+    h += '</div><button class="btn btn-primary btn-sm"id="dApplyBtn"type="button">Alkalmaz</button>';
     document.getElementById('dInputWrap').innerHTML = h;
     document.getElementById('dApplyBtn').addEventListener('click', () => {
       try {
-        const M = Array.from({ length: dN }, () => new Array(dN));
+        const M = Array.from({ length: dN }, () =>new Array(dN));
         document.querySelectorAll('.d-in').forEach(inp => {
           M[Number(inp.dataset.r)][Number(inp.dataset.c)] = Frac.parse(inp.value);
         });
@@ -765,7 +655,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       document.getElementById('dLast').disabled = dIdx === perms.length - 1;
 
       const curP = perms[dIdx];
-      const invCnt = inversions(curP.map(x => x + 1)).length;
+      const invCnt = inversions(curP.map(x =>x + 1)).length;
       const sgn = invCnt % 2 === 0 ? 1 : -1;
       let prod = ONE;
       for (let i = 0; i < dN; i++) prod = prod.mul(dM[i][curP[i]]);
@@ -780,7 +670,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         for (let c = 0; c < dN; c++) {
           const isRook = curP[r] === c;
           const cls = isRook ? (sgn === 1 ? 'rook-pos' : 'rook-neg') : 'det-cell';
-          th += `<td class="det-cell ${cls}">${isRook ? '♖ ' : ''}${dM[r][c].toHTML()}</td>`;
+          th += `<td class="det-cell ${cls}">${isRook ? ' ' : ''}${dM[r][c].toHTML()}</td>`;
         }
         th += '</tr>';
       }
@@ -791,18 +681,15 @@ document.documentElement.setAttribute('data-theme', 'dark');
       let runSum = ZERO;
       let listHtml = '<div class="term-list">';
       perms.forEach((p, idx) => {
-        const ic = inversions(p.map(x => x + 1)).length;
+        const ic = inversions(p.map(x =>x + 1)).length;
         const sg = ic % 2 === 0 ? 1 : -1;
         let pr = ONE;
         for (let i = 0; i < dN; i++) pr = pr.mul(dM[i][p[i]]);
         const tm = sg === 1 ? pr : pr.neg();
         if (idx <= dIdx) runSum = runSum.add(tm);
-        listHtml += `<div class="term-row ${idx === dIdx ? 'active' : ''}" data-idx="${idx}">
-          <span>#${idx+1}: (${p.map(x=>x+1).join(',')}) [${sg===1?'+':'−'}]</span>
-          <strong>${tm.toText()}</strong>
-        </div>`;
+        listHtml += `<div class="term-row ${idx === dIdx ? 'active' : ''}"data-idx="${idx}"> <span>#${idx+1}: (${p.map(x=>x+1).join(',')}) [${sg===1?'+':'−'}]</span> <strong>${tm.toText()}</strong> </div>`;
       });
-      listHtml += `</div><div class="stat-box" style="margin-top:10px;">Részösszeg az első ${dIdx + 1} tagból: <strong>${runSum.toHTML()}</strong> &nbsp;|&nbsp; Teljes det A = <strong>${detVal.toHTML()}</strong></div>`;
+      listHtml += `</div><div class="stat-box"style="margin-top:10px;">Részösszeg az első ${dIdx + 1} tagból: <strong>${runSum.toHTML()}</strong> &nbsp;|&nbsp; Teljes det A = <strong>${detVal.toHTML()}</strong></div>`;
       sideBody.innerHTML = listHtml;
       sideBody.querySelectorAll('.term-row').forEach(el => {
         el.addEventListener('click', () => { stopDPlay(); dIdx = Number(el.dataset.idx); renderDet(); });
@@ -813,17 +700,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
       if (lapLine >= dN) lapLine = 0;
 
       ban.className = 'banner accent';
-      ban.innerHTML = `Kifejtés a(z) <strong>${lapLine + 1}. ${lapType === 'row' ? 'sor' : 'oszlop'}</strong> szerint. Tipp: válassz olyan sort vagy oszlopot, amelyben sok <strong>0</strong> van — azok tagjai kiesnek!`;
+      ban.innerHTML = `Kifejtés a(z) <strong>${lapLine + 1}. ${lapType === 'row' ? 'sor' : 'oszlop'}</strong>szerint. Tipp: válassz olyan sort vagy oszlopot, amelyben sok <strong>0</strong>van — azok tagjai kiesnek!`;
 
       let th = '<table class="det-table"><tr><th></th>';
       for (let c = 0; c < dN; c++) {
         const act = lapType === 'col' && lapLine === c;
-        th += `<th class="rc-hdr ${act ? 'active' : ''}" data-ltype="col" data-lidx="${c}">${c+1}. oszl.</th>`;
+        th += `<th class="rc-hdr ${act ? 'active' : ''}"data-ltype="col"data-lidx="${c}">${c+1}. oszl.</th>`;
       }
       th += '</tr>';
       for (let r = 0; r < dN; r++) {
         const actR = lapType === 'row' && lapLine === r;
-        th += `<tr><th class="rc-hdr ${actR ? 'active' : ''}" data-ltype="row" data-lidx="${r}">${r+1}. sor</th>`;
+        th += `<tr><th class="rc-hdr ${actR ? 'active' : ''}"data-ltype="row"data-lidx="${r}">${r+1}. sor</th>`;
         for (let c = 0; c < dN; c++) {
           const onLine = (lapType === 'row' && lapLine === r) || (lapType === 'col' && lapLine === c);
           const sign = (r + c) % 2 === 0 ? '+' : '−';
@@ -848,15 +735,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const c = lapType === 'col' ? lapLine : k;
         const aij = dM[r][c];
         const sign = (r + c) % 2 === 0 ? 1 : -1;
-        const sub = dM.filter((_, rr) => rr !== r).map(row => row.filter((_, cc) => cc !== c));
+        const sub = dM.filter((_, rr) =>rr !== r).map(row =>row.filter((_, cc) =>cc !== c));
         const subDet = exactDet(sub);
         const term = aij.mul(subDet).mul(new Frac(sign));
-        const subStr = sub.map(row => row.map(v => v.toText()).join(' ')).join(' | ');
-        html += `<div class="stat-box" style="opacity:${aij.isZero()?0.55:1}; border-color:${aij.isZero()?'var(--border)':'var(--primary)'};">
-          <div><strong>${sign === 1 ? '+' : '−'} (${aij.toHTML()}) · det[${subStr}]</strong> = ${sign===1?'':'−'}(${aij.toHTML()}) · (${subDet.toHTML()}) = <strong>${term.toHTML()}</strong> ${aij.isZero() ? '<span class="muted">(kiesik!)</span>' : ''}</div>
-        </div>`;
+        const subStr = sub.map(row =>row.map(v =>v.toText()).join(' ')).join(' | ');
+        html += `<div class="stat-box"style="opacity:${aij.isZero()?0.55:1}; border-color:${aij.isZero()?'var(--border)':'var(--primary)'};"> <div><strong>${sign === 1 ? '+' : '−'} (${aij.toHTML()}) · det[${subStr}]</strong> = ${sign===1?'':'−'}(${aij.toHTML()}) · (${subDet.toHTML()}) = <strong>${term.toHTML()}</strong> ${aij.isZero() ? '<span class="muted">(kiesik!)</span>' : ''}</div> </div>`;
       }
-      html += `<div class="banner success" style="margin-bottom:0;">Összesítve: <strong>det A = ${detVal.toHTML()}</strong></div>`;
+      html += `<div class="banner success"style="margin-bottom:0;">Összesítve: <strong>det A = ${detVal.toHTML()}</strong></div>`;
       sideBody.innerHTML = html;
     } else {
       // Gauss-det
@@ -892,7 +777,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       let sh = `<div class="stat-box">Eddigi szorzófaktor a mátrixon: <strong>${cur.factor.toHTML()}</strong><br><span class="muted">(det A = det(aktuális) / faktor)</span></div>`;
       sh += '<div class="term-list">';
       steps.forEach((s, idx) => {
-        sh += `<div class="term-row ${idx === dIdx ? 'active' : ''}" data-idx="${idx}"><span>#${idx}: ${s.op}</span></div>`;
+        sh += `<div class="term-row ${idx === dIdx ? 'active' : ''}"data-idx="${idx}"><span>#${idx}: ${s.op}</span></div>`;
       });
       sh += '</div>';
       sideBody.innerHTML = sh;
@@ -905,32 +790,32 @@ document.documentElement.setAttribute('data-theme', 'dark');
   document.getElementById('dSize').addEventListener('change', e => {
     stopDPlay();
     dN = Number(e.target.value);
-    if (dN === 3) dM = [[2, 0, 1], [3, 1, 2], [0, 4, 5]].map(r => r.map(v => new Frac(v)));
-    else dM = [[1, 0, 2, 1], [3, 1, 0, 2], [0, 2, 1, 0], [1, 0, 0, 3]].map(r => r.map(v => new Frac(v)));
+    if (dN === 3) dM = [[2, 0, 1], [3, 1, 2], [0, 4, 5]].map(r =>r.map(v =>new Frac(v)));
+    else dM = [[1, 0, 2, 1], [3, 1, 0, 2], [0, 2, 1, 0], [1, 0, 0, 3]].map(r =>r.map(v =>new Frac(v)));
     dIdx = 0; lapLine = 0;
     buildDInputs(); renderDet();
   });
   document.getElementById('dPresetLap').addEventListener('click', () => {
     stopDPlay(); dN = 4; document.getElementById('dSize').value = '4';
-    dM = [[1, 0, 2, 0], [3, 1, 0, 2], [0, 2, 1, 0], [0, 0, 0, 3]].map(r => r.map(v => new Frac(v)));
+    dM = [[1, 0, 2, 0], [3, 1, 0, 2], [0, 2, 1, 0], [0, 0, 0, 3]].map(r =>r.map(v =>new Frac(v)));
     dIdx = 0; lapType = 'row'; lapLine = 3;
     buildDInputs(); renderDet();
   });
   document.getElementById('dPresetSarrus').addEventListener('click', () => {
     stopDPlay(); dN = 3; document.getElementById('dSize').value = '3';
-    dM = [[2, 0, 1], [3, 1, 2], [0, 4, 5]].map(r => r.map(v => new Frac(v)));
+    dM = [[2, 0, 1], [3, 1, 2], [0, 4, 5]].map(r =>r.map(v =>new Frac(v)));
     dIdx = 0; lapLine = 0;
     buildDInputs(); renderDet();
   });
   document.getElementById('dRandBtn').addEventListener('click', () => {
     stopDPlay();
-    dM = Array.from({ length: dN }, () => Array.from({ length: dN }, () => new Frac(Math.floor(Math.random() * 7) - 2)));
+    dM = Array.from({ length: dN }, () =>Array.from({ length: dN }, () =>new Frac(Math.floor(Math.random() * 7) - 2)));
     dIdx = 0; buildDInputs(); renderDet();
   });
   document.querySelectorAll('[data-dmode]').forEach(btn => {
     btn.addEventListener('click', () => {
       stopDPlay();
-      document.querySelectorAll('[data-dmode]').forEach(b => b.classList.remove('btn-active'));
+      document.querySelectorAll('[data-dmode]').forEach(b =>b.classList.remove('btn-active'));
       btn.classList.add('btn-active');
       dMode = btn.dataset.dmode;
       dIdx = 0;
@@ -946,14 +831,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
     return 1;
   }
   document.getElementById('dFirst').addEventListener('click', () => { stopDPlay(); dIdx = 0; renderDet(); });
-  document.getElementById('dPrev').addEventListener('click', () => { stopDPlay(); if (dIdx > 0) dIdx--; renderDet(); });
+  document.getElementById('dPrev').addEventListener('click', () => { stopDPlay(); if (dIdx >0) dIdx--; renderDet(); });
   document.getElementById('dNext').addEventListener('click', () => { stopDPlay(); if (dIdx < getDMaxSteps() - 1) dIdx++; renderDet(); });
   document.getElementById('dLast').addEventListener('click', () => { stopDPlay(); dIdx = getDMaxSteps() - 1; renderDet(); });
   document.getElementById('dPlay').addEventListener('click', () => {
     if (dTimer) { stopDPlay(); return; }
     const maxS = getDMaxSteps();
     if (dIdx >= maxS - 1) dIdx = 0;
-    document.getElementById('dPlay').textContent = '⏸ Szünet';
+    document.getElementById('dPlay').textContent = ' Szünet';
     dTimer = setInterval(() => {
       if (dIdx < maxS - 1) { dIdx++; renderDet(); }
       else stopDPlay();

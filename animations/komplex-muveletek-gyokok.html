@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Komplex műveletek, Moivre-képlet &amp; Egységgyökök</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc;
     --surface: #ffffff;
     --surface-alt: #f1f5f9;
@@ -148,123 +147,21 @@
 </style>
 </head>
 <body>
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2002.%20II.%20R%C3%89SZ%20-%20POLINOMOK%20%C3%89S%20KOMPLEX%20SZ%C3%81MOK.md">Jegyzet: Komplex műveletek, Moivre-képlet &amp; Egységgyökök</a>
-  <h1>Komplex műveletek, Moivre-képlet &amp; Egységgyökök</h1>
+<div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2002.%20II.%20R%C3%89SZ%20-%20POLINOMOK%20%C3%89S%20KOMPLEX%20SZ%C3%81MOK.md">Jegyzet: Komplex műveletek, Moivre-képlet &amp; Egységgyökök</a> <h1>Komplex műveletek, Moivre-képlet &amp; Egységgyökök</h1>
 </div>
-<main class="container">
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="tab1">1. Forgatva nyújtás &amp; Moivre-képlet</button>
-    <button class="tab-btn" data-tab="tab2">2. Gyökvonás &amp; n-edik egységgyökök</button>
-  </div>
-  <!-- TAB 1 -->
-  <section id="tab1" class="tab-panel active">
-    <div class="card">
-      <div class="controls-row">
-        <strong>Művelet:</strong>
-        <button class="btn btn-sm btn-active" data-op="add">z + w (paralelogramma)</button>
-        <button class="btn btn-sm" data-op="conj">z̄ (konjugált)</button>
-        <button class="btn btn-sm" data-op="mul">z · w (forgatva nyújtás)</button>
-        <button class="btn btn-sm" data-op="pow">zⁿ (Moivre-képlet)</button>
-        <button class="btn btn-sm btn-accent" data-op="rect18">📐 Jegyzet: 1×8-as téglalap átlói</button>
-      </div>
-      <div id="t1PowControls" class="controls-row" style="display:none; margin-bottom:0;">
-        <label><strong>Kitevő n = <span id="t1NVal">4</span>:</strong>
-          <input type="range" id="t1N" min="1" max="8" value="4">
-        </label>
-        <button class="btn btn-sm" id="t1PowFirst">⏮ k=1</button>
-        <button class="btn btn-sm" id="t1PowPrev">◀ Előző</button>
-        <button class="btn btn-primary btn-sm" id="t1PowPlay">▶ Spirál lejátszása</button>
-        <button class="btn btn-sm" id="t1PowNext">Következő ▶</button>
-        <span class="muted" id="t1PowCounter">k = 4 / 4</span>
-      </div>
-      <div id="t1RectControls" class="controls-row" style="display:none; margin-bottom:0;">
-        <button class="btn btn-sm btn-active" id="rectStep1" type="button">1. Három átló (z₁, z₂, z₃)</button>
-        <button class="btn btn-sm" id="rectStep2" type="button">2. z₁·z₂ = 14 + 8i</button>
-        <button class="btn btn-sm" id="rectStep3" type="button">3. z₁·z₂·z₃ = 104 + 78i</button>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span id="t1SvgTitle">Komplex számsík (húzd a z és w vektorokat!)</span>
-          </div>
-          <div class="svg-box">
-            <svg id="t1Svg" viewBox="0 0 600 440"></svg>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <div class="card-title">Algebrai és trigonometrikus adatok</div>
-          <div class="banner" id="t1Banner"></div>
-          <div id="t1Stats"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 2 -->
-  <section id="tab2" class="tab-panel">
-    <div class="card">
-      <div class="controls-row">
-        <label><strong>Gyökkitevő n = <span id="t2NVal">4</span>:</strong>
-          <input type="range" id="t2N" min="2" max="12" value="4">
-        </label>
-        <button class="btn btn-sm" id="t2PresetNeg4" type="button">Jegyzet: ⁴√(−4)</button>
-        <button class="btn btn-sm" id="t2PresetUnity6" type="button">Jegyzet: ⁶√1 (egységgyökök)</button>
-        <button class="btn btn-sm" id="t2Preset8i" type="button">³√(8i)</button>
-        <label style="margin-left:auto; display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:700;">
-          <input type="checkbox" id="t2SumZero"> Összeg = 0 (láncba fűzött sokszög)
-        </label>
-      </div>
-      <div class="playback-bar" style="margin-bottom:0;">
-        <button class="btn btn-sm" id="t2First">⏮ Első</button>
-        <button class="btn btn-sm" id="t2Prev">◀ Előző</button>
-        <button class="btn btn-primary btn-sm" id="t2Play">▶ Lejátszás</button>
-        <button class="btn btn-sm" id="t2Next">Következő ▶</button>
-        <button class="btn btn-sm" id="t2Last">Mind ⏭</button>
-        <label class="muted" style="display:flex;align-items:center;gap:5px;">Sebesség:
-          <input type="range" id="t2Speed" min="350" max="1800" step="150" value="850" style="width:90px;">
-        </label>
-        <span class="step-counter" id="t2Counter">1 / 5</span>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <div class="card-title">Komplex gyökvonás a számsíkon (húzd a z pontot!)</div>
-          <div class="svg-box">
-            <svg id="t2Svg" viewBox="0 0 600 440"></svg>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <div class="card-title">Lépésenkénti magyarázat &amp; gyökök listája</div>
-          <div class="banner" id="t2Banner"></div>
-          <div id="t2Formula" class="stat-box"></div>
-          <div id="t2RootsList" class="roots-list"></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<main class="container"> <div class="tabs"> <button class="tab-btn active"data-tab="tab1">1. Forgatva nyújtás &amp; Moivre-képlet</button> <button class="tab-btn"data-tab="tab2">2. Gyökvonás &amp; n-edik egységgyökök</button> </div> <!-- TAB 1 --> <section id="tab1"class="tab-panel active"> <div class="card"> <div class="controls-row"> <strong>Művelet:</strong> <button class="btn btn-sm btn-active"data-op="add">z + w (paralelogramma)</button> <button class="btn btn-sm"data-op="conj">z̄ (konjugált)</button> <button class="btn btn-sm"data-op="mul">z · w (forgatva nyújtás)</button> <button class="btn btn-sm"data-op="pow">zⁿ (Moivre-képlet)</button> <button class="btn btn-sm btn-accent"data-op="rect18">Jegyzet: 1×8-as téglalap átlói</button> </div> <div id="t1PowControls"class="controls-row"style="display:none; margin-bottom:0;"> <label><strong>Kitevő n = <span id="t1NVal">4</span>:</strong> <input type="range"id="t1N"min="1"max="8"value="4"> </label> <button class="btn btn-sm"id="t1PowFirst">k=1</button> <button class="btn btn-sm"id="t1PowPrev">Előző</button> <button class="btn btn-primary btn-sm"id="t1PowPlay">Spirál lejátszása</button> <button class="btn btn-sm"id="t1PowNext">Következő </button> <span class="muted"id="t1PowCounter">k = 4 / 4</span> </div> <div id="t1RectControls"class="controls-row"style="display:none; margin-bottom:0;"> <button class="btn btn-sm btn-active"id="rectStep1"type="button">1. Három átló (z₁, z₂, z₃)</button> <button class="btn btn-sm"id="rectStep2"type="button">2. z₁·z₂ = 14 + 8i</button> <button class="btn btn-sm"id="rectStep3"type="button">3. z₁·z₂·z₃ = 104 + 78i</button> </div> </div> <div class="grid-2"> <div> <div class="card"> <div class="card-title"> <span id="t1SvgTitle">Komplex számsík (húzd a z és w vektorokat!)</span> </div> <div class="svg-box"> <svg id="t1Svg"viewBox="0 0 600 440"></svg> </div> </div> </div> <div> <div class="card"> <div class="card-title">Algebrai és trigonometrikus adatok</div> <div class="banner"id="t1Banner"></div> <div id="t1Stats"></div> </div> </div> </div> </section> <!-- TAB 2 --> <section id="tab2"class="tab-panel"> <div class="card"> <div class="controls-row"> <label><strong>Gyökkitevő n = <span id="t2NVal">4</span>:</strong> <input type="range"id="t2N"min="2"max="12"value="4"> </label> <button class="btn btn-sm"id="t2PresetNeg4"type="button">Jegyzet: ⁴√(−4)</button> <button class="btn btn-sm"id="t2PresetUnity6"type="button">Jegyzet: ⁶√1 (egységgyökök)</button> <button class="btn btn-sm"id="t2Preset8i"type="button">³√(8i)</button> <label style="margin-left:auto; display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:700;"> <input type="checkbox"id="t2SumZero">Összeg = 0 (láncba fűzött sokszög)
+        </label> </div> <div class="playback-bar"style="margin-bottom:0;"> <button class="btn btn-sm"id="t2First">Első</button> <button class="btn btn-sm"id="t2Prev">Előző</button> <button class="btn btn-primary btn-sm"id="t2Play">Lejátszás</button> <button class="btn btn-sm"id="t2Next">Következő </button> <button class="btn btn-sm"id="t2Last">Mind </button> <label class="muted"style="display:flex;align-items:center;gap:5px;">Sebesség:
+          <input type="range"id="t2Speed"min="350"max="1800"step="150"value="850"style="width:90px;"> </label> <span class="step-counter"id="t2Counter">1 / 5</span> </div> </div> <div class="grid-2"> <div> <div class="card"> <div class="card-title">Komplex gyökvonás a számsíkon (húzd a z pontot!)</div> <div class="svg-box"> <svg id="t2Svg"viewBox="0 0 600 440"></svg> </div> </div> </div> <div> <div class="card"> <div class="card-title">Lépésenkénti magyarázat &amp; gyökök listája</div> <div class="banner"id="t2Banner"></div> <div id="t2Formula"class="stat-box"></div> <div id="t2RootsList"class="roots-list"></div> </div> </div> </div> </section>
 </main>
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<script>document.documentElement.setAttribute('data-theme', 'dark');
 (() => {
   // ---- Theme ----
   
   // ---- Tabs ----
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b =>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p =>p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(btn.dataset.tab).classList.add('active');
       stopT1Pow(); stopT2Play();
@@ -273,14 +170,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   // ---- Complex helpers ----
   const C = (re, im) => ({ re, im });
-  const cAdd = (a, b) => C(a.re + b.re, a.im + b.im);
-  const cSub = (a, b) => C(a.re - b.re, a.im - b.im);
-  const cMul = (a, b) => C(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const cAdd = (a, b) =>C(a.re + b.re, a.im + b.im);
+  const cSub = (a, b) =>C(a.re - b.re, a.im - b.im);
+  const cMul = (a, b) =>C(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
   const cDiv = (a, b) => {
     const d = b.re * b.re + b.im * b.im;
     return d < 1e-12 ? C(0, 0) : C((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d);
   };
-  const cAbs = a => Math.hypot(a.re, a.im);
+  const cAbs = a =>Math.hypot(a.re, a.im);
   const cArgDeg = a => {
     let deg = Math.atan2(a.im, a.re) * 180 / Math.PI;
     if (deg < 0) deg += 360;
@@ -309,29 +206,23 @@ document.documentElement.setAttribute('data-theme', 'dark');
   }
 
   function drawPlaneGrid(W, H, cx, cy, sc, col) {
-    let out = `<defs>
-      <marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${col.primary}"/></marker>
-      <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${col.accent}"/></marker>
-      <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${col.success}"/></marker>
-      <marker id="arrW" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${col.warn}"/></marker>
-      <marker id="arrM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${col.muted}"/></marker>
-    </defs>`;
+    let out = `<defs> <marker id="arrB"markerWidth="8"markerHeight="8"refX="6"refY="3"orient="auto"><path d="M0,0 L6,3 L0,6 Z"fill="${col.primary}"/></marker> <marker id="arrA"markerWidth="8"markerHeight="8"refX="6"refY="3"orient="auto"><path d="M0,0 L6,3 L0,6 Z"fill="${col.accent}"/></marker> <marker id="arrG"markerWidth="8"markerHeight="8"refX="6"refY="3"orient="auto"><path d="M0,0 L6,3 L0,6 Z"fill="${col.success}"/></marker> <marker id="arrW"markerWidth="8"markerHeight="8"refX="6"refY="3"orient="auto"><path d="M0,0 L6,3 L0,6 Z"fill="${col.warn}"/></marker> <marker id="arrM"markerWidth="8"markerHeight="8"refX="6"refY="3"orient="auto"><path d="M0,0 L6,3 L0,6 Z"fill="${col.muted}"/></marker> </defs>`;
     const xMin = Math.floor(-cx / sc), xMax = Math.ceil((W - cx) / sc);
     const yMin = Math.floor(-(H - cy) / sc), yMax = Math.ceil(cy / sc);
     for (let x = xMin; x <= xMax; x++) {
       const px = cx + x * sc;
-      out += `<line x1="${px}" y1="0" x2="${px}" y2="${H}" stroke="${col.border}" stroke-width="1"/>`;
-      if (x !== 0 && x % 1 === 0) out += `<text x="${px}" y="${cy + 14}" text-anchor="middle" fill="${col.muted}" font-size="10">${x}</text>`;
+      out += `<line x1="${px}"y1="0"x2="${px}"y2="${H}"stroke="${col.border}"stroke-width="1"/>`;
+      if (x !== 0 && x % 1 === 0) out += `<text x="${px}"y="${cy + 14}"text-anchor="middle"fill="${col.muted}"font-size="10">${x}</text>`;
     }
     for (let y = yMin; y <= yMax; y++) {
       const py = cy - y * sc;
-      out += `<line x1="0" y1="${py}" x2="${W}" y2="${py}" stroke="${col.border}" stroke-width="1"/>`;
-      if (y !== 0 && y % 1 === 0) out += `<text x="${cx - 8}" y="${py + 4}" text-anchor="end" fill="${col.muted}" font-size="10">${y}i</text>`;
+      out += `<line x1="0"y1="${py}"x2="${W}"y2="${py}"stroke="${col.border}"stroke-width="1"/>`;
+      if (y !== 0 && y % 1 === 0) out += `<text x="${cx - 8}"y="${py + 4}"text-anchor="end"fill="${col.muted}"font-size="10">${y}i</text>`;
     }
-    out += `<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="${col.muted}" stroke-width="1.6"/>`;
-    out += `<line x1="${cx}" y1="0" x2="${cx}" y2="${H}" stroke="${col.muted}" stroke-width="1.6"/>`;
-    out += `<text x="${W-22}" y="${cy-6}" fill="${col.muted}" font-size="11" font-weight="700">Re</text>`;
-    out += `<text x="${cx+8}" y="14" fill="${col.muted}" font-size="11" font-weight="700">Im</text>`;
+    out += `<line x1="0"y1="${cy}"x2="${W}"y2="${cy}"stroke="${col.muted}"stroke-width="1.6"/>`;
+    out += `<line x1="${cx}"y1="0"x2="${cx}"y2="${H}"stroke="${col.muted}"stroke-width="1.6"/>`;
+    out += `<text x="${W-22}"y="${cy-6}"fill="${col.muted}"font-size="11"font-weight="700">Re</text>`;
+    out += `<text x="${cx+8}"y="14"fill="${col.muted}"font-size="11"font-weight="700">Im</text>`;
     return out;
   }
 
@@ -342,7 +233,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
     const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
     let diff = ((a2Deg - a1Deg) % 360 + 360) % 360;
-    const large = diff > 180 ? 1 : 0;
+    const large = diff >180 ? 1 : 0;
     return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${large} 0 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
   }
 
@@ -355,7 +246,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   function stopT1Pow() {
     if (t1PowTimer) { clearInterval(t1PowTimer); t1PowTimer = null; }
-    document.getElementById('t1PowPlay').textContent = '▶ Spirál lejátszása';
+    document.getElementById('t1PowPlay').textContent = ' Spirál lejátszása';
   }
 
   function renderT1() {
@@ -374,48 +265,45 @@ document.documentElement.setAttribute('data-theme', 'dark');
       if (rectStep === 1) {
         const ox = 55, oy = 270, sc = 62;
         for (let k = 0; k <= 8; k++) {
-          out += `<line x1="${ox+k*sc}" y1="${oy-sc}" x2="${ox+k*sc}" y2="${oy}" stroke="${col.border}" stroke-width="1.4"/>`;
-          out += `<text x="${ox+k*sc}" y="${oy+18}" text-anchor="middle" fill="${col.muted}" font-size="11">${k}</text>`;
+          out += `<line x1="${ox+k*sc}"y1="${oy-sc}"x2="${ox+k*sc}"y2="${oy}"stroke="${col.border}"stroke-width="1.4"/>`;
+          out += `<text x="${ox+k*sc}"y="${oy+18}"text-anchor="middle"fill="${col.muted}"font-size="11">${k}</text>`;
         }
-        out += `<rect x="${ox}" y="${oy-sc}" width="${8*sc}" height="${sc}" fill="none" stroke="${col.text}" stroke-width="2.2"/>`;
-        out += `<line x1="${ox}" y1="${oy}" x2="${ox+3*sc}" y2="${oy-sc}" stroke="${col.primary}" stroke-width="2.8" marker-end="url(#arrB)"/>`;
-        out += `<line x1="${ox}" y1="${oy}" x2="${ox+5*sc}" y2="${oy-sc}" stroke="${col.accent}" stroke-width="2.8" marker-end="url(#arrA)"/>`;
-        out += `<line x1="${ox}" y1="${oy}" x2="${ox+8*sc}" y2="${oy-sc}" stroke="${col.success}" stroke-width="2.8" marker-end="url(#arrG)"/>`;
-        out += `<text x="${ox+3*sc}" y="${oy-sc-8}" text-anchor="middle" fill="${col.primary}" font-size="12" font-weight="700">z₁ = 3+i (α)</text>`;
-        out += `<text x="${ox+5*sc}" y="${oy-sc-8}" text-anchor="middle" fill="${col.accent}" font-size="12" font-weight="700">z₂ = 5+i (β)</text>`;
-        out += `<text x="${ox+8*sc}" y="${oy-sc-8}" text-anchor="middle" fill="${col.success}" font-size="12" font-weight="700">z₃ = 8+i (γ)</text>`;
+        out += `<rect x="${ox}"y="${oy-sc}"width="${8*sc}"height="${sc}"fill="none"stroke="${col.text}"stroke-width="2.2"/>`;
+        out += `<line x1="${ox}"y1="${oy}"x2="${ox+3*sc}"y2="${oy-sc}"stroke="${col.primary}"stroke-width="2.8"marker-end="url(#arrB)"/>`;
+        out += `<line x1="${ox}"y1="${oy}"x2="${ox+5*sc}"y2="${oy-sc}"stroke="${col.accent}"stroke-width="2.8"marker-end="url(#arrA)"/>`;
+        out += `<line x1="${ox}"y1="${oy}"x2="${ox+8*sc}"y2="${oy-sc}"stroke="${col.success}"stroke-width="2.8"marker-end="url(#arrG)"/>`;
+        out += `<text x="${ox+3*sc}"y="${oy-sc-8}"text-anchor="middle"fill="${col.primary}"font-size="12"font-weight="700">z₁ = 3+i (α)</text>`;
+        out += `<text x="${ox+5*sc}"y="${oy-sc-8}"text-anchor="middle"fill="${col.accent}"font-size="12"font-weight="700">z₂ = 5+i (β)</text>`;
+        out += `<text x="${ox+8*sc}"y="${oy-sc-8}"text-anchor="middle"fill="${col.success}"font-size="12"font-weight="700">z₃ = 8+i (γ)</text>`;
         ban.className = 'banner';
         ban.innerHTML = 'Az 1×8-as téglalap bal alsó sarkából induló átlók végpontjai: <strong>z₁ = 3 + i</strong>, <strong>z₂ = 5 + i</strong>, <strong>z₃ = 8 + i</strong>. Szögük rendre α, β, γ.';
-        stats.innerHTML = `<div class="stat-box">α = arctg(1/3) ≈ 18.43°</div>
-          <div class="stat-box">β = arctg(1/5) ≈ 11.31°</div>
-          <div class="stat-box">γ = arctg(1/8) ≈ 7.13°</div>`;
+        stats.innerHTML = `<div class="stat-box">α = arctg(1/3) ≈ 18.43°</div> <div class="stat-box">β = arctg(1/5) ≈ 11.31°</div> <div class="stat-box">γ = arctg(1/8) ≈ 7.13°</div>`;
       } else {
         const cx = 70, cy = 360, sc = 4.2;
-        out += `<line x1="20" y1="${cy}" x2="${W-20}" y2="${cy}" stroke="${col.muted}" stroke-width="1.5"/>`;
-        out += `<line x1="${cx}" y1="20" x2="${cx}" y2="${H-20}" stroke="${col.muted}" stroke-width="1.5"/>`;
+        out += `<line x1="20"y1="${cy}"x2="${W-20}"y2="${cy}"stroke="${col.muted}"stroke-width="1.5"/>`;
+        out += `<line x1="${cx}"y1="20"x2="${cx}"y2="${H-20}"stroke="${col.muted}"stroke-width="1.5"/>`;
         const p12 = C(14, 8), p123 = C(104, 78);
         // Scale p12 up visually with label or draw true scaled
         const sc12 = 16;
         if (rectStep === 2) {
-          out += `<line x1="${cx}" y1="${cy}" x2="${cx+3*sc12}" y2="${cy-1*sc12}" stroke="${col.primary}" stroke-width="2.4" marker-end="url(#arrB)"/>`;
-          out += `<line x1="${cx}" y1="${cy}" x2="${cx+5*sc12}" y2="${cy-1*sc12}" stroke="${col.accent}" stroke-width="2.4" marker-end="url(#arrA)"/>`;
-          out += `<line x1="${cx}" y1="${cy}" x2="${cx+14*sc12}" y2="${cy-8*sc12}" stroke="${col.warn}" stroke-width="3" marker-end="url(#arrW)"/>`;
-          out += `<path d="${arcPath(cx, cy, 45, 0, cArgDeg(p12))}" fill="none" stroke="${col.warn}" stroke-width="2"/>`;
-          out += `<text x="${cx+14*sc12+8}" y="${cy-8*sc12}" fill="${col.warn}" font-size="13" font-weight="700">z₁z₂ = 14 + 8i</text>`;
+          out += `<line x1="${cx}"y1="${cy}"x2="${cx+3*sc12}"y2="${cy-1*sc12}"stroke="${col.primary}"stroke-width="2.4"marker-end="url(#arrB)"/>`;
+          out += `<line x1="${cx}"y1="${cy}"x2="${cx+5*sc12}"y2="${cy-1*sc12}"stroke="${col.accent}"stroke-width="2.4"marker-end="url(#arrA)"/>`;
+          out += `<line x1="${cx}"y1="${cy}"x2="${cx+14*sc12}"y2="${cy-8*sc12}"stroke="${col.warn}"stroke-width="3"marker-end="url(#arrW)"/>`;
+          out += `<path d="${arcPath(cx, cy, 45, 0, cArgDeg(p12))}"fill="none"stroke="${col.warn}"stroke-width="2"/>`;
+          out += `<text x="${cx+14*sc12+8}"y="${cy-8*sc12}"fill="${col.warn}"font-size="13"font-weight="700">z₁z₂ = 14 + 8i</text>`;
           ban.className = 'banner accent';
           ban.innerHTML = 'Szorzáskor a szögek összeadódnak! <strong>(3 + i)(5 + i) = 15 + 3i + 5i + i² = 14 + 8i</strong>, szöge α + β.';
           stats.innerHTML = `<div class="stat-box">z₁ · z₂ = 14 + 8i</div><div class="stat-box">arg(z₁z₂) = α + β ≈ 29.74°</div>`;
         } else {
-          out += `<line x1="${cx}" y1="${cy}" x2="${cx+104*sc}" y2="${cy-78*sc}" stroke="${col.success}" stroke-width="3.2" marker-end="url(#arrG)"/>`;
-          out += `<line x1="${cx+104*sc}" y1="${cy}" x2="${cx+104*sc}" y2="${cy-78*sc}" stroke="${col.muted}" stroke-dasharray="4 3"/>`;
-          out += `<text x="${cx+52*sc}" y="${cy+18}" text-anchor="middle" fill="${col.muted}" font-size="12">104 (= 4·26)</text>`;
-          out += `<text x="${cx+104*sc+8}" y="${cy-39*sc}" fill="${col.muted}" font-size="12">78 (= 3·26)</text>`;
-          out += `<path d="${arcPath(cx, cy, 55, 0, cArgDeg(p123))}" fill="none" stroke="${col.success}" stroke-width="2.5"/>`;
-          out += `<text x="${cx+104*sc-10}" y="${cy-78*sc-12}" fill="${col.success}" font-size="13" font-weight="800">z₁z₂z₃ = 104 + 78i = 26(4 + 3i)</text>`;
+          out += `<line x1="${cx}"y1="${cy}"x2="${cx+104*sc}"y2="${cy-78*sc}"stroke="${col.success}"stroke-width="3.2"marker-end="url(#arrG)"/>`;
+          out += `<line x1="${cx+104*sc}"y1="${cy}"x2="${cx+104*sc}"y2="${cy-78*sc}"stroke="${col.muted}"stroke-dasharray="4 3"/>`;
+          out += `<text x="${cx+52*sc}"y="${cy+18}"text-anchor="middle"fill="${col.muted}"font-size="12">104 (= 4·26)</text>`;
+          out += `<text x="${cx+104*sc+8}"y="${cy-39*sc}"fill="${col.muted}"font-size="12">78 (= 3·26)</text>`;
+          out += `<path d="${arcPath(cx, cy, 55, 0, cArgDeg(p123))}"fill="none"stroke="${col.success}"stroke-width="2.5"/>`;
+          out += `<text x="${cx+104*sc-10}"y="${cy-78*sc-12}"fill="${col.success}"font-size="13"font-weight="800">z₁z₂z₃ = 104 + 78i = 26(4 + 3i)</text>`;
           ban.className = 'banner success';
           ban.innerHTML = '<strong>(14 + 8i)(8 + i) = 104 + 78i = 26·(4 + 3i)</strong>! Mivel mindhárom szög &lt; 30°, összegük &lt; 90°, így α + β + γ = arctg(78/104) = <strong>arctg(3/4) ≈ 36.87°</strong>!';
-          stats.innerHTML = `<div class="stat-box">z₁ · z₂ · z₃ = 104 + 78i</div>
-            <div class="stat-box">α + β + γ = arctg(3/4) ≈ <strong>36.87°</strong></div>`;
+          stats.innerHTML = `<div class="stat-box">z₁ · z₂ · z₃ = 104 + 78i</div> <div class="stat-box">α + β + γ = arctg(3/4) ≈ <strong>36.87°</strong></div>`;
         }
       }
       svg.innerHTML = out;
@@ -425,46 +313,40 @@ document.documentElement.setAttribute('data-theme', 'dark');
     document.getElementById('t1SvgTitle').textContent = 'Komplex számsík (húzd a z és w csúcspontokat!)';
     const cx = W / 2, cy = H / 2, sc = 42;
     let out = drawPlaneGrid(W, H, cx, cy, sc, col);
-    const toX = z => cx + z.re * sc;
-    const toY = z => cy - z.im * sc;
+    const toX = z =>cx + z.re * sc;
+    const toY = z =>cy - z.im * sc;
 
     if (t1Op === 'add') {
       const s = cAdd(z1, w1);
       // Parallelogram
-      out += `<line x1="${toX(z1)}" y1="${toY(z1)}" x2="${toX(s)}" y2="${toY(s)}" stroke="${col.accent}" stroke-width="1.8" stroke-dasharray="5 4"/>`;
-      out += `<line x1="${toX(w1)}" y1="${toY(w1)}" x2="${toX(s)}" y2="${toY(s)}" stroke="${col.primary}" stroke-width="1.8" stroke-dasharray="5 4"/>`;
-      out += `<line x1="${cx}" y1="${cy}" x2="${toX(s)}" y2="${toY(s)}" stroke="${col.success}" stroke-width="3" marker-end="url(#arrG)"/>`;
-      out += `<circle cx="${toX(s)}" cy="${toY(s)}" r="5" fill="${col.success}"/>`;
-      out += `<text x="${toX(s)+8}" y="${toY(s)-8}" fill="${col.success}" font-size="13" font-weight="800">z+w</text>`;
+      out += `<line x1="${toX(z1)}"y1="${toY(z1)}"x2="${toX(s)}"y2="${toY(s)}"stroke="${col.accent}"stroke-width="1.8"stroke-dasharray="5 4"/>`;
+      out += `<line x1="${toX(w1)}"y1="${toY(w1)}"x2="${toX(s)}"y2="${toY(s)}"stroke="${col.primary}"stroke-width="1.8"stroke-dasharray="5 4"/>`;
+      out += `<line x1="${cx}"y1="${cy}"x2="${toX(s)}"y2="${toY(s)}"stroke="${col.success}"stroke-width="3"marker-end="url(#arrG)"/>`;
+      out += `<circle cx="${toX(s)}"cy="${toY(s)}"r="5"fill="${col.success}"/>`;
+      out += `<text x="${toX(s)+8}"y="${toY(s)-8}"fill="${col.success}"font-size="13"font-weight="800">z+w</text>`;
       ban.className = 'banner success';
-      ban.innerHTML = '<strong>Összeadás (paralelogramma-szabály):</strong> A komplex számok összeadása pontosan a síkvektorok összeadása.';
-      stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)}</div>
-        <div class="stat-box">w = ${fmtC(w1)}</div>
-        <div class="stat-box"><strong>z + w = ${fmtC(s)}</strong></div>`;
+      ban.innerHTML = '<strong>Összeadás (paralelogramma-szabály):</strong>A komplex számok összeadása pontosan a síkvektorok összeadása.';
+      stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)}</div> <div class="stat-box">w = ${fmtC(w1)}</div> <div class="stat-box"><strong>z + w = ${fmtC(s)}</strong></div>`;
     } else if (t1Op === 'conj') {
       const zb = C(z1.re, -z1.im);
-      out += `<line x1="${toX(z1)}" y1="${toY(z1)}" x2="${toX(zb)}" y2="${toY(zb)}" stroke="${col.muted}" stroke-dasharray="4 3"/>`;
-      out += `<line x1="${cx}" y1="${cy}" x2="${toX(zb)}" y2="${toY(zb)}" stroke="${col.accent}" stroke-width="2.8" marker-end="url(#arrA)"/>`;
-      out += `<text x="${toX(zb)+8}" y="${toY(zb)+14}" fill="${col.accent}" font-size="13" font-weight="800">z̄</text>`;
+      out += `<line x1="${toX(z1)}"y1="${toY(z1)}"x2="${toX(zb)}"y2="${toY(zb)}"stroke="${col.muted}"stroke-dasharray="4 3"/>`;
+      out += `<line x1="${cx}"y1="${cy}"x2="${toX(zb)}"y2="${toY(zb)}"stroke="${col.accent}"stroke-width="2.8"marker-end="url(#arrA)"/>`;
+      out += `<text x="${toX(zb)+8}"y="${toY(zb)+14}"fill="${col.accent}"font-size="13"font-weight="800">z̄</text>`;
       ban.className = 'banner accent';
-      ban.innerHTML = '<strong>Konjugálás:</strong> A z̄ = a − bi szám a z = a + bi valós tengelyre vett tükörképe. Szorzatuk z·z̄ = |z|² valós nemnegatív szám!';
-      stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)}</div>
-        <div class="stat-box">z̄ = ${fmtC(zb)}</div>
-        <div class="stat-box">z · z̄ = |z|² = <strong>${fmt(z1.re*z1.re + z1.im*z1.im)}</strong></div>`;
+      ban.innerHTML = '<strong>Konjugálás:</strong>A z̄ = a − bi szám a z = a + bi valós tengelyre vett tükörképe. Szorzatuk z·z̄ = |z|² valós nemnegatív szám!';
+      stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)}</div> <div class="stat-box">z̄ = ${fmtC(zb)}</div> <div class="stat-box">z · z̄ = |z|² = <strong>${fmt(z1.re*z1.re + z1.im*z1.im)}</strong></div>`;
     } else if (t1Op === 'mul') {
       const prod = cMul(z1, w1);
       const a1 = cArgDeg(z1), a2 = cArgDeg(w1), ap = cArgDeg(prod);
       // Angle arcs
-      out += `<path d="${arcPath(cx, cy, 28, 0, a1)}" fill="none" stroke="${col.primary}" stroke-width="2.2"/>`;
-      out += `<path d="${arcPath(cx, cy, 38, 0, a2)}" fill="none" stroke="${col.accent}" stroke-width="2.2"/>`;
-      out += `<path d="${arcPath(cx, cy, 50, 0, ap)}" fill="none" stroke="${col.success}" stroke-width="2.5"/>`;
-      out += `<line x1="${cx}" y1="${cy}" x2="${toX(prod)}" y2="${toY(prod)}" stroke="${col.success}" stroke-width="3" marker-end="url(#arrG)"/>`;
-      out += `<text x="${toX(prod)+8}" y="${toY(prod)-8}" fill="${col.success}" font-size="13" font-weight="800">z·w</text>`;
+      out += `<path d="${arcPath(cx, cy, 28, 0, a1)}"fill="none"stroke="${col.primary}"stroke-width="2.2"/>`;
+      out += `<path d="${arcPath(cx, cy, 38, 0, a2)}"fill="none"stroke="${col.accent}"stroke-width="2.2"/>`;
+      out += `<path d="${arcPath(cx, cy, 50, 0, ap)}"fill="none"stroke="${col.success}"stroke-width="2.5"/>`;
+      out += `<line x1="${cx}"y1="${cy}"x2="${toX(prod)}"y2="${toY(prod)}"stroke="${col.success}"stroke-width="3"marker-end="url(#arrG)"/>`;
+      out += `<text x="${toX(prod)+8}"y="${toY(prod)-8}"fill="${col.success}"font-size="13"font-weight="800">z·w</text>`;
       ban.className = 'banner success';
-      ban.innerHTML = '<strong>Forgatva nyújtás:</strong> Szorzáskor a hosszok összeszorzódnak (r₁ · r₂), az irányszögek pedig összeadódnak (α + β mod 360°)!';
-      stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)} &nbsp;|&nbsp; |z| = ${fmt(cAbs(z1))}, α = ${fmt(a1)}°</div>
-        <div class="stat-box">w = ${fmtC(w1)} &nbsp;|&nbsp; |w| = ${fmt(cAbs(w1))}, β = ${fmt(a2)}°</div>
-        <div class="stat-box"><strong>z·w = ${fmtC(prod)}</strong> &nbsp;|&nbsp; |z·w| = ${fmt(cAbs(prod))}, α+β = ${fmt((a1+a2)%360)}°</div>`;
+      ban.innerHTML = '<strong>Forgatva nyújtás:</strong>Szorzáskor a hosszok összeszorzódnak (r₁ · r₂), az irányszögek pedig összeadódnak (α + β mod 360°)!';
+      stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)} &nbsp;|&nbsp; |z| = ${fmt(cAbs(z1))}, α = ${fmt(a1)}°</div> <div class="stat-box">w = ${fmtC(w1)} &nbsp;|&nbsp; |w| = ${fmt(cAbs(w1))}, β = ${fmt(a2)}°</div> <div class="stat-box"><strong>z·w = ${fmtC(prod)}</strong> &nbsp;|&nbsp; |z·w| = ${fmt(cAbs(prod))}, α+β = ${fmt((a1+a2)%360)}°</div>`;
     } else if (t1Op === 'pow') {
       // Spiral z^1 .. z^t1PowStep
       let cur = C(1, 0);
@@ -478,30 +360,28 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const p = ptsPow[k];
         const prev = ptsPow[k - 1];
         const isLast = k === t1PowStep;
-        out += `<line x1="${toX(prev)}" y1="${toY(prev)}" x2="${toX(p)}" y2="${toY(p)}" stroke="${col.muted}" stroke-dasharray="3 3" stroke-width="1.3"/>`;
-        out += `<line x1="${cx}" y1="${cy}" x2="${toX(p)}" y2="${toY(p)}" stroke="${isLast ? col.success : col.accent}" stroke-width="${isLast ? 3 : 1.6}" stroke-opacity="${isLast ? 1 : 0.55}" marker-end="${isLast ? 'url(#arrG)' : ''}"/>`;
-        out += `<circle cx="${toX(p)}" cy="${toY(p)}" r="${isLast ? 5.5 : 3.5}" fill="${isLast ? col.success : col.accent}"/>`;
-        out += `<text x="${toX(p)+7}" y="${toY(p)-6}" fill="${isLast ? col.success : col.accent}" font-size="11" font-weight="700">z^${k}</text>`;
+        out += `<line x1="${toX(prev)}"y1="${toY(prev)}"x2="${toX(p)}"y2="${toY(p)}"stroke="${col.muted}"stroke-dasharray="3 3"stroke-width="1.3"/>`;
+        out += `<line x1="${cx}"y1="${cy}"x2="${toX(p)}"y2="${toY(p)}"stroke="${isLast ? col.success : col.accent}"stroke-width="${isLast ? 3 : 1.6}"stroke-opacity="${isLast ? 1 : 0.55}"marker-end="${isLast ? 'url(#arrG)' : ''}"/>`;
+        out += `<circle cx="${toX(p)}"cy="${toY(p)}"r="${isLast ? 5.5 : 3.5}"fill="${isLast ? col.success : col.accent}"/>`;
+        out += `<text x="${toX(p)+7}"y="${toY(p)-6}"fill="${isLast ? col.success : col.accent}"font-size="11"font-weight="700">z^${k}</text>`;
       }
       const last = ptsPow[t1PowStep];
       const r = cAbs(z1), ang = cArgDeg(z1);
       document.getElementById('t1PowCounter').textContent = `k = ${t1PowStep} / ${t1N}`;
       ban.className = 'banner accent';
-      ban.innerHTML = `<strong>Moivre-képlet:</strong> z<sup>n</sup> = r<sup>n</sup>(cos nα + i sin nα). Minden hatványozás r-szeres nyújtás és α szögű forgatás — így rajzolódik ki a logaritmikus spirál!`;
-      stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)} &nbsp;|&nbsp; r = ${fmt(r)}, α = ${fmt(ang)}°</div>
-        <div class="stat-box"><strong>z<sup>${t1PowStep}</sup> = ${fmtC(last)}</strong></div>
-        <div class="stat-box">r<sup>${t1PowStep}</sup> = ${fmt(Math.pow(r, t1PowStep))}, &nbsp; ${t1PowStep}·α = ${fmt(t1PowStep*ang)}° (≡ ${fmt((t1PowStep*ang)%360)}°)</div>`;
+      ban.innerHTML = `<strong>Moivre-képlet:</strong>z<sup>n</sup> = r<sup>n</sup>(cos nα + i sin nα). Minden hatványozás r-szeres nyújtás és α szögű forgatás — így rajzolódik ki a logaritmikus spirál!`;
+      stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)} &nbsp;|&nbsp; r = ${fmt(r)}, α = ${fmt(ang)}°</div> <div class="stat-box"><strong>z<sup>${t1PowStep}</sup> = ${fmtC(last)}</strong></div> <div class="stat-box">r<sup>${t1PowStep}</sup> = ${fmt(Math.pow(r, t1PowStep))}, &nbsp; ${t1PowStep}·α = ${fmt(t1PowStep*ang)}° (≡ ${fmt((t1PowStep*ang)%360)}°)</div>`;
     }
 
     // Draw z (and w if relevant)
-    out += `<line x1="${cx}" y1="${cy}" x2="${toX(z1)}" y2="${toY(z1)}" stroke="${col.primary}" stroke-width="2.8" marker-end="url(#arrB)"/>`;
-    out += `<circle cx="${toX(z1)}" cy="${toY(z1)}" r="7" fill="${col.primary}" stroke="#fff" stroke-width="2" style="cursor:grab;"/>`;
-    out += `<text x="${toX(z1)+9}" y="${toY(z1)-8}" fill="${col.primary}" font-size="13" font-weight="800">z</text>`;
+    out += `<line x1="${cx}"y1="${cy}"x2="${toX(z1)}"y2="${toY(z1)}"stroke="${col.primary}"stroke-width="2.8"marker-end="url(#arrB)"/>`;
+    out += `<circle cx="${toX(z1)}"cy="${toY(z1)}"r="7"fill="${col.primary}"stroke="#fff"stroke-width="2"style="cursor:grab;"/>`;
+    out += `<text x="${toX(z1)+9}"y="${toY(z1)-8}"fill="${col.primary}"font-size="13"font-weight="800">z</text>`;
 
     if (t1Op === 'add' || t1Op === 'mul') {
-      out += `<line x1="${cx}" y1="${cy}" x2="${toX(w1)}" y2="${toY(w1)}" stroke="${col.accent}" stroke-width="2.8" marker-end="url(#arrA)"/>`;
-      out += `<circle cx="${toX(w1)}" cy="${toY(w1)}" r="7" fill="${col.accent}" stroke="#fff" stroke-width="2" style="cursor:grab;"/>`;
-      out += `<text x="${toX(w1)+9}" y="${toY(w1)-8}" fill="${col.accent}" font-size="13" font-weight="800">w</text>`;
+      out += `<line x1="${cx}"y1="${cy}"x2="${toX(w1)}"y2="${toY(w1)}"stroke="${col.accent}"stroke-width="2.8"marker-end="url(#arrA)"/>`;
+      out += `<circle cx="${toX(w1)}"cy="${toY(w1)}"r="7"fill="${col.accent}"stroke="#fff"stroke-width="2"style="cursor:grab;"/>`;
+      out += `<text x="${toX(w1)+9}"y="${toY(w1)-8}"fill="${col.accent}"font-size="13"font-weight="800">w</text>`;
     }
     svg.innerHTML = out;
   }
@@ -533,7 +413,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   document.querySelectorAll('[data-op]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-op]').forEach(b => b.classList.remove('btn-active'));
+      document.querySelectorAll('[data-op]').forEach(b =>b.classList.remove('btn-active'));
       btn.classList.add('btn-active');
       t1Op = btn.dataset.op;
       stopT1Pow();
@@ -548,12 +428,12 @@ document.documentElement.setAttribute('data-theme', 'dark');
     renderT1();
   });
   document.getElementById('t1PowFirst').addEventListener('click', () => { stopT1Pow(); t1PowStep = 1; renderT1(); });
-  document.getElementById('t1PowPrev').addEventListener('click', () => { stopT1Pow(); if (t1PowStep > 1) t1PowStep--; renderT1(); });
+  document.getElementById('t1PowPrev').addEventListener('click', () => { stopT1Pow(); if (t1PowStep >1) t1PowStep--; renderT1(); });
   document.getElementById('t1PowNext').addEventListener('click', () => { stopT1Pow(); if (t1PowStep < t1N) t1PowStep++; renderT1(); });
   document.getElementById('t1PowPlay').addEventListener('click', () => {
     if (t1PowTimer) { stopT1Pow(); return; }
     t1PowStep = 1;
-    document.getElementById('t1PowPlay').textContent = '⏸ Szünet';
+    document.getElementById('t1PowPlay').textContent = ' Szünet';
     renderT1();
     t1PowTimer = setInterval(() => {
       if (t1PowStep < t1N) { t1PowStep++; renderT1(); }
@@ -563,7 +443,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
   ['rectStep1', 'rectStep2', 'rectStep3'].forEach((id, k) => {
     document.getElementById(id).addEventListener('click', () => {
       rectStep = k + 1;
-      ['rectStep1', 'rectStep2', 'rectStep3'].forEach((x, j) => document.getElementById(x).classList.toggle('btn-active', j === k));
+      ['rectStep1', 'rectStep2', 'rectStep3'].forEach((x, j) =>document.getElementById(x).classList.toggle('btn-active', j === k));
       renderT1();
     });
   });
@@ -579,7 +459,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   function stopT2Play() {
     if (t2Timer) { clearInterval(t2Timer); t2Timer = null; }
-    document.getElementById('t2Play').textContent = '▶ Lejátszás';
+    document.getElementById('t2Play').textContent = ' Lejátszás';
   }
 
   function animateSumZero(target) {
@@ -602,8 +482,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const svg = document.getElementById('t2Svg');
     const W = 600, H = 440, cx = W / 2, cy = H / 2, sc = 56;
     let out = drawPlaneGrid(W, H, cx, cy, sc, col);
-    const toX = p => cx + p.re * sc;
-    const toY = p => cy - p.im * sc;
+    const toX = p =>cx + p.re * sc;
+    const toY = p =>cy - p.im * sc;
 
     const r = Math.max(1e-4, cAbs(t2Z));
     const alpha = cArgDeg(t2Z);
@@ -618,7 +498,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     }
 
     const showSum = document.getElementById('t2SumZero').checked;
-    if (t2Step > t2N) t2Step = t2N;
+    if (t2Step >t2N) t2Step = t2N;
     document.getElementById('t2Counter').textContent = `${t2Step + 1} / ${t2N + 1}`;
     document.getElementById('t2First').disabled = t2Step === 0;
     document.getElementById('t2Prev').disabled = t2Step === 0;
@@ -626,15 +506,15 @@ document.documentElement.setAttribute('data-theme', 'dark');
     document.getElementById('t2Last').disabled = t2Step === t2N;
 
     // Circle of radius rootR
-    out += `<circle cx="${cx}" cy="${cy}" r="${rootR * sc}" fill="none" stroke="${col.accent}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    out += `<circle cx="${cx}"cy="${cy}"r="${rootR * sc}"fill="none"stroke="${col.accent}"stroke-width="1.6"stroke-dasharray="5 4"/>`;
 
     // z vector
-    out += `<line x1="${cx}" y1="${cy}" x2="${toX(t2Z)}" y2="${toY(t2Z)}" stroke="${col.primary}" stroke-width="2.6" marker-end="url(#arrB)"/>`;
-    out += `<circle cx="${toX(t2Z)}" cy="${toY(t2Z)}" r="7" fill="${col.primary}" stroke="#fff" stroke-width="2" style="cursor:grab;"/>`;
-    out += `<text x="${toX(t2Z)+9}" y="${toY(t2Z)-8}" fill="${col.primary}" font-size="13" font-weight="800">z</text>`;
+    out += `<line x1="${cx}"y1="${cy}"x2="${toX(t2Z)}"y2="${toY(t2Z)}"stroke="${col.primary}"stroke-width="2.6"marker-end="url(#arrB)"/>`;
+    out += `<circle cx="${toX(t2Z)}"cy="${toY(t2Z)}"r="7"fill="${col.primary}"stroke="#fff"stroke-width="2"style="cursor:grab;"/>`;
+    out += `<text x="${toX(t2Z)+9}"y="${toY(t2Z)-8}"fill="${col.primary}"font-size="13"font-weight="800">z</text>`;
 
     // Sum-zero head-to-tail animation or regular n-gon
-    if (showSum && t2SumAnimT > 0.01) {
+    if (showSum && t2SumAnimT >0.01) {
       // Compute cumulative head-to-tail positions
       let acc = C(0, 0);
       const starts = [C(0, 0)];
@@ -645,7 +525,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       for (let k = 0; k < t2N; k++) {
         const s = C(starts[k].re * t2SumAnimT, starts[k].im * t2SumAnimT);
         const e = cAdd(s, roots[k]);
-        out += `<line x1="${toX(s)}" y1="${toY(s)}" x2="${toX(e)}" y2="${toY(e)}" stroke="${col.success}" stroke-width="2.8" marker-end="url(#arrG)"/>`;
+        out += `<line x1="${toX(s)}"y1="${toY(s)}"x2="${toX(e)}"y2="${toY(e)}"stroke="${col.success}"stroke-width="2.8"marker-end="url(#arrG)"/>`;
       }
     } else {
       // Regular n-gon edges up to visible roots
@@ -653,19 +533,19 @@ document.documentElement.setAttribute('data-theme', 'dark');
         let polyPts = '';
         for (let k = 0; k < t2Step; k++) polyPts += `${toX(roots[k])},${toY(roots[k])} `;
         if (t2Step === t2N) polyPts += `${toX(roots[0])},${toY(roots[0])}`;
-        out += `<polyline points="${polyPts}" fill="${t2Step===t2N ? col.accent : 'none'}" fill-opacity="0.1" stroke="${col.accent}" stroke-width="2"/>`;
+        out += `<polyline points="${polyPts}"fill="${t2Step===t2N ? col.accent : 'none'}"fill-opacity="0.1"stroke="${col.accent}"stroke-width="2"/>`;
       }
       for (let k = 0; k < t2Step; k++) {
         const isLast = k === t2Step - 1;
-        out += `<line x1="${cx}" y1="${cy}" x2="${toX(roots[k])}" y2="${toY(roots[k])}" stroke="${isLast ? col.success : col.accent}" stroke-width="${isLast ? 2.8 : 1.8}" marker-end="${isLast ? 'url(#arrG)' : ''}"/>`;
-        out += `<circle cx="${toX(roots[k])}" cy="${toY(roots[k])}" r="${isLast ? 6 : 4.5}" fill="${isLast ? col.success : col.accent}" stroke="#fff" stroke-width="1.5"/>`;
-        out += `<text x="${toX(roots[k])+8}" y="${toY(roots[k])-7}" fill="${isLast ? col.success : col.accent}" font-size="12" font-weight="800">w${k}</text>`;
+        out += `<line x1="${cx}"y1="${cy}"x2="${toX(roots[k])}"y2="${toY(roots[k])}"stroke="${isLast ? col.success : col.accent}"stroke-width="${isLast ? 2.8 : 1.8}"marker-end="${isLast ? 'url(#arrG)' : ''}"/>`;
+        out += `<circle cx="${toX(roots[k])}"cy="${toY(roots[k])}"r="${isLast ? 6 : 4.5}"fill="${isLast ? col.success : col.accent}"stroke="#fff"stroke-width="1.5"/>`;
+        out += `<text x="${toX(roots[k])+8}"y="${toY(roots[k])-7}"fill="${isLast ? col.success : col.accent}"font-size="12"font-weight="800">w${k}</text>`;
       }
       // Show rotation arc from w_{k-1} to w_k
       if (t2Step >= 2) {
         const prevAng = baseAng + (t2Step - 2) * stepAng;
         const curAng = baseAng + (t2Step - 1) * stepAng;
-        out += `<path d="${arcPath(cx, cy, Math.max(22, rootR*sc*0.55), prevAng, curAng)}" fill="none" stroke="${col.warn}" stroke-width="2.3"/>`;
+        out += `<path d="${arcPath(cx, cy, Math.max(22, rootR*sc*0.55), prevAng, curAng)}"fill="none"stroke="${col.warn}"stroke-width="2.3"/>`;
       }
     }
 
@@ -674,26 +554,23 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const ban = document.getElementById('t2Banner');
     if (showSum) {
       ban.className = 'banner success';
-      ban.innerHTML = `<strong>Összeg = 0:</strong> Az összes ${t2N}-edik gyök (és speciálisan az egységgyökök: 1 + ε₁ + … + ε₁<sup>${t2N-1}</sup> = 0) vektorait egymás után fűzve egy zárt szabályos ${t2N}-szöget kapunk, amely pontosan visszatér az origóba!`;
+      ban.innerHTML = `<strong>Összeg = 0:</strong>Az összes ${t2N}-edik gyök (és speciálisan az egységgyökök: 1 + ε₁ + … + ε₁<sup>${t2N-1}</sup> = 0) vektorait egymás után fűzve egy zárt szabályos ${t2N}-szöget kapunk, amely pontosan visszatér az origóba!`;
     } else if (t2Step === 0) {
       ban.className = 'banner';
-      ban.innerHTML = `A(z) z = ${fmtC(t2Z)} szám hossza r = ${fmt(r)}, szöge α = ${fmt(alpha)}°. Az összes ${t2N}-edik gyök a(z) <sup>${t2N}</sup>√r ≈ <strong>${fmt(rootR)}</strong> sugarú körön fog elhelyezkedni.`;
+      ban.innerHTML = `A(z) z = ${fmtC(t2Z)} szám hossza r = ${fmt(r)}, szöge α = ${fmt(alpha)}°. Az összes ${t2N}-edik gyök a(z) <sup>${t2N}</sup>√r ≈ <strong>${fmt(rootR)}</strong>sugarú körön fog elhelyezkedni.`;
     } else if (t2Step === 1) {
       ban.className = 'banner accent';
-      ban.innerHTML = `<strong>Első gyök w₀:</strong> A sugarat ${t2N}-edik gyökre vonjuk (${fmt(rootR)}), a szöget pedig ${t2N}-nel elosztjuk: α/${t2N} = <strong>${fmt(baseAng)}°</strong>.`;
+      ban.innerHTML = `<strong>Első gyök w₀:</strong>A sugarat ${t2N}-edik gyökre vonjuk (${fmt(rootR)}), a szöget pedig ${t2N}-nel elosztjuk: α/${t2N} = <strong>${fmt(baseAng)}°</strong>.`;
     } else {
       const k = t2Step - 1;
       ban.className = 'banner success';
-      ban.innerHTML = `<strong>w<sub>${k}</sub> = w<sub>${k-1}</sub> · ε₁:</strong> Az előző gyököt megszorozzuk ε₁ = cis(${fmt(stepAng)}°)-kal, vagyis elforgatjuk 360°/${t2N} = <strong>${fmt(stepAng)}°</strong>-kal!`;
+      ban.innerHTML = `<strong>w<sub>${k}</sub> = w<sub>${k-1}</sub> · ε₁:</strong>Az előző gyököt megszorozzuk ε₁ = cis(${fmt(stepAng)}°)-kal, vagyis elforgatjuk 360°/${t2N} = <strong>${fmt(stepAng)}°</strong>-kal!`;
     }
 
     document.getElementById('t2Formula').innerHTML = `ε₁ = cos(${fmt(stepAng)}°) + i·sin(${fmt(stepAng)}°), &nbsp; w<sub>k</sub> = w₀ · ε₁<sup>k</sup>`;
     document.getElementById('t2RootsList').innerHTML = roots.map((w, k) => {
       const vis = k < t2Step;
-      return `<div class="root-row ${k === t2Step - 1 ? 'active' : ''}" style="opacity:${vis ? 1 : 0.45}">
-        <span><strong>w<sub>${k}</sub></strong> = ${fmtC(w)}</span>
-        <span class="muted">szög: ${fmt((baseAng + k * stepAng) % 360)}°</span>
-      </div>`;
+      return `<div class="root-row ${k === t2Step - 1 ? 'active' : ''}"style="opacity:${vis ? 1 : 0.45}"> <span><strong>w<sub>${k}</sub></strong> = ${fmtC(w)}</span> <span class="muted">szög: ${fmt((baseAng + k * stepAng) % 360)}°</span> </div>`;
     }).join('');
   }
 
@@ -714,7 +591,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const sy = (evt.clientY - rect.top) / rect.height * 440;
     const re = Math.max(-4.8, Math.min(4.8, Math.round(((sx - 300) / 56) * 4) / 4));
     const im = Math.max(-3.5, Math.min(3.5, Math.round(((220 - sy) / 56) * 4) / 4));
-    if (Math.hypot(re, im) > 0.2) t2Z = C(re, im);
+    if (Math.hypot(re, im) >0.2) t2Z = C(re, im);
     renderT2();
   });
   t2Svg.addEventListener('pointerup', () => { t2Drag = false; });
@@ -742,13 +619,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
     else animateSumZero(0);
   });
   document.getElementById('t2First').addEventListener('click', () => { stopT2Play(); t2Step = 0; renderT2(); });
-  document.getElementById('t2Prev').addEventListener('click', () => { stopT2Play(); if (t2Step > 0) t2Step--; renderT2(); });
+  document.getElementById('t2Prev').addEventListener('click', () => { stopT2Play(); if (t2Step >0) t2Step--; renderT2(); });
   document.getElementById('t2Next').addEventListener('click', () => { stopT2Play(); if (t2Step < t2N) t2Step++; renderT2(); });
   document.getElementById('t2Last').addEventListener('click', () => { stopT2Play(); t2Step = t2N; renderT2(); });
   document.getElementById('t2Play').addEventListener('click', () => {
     if (t2Timer) { stopT2Play(); return; }
     t2Step = 0;
-    document.getElementById('t2Play').textContent = '⏸ Szünet';
+    document.getElementById('t2Play').textContent = ' Szünet';
     renderT2();
     t2Timer = setInterval(() => {
       if (t2Step < t2N) { t2Step++; renderT2(); }

@@ -1,11 +1,6 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fokszámsorozatok realizálása és a Havel–Hakimi-algoritmus</title>
-  <style>
-    :root {
+<html lang="hu"data-theme="dark">
+<head> <meta charset="UTF-8" /> <meta name="viewport"content="width=device-width, initial-scale=1.0" /> <title>Fokszámsorozatok realizálása és a Havel–Hakimi-algoritmus</title> <style> :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
@@ -426,125 +421,11 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-  <div class="plain-top">
-  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md">Jegyzet: Fokszámsorozatok realizálása és a Havel–Hakimi-algoritmus</a>
-  <h1>Fokszámsorozatok realizálása és a Havel–Hakimi-algoritmus</h1>
-</div>
-
-  <main class="container">
-
-    <section class="card">
-      <div class="card-title">
-        <span>Fokszámsorozat megadása ($d_1, d_2, \dots, d_n$)</span>
-        <span id="vertexCountBadge" class="mono" style="font-size:0.82rem; color:var(--muted);">n = 9</span>
-      </div>
-      <div class="input-row">
-        <input id="seqInput" class="seq-input" type="text" value="1, 1, 1, 2, 2, 2, 3, 3, 3" placeholder="Pl.: 1, 1, 1, 2, 2, 2, 3, 3, 3" />
-        <button id="applyBtn" class="btn btn-primary" type="button">Elemzés és futtatás</button>
-        <button id="sortAscBtn" class="btn" type="button" title="Rendezés növekvő sorrendbe">Rendezés ↑</button>
-        <button id="randGoodBtn" class="btn" type="button" title="Véletlen grafikus sorozat generálása">Véletlen jó</button>
-      </div>
-      <div id="inputError" class="error-msg" style="display:none;"></div>
-      <div class="preset-row">
-        <span class="preset-label">Jegyzet példák:</span>
-        <button class="btn btn-sm preset-btn" data-seq="1, 1, 1, 2, 2, 2, 3, 3, 3" type="button">Jó példa (1,1,1,2,2,2,3,3,3)</button>
-        <button class="btn btn-sm preset-btn" data-seq="1, 1, 1, 1, 2, 2, 2, 6, 6, 6" type="button">Rossz példa (1,1,1,1,2,2,2,6,6,6)</button>
-        <button class="btn btn-sm preset-btn" data-seq="1, 1, 1, 1, 2, 3, 3" type="button">Fa (1,1,1,1,2,3,3)</button>
-        <button class="btn btn-sm preset-btn" data-seq="3, 3, 3, 1" type="button">Páros összeg, nem egyszerű (3,3,3,1)</button>
-        <button class="btn btn-sm preset-btn" data-seq="4, 4, 4, 4, 4" type="button">Teljes K₅ (4,4,4,4,4)</button>
-        <button class="btn btn-sm preset-btn" data-seq="3, 4, 4" type="button">Páratlan összeg (3,4,4)</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-title">Azonnali osztályozás (27–29. szakasz)</div>
-      <div id="classificationGrid" class="class-grid"></div>
-    </section>
-
-    <section class="main-grid">
-      <div class="card">
-        <div class="card-title">
-          <span>Havel–Hakimi-algoritmus és egyszerű gráf építése</span>
-          <span id="stepCounter" class="mono" style="font-size:0.82rem; color:var(--muted);">0 / 0</span>
-        </div>
-
-        <div class="controls-bar">
-          <button id="btnFirst" class="btn btn-sm" type="button">⏮ Első</button>
-          <button id="btnPrev" class="btn btn-sm" type="button">◀ Előző</button>
-          <button id="btnPlay" class="btn btn-sm btn-primary" type="button">▶ Lejátszás</button>
-          <button id="btnNext" class="btn btn-sm" type="button">Következő ▶</button>
-          <button id="btnLast" class="btn btn-sm" type="button">Vége ⏭</button>
-          <div class="speed-wrap">
-            <label for="speedRange">Sebesség:</label>
-            <input id="speedRange" type="range" min="250" max="1800" step="50" value="950" />
-          </div>
-        </div>
-
-        <div id="stepBanner" class="step-banner"></div>
-
-        <div style="font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:0.3rem; text-transform:uppercase; letter-spacing:0.03em;">
-          Aktív csúcsok hátralévő fokszámigényei (növekvő sorrendben):
-        </div>
-        <div id="seqStrip" class="seq-strip"></div>
-
-        <div class="svg-wrap">
-          <svg id="graphSvg" class="graph-svg" viewBox="0 0 640 410" preserveAspectRatio="xMidYMid meet"></svg>
-          <div class="svg-hint">Tipp: a csúcsok egérrel áthúzhatók</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="tabs-inline">
-          <button class="tab-pill active" data-rtab="hh-table" type="button">Havel–Hakimi lépéstáblázat</button>
-          <button class="tab-pill" data-rtab="eg-table" type="button">Erdős–Gallai-egyenlőtlenségek (k=1..n)</button>
-        </div>
-
-        <div id="rtab-hh-table">
-          <p style="margin:0 0 0.6rem; font-size:0.84rem; color:var(--muted);">
-            Kattints egy sorra a megfelelő lépéshez ugráshoz. A félkövérrel jelölt utolsó tagot kötjük össze az előtte állókkal.
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Lépés</th>
-                  <th>Igények (növekvő)</th>
-                  <th>Összekötés / eredmény</th>
-                </tr>
-              </thead>
-              <tbody id="hhTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="rtab-eg-table" style="display:none;">
-          <p style="margin:0 0 0.6rem; font-size:0.84rem; color:var(--muted);">
-            Csökkenő sorrendben ($D_1 \ge \dots \ge D_n$): $L_k = \sum_{i=1}^k D_i \le k(k-1) + \sum_{i=k+1}^n \min(D_i, k) = R_k$. Kattints egy sorra a magyarázathoz!
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>k</th>
-                  <th>L<sub>k</sub></th>
-                  <th>k(k−1)</th>
-                  <th>∑min(D<sub>i</sub>,k)</th>
-                  <th>R<sub>k</sub></th>
-                  <th>Állapot</th>
-                </tr>
-              </thead>
-              <tbody id="egTableBody"></tbody>
-            </table>
-          </div>
-          <div id="egExplain" class="eg-explain"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md">Jegyzet: Fokszámsorozatok realizálása és a Havel–Hakimi-algoritmus</a> <h1>Fokszámsorozatok realizálása és a Havel–Hakimi-algoritmus</h1>
+</div> <main class="container"> <section class="card"> <div class="card-title"> <span>Fokszámsorozat megadása ($d_1, d_2, \dots, d_n$)</span> <span id="vertexCountBadge"class="mono"style="font-size:0.82rem; color:var(--muted);">n = 9</span> </div> <div class="input-row"> <input id="seqInput"class="seq-input"type="text"value="1, 1, 1, 2, 2, 2, 3, 3, 3"placeholder="Pl.: 1, 1, 1, 2, 2, 2, 3, 3, 3" /> <button id="applyBtn"class="btn btn-primary"type="button">Elemzés és futtatás</button> <button id="sortAscBtn"class="btn"type="button"title="Rendezés növekvő sorrendbe">Rendezés ↑</button> <button id="randGoodBtn"class="btn"type="button"title="Véletlen grafikus sorozat generálása">Véletlen jó</button> </div> <div id="inputError"class="error-msg"style="display:none;"></div> <div class="preset-row"> <span class="preset-label">Jegyzet példák:</span> <button class="btn btn-sm preset-btn"data-seq="1, 1, 1, 2, 2, 2, 3, 3, 3"type="button">Jó példa (1,1,1,2,2,2,3,3,3)</button> <button class="btn btn-sm preset-btn"data-seq="1, 1, 1, 1, 2, 2, 2, 6, 6, 6"type="button">Rossz példa (1,1,1,1,2,2,2,6,6,6)</button> <button class="btn btn-sm preset-btn"data-seq="1, 1, 1, 1, 2, 3, 3"type="button">Fa (1,1,1,1,2,3,3)</button> <button class="btn btn-sm preset-btn"data-seq="3, 3, 3, 1"type="button">Páros összeg, nem egyszerű (3,3,3,1)</button> <button class="btn btn-sm preset-btn"data-seq="4, 4, 4, 4, 4"type="button">Teljes K₅ (4,4,4,4,4)</button> <button class="btn btn-sm preset-btn"data-seq="3, 4, 4"type="button">Páratlan összeg (3,4,4)</button> </div> </section> <section class="card"> <div class="card-title">Azonnali osztályozás (27–29. szakasz)</div> <div id="classificationGrid"class="class-grid"></div> </section> <section class="main-grid"> <div class="card"> <div class="card-title"> <span>Havel–Hakimi-algoritmus és egyszerű gráf építése</span> <span id="stepCounter"class="mono"style="font-size:0.82rem; color:var(--muted);">0 / 0</span> </div> <div class="controls-bar"> <button id="btnFirst"class="btn btn-sm"type="button">Első</button> <button id="btnPrev"class="btn btn-sm"type="button">Előző</button> <button id="btnPlay"class="btn btn-sm btn-primary"type="button">Lejátszás</button> <button id="btnNext"class="btn btn-sm"type="button">Következő </button> <button id="btnLast"class="btn btn-sm"type="button">Vége </button> <div class="speed-wrap"> <label for="speedRange">Sebesség:</label> <input id="speedRange"type="range"min="250"max="1800"step="50"value="950" /> </div> </div> <div id="stepBanner"class="step-banner"></div> <div style="font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:0.3rem; text-transform:uppercase; letter-spacing:0.03em;">Aktív csúcsok hátralévő fokszámigényei (növekvő sorrendben):
+        </div> <div id="seqStrip"class="seq-strip"></div> <div class="svg-wrap"> <svg id="graphSvg"class="graph-svg"viewBox="0 0 640 410"preserveAspectRatio="xMidYMid meet"></svg> <div class="svg-hint">Tipp: a csúcsok egérrel áthúzhatók</div> </div> </div> <div class="card"> <div class="tabs-inline"> <button class="tab-pill active"data-rtab="hh-table"type="button">Havel–Hakimi lépéstáblázat</button> <button class="tab-pill"data-rtab="eg-table"type="button">Erdős–Gallai-egyenlőtlenségek (k=1..n)</button> </div> <div id="rtab-hh-table"> <p style="margin:0 0 0.6rem; font-size:0.84rem; color:var(--muted);">Kattints egy sorra a megfelelő lépéshez ugráshoz. A félkövérrel jelölt utolsó tagot kötjük össze az előtte állókkal.
+          </p> <div class="table-wrap"> <table> <thead> <tr> <th>Lépés</th> <th>Igények (növekvő)</th> <th>Összekötés / eredmény</th> </tr> </thead> <tbody id="hhTableBody"></tbody> </table> </div> </div> <div id="rtab-eg-table"style="display:none;"> <p style="margin:0 0 0.6rem; font-size:0.84rem; color:var(--muted);">Csökkenő sorrendben ($D_1 \ge \dots \ge D_n$): $L_k = \sum_{i=1}^k D_i \le k(k-1) + \sum_{i=k+1}^n \min(D_i, k) = R_k$. Kattints egy sorra a magyarázathoz!
+          </p> <div class="table-wrap"> <table> <thead> <tr> <th>k</th> <th>L<sub>k</sub></th> <th>k(k−1)</th> <th>∑min(D<sub>i</sub>,k)</th> <th>R<sub>k</sub></th> <th>Állapot</th> </tr> </thead> <tbody id="egTableBody"></tbody> </table> </div> <div id="egExplain"class="eg-explain"></div> </div> </div> </section> </main> <script>document.documentElement.setAttribute('data-theme', 'dark');
     (function () {
       // --- State ---
       let currentDegrees = [1, 1, 1, 2, 2, 2, 3, 3, 3];
@@ -583,7 +464,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const cleaned = str.trim();
         if (!cleaned) return { ok: false, msg: 'Adj meg legalább egy nemnegatív egész számot!' };
         const parts = cleaned.split(/[\s,;]+/).filter(Boolean);
-        if (parts.length > 20) {
+        if (parts.length >20) {
           return { ok: false, msg: 'Legfeljebb 20 csúcs jeleníthető meg áttekinthetően az animációban.' };
         }
         const nums = [];
@@ -610,9 +491,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
       }
 
       function computeErdosGallai(degrees) {
-        const desc = [...degrees].sort((a, b) => b - a);
+        const desc = [...degrees].sort((a, b) =>b - a);
         const n = desc.length;
-        const sum = desc.reduce((a, b) => a + b, 0);
+        const sum = desc.reduce((a, b) =>a + b, 0);
         const evenSum = sum % 2 === 0;
         const rows = [];
         let allPass = evenSum;
@@ -645,15 +526,15 @@ document.documentElement.setAttribute('data-theme', 'dark');
         // Assign vertex ids v1..vn in ascending initial order for clarity, or input order
         // Let's keep input order IDs v1..vn, and sort active array ascending by (rem, id)
         let active = degrees.map((d, idx) => ({ id: idx, label: 'v' + (idx + 1), orig: d, rem: d }));
-        active.sort((a, b) => a.rem - b.rem || a.id - b.id);
+        active.sort((a, b) =>a.rem - b.rem || a.id - b.id);
 
         const frames = [];
         const summaryRows = [];
         let edges = []; // {u, v, stepIdx}
         let stepNum = 0;
 
-        const cloneActive = (arr) => arr.map(v => ({ ...v }));
-        const cloneEdges = (arr) => arr.map(e => ({ ...e }));
+        const cloneActive = (arr) =>arr.map(v => ({ ...v }));
+        const cloneEdges = (arr) =>arr.map(e => ({ ...e }));
 
         frames.push({
           stepNum: 0,
@@ -666,12 +547,12 @@ document.documentElement.setAttribute('data-theme', 'dark');
           pivotId: null,
           targetIds: [],
           badIds: [],
-          msg: `Kezdeti fokszámigények növekvő sorrendben: (${active.map(v => v.rem).join(', ')}). A legnagyobb igényű csúcsból indulunk.`
+          msg: `Kezdeti fokszámigények növekvő sorrendben: (${active.map(v =>v.rem).join(', ')}). A legnagyobb igényű csúcsból indulunk.`
         });
 
         while (true) {
           if (active.length === 0 || active[active.length - 1].rem === 0) {
-            const zeroList = active.map(v => v.rem).join(', ') || '∅';
+            const zeroList = active.map(v =>v.rem).join(', ') || '∅';
             summaryRows.push({
               step: stepNum,
               seqHtml: active.map(v => `${v.rem}`).join(', ') || '—',
@@ -699,11 +580,11 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const d = pivot.rem;
           const rest = active.slice(0, active.length - 1);
 
-          // Check failure 1: d > rest.length
-          if (d > rest.length) {
+          // Check failure 1: d >rest.length
+          if (d >rest.length) {
             summaryRows.push({
               step: stepNum,
-              seqHtml: active.map((v, i) => i === active.length - 1 ? `<strong>${v.rem}</strong>` : `${v.rem}`).join(', '),
+              seqHtml: active.map((v, i) =>i === active.length - 1 ? `<strong>${v.rem}</strong>` : `${v.rem}`).join(', '),
               action: `Elakadás: ${d} > ${rest.length} (túl kevés másik csúcs)`,
               frameIdx: frames.length,
               ok: false
@@ -725,12 +606,12 @@ document.documentElement.setAttribute('data-theme', 'dark');
           }
 
           const targets = rest.slice(rest.length - d);
-          const zeroTargets = targets.filter(t => t.rem <= 0);
-          if (zeroTargets.length > 0) {
-            const positiveCount = rest.filter(t => t.rem > 0).length;
+          const zeroTargets = targets.filter(t =>t.rem <= 0);
+          if (zeroTargets.length >0) {
+            const positiveCount = rest.filter(t =>t.rem >0).length;
             summaryRows.push({
               step: stepNum,
-              seqHtml: active.map((v, i) => i === active.length - 1 ? `<strong>${v.rem}</strong>` : `${v.rem}`).join(', '),
+              seqHtml: active.map((v, i) =>i === active.length - 1 ? `<strong>${v.rem}</strong>` : `${v.rem}`).join(', '),
               action: `Elakadás: ${d} él kellene, de csak ${positiveCount} pozitív igény van`,
               frameIdx: frames.length,
               ok: false
@@ -744,8 +625,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
               newEdges: [],
               failedEdges: targets.map(t => ({ u: pivot.id, v: t.id })),
               pivotId: pivot.id,
-              targetIds: targets.filter(t => t.rem > 0).map(t => t.id),
-              badIds: [pivot.id, ...zeroTargets.map(t => t.id)],
+              targetIds: targets.filter(t =>t.rem >0).map(t =>t.id),
+              badIds: [pivot.id, ...zeroTargets.map(t =>t.id)],
               msg: `Elakadás a(z) ${stepNum}. lépésben! A ${pivot.label} csúcsot (${d}) ${d} pozitív igényű csúccsal kellene összekötni, de csak ${positiveCount} pozitív igény maradt (0-ból −1 lenne). Nincs ilyen egyszerű gráf!`
             });
             break;
@@ -778,22 +659,22 @@ document.documentElement.setAttribute('data-theme', 'dark');
             newEdges: cloneEdges(added),
             failedEdges: [],
             pivotId: pivot.id,
-            targetIds: targets.map(t => t.id),
+            targetIds: targets.map(t =>t.id),
             badIds: [],
             msg: `${stepNum}. lépés (összekötés): a legnagyobb igényű ${pivot.label} (${d}) csúcsot összekötjük a közvetlenül előtte álló ${d} csúccsal (${targets.slice().reverse().map(t => `${t.label}:${t.rem}`).join(', ')}).`
           });
 
           // Decrement and drop pivot, then re-sort
           const nextActive = rest.map(v => {
-            const isTarget = targets.some(t => t.id === v.id);
+            const isTarget = targets.some(t =>t.id === v.id);
             return { ...v, rem: isTarget ? v.rem - 1 : v.rem };
           });
-          nextActive.sort((a, b) => a.rem - b.rem || a.id - b.id);
+          nextActive.sort((a, b) =>a.rem - b.rem || a.id - b.id);
           active = nextActive;
           stepNum++;
 
           // Sub-frame 2: decremented & re-sorted (unless immediately finished next)
-          if (active.length > 0 && active[active.length - 1].rem > 0) {
+          if (active.length >0 && active[active.length - 1].rem >0) {
             frames.push({
               stepNum,
               phase: 'resort',
@@ -805,7 +686,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
               pivotId: null,
               targetIds: [],
               badIds: [],
-              msg: `Csökkentés és újrarendezés után a maradék igények: (${active.map(v => v.rem).join(', ')}). Következik a legnagyobb megmaradt csúcs.`
+              msg: `Csökkentés és újrarendezés után a maradék igények: (${active.map(v =>v.rem).join(', ')}). Következik a legnagyobb megmaradt csúcs.`
             });
           }
         }
@@ -817,8 +698,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const n = degrees.length;
         const sum = egResult.sum;
         const even = egResult.evenSum;
-        const maxD = n > 0 ? Math.max(...degrees) : 0;
-        const minD = n > 0 ? Math.min(...degrees) : 0;
+        const maxD = n >0 ? Math.max(...degrees) : 0;
+        const minD = n >0 ? Math.min(...degrees) : 0;
         const restSum = sum - maxD;
 
         const type1Ok = even;
@@ -879,32 +760,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
         ];
 
         classificationGrid.innerHTML = cards.map(c => `
-          <div class="class-box ${c.ok ? 'ok' : 'fail'}">
-            <div class="class-head">
-              <span>${c.title}</span>
-              <span class="pill ${c.ok ? 'pill-ok' : 'pill-fail'}">${c.badge}</span>
-            </div>
-            <div class="class-desc">${c.desc}</div>
-          </div>
-        `).join('');
+          <div class="class-box ${c.ok ? 'ok' : 'fail'}"> <div class="class-head"> <span>${c.title}</span> <span class="pill ${c.ok ? 'pill-ok' : 'pill-fail'}">${c.badge}</span> </div> <div class="class-desc">${c.desc}</div> </div> `).join('');
       }
 
       function renderEgTable(egResult) {
         const rows = egResult.rows;
-        if (selectedEgK > rows.length) selectedEgK = 1;
+        if (selectedEgK >rows.length) selectedEgK = 1;
         egTableBody.innerHTML = rows.map(r => {
           const isSel = r.k === selectedEgK;
           const rowCls = ['clickable', !r.ok ? 'eg-fail-row' : '', isSel ? 'active-row' : ''].filter(Boolean).join(' ');
           return `
-            <tr class="${rowCls}" data-k="${r.k}">
-              <td class="mono"><strong>${r.k}</strong></td>
-              <td class="mono">${r.lk}</td>
-              <td class="mono">${r.internalMax}</td>
-              <td class="mono">${r.extMinSum}</td>
-              <td class="mono"><strong>${r.rk}</strong></td>
-              <td>${r.ok ? '<span class="pill pill-ok">L ≤ R</span>' : '<span class="pill pill-fail">L &gt; R</span>'}</td>
-            </tr>
-          `;
+            <tr class="${rowCls}"data-k="${r.k}"> <td class="mono"><strong>${r.k}</strong></td> <td class="mono">${r.lk}</td> <td class="mono">${r.internalMax}</td> <td class="mono">${r.extMinSum}</td> <td class="mono"><strong>${r.rk}</strong></td> <td>${r.ok ? '<span class="pill pill-ok">L ≤ R</span>' : '<span class="pill pill-fail">L &gt; R</span>'}</td> </tr> `;
         }).join('');
 
         egTableBody.querySelectorAll('tr').forEach(tr => {
@@ -914,22 +780,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
           });
         });
 
-        const sel = rows.find(r => r.k === selectedEgK);
+        const sel = rows.find(r =>r.k === selectedEgK);
         if (sel) {
           const big = sel.desc.slice(0, sel.k).join(' + ');
           const smallTerms = sel.desc.slice(sel.k).map(d => `min(${d},${sel.k})`).join(' + ') || '0';
           const weakOk = sel.lk <= sel.weakRk;
           egExplain.innerHTML = `
-            <strong>k = ${sel.k} legnagyobb fokú csúcs (S) vizsgálata:</strong><br/>
-            • Bal oldal (igényük összege): <span class="mono">L<sub>${sel.k}</sub> = ${big} = ${sel.lk}</span>.<br/>
-            • S-en belül legfeljebb <span class="mono">${sel.k}·(${sel.k}−1) = ${sel.internalMax}</span> fokszám elégíthető ki.<br/>
-            • A maradék ${sel.desc.length - sel.k} csúcs felé menő élek száma legfeljebb <span class="mono">${smallTerms} = ${sel.extMinSum}</span>.<br/>
-            • Jobb oldal: <span class="mono">R<sub>${sel.k}</sub> = ${sel.internalMax} + ${sel.extMinSum} = ${sel.rk}</span>.
+            <strong>k = ${sel.k} legnagyobb fokú csúcs (S) vizsgálata:</strong><br/> • Bal oldal (igényük összege): <span class="mono">L<sub>${sel.k}</sub> = ${big} = ${sel.lk}</span>.<br/> • S-en belül legfeljebb <span class="mono">${sel.k}·(${sel.k}−1) = ${sel.internalMax}</span>fokszám elégíthető ki.<br/> • A maradék ${sel.desc.length - sel.k} csúcs felé menő élek száma legfeljebb <span class="mono">${smallTerms} = ${sel.extMinSum}</span>.<br/> • Jobb oldal: <span class="mono">R<sub>${sel.k}</sub> = ${sel.internalMax} + ${sel.extMinSum} = ${sel.rk}</span>.
             ${sel.ok
               ? `<span style="color:var(--success);font-weight:700;">Teljesül (${sel.lk} ≤ ${sel.rk}).</span>`
               : `<span style="color:var(--danger);font-weight:700;">Sérül! (${sel.lk} &gt; ${sel.rk}, legalább ${sel.lk - sel.rk} él hiányzik!)</span>`}
-            <br/><span style="color:var(--muted); font-size:0.8rem;">(Gyengébb korlát, 28. szakasz: k(k−1)+∑dᵢ = ${sel.weakRk} — ${weakOk ? 'ezt teljesíti' : 'már ez is sérül!'})</span>
-          `;
+            <br/><span style="color:var(--muted); font-size:0.8rem;">(Gyengébb korlát, 28. szakasz: k(k−1)+∑dᵢ = ${sel.weakRk} — ${weakOk ? 'ezt teljesíti' : 'már ez is sérül!'})</span> `;
         }
       }
 
@@ -938,12 +799,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         hhTableBody.innerHTML = hhSummaryRows.map(row => {
           const isActive = curFrame && curFrame.stepNum === row.step && (curFrame.phase === 'connect' || curFrame.phase === 'fail' || curFrame.phase === 'done');
           return `
-            <tr class="clickable ${isActive ? 'active-row' : ''} ${!row.ok ? 'eg-fail-row' : ''}" data-fidx="${row.frameIdx}">
-              <td class="mono">${row.step}</td>
-              <td class="mono">${row.seqHtml}</td>
-              <td>${row.action}</td>
-            </tr>
-          `;
+            <tr class="clickable ${isActive ? 'active-row' : ''} ${!row.ok ? 'eg-fail-row' : ''}"data-fidx="${row.frameIdx}"> <td class="mono">${row.step}</td> <td class="mono">${row.seqHtml}</td> <td>${row.action}</td> </tr> `;
         }).join('');
         hhTableBody.querySelectorAll('tr').forEach(tr => {
           tr.addEventListener('click', () => {
@@ -962,7 +818,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         // Lookup current remaining degree for each vertex id
         const remMap = new Map();
         for (let i = 0; i < n; i++) remMap.set(i, 0);
-        frame.active.forEach(v => remMap.set(v.id, v.rem));
+        frame.active.forEach(v =>remMap.set(v.id, v.rem));
 
         const newSet = new Set(frame.newEdges.map(e => `${Math.min(e.u, e.v)}-${Math.max(e.u, e.v)}`));
 
@@ -1098,7 +954,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           clearInterval(playTimer);
           playTimer = null;
         }
-        btnPlay.textContent = '▶ Lejátszás';
+        btnPlay.textContent = ' Lejátszás';
       }
 
       function togglePlay() {
@@ -1109,7 +965,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         if (currentFrameIdx >= hhFrames.length - 1) {
           currentFrameIdx = 0;
         }
-        btnPlay.textContent = '⏸ Szünet';
+        btnPlay.textContent = ' Szünet';
         const delay = 2050 - parseInt(speedRange.value, 10);
         playTimer = setInterval(() => {
           if (currentFrameIdx < hhFrames.length - 1) {
@@ -1175,7 +1031,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           return;
         }
         inputError.style.display = 'none';
-        res.data.sort((a, b) => a - b);
+        res.data.sort((a, b) =>a - b);
         seqInput.value = res.data.join(', ');
         runAll(res.data);
       });
@@ -1192,7 +1048,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             }
           }
         }
-        degs.sort((a, b) => a - b);
+        degs.sort((a, b) =>a - b);
         seqInput.value = degs.join(', ');
         inputError.style.display = 'none';
         runAll(degs);
@@ -1210,7 +1066,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       document.querySelectorAll('.tab-pill').forEach(tab => {
         tab.addEventListener('click', () => {
-          document.querySelectorAll('.tab-pill').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-pill').forEach(t =>t.classList.remove('active'));
           tab.classList.add('active');
           const target = tab.getAttribute('data-rtab');
           document.getElementById('rtab-hh-table').style.display = target === 'hh-table' ? 'block' : 'none';
@@ -1219,7 +1075,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       });
 
       btnFirst.addEventListener('click', () => { stopPlay(); currentFrameIdx = 0; renderFrame(); });
-      btnPrev.addEventListener('click', () => { stopPlay(); if (currentFrameIdx > 0) { currentFrameIdx--; renderFrame(); } });
+      btnPrev.addEventListener('click', () => { stopPlay(); if (currentFrameIdx >0) { currentFrameIdx--; renderFrame(); } });
       btnNext.addEventListener('click', () => { stopPlay(); if (currentFrameIdx < hhFrames.length - 1) { currentFrameIdx++; renderFrame(); } });
       btnLast.addEventListener('click', () => { stopPlay(); currentFrameIdx = hhFrames.length - 1; renderFrame(); });
       btnPlay.addEventListener('click', togglePlay);

@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Diffie–Hellman-kulcscsere</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc;
     --surface: #ffffff;
     --surface-alt: #f1f5f9;
@@ -127,60 +126,9 @@
 </style>
 </head>
 <body>
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2006.%20VI.%20R%C3%89SZ%20-%20REND%2C%20PRIMIT%C3%8DV%20GY%C3%96K%2C%20DISZKR%C3%89T%20LOGARITMUS.md">Jegyzet: Diffie–Hellman-kulcscsere</a>
-  <h1>Diffie–Hellman-kulcscsere</h1>
-</div>
-
-<main class="container">
-  <div class="card">
-    <div class="card-title">
-      <span>Diffie–Hellman-kulcscsere szimulátor</span>
-      <span id="dhStepLabel" class="muted"></span>
-    </div>
-    <div class="presets">
-      <button class="preset-chip" data-dh="23,5,6,15">p=23, g=5, a=6, b=15 (jegyzet!)</button>
-      <button class="preset-chip" data-dh="11,2,4,7">p=11, g=2, a=4, b=7 (feladat)</button>
-      <button class="preset-chip" data-dh="47,5,19,31">p=47, g=5, a=19, b=31</button>
-    </div>
-    <div class="controls-row">
-      <label class="ctrl-group">p prím: <select id="dhP"></select></label>
-      <label class="ctrl-group">g alap: <select id="dhG"></select></label>
-      <label class="ctrl-group">Aliz titka a: <input type="number" id="dhA" value="6" min="1" max="200"></label>
-      <label class="ctrl-group">Bob titka b: <input type="number" id="dhB" value="15" min="1" max="200"></label>
-    </div>
-
-    <div class="playback-bar">
-      <button class="btn btn-sm" id="dhFirst">⏮ 1. lépés</button>
-      <button class="btn btn-sm" id="dhPrev">◀ Előző</button>
-      <button class="btn btn-sm btn-primary" id="dhPlay">▶ Protokoll animálása</button>
-      <button class="btn btn-sm" id="dhNext">Következő ▶</button>
-      <button class="btn btn-sm" id="dhLast">Vége ⏭</button>
-      <button class="btn btn-sm btn-accent" id="dhEveBtn" style="margin-left:auto;">🕵️ Éva DLP keresése (brute force)</button>
-    </div>
-
-    <div id="dhBanner" class="banner"></div>
-
-    <div class="dh-grid">
-      <div class="dh-col alice">
-        <div style="font-weight:800;font-size:1rem;color:var(--primary);">👩 Aliz (Alice)</div>
-        <div id="dhAliceBody" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
-      </div>
-      <div class="dh-col eve">
-        <div style="font-weight:800;font-size:1rem;color:var(--danger);">📡 Nyilvános csatorna &amp; Éva</div>
-        <div id="dhChannelSvg"></div>
-        <div id="dhEveBody" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
-      </div>
-      <div class="dh-col bob">
-        <div style="font-weight:800;font-size:1rem;color:var(--accent);">👨 Bob</div>
-        <div id="dhBobBody" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
-      </div>
-    </div>
-  </div>
-</main>
-
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2006.%20VI.%20R%C3%89SZ%20-%20REND%2C%20PRIMIT%C3%8DV%20GY%C3%96K%2C%20DISZKR%C3%89T%20LOGARITMUS.md">Jegyzet: Diffie–Hellman-kulcscsere</a> <h1>Diffie–Hellman-kulcscsere</h1>
+</div> <main class="container"> <div class="card"> <div class="card-title"> <span>Diffie–Hellman-kulcscsere szimulátor</span> <span id="dhStepLabel"class="muted"></span> </div> <div class="presets"> <button class="preset-chip"data-dh="23,5,6,15">p=23, g=5, a=6, b=15 (jegyzet!)</button> <button class="preset-chip"data-dh="11,2,4,7">p=11, g=2, a=4, b=7 (feladat)</button> <button class="preset-chip"data-dh="47,5,19,31">p=47, g=5, a=19, b=31</button> </div> <div class="controls-row"> <label class="ctrl-group">p prím: <select id="dhP"></select></label> <label class="ctrl-group">g alap: <select id="dhG"></select></label> <label class="ctrl-group">Aliz titka a: <input type="number"id="dhA"value="6"min="1"max="200"></label> <label class="ctrl-group">Bob titka b: <input type="number"id="dhB"value="15"min="1"max="200"></label> </div> <div class="playback-bar"> <button class="btn btn-sm"id="dhFirst">1. lépés</button> <button class="btn btn-sm"id="dhPrev">Előző</button> <button class="btn btn-sm btn-primary"id="dhPlay">Protokoll animálása</button> <button class="btn btn-sm"id="dhNext">Következő </button> <button class="btn btn-sm"id="dhLast">Vége </button> <button class="btn btn-sm btn-accent"id="dhEveBtn"style="margin-left:auto;">Éva DLP keresése (brute force)</button> </div> <div id="dhBanner"class="banner"></div> <div class="dh-grid"> <div class="dh-col alice"> <div style="font-weight:800;font-size:1rem;color:var(--primary);">Aliz (Alice)</div> <div id="dhAliceBody"style="display:flex;flex-direction:column;gap:0.5rem;"></div> </div> <div class="dh-col eve"> <div style="font-weight:800;font-size:1rem;color:var(--danger);">Nyilvános csatorna &amp; Éva</div> <div id="dhChannelSvg"></div> <div id="dhEveBody"style="display:flex;flex-direction:column;gap:0.5rem;"></div> </div> <div class="dh-col bob"> <div style="font-weight:800;font-size:1rem;color:var(--accent);">Bob</div> <div id="dhBobBody"style="display:flex;flex-direction:column;gap:0.5rem;"></div> </div> </div> </div>
+</main> <script>document.documentElement.setAttribute('data-theme', 'dark');
 (function() {
   const root = document.documentElement;
   
@@ -188,7 +136,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b !== 0) { const t = a % b; a = b; b = t; } return a; }
   function modPow(base, exp, m) {
     let b = BigInt(mod(base, m)), e = BigInt(exp), bm = BigInt(m), res = 1n;
-    while (e > 0n) { if (e & 1n) res = (res * b) % bm; b = (b * b) % bm; e >>= 1n; }
+    while (e >0n) { if (e & 1n) res = (res * b) % bm; b = (b * b) % bm; e >>= 1n; }
     return Number(res);
   }
   function phi(n) { let c = 0; for (let k = 1; k <= n; k++) if (gcd(k, n) === 1) c++; return c; }
@@ -219,7 +167,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
   }
   function stopDh() {
     if (dhState.timer) { clearInterval(dhState.timer); dhState.timer = null; }
-    document.getElementById('dhPlay').textContent = '▶ Protokoll animálása';
+    document.getElementById('dhPlay').textContent = ' Protokoll animálása';
   }
   function stopEve() {
     if (dhState.eveTimer) { clearInterval(dhState.eveTimer); dhState.eveTimer = null; }
@@ -251,40 +199,35 @@ document.documentElement.setAttribute('data-theme', 'dark');
     }
 
     document.getElementById('dhAliceBody').innerHTML = `
-      <div class="dh-box">Nyilvános: <span class="math">p = ${p}, g = ${g}</span></div>
-      ${st >= 1 ? `<div class="dh-box dh-secret">🔒 Titkos szám: <strong class="math">a = ${a}</strong></div>` : '<div class="dh-box muted">Várakozás a titkos számra…</div>'}
+      <div class="dh-box">Nyilvános: <span class="math">p = ${p}, g = ${g}</span></div> ${st >= 1 ? `<div class="dh-box dh-secret">Titkos szám: <strong class="math">a = ${a}</strong></div>` : '<div class="dh-box muted">Várakozás a titkos számra…</div>'}
       ${st >= 2 ? `<div class="dh-box">Küldött érték:<br><span class="math">A ≡ ${g}^${a} ≡ <strong>${A}</strong> (mod ${p})</span> →</div>` : ''}
-      ${st >= 3 ? `<div class="dh-box dh-shared">🔑 Közös titkos kulcs:<br><span class="math">K = Bᵃ ≡ ${B}^${a} ≡ <strong style="font-size:1.1em;">${Ka}</strong> (mod ${p})</span></div>` : ''}
+      ${st >= 3 ? `<div class="dh-box dh-shared">Közös titkos kulcs:<br><span class="math">K = Bᵃ ≡ ${B}^${a} ≡ <strong style="font-size:1.1em;">${Ka}</strong> (mod ${p})</span></div>` : ''}
     `;
 
     document.getElementById('dhBobBody').innerHTML = `
-      <div class="dh-box">Nyilvános: <span class="math">p = ${p}, g = ${g}</span></div>
-      ${st >= 1 ? `<div class="dh-box dh-secret">🔒 Titkos szám: <strong class="math">b = ${b}</strong></div>` : '<div class="dh-box muted">Várakozás a titkos számra…</div>'}
+      <div class="dh-box">Nyilvános: <span class="math">p = ${p}, g = ${g}</span></div> ${st >= 1 ? `<div class="dh-box dh-secret">Titkos szám: <strong class="math">b = ${b}</strong></div>` : '<div class="dh-box muted">Várakozás a titkos számra…</div>'}
       ${st >= 2 ? `<div class="dh-box">← Küldött érték:<br><span class="math">B ≡ ${g}^${b} ≡ <strong>${B}</strong> (mod ${p})</span></div>` : ''}
-      ${st >= 3 ? `<div class="dh-box dh-shared">🔑 Közös titkos kulcs:<br><span class="math">K = Aᵇ ≡ ${A}^${b} ≡ <strong style="font-size:1.1em;">${Kb}</strong> (mod ${p})</span></div>` : ''}
+      ${st >= 3 ? `<div class="dh-box dh-shared">Közös titkos kulcs:<br><span class="math">K = Aᵇ ≡ ${A}^${b} ≡ <strong style="font-size:1.1em;">${Kb}</strong> (mod ${p})</span></div>` : ''}
     `;
 
-    let svg = `<svg viewBox="0 0 300 115" width="100%" style="max-width:300px;display:block;margin:0 auto;">`;
-    svg += `<defs>
-      <marker id="dhArr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="var(--primary)"/></marker>
-      <marker id="dhArr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="var(--accent)"/></marker>
-    </defs>`;
-    svg += `<rect x="6" y="6" width="288" height="24" rx="6" fill="var(--surface)" stroke="var(--border)"/>`;
-    svg += `<text x="150" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)" style="font-family:var(--mono);">p = ${p}, g = ${g}</text>`;
+    let svg = `<svg viewBox="0 0 300 115"width="100%"style="max-width:300px;display:block;margin:0 auto;">`;
+    svg += `<defs> <marker id="dhArr1"viewBox="0 0 10 10"refX="8"refY="5"markerWidth="6"markerHeight="6"orient="auto"><path d="M0 1 L10 5 L0 9 z"fill="var(--primary)"/></marker> <marker id="dhArr2"viewBox="0 0 10 10"refX="8"refY="5"markerWidth="6"markerHeight="6"orient="auto"><path d="M0 1 L10 5 L0 9 z"fill="var(--accent)"/></marker> </defs>`;
+    svg += `<rect x="6"y="6"width="288"height="24"rx="6"fill="var(--surface)"stroke="var(--border)"/>`;
+    svg += `<text x="150"y="22"text-anchor="middle"font-size="11.5"font-weight="700"fill="var(--text)"style="font-family:var(--mono);">p = ${p}, g = ${g}</text>`;
     if (st >= 2) {
-      svg += `<line x1="16" y1="54" x2="280" y2="54" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#dhArr1)"/>`;
-      svg += `<rect x="105" y="42" width="90" height="22" rx="6" fill="var(--primary)"/><text x="150" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" style="font-family:var(--mono);">A = ${A}</text>`;
-      svg += `<line x1="284" y1="90" x2="20" y2="90" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#dhArr2)"/>`;
-      svg += `<rect x="105" y="78" width="90" height="22" rx="6" fill="var(--accent)"/><text x="150" y="93" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" style="font-family:var(--mono);">B = ${B}</text>`;
+      svg += `<line x1="16"y1="54"x2="280"y2="54"stroke="var(--primary)"stroke-width="2.5"marker-end="url(#dhArr1)"/>`;
+      svg += `<rect x="105"y="42"width="90"height="22"rx="6"fill="var(--primary)"/><text x="150"y="57"text-anchor="middle"font-size="11.5"font-weight="700"fill="#fff"style="font-family:var(--mono);">A = ${A}</text>`;
+      svg += `<line x1="284"y1="90"x2="20"y2="90"stroke="var(--accent)"stroke-width="2.5"marker-end="url(#dhArr2)"/>`;
+      svg += `<rect x="105"y="78"width="90"height="22"rx="6"fill="var(--accent)"/><text x="150"y="93"text-anchor="middle"font-size="11.5"font-weight="700"fill="#fff"style="font-family:var(--mono);">B = ${B}</text>`;
     } else {
-      svg += `<text x="150" y="74" text-anchor="middle" font-size="11.5" fill="var(--muted)">Még nincs üzenetváltás…</text>`;
+      svg += `<text x="150"y="74"text-anchor="middle"font-size="11.5"fill="var(--muted)">Még nincs üzenetváltás…</text>`;
     }
     svg += `</svg>`;
     document.getElementById('dhChannelSvg').innerHTML = svg;
 
     const eveBox = document.getElementById('dhEveBody');
     let eveSearchHtml = '';
-    if (dhState.eveStep > 0) {
+    if (dhState.eveStep >0) {
       const tries = [];
       let foundX = null;
       for (let x = 1; x <= dhState.eveStep; x++) {
@@ -292,28 +235,20 @@ document.documentElement.setAttribute('data-theme', 'dark');
         tries.push(`${g}^${x}≡${gx}${hit ? '★' : ''}`);
         if (hit && foundX === null) foundX = x;
       }
-      eveSearchHtml = `<div class="dh-box" style="margin-top:0.35rem;border-color:var(--danger);">
-        <strong>Éva brute-force DLP keresése (${g}^x ≡ ${A} mod ${p}):</strong><br>
-        <div class="math" style="font-size:0.78rem;word-break:break-word;margin-top:0.25rem;">${tries.join(', ')}</div>
-        ${foundX !== null
+      eveSearchHtml = `<div class="dh-box"style="margin-top:0.35rem;border-color:var(--danger);"> <strong>Éva brute-force DLP keresése (${g}^x ≡ ${A} mod ${p}):</strong><br> <div class="math"style="font-size:0.78rem;word-break:break-word;margin-top:0.25rem;">${tries.join(', ')}</div> ${foundX !== null
           ? `<div style="margin-top:0.35rem;color:var(--danger);font-weight:700;">Megtalálva ${foundX} próbálkozással: a ≡ ${foundX} (mod ${p - 1}) ⇒ B^${foundX} ≡ ${modPow(B, foundX, p)}!<br><span class="muted">Nagy (2048 bites) p esetén ez ~2^2048 lépésig tartana!</span></div>`
-          : `<div class="muted" style="margin-top:0.25rem;">Keresés folyamatban (${dhState.eveStep} próbálkozás)…</div>`}
+          : `<div class="muted"style="margin-top:0.25rem;">Keresés folyamatban (${dhState.eveStep} próbálkozás)…</div>`}
       </div>`;
     }
     eveBox.innerHTML = `
-      <div class="dh-box">
-        <strong>Éva ennyit lát:</strong><br>
-        <span class="math">p=${p}, g=${g}${st >= 2 ? `, A=${A}, B=${B}` : ''}</span><br>
-        <span class="muted">Nem ismeri a-t és b-t: a közös kulcshoz a diszkrét logaritmust (DLP) kellene megoldania.</span>
-      </div>
-      ${eveSearchHtml}
+      <div class="dh-box"> <strong>Éva ennyit lát:</strong><br> <span class="math">p=${p}, g=${g}${st >= 2 ? `, A=${A}, B=${B}` : ''}</span><br> <span class="muted">Nem ismeri a-t és b-t: a közös kulcshoz a diszkrét logaritmust (DLP) kellene megoldania.</span> </div> ${eveSearchHtml}
     `;
   }
 
   document.getElementById('dhP').addEventListener('change', e => { stopDh(); stopEve(); dhState.eveStep = 0; updateDhG(Number(e.target.value), 2); renderDh(); });
   document.getElementById('dhG').addEventListener('change', e => { stopDh(); stopEve(); dhState.eveStep = 0; dhState.g = Number(e.target.value); renderDh(); });
-  ['dhA', 'dhB'].forEach(id => document.getElementById(id).addEventListener('input', () => { stopDh(); stopEve(); dhState.eveStep = 0; renderDh(); }));
-  document.querySelectorAll('[data-dh]').forEach(btn => btn.addEventListener('click', () => {
+  ['dhA', 'dhB'].forEach(id =>document.getElementById(id).addEventListener('input', () => { stopDh(); stopEve(); dhState.eveStep = 0; renderDh(); }));
+  document.querySelectorAll('[data-dh]').forEach(btn =>btn.addEventListener('click', () => {
     stopDh(); stopEve(); dhState.eveStep = 0;
     const [p, g, a, b] = btn.dataset.dh.split(',').map(Number);
     document.getElementById('dhP').value = p;
@@ -331,7 +266,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     if (dhState.timer) { stopDh(); return; }
     if (dhState.step >= 3) dhState.step = 0;
     renderDh();
-    document.getElementById('dhPlay').textContent = '⏸ Szünet';
+    document.getElementById('dhPlay').textContent = ' Szünet';
     dhState.timer = setInterval(() => {
       if (dhState.step < 3) { dhState.step++; renderDh(); }
       else stopDh();

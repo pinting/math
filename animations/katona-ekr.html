@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Katona ciklikus módszere: Az Erdős–Ko–Rado-tétel</title>
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<script>document.documentElement.setAttribute('data-theme', 'dark');
 (function(){
   try {
     } catch (e) {}
@@ -193,59 +192,12 @@ svg { display: block; width: 100%; height: auto; user-select: none; }
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-
-<div class="plain-top">
-  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2004.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md">Jegyzet: Katona ciklikus módszere: Az Erdős–Ko–Rado-tétel</a>
-  <h1>Katona ciklikus módszere: Az Erdős–Ko–Rado-tétel</h1>
-</div>
-
-<main class="container">
-
-  <div class="card">
-    <div class="controls-row">
-      <label style="font-weight:600;font-size:0.86rem;">n (emberek a körben):
-        <input id="ekrN" type="range" min="4" max="12" value="9" style="vertical-align:middle;">
-        <span id="ekrNVal" class="mono" style="font-weight:700;">9</span>
-      </label>
-      <label style="font-weight:600;font-size:0.86rem;">k (klub mérete):
-        <input id="ekrK" type="range" min="2" max="6" value="3" style="vertical-align:middle;">
-        <span id="ekrKVal" class="mono" style="font-weight:700;">3</span>
-      </label>
-      <label style="font-weight:600;font-size:0.86rem;">Pár indexe i (1 .. k−1):
-        <input id="ekrI" type="range" min="1" max="2" value="2" style="vertical-align:middle;">
-        <span id="ekrIVal" class="mono" style="font-weight:700;">2</span>
-      </label>
-      <button class="btn" id="btnEkrNote" type="button">Jegyzetbeli példa (n=9, k=3, i=2)</button>
-      <button class="btn" id="btnEkrBreak" type="button">2k &gt; n eset (n=7, k=4)</button>
-    </div>
-  </div>
-
-  <div id="banner" class="banner"></div>
-
-  <div class="grid-2">
-    <div class="card">
-      <h3>Kerekasztal: I = {1,…,k} és az i-edik diszjunkt ívpár</h3>
-      <div class="svg-wrap">
-        <svg id="ekrSvg" viewBox="0 0 600 440"></svg>
-      </div>
-      <div class="legend">
-        <span class="legend-item"><span class="swatch" style="background:#0f172a;"></span>Rögzített I = {1,…,k} ív</span>
-        <span class="legend-item"><span class="swatch" style="background:#dc2626;"></span>i-n végződő k-ív (szaggatott)</span>
-        <span class="legend-item"><span class="swatch" style="background:#2563eb;"></span>(i+1)-en kezdődő k-ív</span>
-        <span class="legend-item"><span class="swatch" style="background:#7c3aed;"></span>Átfedő elemek (ha 2k &gt; n)</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Katona kettős leszámlálása</h3>
-      <div class="metrics-grid" id="metrics"></div>
-      <div id="ekrExplain" style="margin-top:12px;font-size:0.88rem;"></div>
-    </div>
-  </div>
-</main>
-
-<script>
+<body> <div class="plain-top"> <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2004.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md">Jegyzet: Katona ciklikus módszere: Az Erdős–Ko–Rado-tétel</a> <h1>Katona ciklikus módszere: Az Erdős–Ko–Rado-tétel</h1>
+</div> <main class="container"> <div class="card"> <div class="controls-row"> <label style="font-weight:600;font-size:0.86rem;">n (emberek a körben):
+        <input id="ekrN"type="range"min="4"max="12"value="9"style="vertical-align:middle;"> <span id="ekrNVal"class="mono"style="font-weight:700;">9</span> </label> <label style="font-weight:600;font-size:0.86rem;">k (klub mérete):
+        <input id="ekrK"type="range"min="2"max="6"value="3"style="vertical-align:middle;"> <span id="ekrKVal"class="mono"style="font-weight:700;">3</span> </label> <label style="font-weight:600;font-size:0.86rem;">Pár indexe i (1 .. k−1):
+        <input id="ekrI"type="range"min="1"max="2"value="2"style="vertical-align:middle;"> <span id="ekrIVal"class="mono"style="font-weight:700;">2</span> </label> <button class="btn"id="btnEkrNote"type="button">Jegyzetbeli példa (n=9, k=3, i=2)</button> <button class="btn"id="btnEkrBreak"type="button">2k &gt; n eset (n=7, k=4)</button> </div> </div> <div id="banner"class="banner"></div> <div class="grid-2"> <div class="card"> <h3>Kerekasztal: I = {1,…,k} és az i-edik diszjunkt ívpár</h3> <div class="svg-wrap"> <svg id="ekrSvg"viewBox="0 0 600 440"></svg> </div> <div class="legend"> <span class="legend-item"><span class="swatch"style="background:#0f172a;"></span>Rögzített I = {1,…,k} ív</span> <span class="legend-item"><span class="swatch"style="background:#dc2626;"></span>i-n végződő k-ív (szaggatott)</span> <span class="legend-item"><span class="swatch"style="background:#2563eb;"></span>(i+1)-en kezdődő k-ív</span> <span class="legend-item"><span class="swatch"style="background:#7c3aed;"></span>Átfedő elemek (ha 2k &gt; n)</span> </div> </div> <div class="card"> <h3>Katona kettős leszámlálása</h3> <div class="metrics-grid"id="metrics"></div> <div id="ekrExplain"style="margin-top:12px;font-size:0.88rem;"></div> </div> </div>
+</main> <script>
 (function() {
   
   function svgEl(tag, attrs, text) {
@@ -255,7 +207,7 @@ svg { display: block; width: 100%; height: auto; user-select: none; }
     return el;
   }
   function binom(n, k) {
-    if (k < 0 || k > n) return 0;
+    if (k < 0 || k >n) return 0;
     if (k === 0 || k === n) return 1;
     k = Math.min(k, n - k);
     var res = 1;
@@ -271,7 +223,7 @@ svg { display: block; width: 100%; height: auto; user-select: none; }
     if (k >= n) { k = n - 1; state.k = k; }
     var iSlider = document.getElementById('ekrI');
     iSlider.max = Math.max(1, k - 1);
-    if (state.i > k - 1) state.i = Math.max(1, k - 1);
+    if (state.i >k - 1) state.i = Math.max(1, k - 1);
     iSlider.value = state.i;
 
     document.getElementById('ekrN').value = n;
@@ -299,15 +251,15 @@ svg { display: block; width: 100%; height: auto; user-select: none; }
     }
 
     document.getElementById('metrics').innerHTML =
-      '<div class="metric-box"><div class="metric-label">Feltétel 2k ≤ n</div><div class="metric-val mono" style="color:' + (appliesEKR ? 'var(--success)' : 'var(--warn)') + ';">' + (2 * k) + (appliesEKR ? ' ≤ ' : ' > ') + n + '</div></div>' +
+      '<div class="metric-box"><div class="metric-label">Feltétel 2k ≤ n</div><div class="metric-val mono"style="color:' + (appliesEKR ? 'var(--success)' : 'var(--warn)') + ';">' + (2 * k) + (appliesEKR ? ' ≤ ' : ' > ') + n + '</div></div>' +
       '<div class="metric-box"><div class="metric-label">Max |ℱ| a körön</div><div class="metric-val mono">' + (appliesEKR ? k : n) + '</div></div>' +
       '<div class="metric-box"><div class="metric-label">EKR-korlát C(n−1, k−1)</div><div class="metric-val mono">' + binom(n - 1, k - 1) + '</div></div>' +
       '<div class="metric-box"><div class="metric-label">Összes k-halmaz C(n, k)</div><div class="metric-val mono">' + binom(n, k) + '</div></div>';
 
     document.getElementById('ekrExplain').innerHTML =
-      '<p style="margin:0 0 8px 0;"><strong>Kettős leszámlálás:</strong> Az összesen <span class="mono">(n−1)! = ' + fact(n - 1) + '</span> ciklikus sorrend mindegyikében legfeljebb <span class="mono">k = ' + k + '</span> darab ℱ-beli ív lehet (ha <span class="mono">2k ≤ n</span>).</p>' +
-      '<p style="margin:0 0 8px 0;">Minden klub <span class="mono">k!(n−k)!</span> körbeültetésben szerepel egyben, így:</p>' +
-      '<div class="metric-box mono" style="font-size:0.86rem;">m · k!(n−k)! ≤ (n−1)! · k  ⇒  m ≤ C(' + (n - 1) + ', ' + (k - 1) + ') = ' + binom(n - 1, k - 1) + '</div>' +
+      '<p style="margin:0 0 8px 0;"><strong>Kettős leszámlálás:</strong>Az összesen <span class="mono">(n−1)! = ' + fact(n - 1) + '</span>ciklikus sorrend mindegyikében legfeljebb <span class="mono">k = ' + k + '</span>darab ℱ-beli ív lehet (ha <span class="mono">2k ≤ n</span>).</p>' +
+      '<p style="margin:0 0 8px 0;">Minden klub <span class="mono">k!(n−k)!</span>körbeültetésben szerepel egyben, így:</p>' +
+      '<div class="metric-box mono"style="font-size:0.86rem;">m · k!(n−k)! ≤ (n−1)! · k  ⇒  m ≤ C(' + (n - 1) + ', ' + (k - 1) + ') = ' + binom(n - 1, k - 1) + '</div>' +
       (!appliesEKR ? '<p style="margin:8px 0 0 0;color:var(--warn);font-weight:600;">Figyelem: mivel 2k &gt; n, a két k-hosszú ív közös része ' + overlap.length + ' elemű, így a párosításból nem következik korlát — valójában m ≤ C(n,k) = ' + binom(n, k) + '.</p>' : '');
 
     var svg = document.getElementById('ekrSvg');
@@ -320,7 +272,7 @@ svg { display: block; width: 100%; height: auto; user-select: none; }
       var a1 = angleOf(startPos1) - 0.16, a2 = angleOf(startPos1 + len - 1) + 0.16;
       var x1 = cx + radius * Math.cos(a1), y1 = cy + radius * Math.sin(a1);
       var x2 = cx + radius * Math.cos(a2), y2 = cy + radius * Math.sin(a2);
-      var largeArc = (a2 - a1) > Math.PI ? 1 : 0;
+      var largeArc = (a2 - a1) >Math.PI ? 1 : 0;
       svg.appendChild(svgEl('path', {
         d: 'M ' + x1 + ' ' + y1 + ' A ' + radius + ' ' + radius + ' 0 ' + largeArc + ' 1 ' + x2 + ' ' + y2,
         fill: 'none', stroke: color, 'stroke-width': width, 'stroke-linecap': 'round',

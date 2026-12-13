@@ -1,11 +1,6 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duális gráf (G*) és nem izomorf duálisok</title>
-  <style>
-    :root {
+<html lang="hu"data-theme="dark">
+<head> <meta charset="UTF-8" /> <meta name="viewport"content="width=device-width, initial-scale=1.0" /> <title>Duális gráf (G*) és nem izomorf duálisok</title> <style> :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
@@ -105,52 +100,8 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-  <div class="plain-top">
-  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.08.%20III.%20R%C3%89SZ%20-%20Dualit%C3%A1s%2C%20s%C3%ADkgr%C3%A1fok%20sz%C3%ADnez%C3%A9se%20%C3%A9s%20F%C3%A1ry-t%C3%A9tel.md">Jegyzet: Duális gráf (G*) és nem izomorf duálisok</a>
-  <h1>Duális gráf (G*) és nem izomorf duálisok</h1>
-</div>
-
-  <main class="container">
-
-    <div class="card">
-      <div class="card-title">
-        <span>Duális gráf G* és tartományszínezés (43. &amp; 45. szakasz)</span>
-        <span id="dualDegPill" class="pill pill-info">G* fokszámai</span>
-      </div>
-      <div class="toolbar">
-        <button class="btn btn-sm dual-preset" data-preset="sec45_1" type="button">45. szakasz A: Egymás mellett (3,3,4,10)</button>
-        <button class="btn btn-sm dual-preset" data-preset="sec45_2" type="button">45. szakasz B: Beágyazott (3,3,7,7)</button>
-        <button class="btn btn-sm dual-preset" data-preset="k4" type="button">Tetraéder (K₄ — önduális)</button>
-        <button class="btn btn-sm dual-preset" data-preset="cube" type="button">Kocka Q₃ ↔ Oktaéder</button>
-        <button class="btn btn-sm dual-preset" data-preset="tri" type="button">Háromszög (3 párhuzamos él)</button>
-      </div>
-      <div class="toolbar" style="margin-bottom:0;">
-        <button id="dualTogglePrimal" class="btn btn-sm btn-active" type="button">👁 Prímgráf G</button>
-        <button id="dualToggleDual" class="btn btn-sm btn-active" type="button">👁 Duális G*</button>
-        <button id="dualAutoColorBtn" class="btn btn-sm btn-primary" type="button">🎨 Tartományok 4-színezése</button>
-        <button id="dualClearColorBtn" class="btn btn-sm" type="button">Színek törlése</button>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title">Kattints bármely tartományra vagy duális csúcsra a színezéshez!</div>
-        <div id="dualBanner" class="step-banner"></div>
-        <div class="svg-wrap">
-          <svg id="dualSvg" class="graph-svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet"></svg>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Prím ↔ Duális megfeleltetés</div>
-        <div id="dualStats"></div>
-      </div>
-    </div>
-  </main>
-
-  <script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.08.%20III.%20R%C3%89SZ%20-%20Dualit%C3%A1s%2C%20s%C3%ADkgr%C3%A1fok%20sz%C3%ADnez%C3%A9se%20%C3%A9s%20F%C3%A1ry-t%C3%A9tel.md">Jegyzet: Duális gráf (G*) és nem izomorf duálisok</a> <h1>Duális gráf (G*) és nem izomorf duálisok</h1>
+</div> <main class="container"> <div class="card"> <div class="card-title"> <span>Duális gráf G* és tartományszínezés (43. &amp; 45. szakasz)</span> <span id="dualDegPill"class="pill pill-info">G* fokszámai</span> </div> <div class="toolbar"> <button class="btn btn-sm dual-preset"data-preset="sec45_1"type="button">45. szakasz A: Egymás mellett (3,3,4,10)</button> <button class="btn btn-sm dual-preset"data-preset="sec45_2"type="button">45. szakasz B: Beágyazott (3,3,7,7)</button> <button class="btn btn-sm dual-preset"data-preset="k4"type="button">Tetraéder (K₄ — önduális)</button> <button class="btn btn-sm dual-preset"data-preset="cube"type="button">Kocka Q₃ ↔ Oktaéder</button> <button class="btn btn-sm dual-preset"data-preset="tri"type="button">Háromszög (3 párhuzamos él)</button> </div> <div class="toolbar"style="margin-bottom:0;"> <button id="dualTogglePrimal"class="btn btn-sm btn-active"type="button">Prímgráf G</button> <button id="dualToggleDual"class="btn btn-sm btn-active"type="button">Duális G*</button> <button id="dualAutoColorBtn"class="btn btn-sm btn-primary"type="button">Tartományok 4-színezése</button> <button id="dualClearColorBtn"class="btn btn-sm"type="button">Színek törlése</button> </div> </div> <div class="grid-2"> <div class="card"> <div class="card-title">Kattints bármely tartományra vagy duális csúcsra a színezéshez!</div> <div id="dualBanner"class="step-banner"></div> <div class="svg-wrap"> <svg id="dualSvg"class="graph-svg"viewBox="0 0 640 420"preserveAspectRatio="xMidYMid meet"></svg> </div> </div> <div class="card"> <div class="card-title">Prím ↔ Duális megfeleltetés</div> <div id="dualStats"></div> </div> </div> </main> <script>document.documentElement.setAttribute('data-theme', 'dark');
     (function () {
       const SVG_NS = 'http://www.w3.org/2000/svg';
       const COLOR_PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#d97706'];
@@ -166,7 +117,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       function computePlanarFaces(nodes, edges) {
         const adj = new Map();
-        nodes.forEach(nd => adj.set(nd.id, []));
+        nodes.forEach(nd =>adj.set(nd.id, []));
         edges.forEach(e => {
           adj.get(e.u).push({ edgeId: e.id, to: e.v });
           adj.get(e.v).push({ edgeId: e.id, to: e.u });
@@ -177,7 +128,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         nodes.forEach(nd => {
           if (compOf.has(nd.id)) return;
           const q = [nd.id]; compOf.set(nd.id, compCount);
-          while (q.length > 0) {
+          while (q.length >0) {
             const u = q.shift();
             for (const item of adj.get(u)) if (!compOf.has(item.to)) { compOf.set(item.to, compCount); q.push(item.to); }
           }
@@ -187,7 +138,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         nodes.forEach(nd => {
           const list = adj.get(nd.id);
           list.sort((a, b) => {
-            const na = nodes.find(x => x.id === a.to), nb = nodes.find(x => x.id === b.to);
+            const na = nodes.find(x =>x.id === a.to), nb = nodes.find(x =>x.id === b.to);
             return Math.atan2(na.y - nd.y, na.x - nd.x) - Math.atan2(nb.y - nd.y, nb.x - nd.x);
           });
         });
@@ -203,7 +154,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const nextMap = new Map();
         halfEdges.forEach(h => {
           const vList = adj.get(h.v);
-          const idx = vList.findIndex(item => item.edgeId === h.edgeId && item.to === h.u);
+          const idx = vList.findIndex(item =>item.edgeId === h.edgeId && item.to === h.u);
           const chosen = vList[(idx - 1 + vList.length) % vList.length];
           nextMap.set(h.key, `${h.v}->${chosen.to}#${chosen.edgeId}`);
         });
@@ -219,17 +170,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
             cur = nextMap.get(cur);
             guard++;
           }
-          const pts = cyc.map(he => nodes.find(x => x.id === he.u));
+          const pts = cyc.map(he =>nodes.find(x =>x.id === he.u));
           const area = signedPolygonArea(pts);
           rawCycles.push({ halfEdges: cyc, pts, area, absArea: Math.abs(area), comp: compOf.get(cyc[0].u) });
         });
 
         const boundedFaces = [];
         for (let c = 0; c < compCount; c++) {
-          const nonZero = rawCycles.filter(rc => rc.comp === c && rc.absArea > 1);
-          if (nonZero.length > 0) {
+          const nonZero = rawCycles.filter(rc =>rc.comp === c && rc.absArea >1);
+          if (nonZero.length >0) {
             let maxIdx = 0;
-            for (let i = 1; i < nonZero.length; i++) if (nonZero[i].absArea > nonZero[maxIdx].absArea) maxIdx = i;
+            for (let i = 1; i < nonZero.length; i++) if (nonZero[i].absArea >nonZero[maxIdx].absArea) maxIdx = i;
             nonZero.forEach((rc, idx) => {
               if (idx !== maxIdx) boundedFaces.push({ id: boundedFaces.length + 1, pts: rc.pts, halfEdges: rc.halfEdges, area: rc.absArea });
             });
@@ -238,9 +189,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
         const heFaceMap = new Map();
         rawCycles.forEach(rc => {
-          const bf = boundedFaces.find(f => f.halfEdges === rc.halfEdges);
+          const bf = boundedFaces.find(f =>f.halfEdges === rc.halfEdges);
           const fid = bf ? bf.id : 0;
-          rc.halfEdges.forEach(he => heFaceMap.set(he.key, fid));
+          rc.halfEdges.forEach(he =>heFaceMap.set(he.key, fid));
         });
 
         return { boundedFaces, heFaceMap };
@@ -262,7 +213,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         dSelectedFace = null;
         dNodes = [];
         dEdges = [];
-        const add = (u, v) => dEdges.push({ id: dEdges.length, u, v });
+        const add = (u, v) =>dEdges.push({ id: dEdges.length, u, v });
 
         if (name === 'sec45_1') {
           dNodes = [
@@ -275,7 +226,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             { id: 6, label: 'c₂', x: 525, y: 215 },
             { id: 7, label: 'c₃', x: 435, y: 105 }
           ];
-          [[0,1],[1,2],[2,0], [0,3],[3,4],[4,0], [0,5],[5,6],[6,7],[7,0]].forEach(([a,b]) => add(a,b));
+          [[0,1],[1,2],[2,0], [0,3],[3,4],[4,0], [0,5],[5,6],[6,7],[7,0]].forEach(([a,b]) =>add(a,b));
         } else if (name === 'sec45_2') {
           dNodes = [
             { id: 0, label: 'v', x: 255, y: 205 },
@@ -287,7 +238,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             { id: 6, label: 'b₁', x: 385, y: 155 },
             { id: 7, label: 'b₂', x: 385, y: 255 }
           ];
-          [[0,1],[1,2],[2,0], [0,3],[3,4],[4,5],[5,0], [0,6],[6,7],[7,0]].forEach(([a,b]) => add(a,b));
+          [[0,1],[1,2],[2,0], [0,3],[3,4],[4,5],[5,0], [0,6],[6,7],[7,0]].forEach(([a,b]) =>add(a,b));
         } else if (name === 'k4') {
           dNodes = [
             { id: 0, label: '1', x: 320, y: 70 },
@@ -295,7 +246,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             { id: 2, label: '3', x: 480, y: 335 },
             { id: 3, label: '4', x: 320, y: 240 }
           ];
-          [[0,1],[1,2],[2,0],[0,3],[1,3],[2,3]].forEach(([a,b]) => add(a,b));
+          [[0,1],[1,2],[2,0],[0,3],[1,3],[2,3]].forEach(([a,b]) =>add(a,b));
         } else if (name === 'cube') {
           const cx = 310, cy = 205;
           for (let i = 0; i < 4; i++) {
@@ -310,7 +261,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             { id: 1, label: '2', x: 185, y: 310 },
             { id: 2, label: '3', x: 455, y: 310 }
           ];
-          [[0,1],[1,2],[2,0]].forEach(([a,b]) => add(a,b));
+          [[0,1],[1,2],[2,0]].forEach(([a,b]) =>add(a,b));
         }
 
         buildDualStructure();
@@ -329,8 +280,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
         dFaces.push({ id: 0, label: 'külső', pts: [], dualPos: outerPos, isOuter: true, deg: 0 });
 
         res.boundedFaces.forEach(f => {
-          let cx = f.pts.reduce((s, p) => s + p.x, 0) / f.pts.length;
-          let cy = f.pts.reduce((s, p) => s + p.y, 0) / f.pts.length;
+          let cx = f.pts.reduce((s, p) =>s + p.x, 0) / f.pts.length;
+          let cy = f.pts.reduce((s, p) =>s + p.y, 0) / f.pts.length;
           if (dualPreset === 'sec45_2' && f.pts.length === 7) { cx = 478; cy = 205; }
           dFaces.push({ id: f.id, label: `T${f.id}`, pts: f.pts, dualPos: { x: cx, y: cy }, isOuter: false, area: f.area, deg: 0 });
         });
@@ -339,8 +290,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
         dEdges.forEach(ed => {
           const fA = res.heFaceMap.get(`${ed.u}->${ed.v}#${ed.id}`);
           const fB = res.heFaceMap.get(`${ed.v}->${ed.u}#${ed.id}`);
-          const faObj = dFaces.find(f => f.id === fA);
-          const fbObj = dFaces.find(f => f.id === fB);
+          const faObj = dFaces.find(f =>f.id === fA);
+          const fbObj = dFaces.find(f =>f.id === fB);
           if (faObj) faObj.deg++;
           if (fbObj) fbObj.deg++;
           const p1 = dNodes[ed.u], p2 = dNodes[ed.v];
@@ -349,9 +300,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
       }
 
       function autoColorDual() {
-        const fIds = dFaces.map(f => f.id);
+        const fIds = dFaces.map(f =>f.id);
         const adj = new Map();
-        fIds.forEach(id => adj.set(id, new Set()));
+        fIds.forEach(id =>adj.set(id, new Set()));
         dDualEdges.forEach(de => { if (de.fA !== de.fB) { adj.get(de.fA).add(de.fB); adj.get(de.fB).add(de.fA); } });
         const col = {};
         const solve = (idx) => {
@@ -370,7 +321,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       }
 
       function renderDual() {
-        const degSeq = dFaces.map(f => f.deg).sort((a, b) => a - b);
+        const degSeq = dFaces.map(f =>f.deg).sort((a, b) =>a - b);
         document.getElementById('dualDegPill').textContent = `G* fokszámai: ${degSeq.join(', ')}`;
 
         let conflicts = 0, allColored = true;
@@ -378,7 +329,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         dDualEdges.forEach(de => { const ca = dFaceColors[de.fA], cb = dFaceColors[de.fB]; if (ca && cb && ca === cb) conflicts++; });
 
         const banner = document.getElementById('dualBanner');
-        if (conflicts > 0) {
+        if (conflicts >0) {
           banner.className = 'step-banner fail';
           banner.textContent = `Ütközés! ${conflicts} szomszédos tartomány (duális él végpontja) azonos színű!`;
         } else if (allColored) {
@@ -401,7 +352,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         outerBg.addEventListener('click', () => { dSelectedFace = 0; dFaceColors[0] = ((dFaceColors[0] || 0) + 1) % 5; renderDual(); });
         svg.appendChild(outerBg);
 
-        const bounded = dFaces.filter(f => !f.isOuter).sort((a, b) => b.area - a.area);
+        const bounded = dFaces.filter(f => !f.isOuter).sort((a, b) =>b.area - a.area);
         bounded.forEach(f => {
           const fc = dFaceColors[f.id] || 0, isSel = dSelectedFace === f.id;
           const poly = document.createElementNS(SVG_NS, 'polygon');
@@ -432,7 +383,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
         if (dShowDual) {
           dDualEdges.forEach(de => {
-            const fA = dFaces.find(f => f.id === de.fA), fB = dFaces.find(f => f.id === de.fB);
+            const fA = dFaces.find(f =>f.id === de.fA), fB = dFaces.find(f =>f.id === de.fB);
             if (!fA || !fB) return;
             const p1 = fA.dualPos, p2 = fB.dualPos;
             const isSel = dSelectedFace !== null && (de.fA === dSelectedFace || de.fB === dSelectedFace);
@@ -473,33 +424,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
         }
 
         document.getElementById('dualStats').innerHTML = `
-          <div class="stat-box">
-            <strong>Paraméterek összevetése:</strong><br/>
-            • Prímgráf <span class="mono">G</span>: <span class="mono">n = ${dNodes.length}</span>, <span class="mono">e = ${dEdges.length}</span>, <span class="mono">t = ${dFaces.length}</span><br/>
-            • Duális <span class="mono">G*</span>: <span class="mono">n* = ${dFaces.length} (= t)</span>, <span class="mono">e* = ${dEdges.length} (= e)</span><br/>
-            • Duális fokszámsorozat: <strong class="mono">${degSeq.join(', ')}</strong>
-          </div>
-          ${dualPreset.startsWith('sec45') ? `
-          <div class="stat-box" style="border-left:4px solid var(--accent);">
-            <strong>45. szakasz — Nem izomorf duálisok!</strong><br/>
-            Ugyanaz a <span class="mono">G</span> gráf (két háromszög és egy négyszög egyetlen közös csúcsban):<br/>
-            • Egymás mellett rajzolva: <span class="mono">G₁*</span> fokszámai <strong>3, 3, 4, 10</strong>.<br/>
-            • Háromszöget a négyszögbe rajzolva: <span class="mono">G₂*</span> fokszámai <strong>3, 3, 7, 7</strong>.<br/>
-            A duális tehát a <strong>síkrajztól</strong> is függ!
+          <div class="stat-box"> <strong>Paraméterek összevetése:</strong><br/> • Prímgráf <span class="mono">G</span>: <span class="mono">n = ${dNodes.length}</span>, <span class="mono">e = ${dEdges.length}</span>, <span class="mono">t = ${dFaces.length}</span><br/> • Duális <span class="mono">G*</span>: <span class="mono">n* = ${dFaces.length} (= t)</span>, <span class="mono">e* = ${dEdges.length} (= e)</span><br/> • Duális fokszámsorozat: <strong class="mono">${degSeq.join(', ')}</strong> </div> ${dualPreset.startsWith('sec45') ? `
+          <div class="stat-box"style="border-left:4px solid var(--accent);"> <strong>45. szakasz — Nem izomorf duálisok!</strong><br/>Ugyanaz a <span class="mono">G</span>gráf (két háromszög és egy négyszög egyetlen közös csúcsban):<br/> • Egymás mellett rajzolva: <span class="mono">G₁*</span>fokszámai <strong>3, 3, 4, 10</strong>.<br/> • Háromszöget a négyszögbe rajzolva: <span class="mono">G₂*</span>fokszámai <strong>3, 3, 7, 7</strong>.<br/>A duális tehát a <strong>síkrajztól</strong>is függ!
           </div>` : ''}
-          <div class="stat-box">
-            <strong>Tartományok (és duális csúcsaik):</strong>
-            <div class="face-chip-list">
-              ${dFaces.map(f => {
+          <div class="stat-box"> <strong>Tartományok (és duális csúcsaik):</strong> <div class="face-chip-list"> ${dFaces.map(f => {
                 const fc = dFaceColors[f.id] || 0;
-                return `<span class="face-chip" style="background:${fc ? COLOR_PALETTE[fc - 1] : 'var(--surface)'};color:${fc ? '#fff' : 'var(--text)'};">${f.label} (deg*=${f.deg})</span>`;
+                return `<span class="face-chip"style="background:${fc ? COLOR_PALETTE[fc - 1] : 'var(--surface)'};color:${fc ? '#fff' : 'var(--text)'};">${f.label} (deg*=${f.deg})</span>`;
               }).join('')}
-            </div>
-          </div>
-        `;
+            </div> </div> `;
       }
 
-      document.querySelectorAll('.dual-preset').forEach(b => b.addEventListener('click', () => loadDualPreset(b.getAttribute('data-preset'))));
+      document.querySelectorAll('.dual-preset').forEach(b =>b.addEventListener('click', () =>loadDualPreset(b.getAttribute('data-preset'))));
       document.getElementById('dualTogglePrimal').addEventListener('click', (ev) => { dShowPrimal = !dShowPrimal; ev.currentTarget.classList.toggle('btn-active', dShowPrimal); renderDual(); });
       document.getElementById('dualToggleDual').addEventListener('click', (ev) => { dShowDual = !dShowDual; ev.currentTarget.classList.toggle('btn-active', dShowDual); renderDual(); });
       document.getElementById('dualAutoColorBtn').addEventListener('click', autoColorDual);

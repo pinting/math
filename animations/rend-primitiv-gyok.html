@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Rend oₘ(a) &amp; Primitív gyökök</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc;
     --surface: #ffffff;
     --surface-alt: #f1f5f9;
@@ -158,117 +157,18 @@
 </style>
 </head>
 <body>
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2006.%20VI.%20R%C3%89SZ%20-%20REND%2C%20PRIMIT%C3%8DV%20GY%C3%96K%2C%20DISZKR%C3%89T%20LOGARITMUS.md">Jegyzet: Rend oₘ(a) &amp; Primitív gyökök</a>
-  <h1>Rend oₘ(a) &amp; Primitív gyökök</h1>
-</div>
-
-<main class="container">
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="order">1. Rend oₘ(a) &amp; Hatványciklusok</button>
-    <button class="tab-btn" data-tab="prim">2. Primitív gyökök &amp; h(d) = φ(d)</button>
-  </div>
-
-  <section id="tab-order" class="tab-panel active">
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span>Alap és modulus: (a, m)</span>
-            <span id="ordCoprimePill" class="pill"></span>
-          </div>
-          <div class="presets">
-            <button class="preset-chip" data-ord="2,11">a=2, m=11 (primitív)</button>
-            <button class="preset-chip" data-ord="3,11">a=3, m=11 (rend 5)</button>
-            <button class="preset-chip" data-ord="3,17">a=3, m=17 (primitív)</button>
-            <button class="preset-chip" data-ord="7,15">a=7, m=15 (rend 4)</button>
-            <button class="preset-chip" data-ord="4,12">a=4, m=12 (nem rel. prím)</button>
-          </div>
-          <div class="controls-row">
-            <label class="ctrl-group">a = <input type="number" id="ordA" min="1" max="60" value="2"></label>
-            <label class="ctrl-group">m = <input type="number" id="ordM" min="2" max="31" value="11"></label>
-          </div>
-          <div class="playback-bar">
-            <button class="btn btn-sm" id="oFirst">⏮ k=0</button>
-            <button class="btn btn-sm" id="oPrev">◀ Előző</button>
-            <button class="btn btn-sm btn-primary" id="oPlay">▶ Lejátszás</button>
-            <button class="btn btn-sm" id="oNext">Következő ▶</button>
-            <button class="btn btn-sm" id="oLast">Teljes ciklus ⏭</button>
-            <label class="speed-wrap">Sebesség
-              <input type="range" id="oSpeed" min="250" max="1500" step="150" value="650">
-            </label>
-          </div>
-          <div id="ordBanner" class="banner"></div>
-
-          <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem;">Hatványtáblázat (aᵏ mod m):</div>
-          <div class="tbl-scroll" id="ordTableWrap"></div>
-
-          <div style="font-weight:700;font-size:0.9rem;margin-top:0.8rem;margin-bottom:0.3rem;">Gyors osztóteszt (oₘ(a) ∣ φ(m)):</div>
-          <div id="ordDivTrace" class="info-box" style="margin-top:0;"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span>Moduláris körpálya: 1 → a → a² → … mod m</span>
-            <span id="ordStepLabel" class="muted"></span>
-          </div>
-          <div class="svg-wrap" id="ordSvgWrap" style="min-height:430px;"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="tab-prim" class="tab-panel">
-    <div class="card">
-      <div class="card-title">
-        <span>Primitív gyökök létezése és rend szerinti felbontás: h(d) vs φ(d)</span>
-        <span id="primExistsPill" class="pill"></span>
-      </div>
-      <div class="presets">
-        <button class="preset-chip" data-pm="11">m = 11 (prím)</button>
-        <button class="preset-chip" data-pm="13">m = 13 (prím)</button>
-        <button class="preset-chip" data-pm="9">m = 9 = 3² (létezik)</button>
-        <button class="preset-chip" data-pm="14">m = 14 = 2·7 (létezik)</button>
-        <button class="preset-chip" data-pm="8">m = 8 = 2³ (NINCS!)</button>
-        <button class="preset-chip" data-pm="12">m = 12 (NINCS!)</button>
-        <button class="preset-chip" data-pm="15">m = 15 (NINCS!)</button>
-      </div>
-      <div class="controls-row">
-        <label class="ctrl-group">m modulus (2…29):
-          <input type="range" id="primMRange" min="2" max="29" value="11">
-          <input type="number" id="primMNum" min="2" max="29" value="11">
-        </label>
-        <span id="primPhiInfo" class="math"></span>
-      </div>
-
-      <div id="primBanner" class="banner"></div>
-
-      <div class="grid-2">
-        <div>
-          <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Összehasonlítás minden d ∣ φ(m) osztóra (h(d) vs φ(d)):</div>
-          <div class="svg-wrap" id="primChartWrap" style="min-height:260px;"></div>
-          <div id="primClickCycle" class="info-box">Kattints bármelyik redukált maradékosztályra a jobb oldalon a hatványciklusának megtekintéséhez!</div>
-        </div>
-        <div>
-          <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Elemek csoportosítva pontos rendjük (d) szerint:</div>
-          <div id="orderGroupsWrap" class="order-groups"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2006.%20VI.%20R%C3%89SZ%20-%20REND%2C%20PRIMIT%C3%8DV%20GY%C3%96K%2C%20DISZKR%C3%89T%20LOGARITMUS.md">Jegyzet: Rend oₘ(a) &amp; Primitív gyökök</a> <h1>Rend oₘ(a) &amp; Primitív gyökök</h1>
+</div> <main class="container"> <div class="tabs"> <button class="tab-btn active"data-tab="order">1. Rend oₘ(a) &amp; Hatványciklusok</button> <button class="tab-btn"data-tab="prim">2. Primitív gyökök &amp; h(d) = φ(d)</button> </div> <section id="tab-order"class="tab-panel active"> <div class="grid-2"> <div> <div class="card"> <div class="card-title"> <span>Alap és modulus: (a, m)</span> <span id="ordCoprimePill"class="pill"></span> </div> <div class="presets"> <button class="preset-chip"data-ord="2,11">a=2, m=11 (primitív)</button> <button class="preset-chip"data-ord="3,11">a=3, m=11 (rend 5)</button> <button class="preset-chip"data-ord="3,17">a=3, m=17 (primitív)</button> <button class="preset-chip"data-ord="7,15">a=7, m=15 (rend 4)</button> <button class="preset-chip"data-ord="4,12">a=4, m=12 (nem rel. prím)</button> </div> <div class="controls-row"> <label class="ctrl-group">a = <input type="number"id="ordA"min="1"max="60"value="2"></label> <label class="ctrl-group">m = <input type="number"id="ordM"min="2"max="31"value="11"></label> </div> <div class="playback-bar"> <button class="btn btn-sm"id="oFirst">k=0</button> <button class="btn btn-sm"id="oPrev">Előző</button> <button class="btn btn-sm btn-primary"id="oPlay">Lejátszás</button> <button class="btn btn-sm"id="oNext">Következő </button> <button class="btn btn-sm"id="oLast">Teljes ciklus </button> <label class="speed-wrap">Sebesség
+              <input type="range"id="oSpeed"min="250"max="1500"step="150"value="650"> </label> </div> <div id="ordBanner"class="banner"></div> <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem;">Hatványtáblázat (aᵏ mod m):</div> <div class="tbl-scroll"id="ordTableWrap"></div> <div style="font-weight:700;font-size:0.9rem;margin-top:0.8rem;margin-bottom:0.3rem;">Gyors osztóteszt (oₘ(a) ∣ φ(m)):</div> <div id="ordDivTrace"class="info-box"style="margin-top:0;"></div> </div> </div> <div> <div class="card"> <div class="card-title"> <span>Moduláris körpálya: 1 → a → a² → … mod m</span> <span id="ordStepLabel"class="muted"></span> </div> <div class="svg-wrap"id="ordSvgWrap"style="min-height:430px;"></div> </div> </div> </div> </section> <section id="tab-prim"class="tab-panel"> <div class="card"> <div class="card-title"> <span>Primitív gyökök létezése és rend szerinti felbontás: h(d) vs φ(d)</span> <span id="primExistsPill"class="pill"></span> </div> <div class="presets"> <button class="preset-chip"data-pm="11">m = 11 (prím)</button> <button class="preset-chip"data-pm="13">m = 13 (prím)</button> <button class="preset-chip"data-pm="9">m = 9 = 3² (létezik)</button> <button class="preset-chip"data-pm="14">m = 14 = 2·7 (létezik)</button> <button class="preset-chip"data-pm="8">m = 8 = 2³ (NINCS!)</button> <button class="preset-chip"data-pm="12">m = 12 (NINCS!)</button> <button class="preset-chip"data-pm="15">m = 15 (NINCS!)</button> </div> <div class="controls-row"> <label class="ctrl-group">m modulus (2…29):
+          <input type="range"id="primMRange"min="2"max="29"value="11"> <input type="number"id="primMNum"min="2"max="29"value="11"> </label> <span id="primPhiInfo"class="math"></span> </div> <div id="primBanner"class="banner"></div> <div class="grid-2"> <div> <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Összehasonlítás minden d ∣ φ(m) osztóra (h(d) vs φ(d)):</div> <div class="svg-wrap"id="primChartWrap"style="min-height:260px;"></div> <div id="primClickCycle"class="info-box">Kattints bármelyik redukált maradékosztályra a jobb oldalon a hatványciklusának megtekintéséhez!</div> </div> <div> <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Elemek csoportosítva pontos rendjük (d) szerint:</div> <div id="orderGroupsWrap"class="order-groups"></div> </div> </div> </div> </section>
+</main> <script>document.documentElement.setAttribute('data-theme', 'dark');
 (function() {
   const root = document.documentElement;
   
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b =>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p =>p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
     });
@@ -278,7 +178,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b !== 0) { const t = a % b; a = b; b = t; } return a; }
   function modPow(base, exp, m) {
     let b = BigInt(mod(base, m)), e = BigInt(exp), bm = BigInt(m), res = 1n;
-    while (e > 0n) { if (e & 1n) res = (res * b) % bm; b = (b * b) % bm; e >>= 1n; }
+    while (e >0n) { if (e & 1n) res = (res * b) % bm; b = (b * b) % bm; e >>= 1n; }
     return Number(res);
   }
   function phi(n) { let c = 0; for (let k = 1; k <= n; k++) if (gcd(k, n) === 1) c++; return c; }
@@ -288,7 +188,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     for (let p = 2; p * p <= rem; p++) {
       if (rem % p === 0) { let e = 0; while (rem % p === 0) { rem /= p; e++; } pf.push({ p, e }); }
     }
-    if (rem > 1) pf.push({ p: rem, e: 1 });
+    if (rem >1) pf.push({ p: rem, e: 1 });
     return pf;
   }
   function orderOf(a, m) {
@@ -300,15 +200,15 @@ document.documentElement.setAttribute('data-theme', 'dark');
   function hasPrimitiveRoot(m) {
     if (m === 2 || m === 4) return true;
     const pf = primeFactors(m);
-    if (pf.length === 1 && pf[0].p > 2) return true;
-    if (pf.length === 2 && pf[0].p === 2 && pf[0].e === 1 && pf[1].p > 2) return true;
+    if (pf.length === 1 && pf[0].p >2) return true;
+    if (pf.length === 2 && pf[0].p === 2 && pf[0].e === 1 && pf[1].p >2) return true;
     return false;
   }
 
   const ordState = { a: 2, m: 11, step: 0, maxStep: 10, seq: [], ord: 10, timer: null };
   function stopOrd() {
     if (ordState.timer) { clearInterval(ordState.timer); ordState.timer = null; }
-    document.getElementById('oPlay').textContent = '▶ Lejátszás';
+    document.getElementById('oPlay').textContent = ' Lejátszás';
   }
 
   function recomputeOrder() {
@@ -336,7 +236,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const cop = gcd(a, m) === 1, ph = phi(m);
 
     const pill = document.getElementById('ordCoprimePill');
-    if (!cop) { pill.className = 'pill pill-bad'; pill.textContent = `gcd(${a}, ${m}) = ${gcd(a, m)} > 1 → nincs rend!`; }
+    if (!cop) { pill.className = 'pill pill-bad'; pill.textContent = `gcd(${a}, ${m}) = ${gcd(a, m)} >1 → nincs rend!`; }
     else if (ord === ph) { pill.className = 'pill pill-ok'; pill.textContent = `o_${m}(${a}) = ${ord} = φ(${m}) — Primitív gyök!`; }
     else { pill.className = 'pill pill-info'; pill.textContent = `o_${m}(${a}) = ${ord} (φ(${m}) = ${ph})`; }
 
@@ -351,7 +251,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     } else if (step === ord) {
       banner.className = 'banner ' + (ord === ph ? 'success' : 'warn');
       banner.innerHTML = `<strong>Visszaértünk 1-hez: ${a}^${ord} ≡ 1 (mod ${m})!</strong>A legkisebb pozitív kitevő tehát <strong>o_${m}(${a}) = ${ord}</strong>.` +
-        (ord === ph ? ` Mivel ez megegyezik φ(${m}) = ${ph}-vel, ${a} <strong>primitív gyök</strong> modulo ${m}!` : ` Valóban ${ord} ∣ ${ph}.`);
+        (ord === ph ? ` Mivel ez megegyezik φ(${m}) = ${ph}-vel, ${a} <strong>primitív gyök</strong>modulo ${m}!` : ` Valóban ${ord} ∣ ${ph}.`);
     } else {
       banner.className = 'banner';
       banner.innerHTML = `<strong>k = ${step}. lépés: ${a}^${step} ≡ ${seq[step]} (mod ${m})</strong>Szorozzuk az előző maradékot (${seq[step - 1]}) ${mod(a, m)}-vel modulo ${m}: ${seq[step - 1]}·${mod(a, m)} ≡ ${seq[step]}.`;
@@ -369,17 +269,15 @@ document.documentElement.setAttribute('data-theme', 'dark');
       const divs = divisors(ph);
       const tests = divs.map(d => {
         const val = modPow(a, d, m), ok = val === 1;
-        return `<span class="pill ${ok && d === ord ? 'pill-ok' : ok ? 'pill-warn' : 'pill-info'}" style="margin:2px;">${a}^${d} ≡ ${val}${ok ? ' ✓' : ''}</span>`;
+        return `<span class="pill ${ok && d === ord ? 'pill-ok' : ok ? 'pill-warn' : 'pill-info'}"style="margin:2px;">${a}^${d} ≡ ${val}${ok ? ' ✓' : ''}</span>`;
       }).join(' ');
-      const pfs = primeFactors(ph).map(f => f.p);
+      const pfs = primeFactors(ph).map(f =>f.p);
       const primCheck = pfs.map(q => {
         const exp = ph / q, val = modPow(a, exp, m);
-        return `${a}^(${ph}/${q}) = ${a}^${exp} ≡ ${val} ${val === 1 ? '= 1 ✕' : '≢ 1 ✓'}`;
+        return `${a}^(${ph}/${q}) = ${a}^${exp} ≡ ${val} ${val === 1 ? '= 1 ' : '≢ 1 ✓'}`;
       }).join(' &nbsp;|&nbsp; ');
       divBox.innerHTML = `
-        <div><strong>φ(${m}) = ${ph} osztói:</strong> ${tests}</div>
-        <div style="margin-top:0.4rem;" class="muted"><strong>Primitív gyök gyorspróba (a^(φ(m)/q) ≢ 1):</strong> ${primCheck}</div>
-      `;
+        <div><strong>φ(${m}) = ${ph} osztói:</strong> ${tests}</div> <div style="margin-top:0.4rem;"class="muted"><strong>Primitív gyök gyorspróba (a^(φ(m)/q) ≢ 1):</strong> ${primCheck}</div> `;
     }
 
     const wrap = document.getElementById('ordSvgWrap');
@@ -390,19 +288,19 @@ document.documentElement.setAttribute('data-theme', 'dark');
       pos.set(r, { x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) });
     }
 
-    let svg = `<svg viewBox="0 0 ${size} ${size}" width="400" style="max-width:100%;height:auto;">`;
-    svg += `<defs><marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker></defs>`;
-    svg += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
-    svg += `<text class="mono" x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">mod ${m}</text>`;
-    svg += `<text class="mono" x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${cop ? 'var(--primary)' : 'var(--danger)'}">${cop ? `o(${a}) = ${ord}` : 'nem rel. prím'}</text>`;
+    let svg = `<svg viewBox="0 0 ${size} ${size}"width="400"style="max-width:100%;height:auto;">`;
+    svg += `<defs><marker id="arrowHead"viewBox="0 0 10 10"refX="8"refY="5"markerWidth="6"markerHeight="6"orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z"fill="var(--primary)"/></marker></defs>`;
+    svg += `<circle cx="${cx}"cy="${cy}"r="${R}"fill="none"stroke="var(--border)"stroke-width="1.5"stroke-dasharray="4 4"/>`;
+    svg += `<text class="mono"x="${cx}"y="${cy - 4}"text-anchor="middle"font-size="15"font-weight="700"fill="var(--text)">mod ${m}</text>`;
+    svg += `<text class="mono"x="${cx}"y="${cy + 16}"text-anchor="middle"font-size="12.5"font-weight="700"fill="${cop ? 'var(--primary)' : 'var(--danger)'}">${cop ? `o(${a}) = ${ord}` : 'nem rel. prím'}</text>`;
 
-    const nodeR = m > 20 ? 12 : 15;
+    const nodeR = m >20 ? 12 : 15;
     for (let i = 1; i <= step; i++) {
       const pu = pos.get(seq[i - 1]), pv = pos.get(seq[i]);
       const dx = pv.x - pu.x, dy = pv.y - pu.y, dist = Math.hypot(dx, dy);
-      if (dist > 1) {
+      if (dist >1) {
         const ux = dx / dist, uy = dy / dist, isLast = i === step;
-        svg += `<line x1="${pu.x + ux * (nodeR + 2)}" y1="${pu.y + uy * (nodeR + 2)}" x2="${pv.x - ux * (nodeR + 4)}" y2="${pv.y - uy * (nodeR + 4)}" stroke="${isLast ? 'var(--primary)' : 'var(--accent)'}" stroke-width="${isLast ? 3 : 1.9}" stroke-opacity="${isLast ? 1 : 0.6}" marker-end="url(#arrowHead)"/>`;
+        svg += `<line x1="${pu.x + ux * (nodeR + 2)}"y1="${pu.y + uy * (nodeR + 2)}"x2="${pv.x - ux * (nodeR + 4)}"y2="${pv.y - uy * (nodeR + 4)}"stroke="${isLast ? 'var(--primary)' : 'var(--accent)'}"stroke-width="${isLast ? 3 : 1.9}"stroke-opacity="${isLast ? 1 : 0.6}"marker-end="url(#arrowHead)"/>`;
       }
     }
 
@@ -413,15 +311,15 @@ document.documentElement.setAttribute('data-theme', 'dark');
       if (isVis) { fill = 'var(--accent-soft)'; stroke = 'var(--accent)'; txt = 'var(--accent)'; }
       if (r === 1) stroke = 'var(--success)';
       if (isCur) { fill = 'var(--primary)'; stroke = 'var(--primary)'; txt = '#fff'; }
-      svg += `<circle cx="${pt.x}" cy="${pt.y}" r="${nodeR}" fill="${fill}" stroke="${stroke}" stroke-width="${r === 1 || isCur ? 2.5 : 1.5}" opacity="${isCop || isVis ? 1 : 0.45}"/>`;
-      svg += `<text class="mono" x="${pt.x}" y="${pt.y + 4}" text-anchor="middle" font-size="${m > 20 ? 10 : 12}" font-weight="700" fill="${txt}">${r}</text>`;
+      svg += `<circle cx="${pt.x}"cy="${pt.y}"r="${nodeR}"fill="${fill}"stroke="${stroke}"stroke-width="${r === 1 || isCur ? 2.5 : 1.5}"opacity="${isCop || isVis ? 1 : 0.45}"/>`;
+      svg += `<text class="mono"x="${pt.x}"y="${pt.y + 4}"text-anchor="middle"font-size="${m >20 ? 10 : 12}"font-weight="700"fill="${txt}">${r}</text>`;
     }
     svg += `</svg>`;
     wrap.innerHTML = svg;
   }
 
-  ['ordA', 'ordM'].forEach(id => document.getElementById(id).addEventListener('input', () => { stopOrd(); recomputeOrder(); }));
-  document.querySelectorAll('[data-ord]').forEach(btn => btn.addEventListener('click', () => {
+  ['ordA', 'ordM'].forEach(id =>document.getElementById(id).addEventListener('input', () => { stopOrd(); recomputeOrder(); }));
+  document.querySelectorAll('[data-ord]').forEach(btn =>btn.addEventListener('click', () => {
     stopOrd();
     const [a, m] = btn.dataset.ord.split(',').map(Number);
     document.getElementById('ordA').value = a; document.getElementById('ordM').value = m;
@@ -435,7 +333,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     if (ordState.timer) { stopOrd(); return; }
     if (ordState.step >= ordState.maxStep) ordState.step = 0;
     renderOrder();
-    document.getElementById('oPlay').textContent = '⏸ Szünet';
+    document.getElementById('oPlay').textContent = ' Szünet';
     const sp = Number(document.getElementById('oSpeed').value);
     ordState.timer = setInterval(() => {
       if (ordState.step < ordState.maxStep) { ordState.step++; renderOrder(); }
@@ -456,15 +354,15 @@ document.documentElement.setAttribute('data-theme', 'dark');
     pill.className = 'pill ' + (exists ? 'pill-ok' : 'pill-bad');
     pill.textContent = exists ? `Létezik primitív gyök (φ(φ(${m})) = ${phi(ph)} db)` : `NINCS primitív gyök mod ${m}!`;
 
-    const pfStr = primeFactors(m).map(f => f.e > 1 ? `${f.p}^${f.e}` : `${f.p}`).join(' · ');
+    const pfStr = primeFactors(m).map(f =>f.e >1 ? `${f.p}^${f.e}` : `${f.p}`).join(' · ');
     document.getElementById('primPhiInfo').textContent = `m = ${pfStr}, φ(m) = ${ph}`;
 
     const banner = document.getElementById('primBanner');
     if (exists) {
       banner.className = 'banner success';
-      banner.innerHTML = `<strong>m = ${m} esetén van primitív gyök (m ∈ {2, 4, pᵅ, 2pᵅ})</strong>Minden d ∣ ${ph} osztóra pontosan <strong>h(d) = φ(d)</strong> darab d-edrendű elem van! A d = ${ph} rendű elemek a primitív gyökök.`;
+      banner.innerHTML = `<strong>m = ${m} esetén van primitív gyök (m ∈ {2, 4, pᵅ, 2pᵅ})</strong>Minden d ∣ ${ph} osztóra pontosan <strong>h(d) = φ(d)</strong>darab d-edrendű elem van! A d = ${ph} rendű elemek a primitív gyökök.`;
     } else {
-      const maxOrd = Math.max(...divs.filter(d => groups.get(d).length > 0));
+      const maxOrd = Math.max(...divs.filter(d =>groups.get(d).length >0));
       banner.className = 'banner danger';
       banner.innerHTML = `<strong>m = ${m} esetén NINCS primitív gyök!</strong>A legnagyobb előforduló rend csak ${maxOrd} &lt; φ(${m}) = ${ph}, így h(${ph}) = 0. Ezzel szemben kisebb osztóknál h(d) &gt; φ(d) (több elemnek van alacsony rendje)!`;
     }
@@ -473,23 +371,23 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const barGroupW = Math.max(52, Math.min(82, Math.floor(460 / divs.length)));
     const padL = 42, padB = 42, padT = 28, padR = 20;
     const cw = Math.max(320, padL + divs.length * barGroupW + padR), ch = 240;
-    const maxVal = Math.max(1, ...divs.map(d => Math.max(groups.get(d).length, phi(d))));
+    const maxVal = Math.max(1, ...divs.map(d =>Math.max(groups.get(d).length, phi(d))));
     const plotH = ch - padT - padB;
 
-    let svg = `<svg viewBox="0 0 ${cw} ${ch}" width="${cw}" style="max-width:100%;height:auto;">`;
-    svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${cw - padR}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1.5"/>`;
+    let svg = `<svg viewBox="0 0 ${cw} ${ch}"width="${cw}"style="max-width:100%;height:auto;">`;
+    svg += `<line x1="${padL}"y1="${padT + plotH}"x2="${cw - padR}"y2="${padT + plotH}"stroke="var(--border)"stroke-width="1.5"/>`;
     divs.forEach((d, idx) => {
       const hd = groups.get(d).length, pd = phi(d);
       const x0 = padL + idx * barGroupW + barGroupW * 0.16, bw = barGroupW * 0.3;
       const h1 = (hd / maxVal) * plotH, h2 = (pd / maxVal) * plotH, match = hd === pd;
-      svg += `<rect x="${x0}" y="${padT + plotH - h1}" width="${bw}" height="${h1}" rx="4" fill="${match ? 'var(--primary)' : 'var(--danger)'}"/>`;
-      svg += `<rect x="${x0 + bw + 3}" y="${padT + plotH - h2}" width="${bw}" height="${h2}" rx="4" fill="var(--success)" fill-opacity="0.72"/>`;
-      svg += `<text class="mono" x="${x0 + bw / 2}" y="${padT + plotH - h1 - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${match ? 'var(--primary)' : 'var(--danger)'}">${hd}</text>`;
-      svg += `<text class="mono" x="${x0 + bw + 3 + bw / 2}" y="${padT + plotH - h2 - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--success)">${pd}</text>`;
-      svg += `<text class="mono" x="${x0 + bw + 1.5}" y="${padT + plotH + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">d=${d}</text>`;
+      svg += `<rect x="${x0}"y="${padT + plotH - h1}"width="${bw}"height="${h1}"rx="4"fill="${match ? 'var(--primary)' : 'var(--danger)'}"/>`;
+      svg += `<rect x="${x0 + bw + 3}"y="${padT + plotH - h2}"width="${bw}"height="${h2}"rx="4"fill="var(--success)"fill-opacity="0.72"/>`;
+      svg += `<text class="mono"x="${x0 + bw / 2}"y="${padT + plotH - h1 - 5}"text-anchor="middle"font-size="10.5"font-weight="700"fill="${match ? 'var(--primary)' : 'var(--danger)'}">${hd}</text>`;
+      svg += `<text class="mono"x="${x0 + bw + 3 + bw / 2}"y="${padT + plotH - h2 - 5}"text-anchor="middle"font-size="10.5"font-weight="700"fill="var(--success)">${pd}</text>`;
+      svg += `<text class="mono"x="${x0 + bw + 1.5}"y="${padT + plotH + 16}"text-anchor="middle"font-size="11"font-weight="700"fill="var(--text)">d=${d}</text>`;
     });
-    svg += `<text x="${padL}" y="16" font-size="11" font-weight="700" fill="var(--primary)">■ h(d) tényleges</text>`;
-    svg += `<text x="${padL + 115}" y="16" font-size="11" font-weight="700" fill="var(--success)">■ φ(d) elméleti</text>`;
+    svg += `<text x="${padL}"y="16"font-size="11"font-weight="700"fill="var(--primary)">■ h(d) tényleges</text>`;
+    svg += `<text x="${padL + 115}"y="16"font-size="11"font-weight="700"fill="var(--success)">■ φ(d) elméleti</text>`;
     svg += `</svg>`;
     chartWrap.innerHTML = svg;
 
@@ -498,14 +396,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
     divs.forEach(d => {
       const elems = groups.get(d), pd = phi(d), isPrimGrp = d === ph;
       const card = document.createElement('div');
-      card.className = 'order-card' + (isPrimGrp && elems.length > 0 ? ' prim' : '');
+      card.className = 'order-card' + (isPrimGrp && elems.length >0 ? ' prim' : '');
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
-          <strong>d = ${d} ${isPrimGrp ? '(primitív gyök)' : ''}</strong>
-          <span class="pill ${elems.length === pd ? 'pill-ok' : 'pill-bad'}">h(${d})=${elems.length} / φ(${d})=${pd}</span>
-        </div>
-        <div>${elems.length ? elems.map(e => `<span class="elem-chip ${isPrimGrp ? 'prim' : ''}" data-elem="${e}">${e}</span>`).join('') : '<span class="muted">nincs ilyen elem</span>'}</div>
-      `;
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;"> <strong>d = ${d} ${isPrimGrp ? '(primitív gyök)' : ''}</strong> <span class="pill ${elems.length === pd ? 'pill-ok' : 'pill-bad'}">h(${d})=${elems.length} / φ(${d})=${pd}</span> </div> <div>${elems.length ? elems.map(e => `<span class="elem-chip ${isPrimGrp ? 'prim' : ''}"data-elem="${e}">${e}</span>`).join('') : '<span class="muted">nincs ilyen elem</span>'}</div> `;
       gWrap.appendChild(card);
     });
 
@@ -521,8 +414,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
     });
   }
 
-  ['primMRange', 'primMNum'].forEach(id => document.getElementById(id).addEventListener('input', e => renderPrimTab(parseInt(e.target.value, 10) || 11)));
-  document.querySelectorAll('[data-pm]').forEach(btn => btn.addEventListener('click', () => renderPrimTab(Number(btn.dataset.pm))));
+  ['primMRange', 'primMNum'].forEach(id =>document.getElementById(id).addEventListener('input', e =>renderPrimTab(parseInt(e.target.value, 10) || 11)));
+  document.querySelectorAll('[data-pm]').forEach(btn =>btn.addEventListener('click', () =>renderPrimTab(Number(btn.dataset.pm))));
 
   recomputeOrder();
   renderPrimTab(11);

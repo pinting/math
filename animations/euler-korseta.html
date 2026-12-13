@@ -1,11 +1,6 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Euler-körséta és a Hierholzer-befűzés</title>
-  <style>
-    :root {
+<html lang="hu"data-theme="dark">
+<head> <meta charset="UTF-8" /> <meta name="viewport"content="width=device-width, initial-scale=1.0" /> <title>Euler-körséta és a Hierholzer-befűzés</title> <style> :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
@@ -307,94 +302,9 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-  <div class="plain-top">
-  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md">Jegyzet: Euler-körséta és a Hierholzer-befűzés</a>
-  <h1>Euler-körséta és a Hierholzer-befűzés</h1>
-</div>
-
-  <main class="container">
-
-    <div class="card">
-      <div class="card-title">
-        <span>Multigráf-előbeállítások és szerkesztő</span>
-        <span id="eulerStatusPill" class="pill pill-ok">Euler-körséta létezik</span>
-      </div>
-      <div class="toolbar">
-        <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">Példák:</span>
-        <button class="btn btn-sm euler-preset" data-preset="konigsberg" type="button">Königsbergi hidak (5,3,3,3)</button>
-        <button class="btn btn-sm euler-preset" data-preset="houseDiag" type="button">Házikó átlókkal (3,3,4,4,2)</button>
-        <button class="btn btn-sm euler-preset" data-preset="ears" type="button">Páros fokú többfülű gráf</button>
-        <button class="btn btn-sm euler-preset" data-preset="houseOpen" type="button">Házikó átlók nélkül (2,2,3,3,2)</button>
-      </div>
-      <div class="toolbar" style="margin-bottom:0;">
-        <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">Szerkesztő mód:</span>
-        <button class="btn btn-sm btn-active euler-mode" data-mode="move" type="button">✋ Mozgatás</button>
-        <button class="btn btn-sm euler-mode" data-mode="addEdge" type="button">➕ Él hozzáadása</button>
-        <button class="btn btn-sm euler-mode" data-mode="addNode" type="button">⭕ Csúcs hozzáadása</button>
-        <button class="btn btn-sm euler-mode" data-mode="delete" type="button">🗑 Törlés</button>
-        <button id="eulerVirtualBtn" class="btn btn-sm" type="button" style="display:none;">✨ Virtuális él be/ki (2 páratlan közt)</button>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title">
-          <span>Hierholzer-befűzés animáció</span>
-          <span id="eulerStepCounter" class="mono" style="font-size:0.82rem;color:var(--muted);">0 / 0</span>
-        </div>
-        <div class="controls-bar">
-          <button id="eFirst" class="btn btn-sm" type="button">⏮ Első</button>
-          <button id="ePrev" class="btn btn-sm" type="button">◀ Előző</button>
-          <button id="ePlay" class="btn btn-sm btn-primary" type="button">▶ Lejátszás</button>
-          <button id="eNext" class="btn btn-sm" type="button">Következő ▶</button>
-          <button id="eLast" class="btn btn-sm" type="button">Vége ⏭</button>
-          <div class="speed-wrap">
-            <label for="eSpeed">Sebesség:</label>
-            <input id="eSpeed" type="range" min="250" max="1700" step="50" value="950" />
-          </div>
-        </div>
-        <div id="eulerBanner" class="step-banner"></div>
-        <div class="svg-wrap">
-          <svg id="eulerSvg" class="graph-svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet"></svg>
-        </div>
-        <div class="legend-row">
-          <span><span class="legend-dot" style="background:var(--primary);"></span>Fő körvonal</span>
-          <span><span class="legend-dot" style="background:var(--accent);"></span>Befűzendő új körvonal</span>
-          <span><span class="legend-dot" style="background:var(--warn);"></span>Befűzési csúcs (u)</span>
-          <span><span class="legend-dot" style="background:var(--danger);"></span>Páratlan fokszámú csúcs</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Fokszám-paritás &amp; séta felépítése</div>
-        <div class="stat-list">
-          <div class="stat-box">
-            <strong>Fokszámok és paritás (Euler-tétel):</strong>
-            <div id="eulerParityInfo" style="margin-top:0.25rem; color:var(--muted);"></div>
-            <div id="eulerDegBadges" class="deg-badges"></div>
-          </div>
-          <div class="stat-box">
-            <strong>Aktuális fő körvonal / séta:</strong>
-            <div id="eulerMainWalkStrip" class="walk-strip" style="margin-top:0.4rem;"></div>
-          </div>
-          <div class="stat-box" id="eulerSubWalkBox" style="display:none;">
-            <strong>Új al-körvonal (befűzés előtt):</strong>
-            <div id="eulerSubWalkStrip" class="walk-strip" style="margin-top:0.4rem;"></div>
-          </div>
-          <div class="stat-box" style="font-size:0.83rem; color:var(--muted);">
-            <strong>Hogyan működik a Hierholzer-módszer? (30. szakasz):</strong><br/>
-            1. Minden csúcs foka páros ⇒ egy elkezdett vonalban csak a kezdőpontban akadhatunk el (zárt körvonal).<br/>
-            2. Ha marad bejáratlan él, az összefüggőség miatt van olyan <em>u</em> csúcs a körvonalon, amelyből indul bejáratlan él.<br/>
-            3. A bejáratlan élekből <em>u</em>-ból újabb zárt körvonalat építünk, és <strong>befűzzük</strong> <em>u</em>-nál a régibe!
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md">Jegyzet: Euler-körséta és a Hierholzer-befűzés</a> <h1>Euler-körséta és a Hierholzer-befűzés</h1>
+</div> <main class="container"> <div class="card"> <div class="card-title"> <span>Multigráf-előbeállítások és szerkesztő</span> <span id="eulerStatusPill"class="pill pill-ok">Euler-körséta létezik</span> </div> <div class="toolbar"> <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">Példák:</span> <button class="btn btn-sm euler-preset"data-preset="konigsberg"type="button">Königsbergi hidak (5,3,3,3)</button> <button class="btn btn-sm euler-preset"data-preset="houseDiag"type="button">Házikó átlókkal (3,3,4,4,2)</button> <button class="btn btn-sm euler-preset"data-preset="ears"type="button">Páros fokú többfülű gráf</button> <button class="btn btn-sm euler-preset"data-preset="houseOpen"type="button">Házikó átlók nélkül (2,2,3,3,2)</button> </div> <div class="toolbar"style="margin-bottom:0;"> <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">Szerkesztő mód:</span> <button class="btn btn-sm btn-active euler-mode"data-mode="move"type="button">Mozgatás</button> <button class="btn btn-sm euler-mode"data-mode="addEdge"type="button">Él hozzáadása</button> <button class="btn btn-sm euler-mode"data-mode="addNode"type="button">⭕ Csúcs hozzáadása</button> <button class="btn btn-sm euler-mode"data-mode="delete"type="button">Törlés</button> <button id="eulerVirtualBtn"class="btn btn-sm"type="button"style="display:none;">Virtuális él be/ki (2 páratlan közt)</button> </div> </div> <div class="grid-2"> <div class="card"> <div class="card-title"> <span>Hierholzer-befűzés animáció</span> <span id="eulerStepCounter"class="mono"style="font-size:0.82rem;color:var(--muted);">0 / 0</span> </div> <div class="controls-bar"> <button id="eFirst"class="btn btn-sm"type="button">Első</button> <button id="ePrev"class="btn btn-sm"type="button">Előző</button> <button id="ePlay"class="btn btn-sm btn-primary"type="button">Lejátszás</button> <button id="eNext"class="btn btn-sm"type="button">Következő </button> <button id="eLast"class="btn btn-sm"type="button">Vége </button> <div class="speed-wrap"> <label for="eSpeed">Sebesség:</label> <input id="eSpeed"type="range"min="250"max="1700"step="50"value="950" /> </div> </div> <div id="eulerBanner"class="step-banner"></div> <div class="svg-wrap"> <svg id="eulerSvg"class="graph-svg"viewBox="0 0 640 400"preserveAspectRatio="xMidYMid meet"></svg> </div> <div class="legend-row"> <span><span class="legend-dot"style="background:var(--primary);"></span>Fő körvonal</span> <span><span class="legend-dot"style="background:var(--accent);"></span>Befűzendő új körvonal</span> <span><span class="legend-dot"style="background:var(--warn);"></span>Befűzési csúcs (u)</span> <span><span class="legend-dot"style="background:var(--danger);"></span>Páratlan fokszámú csúcs</span> </div> </div> <div class="card"> <div class="card-title">Fokszám-paritás &amp; séta felépítése</div> <div class="stat-list"> <div class="stat-box"> <strong>Fokszámok és paritás (Euler-tétel):</strong> <div id="eulerParityInfo"style="margin-top:0.25rem; color:var(--muted);"></div> <div id="eulerDegBadges"class="deg-badges"></div> </div> <div class="stat-box"> <strong>Aktuális fő körvonal / séta:</strong> <div id="eulerMainWalkStrip"class="walk-strip"style="margin-top:0.4rem;"></div> </div> <div class="stat-box"id="eulerSubWalkBox"style="display:none;"> <strong>Új al-körvonal (befűzés előtt):</strong> <div id="eulerSubWalkStrip"class="walk-strip"style="margin-top:0.4rem;"></div> </div> <div class="stat-box"style="font-size:0.83rem; color:var(--muted);"> <strong>Hogyan működik a Hierholzer-módszer? (30. szakasz):</strong><br/>1. Minden csúcs foka páros ⇒ egy elkezdett vonalban csak a kezdőpontban akadhatunk el (zárt körvonal).<br/>2. Ha marad bejáratlan él, az összefüggőség miatt van olyan <em>u</em>csúcs a körvonalon, amelyből indul bejáratlan él.<br/>3. A bejáratlan élekből <em>u</em>-ból újabb zárt körvonalat építünk, és <strong>befűzzük</strong> <em>u</em>-nál a régibe!
+          </div> </div> </div> </div> </main> <script>document.documentElement.setAttribute('data-theme', 'dark');
     (function () {
       
       const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -472,17 +382,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       function getEulerConnectivityAndParity() {
         const deg = new Map();
-        eNodes.forEach(n => deg.set(n.id, 0));
+        eNodes.forEach(n =>deg.set(n.id, 0));
         eEdges.forEach(e => {
           deg.set(e.u, (deg.get(e.u) || 0) + 1);
           deg.set(e.v, (deg.get(e.v) || 0) + 1);
         });
-        const nonIso = eNodes.filter(n => (deg.get(n.id) || 0) > 0);
+        const nonIso = eNodes.filter(n => (deg.get(n.id) || 0) >0);
         let connected = true;
-        if (nonIso.length > 0) {
+        if (nonIso.length >0) {
           const seen = new Set([nonIso[0].id]);
           const q = [nonIso[0].id];
-          while (q.length > 0) {
+          while (q.length >0) {
             const cur = q.shift();
             eEdges.forEach(e => {
               const nxt = e.u === cur ? e.v : e.v === cur ? e.u : null;
@@ -505,7 +415,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const virtualBtn = document.getElementById('eulerVirtualBtn');
         if (info.oddNodes.length === 2 && info.connected) {
           virtualBtn.style.display = 'inline-flex';
-          virtualBtn.textContent = eVirtualActive ? '✨ Virtuális él eltávolítása' : '✨ Virtuális él hozzáadása (2 páratlan közt)';
+          virtualBtn.textContent = eVirtualActive ? ' Virtuális él eltávolítása' : ' Virtuális él hozzáadása (2 páratlan közt)';
         } else {
           virtualBtn.style.display = 'none';
           eVirtualActive = false;
@@ -519,7 +429,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         }
 
         const frames = [];
-        const nodeLabel = (id) => (eNodes.find(n => n.id === id)?.label ?? id);
+        const nodeLabel = (id) => (eNodes.find(n =>n.id === id)?.label ?? id);
 
         if (workEdges.length === 0) {
           frames.push({
@@ -541,12 +451,12 @@ document.documentElement.setAttribute('data-theme', 'dark');
           return frames;
         }
 
-        if (!eVirtualActive && info.oddNodes.length > 2) {
+        if (!eVirtualActive && info.oddNodes.length >2) {
           frames.push({
             status: 'fail', mainWalk: [], subWalk: [],
             usedEdgeIds: new Set(), mainEdgeIds: new Set(), subEdgeIds: new Set(),
             spliceNodeId: null, activeNodeId: null, virtualEdge: null,
-            msg: `${info.oddNodes.length} páratlan fokú csúcs van (${info.oddNodes.map(n => n.label).join(', ')}). Euler tétele szerint sem Euler-séta, sem Euler-körséta nem létezik!`
+            msg: `${info.oddNodes.length} páratlan fokú csúcs van (${info.oddNodes.map(n =>n.label).join(', ')}). Euler tétele szerint sem Euler-séta, sem Euler-körséta nem létezik!`
           });
           return frames;
         }
@@ -556,14 +466,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
             status: 'warn', mainWalk: [], subWalk: [],
             usedEdgeIds: new Set(), mainEdgeIds: new Set(), subEdgeIds: new Set(),
             spliceNodeId: null, activeNodeId: null, virtualEdge: null,
-            msg: `Pontosan 2 páratlan fokú csúcs van (${info.oddNodes[0].label} és ${info.oddNodes[1].label}): Euler-körséta nincs, de nyitott Euler-séta létezik! Kattints a "Virtuális él hozzáadása" gombra a Hierholzer-módszerhez!`
+            msg: `Pontosan 2 páratlan fokú csúcs van (${info.oddNodes[0].label} és ${info.oddNodes[1].label}): Euler-körséta nincs, de nyitott Euler-séta létezik! Kattints a "Virtuális él hozzáadása"gombra a Hierholzer-módszerhez!`
           });
           return frames;
         }
 
         const used = new Set();
         const mainEdgeIds = new Set();
-        const adj = (vId) => workEdges.filter(e => !used.has(e.id) && (e.u === vId || e.v === vId));
+        const adj = (vId) =>workEdges.filter(e => !used.has(e.id) && (e.u === vId || e.v === vId));
         const other = (e, vId) => (e.u === vId ? e.v : e.u);
 
         const startId = virtualEdge ? virtualEdge.u : workEdges[0].u;
@@ -582,7 +492,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const avail = adj(cur);
           if (avail.length === 0) break;
           let chosen = avail[0];
-          if (virtualEdge && avail.length > 1 && chosen.id === virtualEdge.id) chosen = avail[1];
+          if (virtualEdge && avail.length >1 && chosen.id === virtualEdge.id) chosen = avail[1];
           used.add(chosen.id);
           mainEdgeIds.add(chosen.id);
           cur = other(chosen, cur);
@@ -607,7 +517,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         while (used.size < workEdges.length) {
           let spliceIdx = -1;
           for (let i = 0; i < mainWalk.length; i++) {
-            if (adj(mainWalk[i].v).length > 0) { spliceIdx = i; break; }
+            if (adj(mainWalk[i].v).length >0) { spliceIdx = i; break; }
           }
           if (spliceIdx === -1) break;
           const uId = mainWalk[spliceIdx].v;
@@ -653,7 +563,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             ...subWalk.slice(1),
             ...mainWalk.slice(spliceIdx + 1)
           ];
-          subEdgeIds.forEach(eid => mainEdgeIds.add(eid));
+          subEdgeIds.forEach(eid =>mainEdgeIds.add(eid));
 
           frames.push({
             status: 'running',
@@ -665,7 +575,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         }
 
         if (virtualEdge) {
-          const vIdx = mainWalk.findIndex((step, idx) => idx > 0 && step.edgeId === virtualEdge.id);
+          const vIdx = mainWalk.findIndex((step, idx) =>idx >0 && step.edgeId === virtualEdge.id);
           if (vIdx !== -1) {
             const edgeSteps = mainWalk.slice(1);
             const rotated = [...edgeSteps.slice(vIdx), ...edgeSteps.slice(0, vIdx - 1)];
@@ -675,7 +585,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             frames.push({
               status: 'ok',
               mainWalk: openWalk, subWalk: [],
-              usedEdgeIds: new Set([...used].filter(id => id !== virtualEdge.id)),
+              usedEdgeIds: new Set([...used].filter(id =>id !== virtualEdge.id)),
               mainEdgeIds: new Set(mainEdgeIds), subEdgeIds: new Set(),
               spliceNodeId: null, activeNodeId: null, virtualEdge: null,
               msg: `Elhagyjuk a virtuális élt a körsétából — megkaptuk a nyitott Euler-sétát (${nodeLabel(openWalk[0].v)} → ${nodeLabel(openWalk[openWalk.length - 1].v)}, ${openWalk.length - 1} él)!`
@@ -700,7 +610,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const parityInfo = document.getElementById('eulerParityInfo');
         const badges = document.getElementById('eulerDegBadges');
 
-        if (!info.connected && info.nonIsoCount > 0) {
+        if (!info.connected && info.nonIsoCount >0) {
           pill.className = 'pill pill-fail';
           pill.textContent = 'Nem összefüggő';
           parityInfo.textContent = 'Az élekkel rendelkező csúcsok több komponensbe esnek.';
@@ -711,7 +621,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         } else if (info.oddNodes.length === 2) {
           pill.className = 'pill pill-warn';
           pill.textContent = 'Nyitott Euler-séta létezik (2 páratlan)';
-          parityInfo.textContent = `Két páratlan fokú csúcs: ${info.oddNodes.map(n => n.label).join(', ')}.`;
+          parityInfo.textContent = `Két páratlan fokú csúcs: ${info.oddNodes.map(n =>n.label).join(', ')}.`;
         } else {
           pill.className = 'pill pill-fail';
           pill.textContent = `Nincs Euler-séta (${info.oddNodes.length} páratlan)`;
@@ -727,21 +637,21 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const mainStrip = document.getElementById('eulerMainWalkStrip');
         const subBox = document.getElementById('eulerSubWalkBox');
         const subStrip = document.getElementById('eulerSubWalkStrip');
-        const lbl = (id) => eNodes.find(n => n.id === id)?.label ?? id;
+        const lbl = (id) =>eNodes.find(n =>n.id === id)?.label ?? id;
 
         if (!frame || frame.mainWalk.length === 0) {
           mainStrip.innerHTML = '<span style="color:var(--muted);">—</span>';
         } else {
           mainStrip.innerHTML = frame.mainWalk.map((s, idx) => {
             const cls = s.v === frame.spliceNodeId ? 'w-chip splice' : 'w-chip main';
-            return (idx > 0 ? '<span class="w-arrow">→</span>' : '') + `<span class="${cls}">${lbl(s.v)}</span>`;
+            return (idx >0 ? '<span class="w-arrow">→</span>' : '') + `<span class="${cls}">${lbl(s.v)}</span>`;
           }).join('');
         }
 
-        if (frame && frame.subWalk.length > 0) {
+        if (frame && frame.subWalk.length >0) {
           subBox.style.display = 'block';
           subStrip.innerHTML = frame.subWalk.map((s, idx) => {
-            return (idx > 0 ? '<span class="w-arrow">→</span>' : '') + `<span class="w-chip sub">${lbl(s.v)}</span>`;
+            return (idx >0 ? '<span class="w-arrow">→</span>' : '') + `<span class="w-chip sub">${lbl(s.v)}</span>`;
           }).join('');
         } else {
           subBox.style.display = 'none';
@@ -773,8 +683,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
         pairGroups.forEach(group => {
           const m = group.length;
           group.forEach((e, idx) => {
-            const n1 = eNodes.find(n => n.id === e.u);
-            const n2 = eNodes.find(n => n.id === e.v);
+            const n1 = eNodes.find(n =>n.id === e.u);
+            const n2 = eNodes.find(n =>n.id === e.v);
             if (!n1 || !n2) return;
             const offsetIdx = idx - (m - 1) / 2;
             const dx = n2.x - n1.x, dy = n2.y - n1.y;
@@ -808,7 +718,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
               path.setAttribute('stroke-width', '5');
               path.addEventListener('click', (ev) => {
                 ev.stopPropagation();
-                eEdges = eEdges.filter(x => x.id !== e.id);
+                eEdges = eEdges.filter(x =>x.id !== e.id);
                 rebuildEuler();
               });
             }
@@ -886,8 +796,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
                 renderEulerSvg(eFrames[eFrameIdx]);
               }
             } else if (eMode === 'delete') {
-              eNodes = eNodes.filter(x => x.id !== n.id);
-              eEdges = eEdges.filter(e => e.u !== n.id && e.v !== n.id);
+              eNodes = eNodes.filter(x =>x.id !== n.id);
+              eEdges = eEdges.filter(e =>e.u !== n.id && e.v !== n.id);
               rebuildEuler();
             }
           });
@@ -919,7 +829,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       function stopEulerPlay() {
         if (eTimer) { clearInterval(eTimer); eTimer = null; }
-        document.getElementById('ePlay').textContent = '▶ Lejátszás';
+        document.getElementById('ePlay').textContent = ' Lejátszás';
       }
 
       document.getElementById('eulerSvg').addEventListener('pointermove', (ev) => {
@@ -927,7 +837,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const rect = ev.currentTarget.getBoundingClientRect();
         const x = ((ev.clientX - rect.left) / rect.width) * 640;
         const y = ((ev.clientY - rect.top) / rect.height) * 400;
-        const node = eNodes.find(n => n.id === eDragNode);
+        const node = eNodes.find(n =>n.id === eDragNode);
         if (node) {
           node.x = Math.max(26, Math.min(614, x));
           node.y = Math.max(26, Math.min(374, y));
@@ -939,16 +849,16 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const rect = ev.currentTarget.getBoundingClientRect();
         const x = ((ev.clientX - rect.left) / rect.width) * 640;
         const y = ((ev.clientY - rect.top) / rect.height) * 400;
-        const newId = eNodes.length ? Math.max(...eNodes.map(n => n.id)) + 1 : 0;
+        const newId = eNodes.length ? Math.max(...eNodes.map(n =>n.id)) + 1 : 0;
         eNodes.push({ id: newId, label: String(newId + 1), x, y });
         rebuildEuler();
       });
       window.addEventListener('pointerup', () => { eDragNode = null; });
 
-      document.querySelectorAll('.euler-preset').forEach(b => b.addEventListener('click', () => loadEulerPreset(b.getAttribute('data-preset'))));
+      document.querySelectorAll('.euler-preset').forEach(b =>b.addEventListener('click', () =>loadEulerPreset(b.getAttribute('data-preset'))));
       document.querySelectorAll('.euler-mode').forEach(b => {
         b.addEventListener('click', () => {
-          document.querySelectorAll('.euler-mode').forEach(x => x.classList.remove('btn-active'));
+          document.querySelectorAll('.euler-mode').forEach(x =>x.classList.remove('btn-active'));
           b.classList.add('btn-active');
           eMode = b.getAttribute('data-mode');
           eSelectedNode = null;
@@ -960,13 +870,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
         rebuildEuler();
       });
       document.getElementById('eFirst').addEventListener('click', () => { stopEulerPlay(); eFrameIdx = 0; renderEulerFrame(); });
-      document.getElementById('ePrev').addEventListener('click', () => { stopEulerPlay(); if (eFrameIdx > 0) { eFrameIdx--; renderEulerFrame(); } });
+      document.getElementById('ePrev').addEventListener('click', () => { stopEulerPlay(); if (eFrameIdx >0) { eFrameIdx--; renderEulerFrame(); } });
       document.getElementById('eNext').addEventListener('click', () => { stopEulerPlay(); if (eFrameIdx < eFrames.length - 1) { eFrameIdx++; renderEulerFrame(); } });
       document.getElementById('eLast').addEventListener('click', () => { stopEulerPlay(); eFrameIdx = eFrames.length - 1; renderEulerFrame(); });
       document.getElementById('ePlay').addEventListener('click', () => {
         if (eTimer) { stopEulerPlay(); return; }
         if (eFrameIdx >= eFrames.length - 1) eFrameIdx = 0;
-        document.getElementById('ePlay').textContent = '⏸ Szünet';
+        document.getElementById('ePlay').textContent = ' Szünet';
         const delay = 1950 - parseInt(document.getElementById('eSpeed').value, 10);
         eTimer = setInterval(() => {
           if (eFrameIdx < eFrames.length - 1) { eFrameIdx++; renderEulerFrame(); }

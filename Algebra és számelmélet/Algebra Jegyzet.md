@@ -197,7 +197,7 @@ Az inverz, ha létezik, egyértelmű: ha $N$ és $N'$ is inverz, akkor $N = NE =
 
 ### 2.1. A Gauss-elimináció egy példán
 
-> **Interaktív animáció:** [Gauss-elimináció kibővített mátrixon](../animations/gauss-eliminacio.html)
+> **Algoritmikus példa:** [Gauss-elimináció kibővített mátrixon](../animations/gauss-eliminacio.html)
 
 Oldjuk meg az
 $$\begin{aligned} x + 2y - z &= 4 \\ 2x - y + 3z &= 3 \\ 3x + y + 2z &= 7 \end{aligned}$$
@@ -282,7 +282,7 @@ Például az $x + y + z = 0$, $x - y + 2z = 0$ rendszer ($2$ egyenlet, $3$ ismer
 
 ### 2.6. Inverz mátrix számítása Gauss-eliminációval
 
-> **Interaktív animáció:** [Inverz mátrix & az L·A⁻¹ = R invariáns](../animations/inverz-matrix.html)
+> **Algoritmikus példa:** [Inverz mátrix & az L·A⁻¹ = R invariáns](../animations/inverz-matrix.html)
 
 Legyen
 $$A = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2 \end{pmatrix}.$$
@@ -526,7 +526,7 @@ A felcserélhetőség feltétele nem formalitás: mátrixokra, ahol $AB \ne BA$ 
 
 ### 3.8. Polinomok hatékony kiértékelése: a Horner-elrendezés
 
-> **Interaktív animáció:** [Horner-elrendezés & gyökmultiplicitás](../animations/horner-elrendezes.html)
+> **Algoritmikus példa:** [Horner-elrendezés & gyökmultiplicitás](../animations/horner-elrendezes.html)
 
 A gyakorlati számítások során rendkívül fontos, hogy egy polinom helyettesítési értékét a lehető legkevesebb művelettel számoljuk ki. Tekintsük az
 $$f(x) = a_nx^n + a_{n-1}x^{n-1} + \dots + a_1x + a_0$$
@@ -561,7 +561,7 @@ Az első sor szerint $f(1) = 0$ és $f(x) = (x - 1)(x^2 + x - 2)$; a második sz
 
 ## 4. Komplex számok
 
-> **Interaktív animáció:** [Komplex sík: forgatva nyújtás, Moivre & n-edik gyökök](../animations/komplex-muveletek-gyokok.html)
+> **Algoritmikus példa:** [Komplex sík: forgatva nyújtás, Moivre & n-edik gyökök](../animations/komplex-muveletek-gyokok.html)
 
 Feljegyzéseink szerint az alexandriai Hérón (Kr. u. 1. század), görög matematikus és mérnök volt az első, akinek egy számításában (egy csonka gúla térfogatának meghatározásakor) felbukkant egy negatív szám négyzetgyöke — ő azonban továbblépett rajta. Jóval később Rafael Bombelli volt az, aki először fogalmazta meg a komplex számokkal való számolás (például a szorzás) szabályait, 1572-ben megjelent *L'Algebra* című könyvében — éppen a harmadfokú egyenletek megoldóképlete kényszerítette erre (lásd a 17. fejezetet).
 
@@ -755,7 +755,7 @@ hiszen $\varepsilon_1^n = 1$ és $\varepsilon_1 \ne 1$ (mértani sor összegkép
 
 ### Geometria a komplex számsíkon
 
-> **Interaktív animáció:** [Forgatás tetszőleges pont körül & Van Aubel tétele](../animations/komplex-forgatas-van-aubel.html)
+> **Algoritmikus példa:** [Forgatás tetszőleges pont körül & Van Aubel tétele](../animations/komplex-forgatas-van-aubel.html)
 
 Ahhoz, hogy igazi geometriai feladatokat megoldjunk, két eszközt kell nagyon biztosan használnunk: a távolságot és a forgatást.
 
@@ -994,7 +994,7 @@ Az $n \times n$-es determináns definíciója $n \ge 4$ esetén kissé bonyolult
 
 ## 8. Permutációk definíciója és szorzása
 
-> **Interaktív animáció:** [Permutációk: huzaldiagram, ciklusok & 2k+1 csere](../animations/permutaciok-huzal.html)
+> **Algoritmikus példa:** [Permutációk: huzaldiagram, ciklusok & 2k+1 csere](../animations/permutaciok-huzal.html)
 
 > **Definíció.** Az $X = \{1, 2, \dots, n\}$ halmaz önmagára való kölcsönösen egyértelmű (bijektív) leképezéseit **permutációknak** nevezzük. Az $n$ elemű halmaz összes permutációjának halmazát $S_n$-nel jelöljük; elemszáma $|S_n| = n!$.
 
@@ -1072,7 +1072,7 @@ A második tényezők szorzata pontosan $\operatorname{sgn}(\sigma)$. Az első t
 
 ## 9. A determinánsok alaptulajdonságai (II. rész)
 
-> **Interaktív animáció:** [Determinánsok: Geometria, Sarrus, Leibniz & Laplace](../animations/determinans-szamitas.html)
+> **Algoritmikus példa:** [Determinánsok: Geometria, Sarrus, Leibniz & Laplace](../animations/determinans-szamitas.html)
 
 A determináns fogalmát a $2 \times 2$-es és $3 \times 3$-as esetekből kiindulva szeretnénk kiterjeszteni tetszőleges $n \times n$-es mátrixokra úgy, hogy a korábban megismert alaptulajdonságok (a sorokban való linearitás és a sorcserénél bekövetkező előjelváltás) az általános esetben is érvényben maradjanak. Bebizonyítható, hogy a korábbi tulajdonságokat megőrző általánosítás pontosan egyféleképpen tehető meg. Ez az egyértelműség vezet a következő, Leibniztől származó, elsőre talán mesterkéltnek tűnő, de valójában nagyon mély szerkezetű definícióhoz.
 
@@ -1416,7 +1416,7 @@ Az eddigiekben sokféle „számolható” objektummal találkoztunk: egész sz�
 
 ## 11. Csoportok, gyűrűk, testek
 
-> **Interaktív animáció:** [Diédercsoport (Dₙ) & ℤₘ művelettábla](../animations/csoportok-dn-zm.html)
+> **Algoritmikus példa:** [Diédercsoport (Dₙ) & ℤₘ művelettábla](../animations/csoportok-dn-zm.html)
 
 ### Történeti áttekintés
 
@@ -1631,7 +1631,7 @@ ahol az utolsó előtti lépésben a kis Fermat-tételt ($c_k^p = c_k$ $\mathbb{
 
 ## 13. A Schönemann–Eisenstein-féle irreducibilitási kritérium
 
-> **Interaktív animáció:** [Schönemann–Eisenstein: ferde átló & x ↦ x+1](../animations/schonemann-eisenstein.html)
+> **Algoritmikus példa:** [Schönemann–Eisenstein: ferde átló & x ↦ x+1](../animations/schonemann-eisenstein.html)
 
 Az irreducibilitási kritériumok közül a leghíresebb a **Schönemann–Eisenstein-kritérium**. Elsőként Theodor Schönemann publikálta 1846-ban (egy általánosabb formában), később azonban sokáig a tőle függetlenül publikáló Gotthold Eisenstein nevén vált ismertté. Eisenstein az eredményt 1850-ben közölte — ugyanabban a folyóiratban (*Crelle-féle Journal*), mint Schönemann —, és az Schönemann tételének speciális esete volt; nagyobb ismertsége miatt mégis az „Eisenstein-kritérium” elnevezés terjedt el. Az elsőbbség Schönemanné, ezért a XX. században egyre gyakoribbá vált a történelmileg pontosabb Schönemann–Eisenstein-kritérium elnevezés.
 
@@ -1679,7 +1679,7 @@ Ez a polinom a 18. fejezetben a $\Phi_p(x)$ körosztási polinomként tér vissz
 
 ## 14. Az euklideszi gyűrűk (faktorizáció és a számelmélet alaptétele)
 
-> **Interaktív animáció:** [Gauss-egészek (ℤ[i]) maradékos osztása](../animations/gauss-egeszek.html)
+> **Algoritmikus példa:** [Gauss-egészek (ℤ[i]) maradékos osztása](../animations/gauss-egeszek.html)
 
 A *Számelmélet* tárgyban láttuk, hogy az egész számok körében a számelmélet alaptétele (az egyértelmű prímfaktorizáció) a maradékos osztáson és az euklideszi algoritmuson múlik. Most megmutatjuk, hogy **minden olyan gyűrűben, amelyben „jó” maradékos osztás van, ugyanez a gondolatmenet működik.**
 
@@ -1884,7 +1884,7 @@ ami átrendezve éppen a Newton-azonosság. $\blacksquare$
 
 ## 16. Interpoláció
 
-> **Interaktív animáció:** [Lagrange- & Newton-interpoláció + Runge-jelenség](../animations/interpolacio-lagrange-newton.html)
+> **Algoritmikus példa:** [Lagrange- & Newton-interpoláció + Runge-jelenség](../animations/interpolacio-lagrange-newton.html)
 
 Az **interpoláció** — ismeretlen értékek becslése ismert adatok alapján — már az ókori görögök és babiloniak csillagászati táblázataiban is megjelent, tudományos módszerré azonban csak később vált. A XVII. században James Gregory és Isaac Newton dolgozta ki az első szisztematikus módszereket (a csillagászati és logaritmustáblák hiányainak kitöltésére és hibáinak kiszűrésére); a legfontosabb áttörést a **Newton-féle (előre) differenciaformula** hozta, az első általános módszer egy függvény közelítésére ismert pontjain keresztül. Az interpolációs polinom egy másik, elegáns, közvetlenül a megadott pontokból felírható formáját Joseph-Louis Lagrange tette ismertté 1795-ben (lényegében ugyanezt a képletet Edward Waring már 1779-ben közölte). Az interpoláció fejlődése szorosan összekapcsolódott a differenciaszámítással és a numerikus analízis kialakulásával, hiszen gépek híján minden számítást kézzel végeztek. 1901-ben Carl Runge rámutatott a magas fokú interpolációs polinomok korlátaira (**Runge-jelenség**: egyenlő közű alappontok esetén a fokszámot növelve a közelítés a széleken egyre rosszabb lehet), ami a ma is használt jobb közelítési módszerek (például a spline-függvények) felé terelte a kutatást.
 
@@ -1928,7 +1928,7 @@ Ez a négy feltételt teljesítő (egyetlen) legfeljebb harmadfokú polinom.
 
 ## 17. Az itáliai reneszánsz: titkok, párbajok és magasabb fokú egyenletek
 
-> **Interaktív animáció:** [Cardano (Casus Irreducibilis) & Ferrari módszere](../animations/cardano-ferrari.html)
+> **Algoritmikus példa:** [Cardano (Casus Irreducibilis) & Ferrari módszere](../animations/cardano-ferrari.html)
 
 A másodfokú egyenlet ($ax^2 + bx + c = 0$) megoldása már az ókor óta ismert volt, a harmadfokú ($ax^3 + bx^2 + cx + d = 0$) viszont több mint ezer éven át ellenállt a matematikusoknak.
 
@@ -2028,7 +2028,7 @@ $$x^2 - 2x - 1 = 0 \quad \text{vagy} \quad x^2 + 2x + 3 = 0,$$
 
 ## 18. A körosztási polinomok elmélete
 
-> **Interaktív animáció:** [Körosztási polinomok (Φₙ) & egységgyökök rendje](../animations/korosztasi-polinomok.html)
+> **Algoritmikus példa:** [Körosztási polinomok (Φₙ) & egységgyökök rendje](../animations/korosztasi-polinomok.html)
 
 A **körosztási polinomok** (ciklotomikus polinomok — a görög *kyklos* „kör” és *temnein* „vágni” szavakból) a matematika legszebb kapcsolódási pontjain helyezkednek el, az algebra, a geometria és a számelmélet határán.
 
@@ -2115,7 +2115,7 @@ Az utolsó rész az egész félév anyagát egy régi, gyönyörű kérdésre al
 
 ## 19. Geometriai szerkesztések az algebra szemüvegén keresztül
 
-> **Interaktív animáció:** [Körző–vonalzó szerkesztések & Gauss–Wantzel (17-szög)](../animations/korzo-vonalzo-wantzel.html)
+> **Algoritmikus példa:** [Körző–vonalzó szerkesztések & Gauss–Wantzel (17-szög)](../animations/korzo-vonalzo-wantzel.html)
 
 Az ókori görög matematikusokat évezredeken át lázban tartotta néhány, látszólag rendkívül egyszerű geometriai feladat. Kikötésük szerint kizárólag egy ideális **körzőt** (amely „összecsukódik”, amint felemelik a papírról) és egy ideális **vonalzót** (amelyen nincsenek jelölések, így csak egyenesek húzására alkalmas) volt szabad használni. Három híres probléma különösen makacsnak bizonyult:
 

@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Lagrange- &amp; Newton-interpoláció + Runge-jelenség</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc;
     --surface: #ffffff;
     --surface-alt: #f1f5f9;
@@ -207,75 +206,13 @@
 </style>
 </head>
 <body>
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2005.%20V.%20R%C3%89SZ%20-%20POLINOMEGYENLETEK.md">Jegyzet: Lagrange- &amp; Newton-interpoláció + Runge-jelenség</a>
-  <h1>Lagrange- &amp; Newton-interpoláció + Runge-jelenség</h1>
+<div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2005.%20V.%20R%C3%89SZ%20-%20POLINOMEGYENLETEK.md">Jegyzet: Lagrange- &amp; Newton-interpoláció + Runge-jelenség</a> <h1>Lagrange- &amp; Newton-interpoláció + Runge-jelenség</h1>
 </div>
-<main class="container">
-    <div class="card">
-      <div class="controls-row">
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-sm btn-active" id="iModeLagrange" type="button">Lagrange-interpoláció</button>
-          <button class="btn btn-sm" id="iModeNewton" type="button">Newton-interpoláció</button>
-          <button class="btn btn-sm" id="iModeRunge" type="button">Runge-jelenség</button>
-        </div>
-        <div style="display:flex; gap:6px; margin-left:auto; flex-wrap:wrap;">
-          <button class="btn btn-sm" id="iPresetQuad" type="button">Minta: 3 pont (parabola)</button>
-          <button class="btn btn-sm" id="iPresetCubic" type="button">Minta: 4 pont (harmadfokú)</button>
-          <button class="btn btn-sm" id="iClearBtn" type="button">Pontok törlése</button>
-        </div>
-      </div>
-
-      <div id="rungeControls" class="controls-row" style="display:none; background:var(--surface-alt); padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:0;">
-        <strong>f(x) = 1 / (1 + 25x²) az [−1, 1] intervallumon</strong>
-        <label style="display:flex;align-items:center;gap:8px;">Csomópontok száma (n = <strong id="rungeNVal">7</strong>):
-          <input type="range" id="rungeN" min="3" max="15" step="1" value="7">
-        </label>
-        <label style="display:flex;align-items:center;gap:5px; cursor:pointer;">
-          <input type="checkbox" id="rungeCheb"> Csebisev-csomópontok összehasonlítása
-        </label>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span id="iCanvasTitle">Interaktív koordináta-sík (kattints pont felvételéhez, húzd a pontokat!)</span>
-          </div>
-          <div class="svg-box" style="cursor:crosshair;">
-            <svg id="iCanvasSvg" viewBox="0 0 640 420"></svg>
-          </div>
-          <div id="iLegendRow" class="legend-row"></div>
-          <div id="iNodeChips" class="node-list"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card" id="newtonPlaybackCard" style="display:none;">
-          <div class="card-title">Newton-féle lépésenkénti építés</div>
-          <div class="playback-bar" style="margin-bottom:8px;">
-            <button class="btn btn-sm" id="nFirst">⏮ 1. pont</button>
-            <button class="btn btn-sm" id="nPrev">◀ Előző</button>
-            <button class="btn btn-primary btn-sm" id="nPlay">▶ Lejátszás</button>
-            <button class="btn btn-sm" id="nNext">Következő ▶</button>
-            <button class="btn btn-sm" id="nLast">Összes ⏭</button>
-            <span class="step-counter" id="nStepCounter">1 / 1</span>
-          </div>
-          <div class="banner accent" id="nBanner" style="margin-bottom:0;"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Interpolációs képlet és magyarázat</div>
-          <div class="banner" id="iInfoBanner"></div>
-          <div class="math-box" id="iFormulaBox"></div>
-          <div id="iBasisDetails" class="muted"></div>
-        </div>
-      </div>
-    </div>
+<main class="container"> <div class="card"> <div class="controls-row"> <div style="display:flex; gap:6px;"> <button class="btn btn-sm btn-active"id="iModeLagrange"type="button">Lagrange-interpoláció</button> <button class="btn btn-sm"id="iModeNewton"type="button">Newton-interpoláció</button> <button class="btn btn-sm"id="iModeRunge"type="button">Runge-jelenség</button> </div> <div style="display:flex; gap:6px; margin-left:auto; flex-wrap:wrap;"> <button class="btn btn-sm"id="iPresetQuad"type="button">Minta: 3 pont (parabola)</button> <button class="btn btn-sm"id="iPresetCubic"type="button">Minta: 4 pont (harmadfokú)</button> <button class="btn btn-sm"id="iClearBtn"type="button">Pontok törlése</button> </div> </div> <div id="rungeControls"class="controls-row"style="display:none; background:var(--surface-alt); padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:0;"> <strong>f(x) = 1 / (1 + 25x²) az [−1, 1] intervallumon</strong> <label style="display:flex;align-items:center;gap:8px;">Csomópontok száma (n = <strong id="rungeNVal">7</strong>):
+          <input type="range"id="rungeN"min="3"max="15"step="1"value="7"> </label> <label style="display:flex;align-items:center;gap:5px; cursor:pointer;"> <input type="checkbox"id="rungeCheb">Csebisev-csomópontok összehasonlítása
+        </label> </div> </div> <div class="grid-2"> <div> <div class="card"> <div class="card-title"> <span id="iCanvasTitle">Interaktív koordináta-sík (kattints pont felvételéhez, húzd a pontokat!)</span> </div> <div class="svg-box"style="cursor:crosshair;"> <svg id="iCanvasSvg"viewBox="0 0 640 420"></svg> </div> <div id="iLegendRow"class="legend-row"></div> <div id="iNodeChips"class="node-list"></div> </div> </div> <div> <div class="card"id="newtonPlaybackCard"style="display:none;"> <div class="card-title">Newton-féle lépésenkénti építés</div> <div class="playback-bar"style="margin-bottom:8px;"> <button class="btn btn-sm"id="nFirst">1. pont</button> <button class="btn btn-sm"id="nPrev">Előző</button> <button class="btn btn-primary btn-sm"id="nPlay">Lejátszás</button> <button class="btn btn-sm"id="nNext">Következő </button> <button class="btn btn-sm"id="nLast">Összes </button> <span class="step-counter"id="nStepCounter">1 / 1</span> </div> <div class="banner accent"id="nBanner"style="margin-bottom:0;"></div> </div> <div class="card"> <div class="card-title">Interpolációs képlet és magyarázat</div> <div class="banner"id="iInfoBanner"></div> <div class="math-box"id="iFormulaBox"></div> <div id="iBasisDetails"class="muted"></div> </div> </div> </div>
 </main>
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<script>document.documentElement.setAttribute('data-theme', 'dark');
 (() => {
   // ---- Theme ----
   
@@ -300,7 +237,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   function stopNPlay() {
     if (nTimer) { clearInterval(nTimer); nTimer = null; }
-    document.getElementById('nPlay').textContent = '▶ Lejátszás';
+    document.getElementById('nPlay').textContent = ' Lejátszás';
   }
 
   function lagrangeBasis(nodes, idx, x) {
@@ -324,7 +261,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   function newtonDividedDiff(nodes) {
     const m = nodes.length;
-    const dd = nodes.map(p => p.y);
+    const dd = nodes.map(p =>p.y);
     const coeffs = [dd[0]];
     for (let k = 1; k < m; k++) {
       for (let i = m - 1; i >= k; i--) {
@@ -354,7 +291,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         : -1 + (2 * i) / (n - 1);
       arr.push({ x, y: 1 / (1 + 25 * x * x) });
     }
-    return arr.sort((a, b) => a.x - b.x);
+    return arr.sort((a, b) =>a.x - b.x);
   }
 
   function getViewBoxBounds() {
@@ -382,8 +319,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const W = 640, H = 420;
     const padL = 42, padR = 20, padT = 20, padB = 30;
     const { xMin, xMax, yMin, yMax } = getViewBoxBounds();
-    const toX = x => padL + (x - xMin) / (xMax - xMin) * (W - padL - padR);
-    const toY = y => H - padB - (y - yMin) / (yMax - yMin) * (H - padT - padB);
+    const toX = x =>padL + (x - xMin) / (xMax - xMin) * (W - padL - padR);
+    const toY = y =>H - padB - (y - yMin) / (yMax - yMin) * (H - padT - padB);
 
     let out = '';
     // Grid
@@ -391,20 +328,20 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const yStep = iMode === 'runge' ? 0.5 : 1;
     for (let gx = Math.ceil(xMin / xStep) * xStep; gx <= xMax + 1e-6; gx += xStep) {
       const px = toX(gx);
-      out += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${H-padB}" stroke="${cBorder}" stroke-width="1"/>`;
-      out += `<text x="${px}" y="${H-10}" text-anchor="middle" fill="${cMuted}" font-size="11">${Number(gx.toFixed(1))}</text>`;
+      out += `<line x1="${px}"y1="${padT}"x2="${px}"y2="${H-padB}"stroke="${cBorder}"stroke-width="1"/>`;
+      out += `<text x="${px}"y="${H-10}"text-anchor="middle"fill="${cMuted}"font-size="11">${Number(gx.toFixed(1))}</text>`;
     }
     for (let gy = Math.ceil(yMin / yStep) * yStep; gy <= yMax + 1e-6; gy += yStep) {
       const py = toY(gy);
-      out += `<line x1="${padL}" y1="${py}" x2="${W-padR}" y2="${py}" stroke="${cBorder}" stroke-width="1"/>`;
-      out += `<text x="${padL-6}" y="${py+4}" text-anchor="end" fill="${cMuted}" font-size="11">${Number(gy.toFixed(1))}</text>`;
+      out += `<line x1="${padL}"y1="${py}"x2="${W-padR}"y2="${py}"stroke="${cBorder}"stroke-width="1"/>`;
+      out += `<text x="${padL-6}"y="${py+4}"text-anchor="end"fill="${cMuted}"font-size="11">${Number(gy.toFixed(1))}</text>`;
     }
     // Axes
     if (yMin <= 0 && yMax >= 0) {
-      out += `<line x1="${padL}" y1="${toY(0)}" x2="${W-padR}" y2="${toY(0)}" stroke="${cMuted}" stroke-width="1.6"/>`;
+      out += `<line x1="${padL}"y1="${toY(0)}"x2="${W-padR}"y2="${toY(0)}"stroke="${cMuted}"stroke-width="1.6"/>`;
     }
     if (xMin <= 0 && xMax >= 0) {
-      out += `<line x1="${toX(0)}" y1="${padT}" x2="${toX(0)}" y2="${H-padB}" stroke="${cMuted}" stroke-width="1.6"/>`;
+      out += `<line x1="${toX(0)}"y1="${padT}"x2="${toX(0)}"y2="${H-padB}"stroke="${cMuted}"stroke-width="1.6"/>`;
     }
 
     const plotFunc = (fn, color, width, dash = '') => {
@@ -414,7 +351,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       for (let i = 0; i <= N; i++) {
         const x = xMin + (xMax - xMin) * i / N;
         const y = fn(x);
-        if (!Number.isFinite(y) || y < yMin - 5 || y > yMax + 5) {
+        if (!Number.isFinite(y) || y < yMin - 5 || y >yMax + 5) {
           penUp = true;
           continue;
         }
@@ -422,7 +359,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         d += (penUp ? 'M' : 'L') + ` ${px.toFixed(1)} ${py.toFixed(1)} `;
         penUp = false;
       }
-      return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+      return `<path d="${d}"fill="none"stroke="${color}"stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
     };
 
     const legendEl = document.getElementById('iLegendRow');
@@ -440,38 +377,37 @@ document.documentElement.setAttribute('data-theme', 'dark');
       const cNodes = getRungeNodes(n, true);
 
       // True function
-      out += plotFunc(x => 1 / (1 + 25 * x * x), cSuccess, 3);
+      out += plotFunc(x =>1 / (1 + 25 * x * x), cSuccess, 3);
       // Equidistant interpolation
-      out += plotFunc(x => evalLagrange(rNodes, x), cDanger, 2.6);
+      out += plotFunc(x =>evalLagrange(rNodes, x), cDanger, 2.6);
       if (useCheb) {
-        out += plotFunc(x => evalLagrange(cNodes, x), cPrimary, 2.4, '6 4');
+        out += plotFunc(x =>evalLagrange(cNodes, x), cPrimary, 2.4, '6 4');
       }
       // Draw equidistant nodes
       rNodes.forEach(p => {
-        out += `<circle cx="${toX(p.x)}" cy="${toY(p.y)}" r="4.5" fill="${cDanger}" stroke="#fff" stroke-width="1.5"/>`;
+        out += `<circle cx="${toX(p.x)}"cy="${toY(p.y)}"r="4.5"fill="${cDanger}"stroke="#fff"stroke-width="1.5"/>`;
       });
       if (useCheb) {
         cNodes.forEach(p => {
-          out += `<circle cx="${toX(p.x)}" cy="${toY(p.y)}" r="4" fill="${cPrimary}" stroke="#fff" stroke-width="1.2"/>`;
+          out += `<circle cx="${toX(p.x)}"cy="${toY(p.y)}"r="4"fill="${cPrimary}"stroke="#fff"stroke-width="1.2"/>`;
         });
       }
 
       svg.innerHTML = out;
-      legendEl.innerHTML = `<span class="legend-item"><span class="node-dot" style="background:${cSuccess}"></span>Eredeti f(x) = 1/(1+25x²)</span>
-        <span class="legend-item"><span class="node-dot" style="background:${cDanger}"></span>Egyenlő távolságú (${n} pont, fokszám ${n-1})</span>` +
-        (useCheb ? `<span class="legend-item"><span class="node-dot" style="background:${cPrimary}"></span>Csebisev-csomópontok</span>` : '');
+      legendEl.innerHTML = `<span class="legend-item"><span class="node-dot"style="background:${cSuccess}"></span>Eredeti f(x) = 1/(1+25x²)</span> <span class="legend-item"><span class="node-dot"style="background:${cDanger}"></span>Egyenlő távolságú (${n} pont, fokszám ${n-1})</span>` +
+        (useCheb ? `<span class="legend-item"><span class="node-dot"style="background:${cPrimary}"></span>Csebisev-csomópontok</span>` : '');
       chipsEl.innerHTML = '';
       infoBan.className = 'banner warn';
-      infoBan.innerHTML = `<strong>Runge-jelenség (${n} csomópont):</strong> Egyenletes felosztásnál a magasabb fokszámú interpoláló polinom a széleken (x ≈ ±1) egyre erősebben oszcillál ahelyett, hogy közeledne f(x)-hez!`;
-      formBox.innerHTML = `L<sub>${n-1}</sub>(x) = ∑<sub>i=0..${n-1}</sub> f(a<sub>i</sub>)·ℓ<sub>i</sub>(x), &nbsp; a<sub>i</sub> = −1 + 2i/${n-1}`;
-      detailsEl.innerHTML = 'Kapcsold be a <strong>Csebisev-csomópontok</strong> opciót, és növeld az n csúszkát 13–15-re: láthatod, hogyan tűnik el az oszcilláció, ha a széleken sűrítjük a csomópontokat!';
+      infoBan.innerHTML = `<strong>Runge-jelenség (${n} csomópont):</strong>Egyenletes felosztásnál a magasabb fokszámú interpoláló polinom a széleken (x ≈ ±1) egyre erősebben oszcillál ahelyett, hogy közeledne f(x)-hez!`;
+      formBox.innerHTML = `L<sub>${n-1}</sub>(x) = ∑<sub>i=0..${n-1}</sub>f(a<sub>i</sub>)·ℓ<sub>i</sub>(x), &nbsp; a<sub>i</sub> = −1 + 2i/${n-1}`;
+      detailsEl.innerHTML = 'Kapcsold be a <strong>Csebisev-csomópontok</strong>opciót, és növeld az n csúszkát 13–15-re: láthatod, hogyan tűnik el az oszcilláció, ha a széleken sűrítjük a csomópontokat!';
       return;
     }
 
     // Sort a working copy for interpolation display, keep indices consistent
-    const sorted = pts.slice().sort((a, b) => a.x - b.x);
+    const sorted = pts.slice().sort((a, b) =>a.x - b.x);
     if (sorted.length === 0) {
-      svg.innerHTML = out + `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="${cMuted}" font-size="14">Kattints a síkra pontok felvételéhez!</text>`;
+      svg.innerHTML = out + `<text x="${W/2}"y="${H/2}"text-anchor="middle"fill="${cMuted}"font-size="14">Kattints a síkra pontok felvételéhez!</text>`;
       legendEl.innerHTML = '';
       chipsEl.innerHTML = '';
       infoBan.className = 'banner';
@@ -488,21 +424,21 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const col = PALETTE[idx % PALETTE.length];
         const isSel = selectedBasis === idx;
         const w = isSel ? 2.8 : (selectedBasis === -1 ? 1.7 : 1.0);
-        out += plotFunc(x => p.y * lagrangeBasis(sorted, idx, x), col, w, isSel ? '' : '5 4');
+        out += plotFunc(x =>p.y * lagrangeBasis(sorted, idx, x), col, w, isSel ? '' : '5 4');
         // Highlight Kronecker property l_i(a_j) = delta_{ij} when selected
         if (isSel) {
-          out += plotFunc(x => lagrangeBasis(sorted, idx, x), col, 2.0, '2 3');
+          out += plotFunc(x =>lagrangeBasis(sorted, idx, x), col, 2.0, '2 3');
           sorted.forEach((q, j) => {
             const val = j === idx ? 1 : 0;
-            out += `<circle cx="${toX(q.x)}" cy="${toY(val)}" r="5" fill="${val === 1 ? col : 'transparent'}" stroke="${col}" stroke-width="2"/>`;
+            out += `<circle cx="${toX(q.x)}"cy="${toY(val)}"r="5"fill="${val === 1 ? col : 'transparent'}"stroke="${col}"stroke-width="2"/>`;
           });
         }
       });
       // Sum polynomial f(x)
-      out += plotFunc(x => evalLagrange(sorted, x), cPrimary, 3.2);
+      out += plotFunc(x =>evalLagrange(sorted, x), cPrimary, 3.2);
 
-      legendEl.innerHTML = `<span class="legend-item ${selectedBasis===-1?'selected':''}" data-basis="-1"><span class="node-dot" style="background:${cPrimary}"></span>Összeg f(x)</span>` +
-        sorted.map((p, idx) => `<span class="legend-item ${selectedBasis===idx?'selected':''}" data-basis="${idx}"><span class="node-dot" style="background:${PALETTE[idx%PALETTE.length]}"></span>b${idx}·ℓ${idx}(x)</span>`).join('');
+      legendEl.innerHTML = `<span class="legend-item ${selectedBasis===-1?'selected':''}"data-basis="-1"><span class="node-dot"style="background:${cPrimary}"></span>Összeg f(x)</span>` +
+        sorted.map((p, idx) => `<span class="legend-item ${selectedBasis===idx?'selected':''}"data-basis="${idx}"><span class="node-dot"style="background:${PALETTE[idx%PALETTE.length]}"></span>b${idx}·ℓ${idx}(x)</span>`).join('');
       legendEl.querySelectorAll('.legend-item').forEach(el => {
         el.addEventListener('click', () => {
           const b = Number(el.dataset.basis);
@@ -513,19 +449,19 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       infoBan.className = 'banner success';
       infoBan.innerHTML = selectedBasis >= 0
-        ? `<strong>ℓ<sub>${selectedBasis}</sub>(a<sub>j</sub>) = δ<sub>${selectedBasis}j</sub>:</strong> A kiválasztott ℓ<sub>${selectedBasis}</sub>(x) bázispolinom a saját pontjában 1 (körök), minden más a<sub>j</sub> csomóponton 0!`
-        : `<strong>Lagrange-elv:</strong> Kattints alul egy b<sub>i</sub>·ℓ<sub>i</sub>(x) elemre a δ<sub>ij</sub> tulajdonság kiemeléséhez! A vastag kék görbe a bázisgörbék összege.`;
+        ? `<strong>ℓ<sub>${selectedBasis}</sub>(a<sub>j</sub>) = δ<sub>${selectedBasis}j</sub>:</strong>A kiválasztott ℓ<sub>${selectedBasis}</sub>(x) bázispolinom a saját pontjában 1 (körök), minden más a<sub>j</sub>csomóponton 0!`
+        : `<strong>Lagrange-elv:</strong>Kattints alul egy b<sub>i</sub>·ℓ<sub>i</sub>(x) elemre a δ<sub>ij</sub>tulajdonság kiemeléséhez! A vastag kék görbe a bázisgörbék összege.`;
       formBox.innerHTML = 'f(x) = ' + sorted.map((p, i) => `${fmtNum(p.y)}·ℓ<sub>${i}</sub>(x)`).join(' + ');
       detailsEl.innerHTML = sorted.map((p, i) => {
-        const others = sorted.filter((_, j) => j !== i).map(q => `(x − ${fmtNum(q.x)})`).join('');
-        const denom = sorted.filter((_, j) => j !== i).map(q => p.x - q.x).reduce((a, b) => a * b, 1);
+        const others = sorted.filter((_, j) =>j !== i).map(q => `(x − ${fmtNum(q.x)})`).join('');
+        const denom = sorted.filter((_, j) =>j !== i).map(q =>p.x - q.x).reduce((a, b) =>a * b, 1);
         return `<div>ℓ<sub>${i}</sub>(x) = ${others || '1'} / ${fmtNum(denom)}</div>`;
       }).join('');
     } else {
       // Newton mode
       document.getElementById('iCanvasTitle').textContent = 'Newton-interpoláció: inkrementális építés és korrekciós tag';
       if (newtonStep < 1) newtonStep = 1;
-      if (newtonStep > sorted.length) newtonStep = sorted.length;
+      if (newtonStep >sorted.length) newtonStep = sorted.length;
       const coeffs = newtonDividedDiff(sorted);
 
       document.getElementById('nStepCounter').textContent = `${newtonStep} / ${sorted.length}`;
@@ -534,9 +470,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
       document.getElementById('nNext').disabled = newtonStep >= sorted.length;
       document.getElementById('nLast').disabled = newtonStep >= sorted.length;
 
-      if (newtonStep > 1) {
+      if (newtonStep >1) {
         // Previous polynomial P_{k-1}
-        out += plotFunc(x => evalNewtonPrefix(sorted, coeffs, newtonStep - 1, x), cMuted, 2.2, '6 4');
+        out += plotFunc(x =>evalNewtonPrefix(sorted, coeffs, newtonStep - 1, x), cMuted, 2.2, '6 4');
         // Correction term c_k * prod(x - a_i)
         const ck = coeffs[newtonStep - 1];
         out += plotFunc(x => {
@@ -546,22 +482,21 @@ document.documentElement.setAttribute('data-theme', 'dark');
         }, cAccent, 2.2, '3 3');
         // Mark pinned zeros at old nodes!
         for (let j = 0; j < newtonStep - 1; j++) {
-          out += `<circle cx="${toX(sorted[j].x)}" cy="${toY(0)}" r="5" fill="none" stroke="${cAccent}" stroke-width="2.2"/>`;
+          out += `<circle cx="${toX(sorted[j].x)}"cy="${toY(0)}"r="5"fill="none"stroke="${cAccent}"stroke-width="2.2"/>`;
         }
       }
       // Current P_k(x)
-      out += plotFunc(x => evalNewtonPrefix(sorted, coeffs, newtonStep, x), cPrimary, 3.2);
+      out += plotFunc(x =>evalNewtonPrefix(sorted, coeffs, newtonStep, x), cPrimary, 3.2);
 
-      legendEl.innerHTML = `<span class="legend-item"><span class="node-dot" style="background:${cPrimary}"></span>P<sub>${newtonStep-1}</sub>(x) (aktuális)</span>` +
-        (newtonStep > 1 ? `<span class="legend-item"><span class="node-dot" style="background:${cMuted}"></span>Előző P<sub>${newtonStep-2}</sub>(x)</span>
-        <span class="legend-item"><span class="node-dot" style="background:${cAccent}"></span>Korrekció: c<sub>${newtonStep-1}</sub>∏(x − a<sub>i</sub>)</span>` : '');
+      legendEl.innerHTML = `<span class="legend-item"><span class="node-dot"style="background:${cPrimary}"></span>P<sub>${newtonStep-1}</sub>(x) (aktuális)</span>` +
+        (newtonStep >1 ? `<span class="legend-item"><span class="node-dot"style="background:${cMuted}"></span>Előző P<sub>${newtonStep-2}</sub>(x)</span> <span class="legend-item"><span class="node-dot"style="background:${cAccent}"></span>Korrekció: c<sub>${newtonStep-1}</sub>∏(x − a<sub>i</sub>)</span>` : '');
 
       const nBan = document.getElementById('nBanner');
       if (newtonStep === 1) {
-        nBan.innerHTML = `<strong>1. pont (a₀ = ${fmtNum(sorted[0].x)}, b₀ = ${fmtNum(sorted[0].y)}):</strong> A kezdő konstans P₀(x) = ${fmtNum(coeffs[0])}.`;
+        nBan.innerHTML = `<strong>1. pont (a₀ = ${fmtNum(sorted[0].x)}, b₀ = ${fmtNum(sorted[0].y)}):</strong>A kezdő konstans P₀(x) = ${fmtNum(coeffs[0])}.`;
       } else {
         const idx = newtonStep - 1;
-        nBan.innerHTML = `<strong>${newtonStep}. pont hozzáadása (a<sub>${idx}</sub> = ${fmtNum(sorted[idx].x)}, b<sub>${idx}</sub> = ${fmtNum(sorted[idx].y)}):</strong> A lila korrekciós tag minden korábbi csomóponton <strong>0-ba van szegezve</strong> (lila körök a tengelyen), így nem rontja el az előző pontokat, c<sub>${idx}</sub> = ${fmtNum(coeffs[idx])} pedig beállítja az új pont értékét!`;
+        nBan.innerHTML = `<strong>${newtonStep}. pont hozzáadása (a<sub>${idx}</sub> = ${fmtNum(sorted[idx].x)}, b<sub>${idx}</sub> = ${fmtNum(sorted[idx].y)}):</strong>A lila korrekciós tag minden korábbi csomóponton <strong>0-ba van szegezve</strong> (lila körök a tengelyen), így nem rontja el az előző pontokat, c<sub>${idx}</sub> = ${fmtNum(coeffs[idx])} pedig beállítja az új pont értékét!`;
       }
 
       infoBan.className = 'banner';
@@ -580,24 +515,20 @@ document.documentElement.setAttribute('data-theme', 'dark');
     sorted.forEach((p, idx) => {
       const col = PALETTE[idx % PALETTE.length];
       const activeNewton = iMode !== 'newton' || idx < newtonStep;
-      out += `<circle class="drag-pt" data-x="${p.x}" data-y="${p.y}" cx="${toX(p.x)}" cy="${toY(p.y)}" r="7" fill="${activeNewton ? col : cMuted}" stroke="#fff" stroke-width="2" style="cursor:grab;"/>`;
-      out += `<text x="${toX(p.x)+9}" y="${toY(p.y)-8}" fill="${cText}" font-size="11" font-weight="700">(${fmtNum(p.x)}, ${fmtNum(p.y)})</text>`;
+      out += `<circle class="drag-pt"data-x="${p.x}"data-y="${p.y}"cx="${toX(p.x)}"cy="${toY(p.y)}"r="7"fill="${activeNewton ? col : cMuted}"stroke="#fff"stroke-width="2"style="cursor:grab;"/>`;
+      out += `<text x="${toX(p.x)+9}"y="${toY(p.y)-8}"fill="${cText}"font-size="11"font-weight="700">(${fmtNum(p.x)}, ${fmtNum(p.y)})</text>`;
     });
 
     svg.innerHTML = out;
 
     // Node chips
     chipsEl.innerHTML = sorted.map((p, idx) => `
-      <span class="node-chip">
-        <span class="node-dot" style="background:${PALETTE[idx%PALETTE.length]}"></span>
-        (${fmtNum(p.x)}, ${fmtNum(p.y)})
-        <button class="node-del" data-idx="${idx}" title="Törlés">×</button>
-      </span>
-    `).join('');
+      <span class="node-chip"> <span class="node-dot"style="background:${PALETTE[idx%PALETTE.length]}"></span> (${fmtNum(p.x)}, ${fmtNum(p.y)})
+        <button class="node-del"data-idx="${idx}"title="Törlés">×</button> </span> `).join('');
     chipsEl.querySelectorAll('.node-del').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = sorted[Number(btn.dataset.idx)];
-        pts = pts.filter(q => q !== target);
+        pts = pts.filter(q =>q !== target);
         renderInterp();
       });
     });
@@ -619,8 +550,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
     if (iMode === 'runge') return;
     const { x, y, sx, sy } = svgCoords(evt);
     const { xMin, xMax, yMin, yMax } = getViewBoxBounds();
-    const toX = vx => 42 + (vx - xMin) / (xMax - xMin) * (640 - 42 - 20);
-    const toY = vy => 420 - 30 - (vy - yMin) / (yMax - yMin) * (420 - 20 - 30);
+    const toX = vx =>42 + (vx - xMin) / (xMax - xMin) * (640 - 42 - 20);
+    const toY = vy =>420 - 30 - (vy - yMin) / (yMax - yMin) * (420 - 20 - 30);
 
     // Check near existing point
     let hit = -1;
@@ -638,7 +569,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     if (pts.length >= 8) return;
     const rx = Math.round(x * 4) / 4;
     const ry = Math.round(y * 4) / 4;
-    if (pts.some(p => Math.abs(p.x - rx) < 0.2)) return;
+    if (pts.some(p =>Math.abs(p.x - rx) < 0.2)) return;
     pts.push({ x: rx, y: ry });
     newtonStep = pts.length;
     renderInterp();
@@ -649,7 +580,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const { x, y } = svgCoords(evt);
     const rx = Math.max(-5.2, Math.min(5.2, Math.round(x * 10) / 10));
     const ry = Math.max(-3.9, Math.min(3.9, Math.round(y * 10) / 10));
-    if (pts.some((p, i) => i !== dragIdx && Math.abs(p.x - rx) < 0.15)) return;
+    if (pts.some((p, i) =>i !== dragIdx && Math.abs(p.x - rx) < 0.15)) return;
     pts[dragIdx].x = rx;
     pts[dragIdx].y = ry;
     renderInterp();
@@ -681,13 +612,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
   });
 
   document.getElementById('nFirst').addEventListener('click', () => { stopNPlay(); newtonStep = 1; renderInterp(); });
-  document.getElementById('nPrev').addEventListener('click', () => { stopNPlay(); if (newtonStep > 1) newtonStep--; renderInterp(); });
+  document.getElementById('nPrev').addEventListener('click', () => { stopNPlay(); if (newtonStep >1) newtonStep--; renderInterp(); });
   document.getElementById('nNext').addEventListener('click', () => { stopNPlay(); if (newtonStep < pts.length) newtonStep++; renderInterp(); });
   document.getElementById('nLast').addEventListener('click', () => { stopNPlay(); newtonStep = pts.length; renderInterp(); });
   document.getElementById('nPlay').addEventListener('click', () => {
     if (nTimer) { stopNPlay(); return; }
     if (newtonStep >= pts.length) newtonStep = 1;
-    document.getElementById('nPlay').textContent = '⏸ Szünet';
+    document.getElementById('nPlay').textContent = ' Szünet';
     nTimer = setInterval(() => {
       if (newtonStep < pts.length) { newtonStep++; renderInterp(); }
       else stopNPlay();

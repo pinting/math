@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Gauss-elimináció (kibővített mátrix)</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc;
     --surface: #ffffff;
     --surface-alt: #f1f5f9;
@@ -446,131 +445,13 @@
 </style>
 </head>
 <body>
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2001.%20I.%20R%C3%89SZ%20-%20M%C3%81TRIXOK%20%C3%89S%20LINE%C3%81RIS%20EGYENLETRENDSZEREK.md">Jegyzet: Gauss-elimináció (kibővített mátrix)</a>
-  <h1>Gauss-elimináció (kibővített mátrix)</h1>
+<div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2001.%20I.%20R%C3%89SZ%20-%20M%C3%81TRIXOK%20%C3%89S%20LINE%C3%81RIS%20EGYENLETRENDSZEREK.md">Jegyzet: Gauss-elimináció (kibővített mátrix)</a> <h1>Gauss-elimináció (kibővített mátrix)</h1>
 </div>
-<main class="container">
-    <div class="card">
-      <div class="controls-row">
-        <label><strong>Méret:</strong>
-          <select id="gSize">
-            <option value="2x2">2 × 2 (2 egyenlet, 2 ismeretlen)</option>
-            <option value="3x3" selected>3 × 3 (3 egyenlet, 3 ismeretlen)</option>
-            <option value="3x4">3 × 4 (3 egyenlet, 4 ismeretlen)</option>
-            <option value="4x4">4 × 4 (4 egyenlet, 4 ismeretlen)</option>
-          </select>
-        </label>
-        <label><strong>Jegyzet minták:</strong>
-          <select id="gPreset">
-            <option value="unique3">Egyértelmű megoldás (Jegyzet 2.6-2)</option>
-            <option value="infinite3">Végtelen sok megoldás szabad változóval (Jegyzet 2.1)</option>
-            <option value="forbidden3">Ellentmondó „tilos sor” (Jegyzet 2.3)</option>
-            <option value="homog3">Homogén rendszer – triviális megoldás (Jegyzet 2.5)</option>
-            <option value="homog34">Alulhatározott homogén 3×4 (nemtriviális megoldás)</option>
-            <option value="rref4">4×4 lépcsős alak (Jegyzet 2.3 minta)</option>
-            <option value="unique2">2×2 metsző egyenesek</option>
-          </select>
-        </label>
-        <div style="margin-left:auto; display:flex; gap:6px;">
-          <button class="btn btn-sm btn-active" id="modeAutoBtn" type="button">▶ Automatikus lejátszás</button>
-          <button class="btn btn-sm" id="modePracticeBtn" type="button">✏️ Gyakorló mód</button>
-        </div>
-      </div>
-
-      <details id="gEditWrap" open>
-        <summary style="cursor:pointer; font-weight:700; margin-bottom:8px;">Kibővített mátrix szerkesztése (törtek is beírhatók, pl. 2/3, -1.5)</summary>
-        <div class="matrix-scroll" id="gInputGrid"></div>
-        <div class="controls-row" style="margin-top:8px; margin-bottom:0;">
-          <button class="btn btn-primary btn-sm" id="gApplyBtn" type="button">Alkalmaz és újraszámol</button>
-          <button class="btn btn-sm" id="gRandomBtn" type="button">🎲 Véletlen egész mátrix</button>
-          <span class="muted" id="gParseMsg"></span>
-        </div>
-      </details>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span>Kibővített mátrix (A | b) — aktuális állapot</span>
-            <span class="muted" id="gModeTag">Automatikus RREF</span>
-          </div>
-
-          <div class="playback-bar" id="gPlaybackBar">
-            <button class="btn btn-sm" id="gFirst">⏮ Első</button>
-            <button class="btn btn-sm" id="gPrev">◀ Előző</button>
-            <button class="btn btn-primary btn-sm" id="gPlay">▶ Lejátszás</button>
-            <button class="btn btn-sm" id="gNext">Következő ▶</button>
-            <button class="btn btn-sm" id="gLast">Vége ⏭</button>
-            <label class="muted" style="display:flex;align-items:center;gap:5px;">Sebesség:
-              <input type="range" id="gSpeed" min="350" max="2200" step="150" value="1100" style="width:90px;">
-            </label>
-            <span class="step-counter" id="gStepCounter">1 / 1</span>
-          </div>
-
-          <div class="practice-panel" id="gPracticeBar" style="display:none;">
-            <div style="font-weight:700; margin-bottom:6px; font-size:0.9rem;">Elemi sorműveletek végrehajtása (egzakt törtekkel):</div>
-            <div class="op-group">
-              <span class="muted"><strong>Csere:</strong></span>
-              <select id="pSwapI"></select> ↔ <select id="pSwapJ"></select>
-              <button class="btn btn-sm btn-primary" id="pSwapDo" type="button">Sᵢ ↔ Sⱼ</button>
-            </div>
-            <div class="op-group">
-              <span class="muted"><strong>Szorzás:</strong></span>
-              <select id="pScaleI"></select> ← <input type="text" id="pScaleLam" value="1/2" style="width:65px;"> · sor
-              <button class="btn btn-sm btn-primary" id="pScaleDo" type="button">λ·Sᵢ</button>
-            </div>
-            <div class="op-group">
-              <span class="muted"><strong>Összeadás:</strong></span>
-              <select id="pAddI"></select> ← sor + (<input type="text" id="pAddLam" value="-2" style="width:65px;">) · <select id="pAddJ"></select>
-              <button class="btn btn-sm btn-primary" id="pAddDo" type="button">Sᵢ + λ·Sⱼ</button>
-            </div>
-            <div class="controls-row" style="margin-top:8px; margin-bottom:0;">
-              <button class="btn btn-sm btn-accent" id="pHintBtn" type="button">💡 Következő RREF lépés</button>
-              <button class="btn btn-sm" id="pUndoBtn" type="button">↩ Visszavonás</button>
-              <button class="btn btn-sm" id="pResetBtn" type="button">↺ Újrakezdés</button>
-            </div>
-          </div>
-
-          <div class="banner" id="gBanner">Készen áll.</div>
-
-          <div class="matrix-scroll" id="gMatrixView"></div>
-
-          <div style="margin-top:14px;">
-            <div style="font-weight:700; margin-bottom:6px; font-size:0.9rem;">Megfelelő egyenletrendszer ebben a lépésben:</div>
-            <div class="eq-list" id="gEqList"></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Lépésnapló</div>
-          <div class="history-list" id="gHistory"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <div class="card-title">Változók besorolása és paraméteres megoldás</div>
-          <div id="gVarBadges" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
-          <div id="gSolutionBox" class="banner success" style="margin-bottom:10px;"></div>
-          <div id="gFreeSliders" class="free-sliders"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span id="gSvgTitle">Geometriai / lépcsős nézet</span>
-          </div>
-          <div class="svg-box">
-            <svg id="gSvg" viewBox="0 0 460 340"></svg>
-          </div>
-          <p class="muted" id="gSvgNote" style="margin:8px 0 0;"></p>
-        </div>
-      </div>
-    </div>
+<main class="container"> <div class="card"> <div class="controls-row"> <label><strong>Méret:</strong> <select id="gSize"> <option value="2x2">2 × 2 (2 egyenlet, 2 ismeretlen)</option> <option value="3x3"selected>3 × 3 (3 egyenlet, 3 ismeretlen)</option> <option value="3x4">3 × 4 (3 egyenlet, 4 ismeretlen)</option> <option value="4x4">4 × 4 (4 egyenlet, 4 ismeretlen)</option> </select> </label> <label><strong>Jegyzet minták:</strong> <select id="gPreset"> <option value="unique3">Egyértelmű megoldás (Jegyzet 2.6-2)</option> <option value="infinite3">Végtelen sok megoldás szabad változóval (Jegyzet 2.1)</option> <option value="forbidden3">Ellentmondó „tilos sor” (Jegyzet 2.3)</option> <option value="homog3">Homogén rendszer – triviális megoldás (Jegyzet 2.5)</option> <option value="homog34">Alulhatározott homogén 3×4 (nemtriviális megoldás)</option> <option value="rref4">4×4 lépcsős alak (Jegyzet 2.3 minta)</option> <option value="unique2">2×2 metsző egyenesek</option> </select> </label> <div style="margin-left:auto; display:flex; gap:6px;"> <button class="btn btn-sm btn-active"id="modeAutoBtn"type="button">Automatikus lejátszás</button> <button class="btn btn-sm"id="modePracticeBtn"type="button">Gyakorló mód</button> </div> </div> <details id="gEditWrap"open> <summary style="cursor:pointer; font-weight:700; margin-bottom:8px;">Kibővített mátrix szerkesztése (törtek is beírhatók, pl. 2/3, -1.5)</summary> <div class="matrix-scroll"id="gInputGrid"></div> <div class="controls-row"style="margin-top:8px; margin-bottom:0;"> <button class="btn btn-primary btn-sm"id="gApplyBtn"type="button">Alkalmaz és újraszámol</button> <button class="btn btn-sm"id="gRandomBtn"type="button">Véletlen egész mátrix</button> <span class="muted"id="gParseMsg"></span> </div> </details> </div> <div class="grid-2"> <div> <div class="card"> <div class="card-title"> <span>Kibővített mátrix (A | b) — aktuális állapot</span> <span class="muted"id="gModeTag">Automatikus RREF</span> </div> <div class="playback-bar"id="gPlaybackBar"> <button class="btn btn-sm"id="gFirst">Első</button> <button class="btn btn-sm"id="gPrev">Előző</button> <button class="btn btn-primary btn-sm"id="gPlay">Lejátszás</button> <button class="btn btn-sm"id="gNext">Következő </button> <button class="btn btn-sm"id="gLast">Vége </button> <label class="muted"style="display:flex;align-items:center;gap:5px;">Sebesség:
+              <input type="range"id="gSpeed"min="350"max="2200"step="150"value="1100"style="width:90px;"> </label> <span class="step-counter"id="gStepCounter">1 / 1</span> </div> <div class="practice-panel"id="gPracticeBar"style="display:none;"> <div style="font-weight:700; margin-bottom:6px; font-size:0.9rem;">Elemi sorműveletek végrehajtása (egzakt törtekkel):</div> <div class="op-group"> <span class="muted"><strong>Csere:</strong></span> <select id="pSwapI"></select> ↔ <select id="pSwapJ"></select> <button class="btn btn-sm btn-primary"id="pSwapDo"type="button">Sᵢ ↔ Sⱼ</button> </div> <div class="op-group"> <span class="muted"><strong>Szorzás:</strong></span> <select id="pScaleI"></select> ← <input type="text"id="pScaleLam"value="1/2"style="width:65px;"> · sor
+              <button class="btn btn-sm btn-primary"id="pScaleDo"type="button">λ·Sᵢ</button> </div> <div class="op-group"> <span class="muted"><strong>Összeadás:</strong></span> <select id="pAddI"></select> ← sor + (<input type="text"id="pAddLam"value="-2"style="width:65px;">) · <select id="pAddJ"></select> <button class="btn btn-sm btn-primary"id="pAddDo"type="button">Sᵢ + λ·Sⱼ</button> </div> <div class="controls-row"style="margin-top:8px; margin-bottom:0;"> <button class="btn btn-sm btn-accent"id="pHintBtn"type="button">Következő RREF lépés</button> <button class="btn btn-sm"id="pUndoBtn"type="button">↩ Visszavonás</button> <button class="btn btn-sm"id="pResetBtn"type="button">↺ Újrakezdés</button> </div> </div> <div class="banner"id="gBanner">Készen áll.</div> <div class="matrix-scroll"id="gMatrixView"></div> <div style="margin-top:14px;"> <div style="font-weight:700; margin-bottom:6px; font-size:0.9rem;">Megfelelő egyenletrendszer ebben a lépésben:</div> <div class="eq-list"id="gEqList"></div> </div> </div> <div class="card"> <div class="card-title">Lépésnapló</div> <div class="history-list"id="gHistory"></div> </div> </div> <div> <div class="card"> <div class="card-title">Változók besorolása és paraméteres megoldás</div> <div id="gVarBadges"style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div> <div id="gSolutionBox"class="banner success"style="margin-bottom:10px;"></div> <div id="gFreeSliders"class="free-sliders"></div> </div> <div class="card"> <div class="card-title"> <span id="gSvgTitle">Geometriai / lépcsős nézet</span> </div> <div class="svg-box"> <svg id="gSvg"viewBox="0 0 460 340"></svg> </div> <p class="muted"id="gSvgNote"style="margin:8px 0 0;"></p> </div> </div> </div>
 </main>
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<script>document.documentElement.setAttribute('data-theme', 'dark');
 (() => {
   // ---- Theme sync ----
   
@@ -637,13 +518,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
   const ZERO = new Frac(0);
   const ONE = new Frac(1);
 
-  function cloneMat(M) { return M.map(row => row.slice()); }
+  function cloneMat(M) { return M.map(row =>row.slice()); }
   function escHtml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function subDigit(i) {
     const subs = ['₀','₁','₂','₃','₄','₅','₆','₇','₈','₉'];
-    return String(i).split('').map(c => subs[+c] || c).join('');
+    return String(i).split('').map(c =>subs[+c] || c).join('');
   }
   function varName(j, numVars) {
     if (numVars <= 3) return ['x', 'y', 'z'][j];
@@ -761,7 +642,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       if (!M[r][c].isOne()) {
         const factor = ONE.div(M[r][c]);
         const oldVal = M[r][c].toText();
-        M[r] = M[r].map(v => v.mul(factor));
+        M[r] = M[r].map(v =>v.mul(factor));
         steps.push({
           M: cloneMat(M),
           desc: `Bekarikázzuk a(z) (${r + 1}, ${c + 1}) helyen álló ${oldVal} vezérelemet, és normáljuk a sort (${factor.toText()}-szeresére), hogy vezéregyest kapjunk.`,
@@ -794,7 +675,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       for (let i = 0; i < rows; i++) {
         if (i !== r && !M[i][c].isZero()) {
           const k = M[i][c].neg();
-          M[i] = M[i].map((v, col) => v.add(k.mul(M[r][col])));
+          M[i] = M[i].map((v, col) =>v.add(k.mul(M[r][col])));
           targets.push(i);
           const signStr = k.isNeg() ? `− ${k.abs().toText()}` : `+ ${k.toText()}`;
           badges[i] = `S${subDigit(i+1)} ${signStr}·S${subDigit(r+1)}`;
@@ -802,7 +683,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         }
       }
       clearedPivots.push({ r, c });
-      if (targets.length > 0) {
+      if (targets.length >0) {
         const st = analyzeRREFState(M, numVars);
         const forbMsg = st.forbiddenRow !== -1 ? ` Figyelem: a(z) ${st.forbiddenRow + 1}. sorban „tilos sor” (0 = ${M[st.forbiddenRow][numVars].toText()}) keletkezett!` : '';
         steps.push({
@@ -882,7 +763,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
   let gTimer = null;
   let gMode = 'auto'; // 'auto' | 'practice'
   let gPracticeStack = [];
-  let gFreeVals = {}; // col -> number
+  let gFreeVals = {}; // col ->number
 
   const gSizeSel = document.getElementById('gSize');
   const gPresetSel = document.getElementById('gPreset');
@@ -899,7 +780,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       html += '<tr>';
       for (let c = 0; c <= gVars; c++) {
         const cls = c === gVars ? 'aug-sep' : '';
-        html += `<td class="${cls}"><input type="text" class="matrix-input g-cell" data-r="${r}" data-c="${c}" value="${M[r][c].toText()}"></td>`;
+        html += `<td class="${cls}"><input type="text"class="matrix-input g-cell"data-r="${r}"data-c="${c}"value="${M[r][c].toText()}"></td>`;
       }
       html += '</tr>';
     }
@@ -912,7 +793,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     gSizeSel.value = p.size;
     const [rr, vv] = p.size.split('x').map(Number);
     gRows = rr; gVars = vv;
-    gInitM = p.M.map(row => row.map(v => new Frac(v)));
+    gInitM = p.M.map(row =>row.map(v =>new Frac(v)));
     buildGInputGrid(gInitM);
     recomputeGauss();
   }
@@ -951,7 +832,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   function stopGaussPlay() {
     if (gTimer) { clearInterval(gTimer); gTimer = null; }
-    document.getElementById('gPlay').textContent = '▶ Lejátszás';
+    document.getElementById('gPlay').textContent = ' Lejátszás';
   }
 
   function renderGauss() {
@@ -1031,7 +912,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       const lhs = terms.length ? terms.join('') : '0';
       const rhs = M[r][gVars].toHTML();
       const isForb = r === st.forbiddenRow;
-      eqHtml += `<div class="eq-item ${isForb ? 'forbidden' : ''}"><span>${lhs} = ${rhs}</span>${isForb ? '<span>⚠️ TILOS SOR</span>' : ''}</div>`;
+      eqHtml += `<div class="eq-item ${isForb ? 'forbidden' : ''}"><span>${lhs} = ${rhs}</span>${isForb ? '<span>TILOS SOR</span>' : ''}</div>`;
     }
     document.getElementById('gEqList').innerHTML = eqHtml;
 
@@ -1040,7 +921,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const histEl = document.getElementById('gHistory');
     histEl.innerHTML = histList.map((s, idx) => {
       const active = isAuto ? idx === gIdx : idx === histList.length - 1;
-      return `<div class="history-item ${active ? 'active' : ''}" data-idx="${idx}"><strong>#${idx}:</strong> ${escHtml(s.opText || 'Lépés')}</div>`;
+      return `<div class="history-item ${active ? 'active' : ''}"data-idx="${idx}"><strong>#${idx}:</strong> ${escHtml(s.opText || 'Lépés')}</div>`;
     }).join('');
     if (isAuto) {
       histEl.querySelectorAll('.history-item').forEach(el => {
@@ -1061,7 +942,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     if (st.forbiddenRow !== -1) {
       badgesEl.innerHTML = '<span class="pill pill-danger">Ellentmondás: tilos sor (0 = c ≠ 0)</span>';
       solEl.className = 'banner danger';
-      solEl.innerHTML = '<strong>Nincs megoldás!</strong> A megoldáshalmaz üres: ∅.';
+      solEl.innerHTML = '<strong>Nincs megoldás!</strong>A megoldáshalmaz üres: ∅.';
       slidersEl.innerHTML = '';
       return;
     }
@@ -1089,7 +970,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
     if (freeCols.length === 0) {
       solEl.className = 'banner success';
-      const vals = st.pivots.slice().sort((a, b) => a.c - b.c).map(p => `${varName(p.c, gVars)} = ${M[p.r][gVars].toHTML()}`);
+      const vals = st.pivots.slice().sort((a, b) =>a.c - b.c).map(p => `${varName(p.c, gVars)} = ${M[p.r][gVars].toHTML()}`);
       solEl.innerHTML = `<strong>Egyértelmű megoldás:</strong><br>${vals.join(', &nbsp; ')}`;
       slidersEl.innerHTML = '';
       return;
@@ -1097,7 +978,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
     // Parametric expression
     const lines = [];
-    const sortedPiv = st.pivots.slice().sort((a, b) => a.c - b.c);
+    const sortedPiv = st.pivots.slice().sort((a, b) =>a.c - b.c);
     for (const p of sortedPiv) {
       let expr = M[p.r][gVars].isZero() ? '' : M[p.r][gVars].toHTML();
       for (const fc of freeCols) {
@@ -1114,15 +995,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
       if (!expr) expr = '0';
       lines.push(`${varName(p.c, gVars)} = ${expr}`);
     }
-    freeCols.forEach(fc => lines.push(`${varName(fc, gVars)} ∈ ℚ tetszőleges`));
+    freeCols.forEach(fc =>lines.push(`${varName(fc, gVars)} ∈ ℚ tetszőleges`));
     solEl.className = 'banner success';
     solEl.innerHTML = `<strong>Végtelen sok megoldás (paraméteres alak):</strong><br>${lines.join('<br>')}`;
 
     // Interactive free variable sliders
     let slHtml = '<div style="font-weight:700;font-size:0.86rem;">Próbáld ki a szabad paramétereket (ellenőrzés Ax = b):</div>';
     for (const fc of freeCols) {
-      slHtml += `<div class="slider-row"><span>${varName(fc, gVars)} = <strong>${gFreeVals[fc]}</strong></span>
-        <input type="range" class="g-free-sl" data-col="${fc}" min="-4" max="4" step="0.5" value="${gFreeVals[fc]}" style="flex:1;"></div>`;
+      slHtml += `<div class="slider-row"><span>${varName(fc, gVars)} = <strong>${gFreeVals[fc]}</strong></span> <input type="range"class="g-free-sl"data-col="${fc}"min="-4"max="4"step="0.5"value="${gFreeVals[fc]}"style="flex:1;"></div>`;
     }
     // Evaluate concrete vector
     const xVec = new Array(gVars).fill(0);
@@ -1132,8 +1012,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
       for (const fc of freeCols) val -= M[p.r][fc].toFloat() * xVec[fc];
       xVec[p.c] = val;
     }
-    const fmt = v => Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2);
-    slHtml += `<div class="eq-item" style="margin-top:4px;"><span>Konkrét megoldás: <strong>(${xVec.map(fmt).join(', ')})</strong></span><span style="color:var(--success);font-weight:700;">✓ Ax = b teljesül</span></div>`;
+    const fmt = v =>Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2);
+    slHtml += `<div class="eq-item"style="margin-top:4px;"><span>Konkrét megoldás: <strong>(${xVec.map(fmt).join(', ')})</strong></span><span style="color:var(--success);font-weight:700;">✓ Ax = b teljesül</span></div>`;
     slidersEl.innerHTML = slHtml;
     slidersEl.querySelectorAll('.g-free-sl').forEach(sl => {
       sl.addEventListener('input', () => {
@@ -1165,11 +1045,11 @@ document.documentElement.setAttribute('data-theme', 'dark');
       let out = '';
       // Grid
       for (let k = -8; k <= 8; k++) {
-        out += `<line x1="${cx + k*sc}" y1="10" x2="${cx + k*sc}" y2="${H-10}" stroke="${cBorder}" stroke-width="1"/>`;
-        out += `<line x1="10" y1="${cy - k*sc}" x2="${W-10}" y2="${cy - k*sc}" stroke="${cBorder}" stroke-width="1"/>`;
+        out += `<line x1="${cx + k*sc}"y1="10"x2="${cx + k*sc}"y2="${H-10}"stroke="${cBorder}"stroke-width="1"/>`;
+        out += `<line x1="10"y1="${cy - k*sc}"x2="${W-10}"y2="${cy - k*sc}"stroke="${cBorder}"stroke-width="1"/>`;
       }
-      out += `<line x1="10" y1="${cy}" x2="${W-10}" y2="${cy}" stroke="${cMuted}" stroke-width="1.6"/>`;
-      out += `<line x1="${cx}" y1="10" x2="${cx}" y2="${H-10}" stroke="${cMuted}" stroke-width="1.6"/>`;
+      out += `<line x1="10"y1="${cy}"x2="${W-10}"y2="${cy}"stroke="${cMuted}"stroke-width="1.6"/>`;
+      out += `<line x1="${cx}"y1="10"x2="${cx}"y2="${H-10}"stroke="${cMuted}"stroke-width="1.6"/>`;
       const colors = [cPrimary, cAccent, cWarn, cSuccess];
       for (let r = 0; r < gRows; r++) {
         const a = M[r][0].toFloat(), b = M[r][1].toFloat(), c = M[r][2].toFloat();
@@ -1180,13 +1060,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
         } else {
           y1 = -8; y2 = 8; x1 = (c - b * y1) / a; x2 = (c - b * y2) / a;
         }
-        out += `<line x1="${cx + x1*sc}" y1="${cy - y1*sc}" x2="${cx + x2*sc}" y2="${cy - y2*sc}" stroke="${colors[r % colors.length]}" stroke-width="2.6"/>`;
+        out += `<line x1="${cx + x1*sc}"y1="${cy - y1*sc}"x2="${cx + x2*sc}"y2="${cy - y2*sc}"stroke="${colors[r % colors.length]}"stroke-width="2.6"/>`;
       }
       if (st.isRREF && st.forbiddenRow === -1 && st.pivotCols.size === 2) {
-        const p0 = st.pivots.find(p => p.c === 0), p1 = st.pivots.find(p => p.c === 1);
+        const p0 = st.pivots.find(p =>p.c === 0), p1 = st.pivots.find(p =>p.c === 1);
         const sx = M[p0.r][2].toFloat(), sy = M[p1.r][2].toFloat();
-        out += `<circle cx="${cx + sx*sc}" cy="${cy - sy*sc}" r="6" fill="${cSuccess}" stroke="#fff" stroke-width="2"/>`;
-        out += `<text x="${cx + sx*sc + 10}" y="${cy - sy*sc - 8}" fill="${cSuccess}" font-size="13" font-weight="700">(${sx.toFixed(2).replace(/\.00$/,'')}, ${sy.toFixed(2).replace(/\.00$/,'')})</text>`;
+        out += `<circle cx="${cx + sx*sc}"cy="${cy - sy*sc}"r="6"fill="${cSuccess}"stroke="#fff"stroke-width="2"/>`;
+        out += `<text x="${cx + sx*sc + 10}"y="${cy - sy*sc - 8}"fill="${cSuccess}"font-size="13"font-weight="700">(${sx.toFixed(2).replace(/\.00$/,'')}, ${sy.toFixed(2).replace(/\.00$/,'')})</text>`;
       }
       svg.innerHTML = out;
       return;
@@ -1209,34 +1089,34 @@ document.documentElement.setAttribute('data-theme', 'dark');
       const isBound = c < gVars && st.pivotCols.has(c);
       const colColor = isFree ? cWarn : isBound ? cSuccess : cText;
       if (isFree) {
-        out += `<rect x="${ox + c*cellW + 2}" y="${oy - 22}" width="${cellW - 4}" height="${gRows*cellH + 26}" rx="6" fill="${cWarn}" fill-opacity="0.12" stroke="${cWarn}" stroke-dasharray="4 3"/>`;
+        out += `<rect x="${ox + c*cellW + 2}"y="${oy - 22}"width="${cellW - 4}"height="${gRows*cellH + 26}"rx="6"fill="${cWarn}"fill-opacity="0.12"stroke="${cWarn}"stroke-dasharray="4 3"/>`;
       }
-      out += `<text x="${ox + c*cellW + cellW/2}" y="${oy - 8}" text-anchor="middle" fill="${colColor}" font-size="13" font-weight="700">${label}</text>`;
+      out += `<text x="${ox + c*cellW + cellW/2}"y="${oy - 8}"text-anchor="middle"fill="${colColor}"font-size="13"font-weight="700">${label}</text>`;
     }
     // Divider
-    out += `<line x1="${ox + gVars*cellW}" y1="${oy - 22}" x2="${ox + gVars*cellW}" y2="${oy + gRows*cellH + 4}" stroke="${cMuted}" stroke-width="2" stroke-dasharray="5 4"/>`;
+    out += `<line x1="${ox + gVars*cellW}"y1="${oy - 22}"x2="${ox + gVars*cellW}"y2="${oy + gRows*cellH + 4}"stroke="${cMuted}"stroke-width="2"stroke-dasharray="5 4"/>`;
 
     // Cells
     for (let r = 0; r < gRows; r++) {
       if (r === st.forbiddenRow) {
-        out += `<rect x="${ox}" y="${oy + r*cellH + 2}" width="${(gVars+1)*cellW}" height="${cellH - 4}" rx="6" fill="${cDanger}" fill-opacity="0.18" stroke="${cDanger}" stroke-width="1.8"/>`;
+        out += `<rect x="${ox}"y="${oy + r*cellH + 2}"width="${(gVars+1)*cellW}"height="${cellH - 4}"rx="6"fill="${cDanger}"fill-opacity="0.18"stroke="${cDanger}"stroke-width="1.8"/>`;
       }
       for (let c = 0; c <= gVars; c++) {
         const cx = ox + c * cellW + cellW / 2;
         const cy = oy + r * cellH + cellH / 2;
         const v = M[r][c];
-        const isPiv = st.pivots.some(p => p.r === r && p.c === c);
+        const isPiv = st.pivots.some(p =>p.r === r && p.c === c);
         if (isPiv) {
-          out += `<circle cx="${cx}" cy="${cy}" r="${Math.min(cellW, cellH)*0.36}" fill="${cAccent}" fill-opacity="0.2" stroke="${cAccent}" stroke-width="2.5"/>`;
+          out += `<circle cx="${cx}"cy="${cy}"r="${Math.min(cellW, cellH)*0.36}"fill="${cAccent}"fill-opacity="0.2"stroke="${cAccent}"stroke-width="2.5"/>`;
         }
-        out += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="${v.isZero() ? cMuted : cText}" font-size="14" font-weight="${v.isZero() ? '500' : '700'}">${v.toText()}</text>`;
+        out += `<text x="${cx}"y="${cy + 5}"text-anchor="middle"fill="${v.isZero() ? cMuted : cText}"font-size="14"font-weight="${v.isZero() ? '500' : '700'}">${v.toText()}</text>`;
       }
     }
 
     // Staircase polyline connecting pivot corners
-    if (st.pivots.length > 0) {
+    if (st.pivots.length >0) {
       let pathD = '';
-      const sorted = st.pivots.slice().sort((a, b) => a.r - b.r);
+      const sorted = st.pivots.slice().sort((a, b) =>a.r - b.r);
       sorted.forEach((p, idx) => {
         const xL = ox + p.c * cellW;
         const yT = oy + p.r * cellH;
@@ -1246,7 +1126,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       });
       const last = sorted[sorted.length - 1];
       pathD += ` L ${ox + gVars * cellW} ${oy + (last.r + 1) * cellH}`;
-      out += `<path d="${pathD}" fill="none" stroke="${cPrimary}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      out += `<path d="${pathD}"fill="none"stroke="${cPrimary}"stroke-width="2.5"stroke-linejoin="round"/>`;
     }
 
     const statusY = oy + gRows * cellH + 34;
@@ -1255,7 +1135,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     if (st.forbiddenRow !== -1) { statusMsg = 'Tilos sor → nincs megoldás!'; statusCol = cDanger; }
     else if (st.isRREF && st.pivotCols.size === gVars) { statusMsg = 'Teljes lépcső → egyértelmű megoldás'; statusCol = cSuccess; }
     else if (st.isRREF) { statusMsg = `${gVars - st.pivotCols.size} szabad változó → végtelen sok megoldás`; statusCol = cWarn; }
-    out += `<text x="${W/2}" y="${statusY}" text-anchor="middle" fill="${statusCol}" font-size="14" font-weight="700">${statusMsg}</text>`;
+    out += `<text x="${W/2}"y="${statusY}"text-anchor="middle"fill="${statusCol}"font-size="14"font-weight="700">${statusMsg}</text>`;
     svg.innerHTML = out;
   }
 
@@ -1274,11 +1154,11 @@ document.documentElement.setAttribute('data-theme', 'dark');
     recomputeGauss();
   });
 
-  gPresetSel.addEventListener('change', () => loadGPreset(gPresetSel.value));
+  gPresetSel.addEventListener('change', () =>loadGPreset(gPresetSel.value));
 
   document.getElementById('gApplyBtn').addEventListener('click', () => {
     try {
-      const M = Array.from({ length: gRows }, () => new Array(gVars + 1));
+      const M = Array.from({ length: gRows }, () =>new Array(gVars + 1));
       document.querySelectorAll('.g-cell').forEach(inp => {
         M[Number(inp.dataset.r)][Number(inp.dataset.c)] = Frac.parse(inp.value);
       });
@@ -1286,7 +1166,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       gParseMsg.textContent = '';
       recomputeGauss();
     } catch (e) {
-      gParseMsg.textContent = '⚠️ ' + e.message;
+      gParseMsg.textContent = ' ' + e.message;
     }
   });
 
@@ -1317,13 +1197,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
   });
 
   document.getElementById('gFirst').addEventListener('click', () => { stopGaussPlay(); gIdx = 0; renderGauss(); });
-  document.getElementById('gPrev').addEventListener('click', () => { stopGaussPlay(); if (gIdx > 0) gIdx--; renderGauss(); });
+  document.getElementById('gPrev').addEventListener('click', () => { stopGaussPlay(); if (gIdx >0) gIdx--; renderGauss(); });
   document.getElementById('gNext').addEventListener('click', () => { stopGaussPlay(); if (gIdx < gSteps.length - 1) gIdx++; renderGauss(); });
   document.getElementById('gLast').addEventListener('click', () => { stopGaussPlay(); gIdx = gSteps.length - 1; renderGauss(); });
   document.getElementById('gPlay').addEventListener('click', () => {
     if (gTimer) { stopGaussPlay(); return; }
     if (gIdx >= gSteps.length - 1) gIdx = 0;
-    document.getElementById('gPlay').textContent = '⏸ Szünet';
+    document.getElementById('gPlay').textContent = ' Szünet';
     const spd = Number(document.getElementById('gSpeed').value);
     gTimer = setInterval(() => {
       if (gIdx < gSteps.length - 1) { gIdx++; renderGauss(); }
@@ -1348,7 +1228,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       const lam = Frac.parse(document.getElementById('pScaleLam').value);
       if (lam.isZero()) { alert('0-val nem szabad szorozni!'); return; }
       const M = cloneMat(gPracticeStack[gPracticeStack.length - 1].M);
-      M[i] = M[i].map(v => v.mul(lam));
+      M[i] = M[i].map(v =>v.mul(lam));
       const op = `S${subDigit(i+1)} ← ${lam.toText()}·S${subDigit(i+1)}`;
       gPracticeStack.push({ M, desc: `Sor szorzása: ${op}`, badge: { [i]: op }, targetRows: [i], sourceRow: -1, opText: op });
       renderGauss();
@@ -1361,7 +1241,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       if (i === j) { alert('Két különböző sort válassz a Sᵢ + λ·Sⱼ művelethez!'); return; }
       const lam = Frac.parse(document.getElementById('pAddLam').value);
       const M = cloneMat(gPracticeStack[gPracticeStack.length - 1].M);
-      M[i] = M[i].map((v, c) => v.add(lam.mul(M[j][c])));
+      M[i] = M[i].map((v, c) =>v.add(lam.mul(M[j][c])));
       const sgn = lam.isNeg() ? `− ${lam.abs().toText()}` : `+ ${lam.toText()}`;
       const op = `S${subDigit(i+1)} ← S${subDigit(i+1)} ${sgn}·S${subDigit(j+1)}`;
       gPracticeStack.push({ M, desc: `Elemi sorművelet: ${op}`, badge: { [i]: op }, targetRows: [i], sourceRow: j, opText: op });
@@ -1380,7 +1260,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     renderGauss();
   });
   document.getElementById('pUndoBtn').addEventListener('click', () => {
-    if (gPracticeStack.length > 1) { gPracticeStack.pop(); renderGauss(); }
+    if (gPracticeStack.length >1) { gPracticeStack.pop(); renderGauss(); }
   });
   document.getElementById('pResetBtn').addEventListener('click', () => {
     gPracticeStack = [gPracticeStack[0]];

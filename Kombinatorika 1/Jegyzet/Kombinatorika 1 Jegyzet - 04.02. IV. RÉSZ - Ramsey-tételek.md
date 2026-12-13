@@ -1,6 +1,6 @@
 ## 52. Ramsey tétele
 
-> **Interaktív animáció:** [Ramsey-számok (K₅, K₈, Paley(17)) & Schur-tétel](../../animations/ramsey-schur.html)
+> **Algoritmikus példa:** [Ramsey-számok (K₅, K₈, Paley(17)) & Schur-tétel](../../animations/ramsey-schur.html)
 
 > **Feladat (Fazekas Tünde *Ramsey tételéről* című anyagának bevezető példája nyomán).** Igaz-e, hogy egy $6$ fős társaságban biztosan van $3$ ember, akik mind jóban vannak egymással ($3$ fős **klikk**), vagy $3$, akik páronként nem kedvelik egymást ($3$-as **antiklikk**)? (Feltesszük, hogy a kedvelés – nem kedvelés kölcsönös.)
 

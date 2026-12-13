@@ -1,11 +1,6 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hamilton-körök: Dirac/Ore-tétel &amp; Petersen-gráf</title>
-  <style>
-    :root {
+<html lang="hu"data-theme="dark">
+<head> <meta charset="UTF-8" /> <meta name="viewport"content="width=device-width, initial-scale=1.0" /> <title>Hamilton-körök: Dirac/Ore-tétel &amp; Petersen-gráf</title> <style> :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
@@ -309,129 +304,17 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-  <div class="plain-top">
-  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md">Jegyzet: Hamilton-körök: Dirac/Ore-tétel &amp; Petersen-gráf</a>
-  <h1>Hamilton-körök: Dirac/Ore-tétel &amp; Petersen-gráf</h1>
-</div>
-
-  <main class="container">
-
-    <div class="main-tabs">
-      <button class="tab-btn active" data-tab="ore" type="button">1. Dirac / Ore-tétel &amp; keresztéles körzárás</button>
-      <button class="tab-btn" data-tab="petersen" type="button">2. Szükséges feltétel c(G − S) ≤ |S| &amp; Petersen-gráf</button>
-    </div>
-
-    <section id="tab-ore" class="tab-panel">
-      <div class="card" style="margin-bottom:1rem;">
-        <div class="card-title">
-          <span>Dirac / Ore-feltétel és keresztéles körzárás (32. szakasz)</span>
-          <span id="oreConditionPill" class="pill pill-ok">Ore teljesül</span>
-        </div>
-        <div class="toolbar" style="margin-bottom:0;">
-          <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">Példák:</span>
-          <button class="btn btn-sm ore-preset" data-preset="oreOnly" type="button">Ore-gráf (n=6, nem Dirac)</button>
-          <button class="btn btn-sm ore-preset" data-preset="dirac6" type="button">Dirac-gráf (n=6, δ ≥ 3)</button>
-          <button class="btn btn-sm ore-preset" data-preset="dirac7" type="button">Dirac-gráf (n=7, δ ≥ 4)</button>
-          <button class="btn btn-sm ore-preset" data-preset="counter" type="button">Ellenpélda (K₃+K₃, n=5)</button>
-          <button id="oreToggleChordMode" class="btn btn-sm" type="button">🔗 Húr-él kapcsolgatása (kattints két csúcsra)</button>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">
-            <span>Konstruktív bizonyítás lépésről lépésre</span>
-            <span id="oreStepCounter" class="mono" style="font-size:0.82rem;color:var(--muted);">1 / 6</span>
-          </div>
-          <div class="controls-bar">
-            <button id="oFirst" class="btn btn-sm" type="button">⏮ Első</button>
-            <button id="oPrev" class="btn btn-sm" type="button">◀ Előző</button>
-            <button id="oPlay" class="btn btn-sm btn-primary" type="button">▶ Lejátszás</button>
-            <button id="oNext" class="btn btn-sm" type="button">Következő ▶</button>
-            <button id="oLast" class="btn btn-sm" type="button">Vége ⏭</button>
-            <div class="speed-wrap">
-              <label for="oSpeed">Sebesség:</label>
-              <input id="oSpeed" type="range" min="350" max="2000" step="50" value="1100" />
-            </div>
-          </div>
-          <div id="oreBanner" class="step-banner"></div>
-          <div class="svg-wrap">
-            <svg id="oreSvg" class="graph-svg" viewBox="0 0 640 390" preserveAspectRatio="xMidYMid meet"></svg>
-          </div>
-          <div class="legend-row">
-            <span><span class="legend-dot" style="background:var(--primary);"></span>N(u₁) szomszédok</span>
-            <span><span class="legend-dot" style="background:var(--warn);"></span>Balra tolt tiltott csúcsok (uᵢ)</span>
-            <span><span class="legend-dot" style="background:var(--accent);"></span>N(uₙ) szomszédok</span>
-            <span><span class="legend-dot" style="background:var(--success);"></span>Skatulya-ütközés / zárt kör</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Dirac &amp; Ore diagnosztika</div>
-          <div id="oreStats" class="stat-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-petersen" class="tab-panel" style="display:none;">
-      <div class="grid-equal">
-        <div class="card">
-          <div class="card-title">
-            <span>Hamilton-szükséges feltétel: c(G − S) ≤ |S|</span>
-            <button id="necClearS" class="btn btn-sm" type="button">S ürítése</button>
-          </div>
-          <div class="toolbar">
-            <button class="btn btn-sm nec-preset" data-preset="butterfly" type="button">Pillangó (n=5)</button>
-            <button class="btn btn-sm nec-preset" data-preset="twoK4" type="button">Két K₄ közös csúccsal (n=7)</button>
-            <button class="btn btn-sm nec-preset" data-preset="k35" type="button">Páros K₃,₅</button>
-            <button class="btn btn-sm nec-preset" data-preset="cube" type="button">Kocka Q₃</button>
-            <button class="btn btn-sm nec-preset" data-preset="petersen" type="button">Petersen-gráf</button>
-          </div>
-          <div id="necBanner" class="step-banner" style="margin-bottom:0.6rem;">
-            Kattints bármely csúcsra a törölt <strong>S</strong> halmazba vételéhez / visszaállításához!
-          </div>
-          <div class="svg-wrap">
-            <svg id="necSvg" class="graph-svg" viewBox="0 0 560 360" preserveAspectRatio="xMidYMid meet"></svg>
-          </div>
-          <div id="necReadout" class="stat-box" style="margin-top:0.75rem;"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>Petersen-gráf: miért nincs benne Hamilton-kör?</span>
-          </div>
-          <div class="toolbar">
-            <button class="btn btn-sm btn-active pet-mode" data-pmode="free" type="button">Szabad kísérletezés</button>
-            <button class="btn btn-sm pet-mode" data-pmode="spokes2" type="button">2 küllő esete</button>
-            <button class="btn btn-sm pet-mode" data-pmode="spokes4" type="button">4 küllő esete</button>
-            <button id="petResetBtn" class="btn btn-sm" type="button">Alaphelyzet</button>
-          </div>
-          <div id="petStepBar" class="controls-bar" style="display:none;">
-            <button id="petPrev" class="btn btn-sm" type="button">◀ Előző lépés</button>
-            <button id="petNext" class="btn btn-sm btn-primary" type="button">Következő lépés ▶</button>
-            <span id="petStepLbl" class="mono" style="margin-left:auto;font-size:0.8rem;color:var(--muted);"></span>
-          </div>
-          <div id="petBanner" class="step-banner"></div>
-          <div class="svg-wrap">
-            <svg id="petSvg" class="graph-svg" viewBox="0 0 560 360" preserveAspectRatio="xMidYMid meet"></svg>
-          </div>
-          <div id="petReadout" class="stat-box" style="margin-top:0.75rem; font-size:0.85rem;"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md">Jegyzet: Hamilton-körök: Dirac/Ore-tétel &amp; Petersen-gráf</a> <h1>Hamilton-körök: Dirac/Ore-tétel &amp; Petersen-gráf</h1>
+</div> <main class="container"> <div class="main-tabs"> <button class="tab-btn active"data-tab="ore"type="button">1. Dirac / Ore-tétel &amp; keresztéles körzárás</button> <button class="tab-btn"data-tab="petersen"type="button">2. Szükséges feltétel c(G − S) ≤ |S| &amp; Petersen-gráf</button> </div> <section id="tab-ore"class="tab-panel"> <div class="card"style="margin-bottom:1rem;"> <div class="card-title"> <span>Dirac / Ore-feltétel és keresztéles körzárás (32. szakasz)</span> <span id="oreConditionPill"class="pill pill-ok">Ore teljesül</span> </div> <div class="toolbar"style="margin-bottom:0;"> <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">Példák:</span> <button class="btn btn-sm ore-preset"data-preset="oreOnly"type="button">Ore-gráf (n=6, nem Dirac)</button> <button class="btn btn-sm ore-preset"data-preset="dirac6"type="button">Dirac-gráf (n=6, δ ≥ 3)</button> <button class="btn btn-sm ore-preset"data-preset="dirac7"type="button">Dirac-gráf (n=7, δ ≥ 4)</button> <button class="btn btn-sm ore-preset"data-preset="counter"type="button">Ellenpélda (K₃+K₃, n=5)</button> <button id="oreToggleChordMode"class="btn btn-sm"type="button">Húr-él kapcsolgatása (kattints két csúcsra)</button> </div> </div> <div class="grid-2"> <div class="card"> <div class="card-title"> <span>Konstruktív bizonyítás lépésről lépésre</span> <span id="oreStepCounter"class="mono"style="font-size:0.82rem;color:var(--muted);">1 / 6</span> </div> <div class="controls-bar"> <button id="oFirst"class="btn btn-sm"type="button">Első</button> <button id="oPrev"class="btn btn-sm"type="button">Előző</button> <button id="oPlay"class="btn btn-sm btn-primary"type="button">Lejátszás</button> <button id="oNext"class="btn btn-sm"type="button">Következő </button> <button id="oLast"class="btn btn-sm"type="button">Vége </button> <div class="speed-wrap"> <label for="oSpeed">Sebesség:</label> <input id="oSpeed"type="range"min="350"max="2000"step="50"value="1100" /> </div> </div> <div id="oreBanner"class="step-banner"></div> <div class="svg-wrap"> <svg id="oreSvg"class="graph-svg"viewBox="0 0 640 390"preserveAspectRatio="xMidYMid meet"></svg> </div> <div class="legend-row"> <span><span class="legend-dot"style="background:var(--primary);"></span>N(u₁) szomszédok</span> <span><span class="legend-dot"style="background:var(--warn);"></span>Balra tolt tiltott csúcsok (uᵢ)</span> <span><span class="legend-dot"style="background:var(--accent);"></span>N(uₙ) szomszédok</span> <span><span class="legend-dot"style="background:var(--success);"></span>Skatulya-ütközés / zárt kör</span> </div> </div> <div class="card"> <div class="card-title">Dirac &amp; Ore diagnosztika</div> <div id="oreStats"class="stat-list"></div> </div> </div> </section> <section id="tab-petersen"class="tab-panel"style="display:none;"> <div class="grid-equal"> <div class="card"> <div class="card-title"> <span>Hamilton-szükséges feltétel: c(G − S) ≤ |S|</span> <button id="necClearS"class="btn btn-sm"type="button">S ürítése</button> </div> <div class="toolbar"> <button class="btn btn-sm nec-preset"data-preset="butterfly"type="button">Pillangó (n=5)</button> <button class="btn btn-sm nec-preset"data-preset="twoK4"type="button">Két K₄ közös csúccsal (n=7)</button> <button class="btn btn-sm nec-preset"data-preset="k35"type="button">Páros K₃,₅</button> <button class="btn btn-sm nec-preset"data-preset="cube"type="button">Kocka Q₃</button> <button class="btn btn-sm nec-preset"data-preset="petersen"type="button">Petersen-gráf</button> </div> <div id="necBanner"class="step-banner"style="margin-bottom:0.6rem;">Kattints bármely csúcsra a törölt <strong>S</strong>halmazba vételéhez / visszaállításához!
+          </div> <div class="svg-wrap"> <svg id="necSvg"class="graph-svg"viewBox="0 0 560 360"preserveAspectRatio="xMidYMid meet"></svg> </div> <div id="necReadout"class="stat-box"style="margin-top:0.75rem;"></div> </div> <div class="card"> <div class="card-title"> <span>Petersen-gráf: miért nincs benne Hamilton-kör?</span> </div> <div class="toolbar"> <button class="btn btn-sm btn-active pet-mode"data-pmode="free"type="button">Szabad kísérletezés</button> <button class="btn btn-sm pet-mode"data-pmode="spokes2"type="button">2 küllő esete</button> <button class="btn btn-sm pet-mode"data-pmode="spokes4"type="button">4 küllő esete</button> <button id="petResetBtn"class="btn btn-sm"type="button">Alaphelyzet</button> </div> <div id="petStepBar"class="controls-bar"style="display:none;"> <button id="petPrev"class="btn btn-sm"type="button">Előző lépés</button> <button id="petNext"class="btn btn-sm btn-primary"type="button">Következő lépés </button> <span id="petStepLbl"class="mono"style="margin-left:auto;font-size:0.8rem;color:var(--muted);"></span> </div> <div id="petBanner"class="step-banner"></div> <div class="svg-wrap"> <svg id="petSvg"class="graph-svg"viewBox="0 0 560 360"preserveAspectRatio="xMidYMid meet"></svg> </div> <div id="petReadout"class="stat-box"style="margin-top:0.75rem; font-size:0.85rem;"></div> </div> </div> </section> </main> <script>document.documentElement.setAttribute('data-theme', 'dark');
     (function () {
       
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-btn').forEach(b =>b.classList.remove('active'));
           btn.classList.add('active');
           const t = btn.getAttribute('data-tab');
-          document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+          document.querySelectorAll('.tab-panel').forEach(p =>p.style.display = 'none');
           document.getElementById('tab-' + t).style.display = 'block';
           stopOrePlay();
         });
@@ -458,11 +341,11 @@ document.documentElement.setAttribute('data-theme', 'dark');
         if (preset === 'oreOnly') {
           oN = 6;
           for (let i = 0; i < oN - 1; i++) oEdges.add(edgeKey(i, i + 1));
-          [[1,3],[1,4],[2,4],[0,3],[5,1],[5,2],[5,3]].forEach(([a,b]) => oEdges.add(edgeKey(a,b)));
+          [[1,3],[1,4],[2,4],[0,3],[5,1],[5,2],[5,3]].forEach(([a,b]) =>oEdges.add(edgeKey(a,b)));
         } else if (preset === 'dirac6') {
           oN = 6;
           for (let i = 0; i < oN - 1; i++) oEdges.add(edgeKey(i, i + 1));
-          [[1,3],[1,4],[2,4],[0,3],[0,4],[5,1],[5,2],[5,3]].forEach(([a,b]) => oEdges.add(edgeKey(a,b)));
+          [[1,3],[1,4],[2,4],[0,3],[0,4],[5,1],[5,2],[5,3]].forEach(([a,b]) =>oEdges.add(edgeKey(a,b)));
         } else if (preset === 'dirac7') {
           oN = 7;
           for (let i = 0; i < oN - 1; i++) oEdges.add(edgeKey(i, i + 1));
@@ -509,9 +392,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
         for (let k = 1; k < oN; k++) if (oEdges.has(edgeKey(0, k))) nU1.push(k);
         for (let k = 0; k < oN - 1; k++) if (oEdges.has(edgeKey(k, oN - 1))) nUn.push(k);
 
-        const leftShift = nU1.map(idx => idx - 1);
-        const collisions = leftShift.filter(i => nUn.includes(i));
-        const chosenI = collisions.length > 0 ? collisions[0] : null;
+        const leftShift = nU1.map(idx =>idx - 1);
+        const collisions = leftShift.filter(i =>nUn.includes(i));
+        const chosenI = collisions.length >0 ? collisions[0] : null;
 
         return { degs, minDeg, diracOk, oreOk, minNonAdjSum, worstPair, nU1, nUn, leftShift, collisions, chosenI };
       }
@@ -590,27 +473,11 @@ document.documentElement.setAttribute('data-theme', 'dark');
           : 'Minden pár szomszédos (Kₙ)';
 
         document.getElementById('oreStats').innerHTML = `
-          <div class="stat-box">
-            <strong>Dirac-feltétel (δ(G) ≥ n/2 = ${(oN / 2).toFixed(1)}):</strong><br/>
-            Minimális fokszám: <span class="mono">δ(G) = ${st.minDeg}</span> →
-            <strong style="color:${st.diracOk ? 'var(--success)' : 'var(--warn)'};">${st.diracOk ? 'Teljesül' : 'Nem teljesül'}</strong>
-          </div>
-          <div class="stat-box">
-            <strong>Ore-feltétel (∀ nem szomszédos x,y: deg(x)+deg(y) ≥ n = ${oN}):</strong><br/>
-            Legkisebb összekötetlen pár: <span class="mono">${pairTxt}</span> →
-            <strong style="color:${st.oreOk ? 'var(--success)' : 'var(--danger)'};">${st.oreOk ? 'Teljesül' : 'Sérül'}</strong>
-          </div>
-          <div class="stat-box">
-            <strong>Végpontok fokszámai:</strong><br/>
-            <span class="mono">deg(u₁) = ${st.degs[0]}</span>, <span class="mono">deg(u${oN}) = ${st.degs[oN - 1]}</span>, összegük: <span class="mono">${st.degs[0] + st.degs[oN - 1]}</span> (vs n−1 = ${oN - 1})
-          </div>
-          <div class="stat-box">
-            <strong>Csúcsok fokszámai:</strong>
-            <div class="deg-badges">
-              ${st.degs.map((d, i) => `<span class="deg-badge ${d >= oN / 2 ? 'even' : ''}">u${i + 1}: ${d}</span>`).join('')}
-            </div>
-          </div>
-        `;
+          <div class="stat-box"> <strong>Dirac-feltétel (δ(G) ≥ n/2 = ${(oN / 2).toFixed(1)}):</strong><br/>Minimális fokszám: <span class="mono">δ(G) = ${st.minDeg}</span> →
+            <strong style="color:${st.diracOk ? 'var(--success)' : 'var(--warn)'};">${st.diracOk ? 'Teljesül' : 'Nem teljesül'}</strong> </div> <div class="stat-box"> <strong>Ore-feltétel (∀ nem szomszédos x,y: deg(x)+deg(y) ≥ n = ${oN}):</strong><br/>Legkisebb összekötetlen pár: <span class="mono">${pairTxt}</span> →
+            <strong style="color:${st.oreOk ? 'var(--success)' : 'var(--danger)'};">${st.oreOk ? 'Teljesül' : 'Sérül'}</strong> </div> <div class="stat-box"> <strong>Végpontok fokszámai:</strong><br/> <span class="mono">deg(u₁) = ${st.degs[0]}</span>, <span class="mono">deg(u${oN}) = ${st.degs[oN - 1]}</span>, összegük: <span class="mono">${st.degs[0] + st.degs[oN - 1]}</span> (vs n−1 = ${oN - 1})
+          </div> <div class="stat-box"> <strong>Csúcsok fokszámai:</strong> <div class="deg-badges"> ${st.degs.map((d, i) => `<span class="deg-badge ${d >= oN / 2 ? 'even' : ''}">u${i + 1}: ${d}</span>`).join('')}
+            </div> </div> `;
       }
 
       function renderOreSvg(frame, st) {
@@ -752,7 +619,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             if (!oEditMode) return;
             if (oPickA === null) { oPickA = i; renderOreSvg(oFrames[oFrameIdx], st); }
             else if (oPickA !== i) {
-              if (Math.abs(oPickA - i) > 1) {
+              if (Math.abs(oPickA - i) >1) {
                 const k = edgeKey(oPickA, i);
                 if (oEdges.has(k)) oEdges.delete(k); else oEdges.add(k);
                 oPickA = null;
@@ -781,20 +648,20 @@ document.documentElement.setAttribute('data-theme', 'dark');
       }
 
       function rebuildOre() { stopOrePlay(); oFrames = computeOreFrames(); oFrameIdx = 0; renderOreFrame(); }
-      function stopOrePlay() { if (oTimer) { clearInterval(oTimer); oTimer = null; } document.getElementById('oPlay').textContent = '▶ Lejátszás'; }
+      function stopOrePlay() { if (oTimer) { clearInterval(oTimer); oTimer = null; } document.getElementById('oPlay').textContent = ' Lejátszás'; }
 
-      document.querySelectorAll('.ore-preset').forEach(b => b.addEventListener('click', () => loadOrePreset(b.getAttribute('data-preset'))));
+      document.querySelectorAll('.ore-preset').forEach(b =>b.addEventListener('click', () =>loadOrePreset(b.getAttribute('data-preset'))));
       document.getElementById('oreToggleChordMode').addEventListener('click', (ev) => {
         oEditMode = !oEditMode; oPickA = null; ev.currentTarget.classList.toggle('btn-active', oEditMode); renderOreFrame();
       });
       document.getElementById('oFirst').addEventListener('click', () => { stopOrePlay(); oFrameIdx = 0; renderOreFrame(); });
-      document.getElementById('oPrev').addEventListener('click', () => { stopOrePlay(); if (oFrameIdx > 0) { oFrameIdx--; renderOreFrame(); } });
+      document.getElementById('oPrev').addEventListener('click', () => { stopOrePlay(); if (oFrameIdx >0) { oFrameIdx--; renderOreFrame(); } });
       document.getElementById('oNext').addEventListener('click', () => { stopOrePlay(); if (oFrameIdx < oFrames.length - 1) { oFrameIdx++; renderOreFrame(); } });
       document.getElementById('oLast').addEventListener('click', () => { stopOrePlay(); oFrameIdx = oFrames.length - 1; renderOreFrame(); });
       document.getElementById('oPlay').addEventListener('click', () => {
         if (oTimer) { stopOrePlay(); return; }
         if (oFrameIdx >= oFrames.length - 1) oFrameIdx = 0;
-        document.getElementById('oPlay').textContent = '⏸ Szünet';
+        document.getElementById('oPlay').textContent = ' Szünet';
         const delay = 2100 - parseInt(document.getElementById('oSpeed').value, 10);
         oTimer = setInterval(() => {
           if (oFrameIdx < oFrames.length - 1) { oFrameIdx++; renderOreFrame(); } else stopOrePlay();
@@ -875,7 +742,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           if (compMap.has(n.id)) return;
           const q = [n.id];
           compMap.set(n.id, compCount);
-          while (q.length > 0) {
+          while (q.length >0) {
             const u = q.shift();
             necEdges.forEach(([a, b]) => {
               const v = a === u ? b : b === u ? a : null;
@@ -891,7 +758,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const svg = document.getElementById('necSvg');
         svg.innerHTML = '';
         necEdges.forEach(([a, b]) => {
-          const n1 = necNodes.find(n => n.id === a), n2 = necNodes.find(n => n.id === b);
+          const n1 = necNodes.find(n =>n.id === a), n2 = necNodes.find(n =>n.id === b);
           const dead = necRemoved.has(a) || necRemoved.has(b);
           const l = document.createElementNS(SVG_NS, 'line');
           l.setAttribute('x1', n1.x); l.setAttribute('y1', n1.y);
@@ -919,7 +786,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           t.setAttribute('x', n.x); t.setAttribute('y', n.y + 4);
           t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '11'); t.setAttribute('font-weight', '700');
           t.setAttribute('fill', isDel ? 'var(--danger)' : col);
-          t.textContent = isDel ? '✕ ' + n.label : n.label;
+          t.textContent = isDel ? ' ' + n.label : n.label;
           g.appendChild(t);
 
           g.addEventListener('click', () => {
@@ -937,21 +804,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const hamCycleOk = compCount <= k;
           const hamPathOk = compCount <= k + 1;
           readout.innerHTML = `
-            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.35rem;">
-              <span class="mono"><strong>|S| = ${k}</strong></span> |
-              <span class="mono"><strong>c(G − S) = ${compCount}</strong></span>
-            </div>
-            <div>• Hamilton-kör feltétel (<span class="mono">c ≤ |S|</span>):
-              <strong style="color:${hamCycleOk ? 'var(--success)' : 'var(--danger)'};">${hamCycleOk ? `${compCount} ≤ ${k} (nem zárható ki)` : `${compCount} > ${k} ⇒ NINCS Hamilton-kör!`}</strong>
-            </div>
-            <div>• Hamilton-út feltétel (<span class="mono">c ≤ |S| + 1</span>):
-              <strong style="color:${hamPathOk ? 'var(--success)' : 'var(--danger)'};">${hamPathOk ? `${compCount} ≤ ${k + 1} (nem zárható ki)` : `${compCount} > ${k + 1} ⇒ NINCS Hamilton-út!`}</strong>
-            </div>
-          `;
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.35rem;"> <span class="mono"><strong>|S| = ${k}</strong></span> |
+              <span class="mono"><strong>c(G − S) = ${compCount}</strong></span> </div> <div>• Hamilton-kör feltétel (<span class="mono">c ≤ |S|</span>):
+              <strong style="color:${hamCycleOk ? 'var(--success)' : 'var(--danger)'};">${hamCycleOk ? `${compCount} ≤ ${k} (nem zárható ki)` : `${compCount} > ${k} ⇒ NINCS Hamilton-kör!`}</strong> </div> <div>• Hamilton-út feltétel (<span class="mono">c ≤ |S| + 1</span>):
+              <strong style="color:${hamPathOk ? 'var(--success)' : 'var(--danger)'};">${hamPathOk ? `${compCount} ≤ ${k + 1} (nem zárható ki)` : `${compCount} > ${k + 1} ⇒ NINCS Hamilton-út!`}</strong> </div> `;
         }
       }
 
-      document.querySelectorAll('.nec-preset').forEach(b => b.addEventListener('click', () => loadNecPreset(b.getAttribute('data-preset'))));
+      document.querySelectorAll('.nec-preset').forEach(b =>b.addEventListener('click', () =>loadNecPreset(b.getAttribute('data-preset'))));
       document.getElementById('necClearS').addEventListener('click', () => { necRemoved.clear(); renderNec(); });
 
       // TAB 2B: PETERSEN PROOF EXPLORER
@@ -1048,8 +908,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const d = deg[n.id];
           const c = document.createElementNS(SVG_NS, 'circle');
           c.setAttribute('cx', n.x); c.setAttribute('cy', n.y); c.setAttribute('r', '15');
-          c.setAttribute('fill', d === 2 ? 'rgba(22,163,74,0.16)' : d > 2 ? 'rgba(220,38,38,0.18)' : 'var(--surface)');
-          c.setAttribute('stroke', d === 2 ? 'var(--success)' : d > 2 ? 'var(--danger)' : 'var(--border)');
+          c.setAttribute('fill', d === 2 ? 'rgba(22,163,74,0.16)' : d >2 ? 'rgba(220,38,38,0.18)' : 'var(--surface)');
+          c.setAttribute('stroke', d === 2 ? 'var(--success)' : d >2 ? 'var(--danger)' : 'var(--border)');
           c.setAttribute('stroke-width', '2.5');
           svg.appendChild(c);
 
@@ -1061,12 +921,11 @@ document.documentElement.setAttribute('data-theme', 'dark');
           svg.appendChild(t);
         });
 
-        const spokeCount = [...activeEdges].filter(eid => petEdges[eid].kind === 'spoke').length;
-        const allDeg2 = deg.every(d => d === 2);
+        const spokeCount = [...activeEdges].filter(eid =>petEdges[eid].kind === 'spoke').length;
+        const allDeg2 = deg.every(d =>d === 2);
         readout.innerHTML = `
           Kiválasztott élek: <strong class="mono">${activeEdges.size}</strong> |
-          Küllők száma: <strong class="mono">${spokeCount}</strong><br/>
-          ${allDeg2
+          Küllők száma: <strong class="mono">${spokeCount}</strong><br/> ${allDeg2
             ? '<span style="color:var(--danger);font-weight:700;">Minden csúcs foka 2 (2-faktor), de két diszjunkt 5-ös körre esik szét — nem Hamilton-kör!</span>'
             : 'Egy Hamilton-körben minden csúcsnak pontosan 2 kiválasztott éle van, és a küllők száma páros (2 vagy 4).'}
         `;
@@ -1074,14 +933,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       document.querySelectorAll('.pet-mode').forEach(b => {
         b.addEventListener('click', () => {
-          document.querySelectorAll('.pet-mode').forEach(x => x.classList.remove('btn-active'));
+          document.querySelectorAll('.pet-mode').forEach(x =>x.classList.remove('btn-active'));
           b.classList.add('btn-active');
           petMode = b.getAttribute('data-pmode');
           petStep = 0;
           renderPetersen();
         });
       });
-      document.getElementById('petPrev').addEventListener('click', () => { if (petStep > 0) { petStep--; renderPetersen(); } });
+      document.getElementById('petPrev').addEventListener('click', () => { if (petStep >0) { petStep--; renderPetersen(); } });
       document.getElementById('petNext').addEventListener('click', () => {
         const list = PET_PROOFS[petMode] || [];
         if (petStep < list.length - 1) { petStep++; renderPetersen(); }

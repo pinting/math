@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Inverz mátrix számítása (A | E → E | A⁻¹ &amp; L·A⁻¹ = R)</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc;
     --surface: #ffffff;
     --surface-alt: #f1f5f9;
@@ -446,95 +445,13 @@
 </style>
 </head>
 <body>
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2001.%20I.%20R%C3%89SZ%20-%20M%C3%81TRIXOK%20%C3%89S%20LINE%C3%81RIS%20EGYENLETRENDSZEREK.md">Jegyzet: Inverz mátrix számítása (A | E → E | A⁻¹ &amp; L·A⁻¹ = R)</a>
-  <h1>Inverz mátrix számítása (A | E → E | A⁻¹ &amp; L·A⁻¹ = R)</h1>
+<div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2001.%20I.%20R%C3%89SZ%20-%20M%C3%81TRIXOK%20%C3%89S%20LINE%C3%81RIS%20EGYENLETRENDSZEREK.md">Jegyzet: Inverz mátrix számítása (A | E → E | A⁻¹ &amp; L·A⁻¹ = R)</a> <h1>Inverz mátrix számítása (A | E → E | A⁻¹ &amp; L·A⁻¹ = R)</h1>
 </div>
-<main class="container">
-    <div class="card">
-      <div class="controls-row">
-        <label><strong>Méret:</strong>
-          <select id="iSize">
-            <option value="2">2 × 2</option>
-            <option value="3" selected>3 × 3</option>
-          </select>
-        </label>
-        <label><strong>Jegyzet minták:</strong>
-          <select id="iPreset">
-            <option value="jegyzet3">Jegyzet 2.6 példa (tridiagonális 3×3)</option>
-            <option value="jegyzet2">Jegyzet feladat: [[1,2],[3,4]]</option>
-            <option value="jegyzet3b">Jegyzet feladat: [[1,1,0],[0,1,1],[1,0,1]]</option>
-            <option value="singular3">Szinguláris (nem invertálható) 3×3</option>
-            <option value="singular2">Szinguláris (nem invertálható) 2×2</option>
-          </select>
-        </label>
-      </div>
-      <details open>
-        <summary style="cursor:pointer; font-weight:700; margin-bottom:8px;">Az A mátrix szerkesztése</summary>
-        <div class="matrix-scroll" id="iInputGrid"></div>
-        <div class="controls-row" style="margin-top:8px; margin-bottom:0;">
-          <button class="btn btn-primary btn-sm" id="iApplyBtn" type="button">Inverz számítása</button>
-          <button class="btn btn-sm" id="iRandomBtn" type="button">🎲 Véletlen invertálható mátrix</button>
-          <span class="muted" id="iParseMsg"></span>
-        </div>
-      </details>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span>Gauss–Jordan elimináció az (A | E) mátrixon</span>
-          </div>
-          <div class="playback-bar">
-            <button class="btn btn-sm" id="iFirst">⏮ Első</button>
-            <button class="btn btn-sm" id="iPrev">◀ Előző</button>
-            <button class="btn btn-primary btn-sm" id="iPlay">▶ Lejátszás</button>
-            <button class="btn btn-sm" id="iNext">Következő ▶</button>
-            <button class="btn btn-sm" id="iLast">Vége ⏭</button>
-            <label class="muted" style="display:flex;align-items:center;gap:5px;">Sebesség:
-              <input type="range" id="iSpeed" min="350" max="2200" step="150" value="1100" style="width:90px;">
-            </label>
-            <span class="step-counter" id="iStepCounter">1 / 1</span>
-          </div>
-
-          <div class="banner" id="iBanner"></div>
-          <div class="matrix-scroll" id="iMatrixView"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>Az invariáns mátrixegyenlet: L · A<sup>−1</sup> = R</span>
-            <button class="btn btn-sm btn-accent" id="iCheckDotBtn" type="button">✓ Szorzás ellenőrzése</button>
-          </div>
-          <p class="muted" style="margin-top:0;">
-            Minden köztes (L | R) táblázatra igaz marad az <strong>L · A<sup>−1</sup> = R</strong> egyenlet (mert a balról történő sorművelet L-et és R-et ugyanúgy alakítja át). A végén L = E, így E · A<sup>−1</sup> = R ⇒ A<sup>−1</sup> = R.
-          </p>
-          <div class="inv-eq-box" id="iInvariantBox"></div>
-          <div id="iDotCheckMsg" class="muted" style="margin-top:10px;"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <div class="card-title">Eredmény és ellenőrzés (A · A<sup>−1</sup> = E)</div>
-          <div id="iResultBanner" class="banner success"></div>
-          <div id="iCheckProd" class="inv-eq-box" style="margin-top:8px;"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Geometriai értelmezés / Lépésnapló</div>
-          <div class="svg-box" id="iSvgWrap">
-            <svg id="iSvg" viewBox="0 0 460 300"></svg>
-          </div>
-          <p class="muted" id="iSvgNote" style="margin:8px 0 10px;"></p>
-          <div class="history-list" id="iHistory"></div>
-        </div>
-      </div>
-    </div>
+<main class="container"> <div class="card"> <div class="controls-row"> <label><strong>Méret:</strong> <select id="iSize"> <option value="2">2 × 2</option> <option value="3"selected>3 × 3</option> </select> </label> <label><strong>Jegyzet minták:</strong> <select id="iPreset"> <option value="jegyzet3">Jegyzet 2.6 példa (tridiagonális 3×3)</option> <option value="jegyzet2">Jegyzet feladat: [[1,2],[3,4]]</option> <option value="jegyzet3b">Jegyzet feladat: [[1,1,0],[0,1,1],[1,0,1]]</option> <option value="singular3">Szinguláris (nem invertálható) 3×3</option> <option value="singular2">Szinguláris (nem invertálható) 2×2</option> </select> </label> </div> <details open> <summary style="cursor:pointer; font-weight:700; margin-bottom:8px;">Az A mátrix szerkesztése</summary> <div class="matrix-scroll"id="iInputGrid"></div> <div class="controls-row"style="margin-top:8px; margin-bottom:0;"> <button class="btn btn-primary btn-sm"id="iApplyBtn"type="button">Inverz számítása</button> <button class="btn btn-sm"id="iRandomBtn"type="button">Véletlen invertálható mátrix</button> <span class="muted"id="iParseMsg"></span> </div> </details> </div> <div class="grid-2"> <div> <div class="card"> <div class="card-title"> <span>Gauss–Jordan elimináció az (A | E) mátrixon</span> </div> <div class="playback-bar"> <button class="btn btn-sm"id="iFirst">Első</button> <button class="btn btn-sm"id="iPrev">Előző</button> <button class="btn btn-primary btn-sm"id="iPlay">Lejátszás</button> <button class="btn btn-sm"id="iNext">Következő </button> <button class="btn btn-sm"id="iLast">Vége </button> <label class="muted"style="display:flex;align-items:center;gap:5px;">Sebesség:
+              <input type="range"id="iSpeed"min="350"max="2200"step="150"value="1100"style="width:90px;"> </label> <span class="step-counter"id="iStepCounter">1 / 1</span> </div> <div class="banner"id="iBanner"></div> <div class="matrix-scroll"id="iMatrixView"></div> </div> <div class="card"> <div class="card-title"> <span>Az invariáns mátrixegyenlet: L · A<sup>−1</sup> = R</span> <button class="btn btn-sm btn-accent"id="iCheckDotBtn"type="button">✓ Szorzás ellenőrzése</button> </div> <p class="muted"style="margin-top:0;">Minden köztes (L | R) táblázatra igaz marad az <strong>L · A<sup>−1</sup> = R</strong>egyenlet (mert a balról történő sorművelet L-et és R-et ugyanúgy alakítja át). A végén L = E, így E · A<sup>−1</sup> = R ⇒ A<sup>−1</sup> = R.
+          </p> <div class="inv-eq-box"id="iInvariantBox"></div> <div id="iDotCheckMsg"class="muted"style="margin-top:10px;"></div> </div> </div> <div> <div class="card"> <div class="card-title">Eredmény és ellenőrzés (A · A<sup>−1</sup> = E)</div> <div id="iResultBanner"class="banner success"></div> <div id="iCheckProd"class="inv-eq-box"style="margin-top:8px;"></div> </div> <div class="card"> <div class="card-title">Geometriai értelmezés / Lépésnapló</div> <div class="svg-box"id="iSvgWrap"> <svg id="iSvg"viewBox="0 0 460 300"></svg> </div> <p class="muted"id="iSvgNote"style="margin:8px 0 10px;"></p> <div class="history-list"id="iHistory"></div> </div> </div> </div>
 </main>
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<script>document.documentElement.setAttribute('data-theme', 'dark');
 (() => {
   // ---- Theme sync ----
   
@@ -601,13 +518,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
   const ZERO = new Frac(0);
   const ONE = new Frac(1);
 
-  function cloneMat(M) { return M.map(row => row.slice()); }
+  function cloneMat(M) { return M.map(row =>row.slice()); }
   function escHtml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function subDigit(i) {
     const subs = ['₀','₁','₂','₃','₄','₅','₆','₇','₈','₉'];
-    return String(i).split('').map(c => subs[+c] || c).join('');
+    return String(i).split('').map(c =>subs[+c] || c).join('');
   }
   function varName(j, numVars) {
     if (numVars <= 3) return ['x', 'y', 'z'][j];
@@ -689,7 +606,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       if (!M[c][c].isOne()) {
         const fac = ONE.div(M[c][c]);
         const old = M[c][c].toText();
-        M[c] = M[c].map(v => v.mul(fac));
+        M[c] = M[c].map(v =>v.mul(fac));
         const op = `${fac.toText()} · S${subDigit(c+1)}`;
         steps.push({
           M: cloneMat(M),
@@ -708,7 +625,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       for (let i = 0; i < n; i++) {
         if (i !== c && !M[i][c].isZero()) {
           const k = M[i][c].neg();
-          M[i] = M[i].map((v, col) => v.add(k.mul(M[c][col])));
+          M[i] = M[i].map((v, col) =>v.add(k.mul(M[c][col])));
           targets.push(i);
           const sgn = k.isNeg() ? `− ${k.abs().toText()}` : `+ ${k.toText()}`;
           badges[i] = `S${subDigit(i+1)} ${sgn}·S${subDigit(c+1)}`;
@@ -716,7 +633,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         }
       }
       cleared.push({ r: c, c });
-      if (targets.length > 0) {
+      if (targets.length >0) {
         steps.push({
           M: cloneMat(M),
           desc: `Kinullázzuk a(z) ${c + 1}. oszlop többi elemét teljes sorműveletekkel (${ops.join('; ')}).`,
@@ -732,7 +649,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
     let inv = null;
     if (invertible) {
-      inv = M.map(row => row.slice(n));
+      inv = M.map(row =>row.slice(n));
       steps.push({
         M: cloneMat(M),
         desc: 'A bal oldalon megjelent az $E$ egységmátrix! Így az $E \\cdot A^{-1} = R$ egyenletből a jobb oldalon pontosan $A^{-1}$ olvasható le.',
@@ -749,7 +666,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   function matMul(A, B) {
     const n = A.length;
-    const C = Array.from({ length: n }, () => new Array(n).fill(ZERO));
+    const C = Array.from({ length: n }, () =>new Array(n).fill(ZERO));
     for (let i = 0; i < n; i++) {
       for (let j = 0; j < n; j++) {
         let s = ZERO;
@@ -782,7 +699,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     for (let r = 0; r < iN; r++) {
       html += '<tr>';
       for (let c = 0; c < iN; c++) {
-        html += `<td><input type="text" class="matrix-input i-cell" data-r="${r}" data-c="${c}" value="${A[r][c].toText()}"></td>`;
+        html += `<td><input type="text"class="matrix-input i-cell"data-r="${r}"data-c="${c}"value="${A[r][c].toText()}"></td>`;
       }
       html += '</tr>';
     }
@@ -794,7 +711,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const p = I_PRESETS[key];
     iN = p.n;
     document.getElementById('iSize').value = String(iN);
-    iInitA = p.A.map(row => row.map(v => new Frac(v)));
+    iInitA = p.A.map(row =>row.map(v =>new Frac(v)));
     buildInvInputGrid(iInitA);
     recomputeInv();
   }
@@ -811,7 +728,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
   function stopInvPlay() {
     if (iTimer) { clearInterval(iTimer); iTimer = null; }
-    document.getElementById('iPlay').textContent = '▶ Lejátszás';
+    document.getElementById('iPlay').textContent = ' Lejátszás';
   }
 
   function renderInv() {
@@ -860,16 +777,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
     document.getElementById('iMatrixView').innerHTML = mHtml;
 
     // L * A^-1 = R
-    const L = M.map(row => row.slice(0, iN));
-    const R = M.map(row => row.slice(iN));
+    const L = M.map(row =>row.slice(0, iN));
+    const R = M.map(row =>row.slice(iN));
     const invBox = document.getElementById('iInvariantBox');
     const dotMsg = document.getElementById('iDotCheckMsg');
     if (iInvMat) {
       invBox.innerHTML = `${renderSmallMatrixHTML(L, iCheckHighlight ? 0 : -1, -1)}
-        <span class="math-sym">·</span>
-        ${renderSmallMatrixHTML(iInvMat, -1, iCheckHighlight ? 0 : -1)}
-        <span class="math-sym">=</span>
-        ${renderSmallMatrixHTML(R, iCheckHighlight ? 0 : -1, iCheckHighlight ? 0 : -1)}`;
+        <span class="math-sym">·</span> ${renderSmallMatrixHTML(iInvMat, -1, iCheckHighlight ? 0 : -1)}
+        <span class="math-sym">=</span> ${renderSmallMatrixHTML(R, iCheckHighlight ? 0 : -1, iCheckHighlight ? 0 : -1)}`;
       if (iCheckHighlight) {
         const terms = [];
         let sum = ZERO;
@@ -891,19 +806,18 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const chkProd = document.getElementById('iCheckProd');
     if (iInvMat) {
       resBan.className = 'banner success';
-      resBan.innerHTML = '<strong>Invertálható mátrix!</strong> A teljes elimináció után a jobb oldalon kapott mátrix az inverz, és $A \\cdot A^{-1} = E$.'.replace(/\$A \\cdot A\^{-1} = E\$/g, '<strong>A · A⁻¹ = E</strong>');
+      resBan.innerHTML = '<strong>Invertálható mátrix!</strong>A teljes elimináció után a jobb oldalon kapott mátrix az inverz, és $A \\cdot A^{-1} = E$.'.replace(/\$A \\cdot A\^{-1} = E\$/g, '<strong>A · A⁻¹ = E</strong>');
       const prod = matMul(iInitA, iInvMat);
       chkProd.innerHTML = `${renderSmallMatrixHTML(iInitA)}<span class="math-sym">·</span>${renderSmallMatrixHTML(iInvMat)}<span class="math-sym">=</span>${renderSmallMatrixHTML(prod)}`;
     } else {
       resBan.className = 'banner danger';
-      resBan.innerHTML = '<strong>Nem invertálható (szinguláris) mátrix!</strong> Az elimináció során egy oszlopban nem találtunk vezérelemet (det A = 0).';
+      resBan.innerHTML = '<strong>Nem invertálható (szinguláris) mátrix!</strong>Az elimináció során egy oszlopban nem találtunk vezérelemet (det A = 0).';
       chkProd.innerHTML = renderSmallMatrixHTML(iInitA) + '<span class="muted">A sorai lineárisan összefüggők.</span>';
     }
 
     // History
     const histEl = document.getElementById('iHistory');
-    histEl.innerHTML = iSteps.map((s, idx) =>
-      `<div class="history-item ${idx === iIdx ? 'active' : ''}" data-idx="${idx}"><strong>#${idx}:</strong> ${escHtml(s.opText)}</div>`
+    histEl.innerHTML = iSteps.map((s, idx) => `<div class="history-item ${idx === iIdx ? 'active' : ''}"data-idx="${idx}"><strong>#${idx}:</strong> ${escHtml(s.opText)}</div>`
     ).join('');
     histEl.querySelectorAll('.history-item').forEach(el => {
       el.addEventListener('click', () => { stopInvPlay(); iIdx = Number(el.dataset.idx); renderInv(); });
@@ -930,32 +844,32 @@ document.documentElement.setAttribute('data-theme', 'dark');
       const W = 460, H = 300, cx = W / 2, cy = H / 2, sc = 26;
       let out = '';
       for (let k = -8; k <= 8; k++) {
-        out += `<line x1="${cx + k*sc}" y1="10" x2="${cx + k*sc}" y2="${H-10}" stroke="${cBorder}" stroke-width="1"/>`;
-        out += `<line x1="10" y1="${cy - k*sc}" x2="${W-10}" y2="${cy - k*sc}" stroke="${cBorder}" stroke-width="1"/>`;
+        out += `<line x1="${cx + k*sc}"y1="10"x2="${cx + k*sc}"y2="${H-10}"stroke="${cBorder}"stroke-width="1"/>`;
+        out += `<line x1="10"y1="${cy - k*sc}"x2="${W-10}"y2="${cy - k*sc}"stroke="${cBorder}"stroke-width="1"/>`;
       }
-      out += `<line x1="10" y1="${cy}" x2="${W-10}" y2="${cy}" stroke="${cMuted}" stroke-width="1.5"/>`;
-      out += `<line x1="${cx}" y1="10" x2="${cx}" y2="${H-10}" stroke="${cMuted}" stroke-width="1.5"/>`;
+      out += `<line x1="10"y1="${cy}"x2="${W-10}"y2="${cy}"stroke="${cMuted}"stroke-width="1.5"/>`;
+      out += `<line x1="${cx}"y1="10"x2="${cx}"y2="${H-10}"stroke="${cMuted}"stroke-width="1.5"/>`;
       // Unit square
-      out += `<polygon points="${cx},${cy} ${cx+sc},${cy} ${cx+sc},${cy-sc} ${cx},${cy-sc}" fill="${cSuccess}" fill-opacity="0.2" stroke="${cSuccess}" stroke-width="2" stroke-dasharray="4 3"/>`;
+      out += `<polygon points="${cx},${cy} ${cx+sc},${cy} ${cx+sc},${cy-sc} ${cx},${cy-sc}"fill="${cSuccess}"fill-opacity="0.2"stroke="${cSuccess}"stroke-width="2"stroke-dasharray="4 3"/>`;
       // Image under A
       const ax1 = iInitA[0][0].toFloat(), ay1 = iInitA[1][0].toFloat();
       const ax2 = iInitA[0][1].toFloat(), ay2 = iInitA[1][1].toFloat();
       const col = iInvMat ? cPrimary : cDanger;
-      out += `<polygon points="${cx},${cy} ${cx+ax1*sc},${cy-ay1*sc} ${cx+(ax1+ax2)*sc},${cy-(ay1+ay2)*sc} ${cx+ax2*sc},${cy-ay2*sc}" fill="${col}" fill-opacity="0.22" stroke="${col}" stroke-width="2.5"/>`;
-      out += `<text x="16" y="24" fill="${cSuccess}" font-size="12" font-weight="700">E oszlopai: egységnégyzet</text>`;
-      out += `<text x="16" y="42" fill="${col}" font-size="12" font-weight="700">A oszlopai: leképezett paralelogramma</text>`;
+      out += `<polygon points="${cx},${cy} ${cx+ax1*sc},${cy-ay1*sc} ${cx+(ax1+ax2)*sc},${cy-(ay1+ay2)*sc} ${cx+ax2*sc},${cy-ay2*sc}"fill="${col}"fill-opacity="0.22"stroke="${col}"stroke-width="2.5"/>`;
+      out += `<text x="16"y="24"fill="${cSuccess}"font-size="12"font-weight="700">E oszlopai: egységnégyzet</text>`;
+      out += `<text x="16"y="42"fill="${col}"font-size="12"font-weight="700">A oszlopai: leképezett paralelogramma</text>`;
       svg.innerHTML = out;
     } else {
       noteEl.textContent = 'A bal oldali A mátrix redukciója lépésről lépésre az E egységmátrix felé közelít.';
       const W = 460, H = 300;
       const cur = iSteps[iIdx];
-      const L = cur.M.map(r => r.slice(0, 3));
-      const R = cur.M.map(r => r.slice(3));
+      const L = cur.M.map(r =>r.slice(0, 3));
+      const R = cur.M.map(r =>r.slice(3));
       const boxW = 160, boxH = 160, y0 = 64;
       let out = '';
       // Draw L heatmap / structure and R
       const drawGrid = (mat, ox, label, col) => {
-        out += `<text x="${ox + boxW/2}" y="${y0 - 14}" text-anchor="middle" fill="${col}" font-size="14" font-weight="700">${label}</text>`;
+        out += `<text x="${ox + boxW/2}"y="${y0 - 14}"text-anchor="middle"fill="${col}"font-size="14"font-weight="700">${label}</text>`;
         const cw = boxW / 3, ch = boxH / 3;
         for (let r = 0; r < 3; r++) {
           for (let c = 0; c < 3; c++) {
@@ -963,15 +877,15 @@ document.documentElement.setAttribute('data-theme', 'dark');
             const isDiag = r === c && v.isOne();
             const fill = v.isZero() ? 'transparent' : isDiag ? cSuccess : col;
             const op = v.isZero() ? 0 : 0.18;
-            out += `<rect x="${ox+c*cw+2}" y="${y0+r*ch+2}" width="${cw-4}" height="${ch-4}" rx="6" fill="${fill}" fill-opacity="${op}" stroke="${cBorder}"/>`;
-            out += `<text x="${ox+c*cw+cw/2}" y="${y0+r*ch+ch/2+5}" text-anchor="middle" fill="${v.isZero() ? cMuted : (isDiag ? cSuccess : col)}" font-size="13" font-weight="700">${v.toText()}</text>`;
+            out += `<rect x="${ox+c*cw+2}"y="${y0+r*ch+2}"width="${cw-4}"height="${ch-4}"rx="6"fill="${fill}"fill-opacity="${op}"stroke="${cBorder}"/>`;
+            out += `<text x="${ox+c*cw+cw/2}"y="${y0+r*ch+ch/2+5}"text-anchor="middle"fill="${v.isZero() ? cMuted : (isDiag ? cSuccess : col)}"font-size="13"font-weight="700">${v.toText()}</text>`;
           }
         }
       };
       drawGrid(L, 38, 'L (bal oldal)', iInvMat ? cPrimary : cDanger);
-      out += `<text x="${W/2}" y="${y0 + boxH/2 + 6}" text-anchor="middle" fill="${cAccent}" font-size="20" font-weight="700">|</text>`;
+      out += `<text x="${W/2}"y="${y0 + boxH/2 + 6}"text-anchor="middle"fill="${cAccent}"font-size="20"font-weight="700">|</text>`;
       drawGrid(R, 262, 'R (jobb oldal)', cAccent);
-      out += `<text x="${W/2}" y="${y0 + boxH + 34}" text-anchor="middle" fill="${cMuted}" font-size="13" font-weight="600">${iInvMat ? 'Invariáns: L · A⁻¹ = R' : 'Szinguláris mátrix (nincs A⁻¹)'}</text>`;
+      out += `<text x="${W/2}"y="${y0 + boxH + 34}"text-anchor="middle"fill="${cMuted}"font-size="13"font-weight="600">${iInvMat ? 'Invariáns: L · A⁻¹ = R' : 'Szinguláris mátrix (nincs A⁻¹)'}</text>`;
       svg.innerHTML = out;
     }
   }
@@ -979,14 +893,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
   // ---- Tab 2 Event Handlers ----
   document.getElementById('iSize').addEventListener('change', e => {
     iN = Number(e.target.value);
-    iInitA = Array.from({ length: iN }, (_, r) => Array.from({ length: iN }, (__, c) => new Frac(r === c ? 2 : (Math.abs(r-c)===1 ? -1 : 0))));
+    iInitA = Array.from({ length: iN }, (_, r) =>Array.from({ length: iN }, (__, c) =>new Frac(r === c ? 2 : (Math.abs(r-c)===1 ? -1 : 0))));
     buildInvInputGrid(iInitA);
     recomputeInv();
   });
-  document.getElementById('iPreset').addEventListener('change', e => loadInvPreset(e.target.value));
+  document.getElementById('iPreset').addEventListener('change', e =>loadInvPreset(e.target.value));
   document.getElementById('iApplyBtn').addEventListener('click', () => {
     try {
-      const A = Array.from({ length: iN }, () => new Array(iN));
+      const A = Array.from({ length: iN }, () =>new Array(iN));
       document.querySelectorAll('.i-cell').forEach(inp => {
         A[Number(inp.dataset.r)][Number(inp.dataset.c)] = Frac.parse(inp.value);
       });
@@ -994,31 +908,31 @@ document.documentElement.setAttribute('data-theme', 'dark');
       document.getElementById('iParseMsg').textContent = '';
       recomputeInv();
     } catch (e) {
-      document.getElementById('iParseMsg').textContent = '⚠️ ' + e.message;
+      document.getElementById('iParseMsg').textContent = ' ' + e.message;
     }
   });
   document.getElementById('iRandomBtn').addEventListener('click', () => {
     // Generate guaranteed invertible matrix with small integers via elementary ops on I
-    let M = Array.from({ length: iN }, (_, r) => Array.from({ length: iN }, (__, c) => r === c ? 1 : 0));
+    let M = Array.from({ length: iN }, (_, r) =>Array.from({ length: iN }, (__, c) =>r === c ? 1 : 0));
     for (let k = 0; k < 5; k++) {
       const i = Math.floor(Math.random() * iN);
       const j = (i + 1 + Math.floor(Math.random() * (iN - 1))) % iN;
       const lam = (Math.random() < 0.5 ? 1 : -1) * (1 + Math.floor(Math.random() * 2));
       for (let c = 0; c < iN; c++) M[i][c] += lam * M[j][c];
     }
-    iInitA = M.map(row => row.map(v => new Frac(v)));
+    iInitA = M.map(row =>row.map(v =>new Frac(v)));
     buildInvInputGrid(iInitA);
     recomputeInv();
   });
 
   document.getElementById('iFirst').addEventListener('click', () => { stopInvPlay(); iIdx = 0; renderInv(); });
-  document.getElementById('iPrev').addEventListener('click', () => { stopInvPlay(); if (iIdx > 0) iIdx--; renderInv(); });
+  document.getElementById('iPrev').addEventListener('click', () => { stopInvPlay(); if (iIdx >0) iIdx--; renderInv(); });
   document.getElementById('iNext').addEventListener('click', () => { stopInvPlay(); if (iIdx < iSteps.length - 1) iIdx++; renderInv(); });
   document.getElementById('iLast').addEventListener('click', () => { stopInvPlay(); iIdx = iSteps.length - 1; renderInv(); });
   document.getElementById('iPlay').addEventListener('click', () => {
     if (iTimer) { stopInvPlay(); return; }
     if (iIdx >= iSteps.length - 1) iIdx = 0;
-    document.getElementById('iPlay').textContent = '⏸ Szünet';
+    document.getElementById('iPlay').textContent = ' Szünet';
     const spd = Number(document.getElementById('iSpeed').value);
     iTimer = setInterval(() => {
       if (iIdx < iSteps.length - 1) { iIdx++; renderInv(); }

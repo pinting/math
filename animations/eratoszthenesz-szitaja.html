@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Eratoszthenész szitája</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9; --border: #e2e8f0;
     --text: #0f172a; --muted: #475569; --primary: #2563eb; --accent: #7c3aed;
     --success: #16a34a; --danger: #dc2626; --warn: #d97706;
@@ -70,42 +69,9 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2001.%20I.%20R%C3%89SZ%20-%20ALAPOK.md">Jegyzet: Eratoszthenész szitája</a>
-  <h1>Eratoszthenész szitája</h1>
-</div>
-
-<main class="container">
-  <div class="card">
-    <h2>Prímszámok szitálása 1-től N-ig</h2>
-    <div class="controls-row">
-      <label for="sieveN">Felső korlát N = <strong id="sieveNVal">100</strong> (√N ≈ <strong id="sieveSqrt">10.00</strong>):</label>
-      <input type="range" id="sieveN" min="30" max="250" value="100" step="5">
-      <button class="btn btn-sm" onclick="setSieveN(50)">N = 50</button>
-      <button class="btn btn-sm" onclick="setSieveN(100)">N = 100</button>
-      <button class="btn btn-sm" onclick="setSieveN(200)">N = 200</button>
-    </div>
-    <div class="controls-row">
-      <button class="btn btn-sm" onclick="sieveGo(0)">⏮ Első</button>
-      <button class="btn btn-sm" onclick="sieveGo(sIdx - 1)">◀ Előző</button>
-      <button class="btn btn-sm btn-primary" id="sPlayBtn" onclick="toggleSievePlay()">▶ Lejátszás</button>
-      <button class="btn btn-sm" onclick="sieveNextMultiple()">Következő többszörös ▶</button>
-      <button class="btn btn-sm btn-accent" onclick="sieveNextPrime()">Következő prím ⏭</button>
-      <button class="btn btn-sm" onclick="sieveGo(sEvents.length - 1)">Vége</button>
-      <label class="muted">Sebesség:</label>
-      <input type="range" id="sSpeed" min="30" max="600" value="180" style="width:90px;">
-    </div>
-
-    <div id="sieveBanner" class="banner"></div>
-    <div id="sieveGrid" class="sieve-grid"></div>
-    <div id="sieveLegend" class="legend-row"></div>
-  </div>
-</main>
-
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2001.%20I.%20R%C3%89SZ%20-%20ALAPOK.md">Jegyzet: Eratoszthenész szitája</a> <h1>Eratoszthenész szitája</h1>
+</div> <main class="container"> <div class="card"> <h2>Prímszámok szitálása 1-től N-ig</h2> <div class="controls-row"> <label for="sieveN">Felső korlát N = <strong id="sieveNVal">100</strong> (√N ≈ <strong id="sieveSqrt">10.00</strong>):</label> <input type="range"id="sieveN"min="30"max="250"value="100"step="5"> <button class="btn btn-sm"onclick="setSieveN(50)">N = 50</button> <button class="btn btn-sm"onclick="setSieveN(100)">N = 100</button> <button class="btn btn-sm"onclick="setSieveN(200)">N = 200</button> </div> <div class="controls-row"> <button class="btn btn-sm"onclick="sieveGo(0)">Első</button> <button class="btn btn-sm"onclick="sieveGo(sIdx - 1)">Előző</button> <button class="btn btn-sm btn-primary"id="sPlayBtn"onclick="toggleSievePlay()">Lejátszás</button> <button class="btn btn-sm"onclick="sieveNextMultiple()">Következő többszörös </button> <button class="btn btn-sm btn-accent"onclick="sieveNextPrime()">Következő prím </button> <button class="btn btn-sm"onclick="sieveGo(sEvents.length - 1)">Vége</button> <label class="muted">Sebesség:</label> <input type="range"id="sSpeed"min="30"max="600"value="180"style="width:90px;"> </div> <div id="sieveBanner"class="banner"></div> <div id="sieveGrid"class="sieve-grid"></div> <div id="sieveLegend"class="legend-row"></div> </div>
+</main> <script>document.documentElement.setAttribute('data-theme', 'dark');
 let sieveN = 100, sEvents = [], sIdx = 0, sTimer = null;
 const primeCols = { 2: '#ef4444', 3: '#f97316', 5: '#eab308', 7: '#06b6d4', 11: '#8b5cf6', 13: '#ec4899', 17: '#14b8a6', 19: '#6366f1' };
 function colForPrime(p) { return primeCols[p] || '#64748b'; }
@@ -114,7 +80,7 @@ function setSieveN(val) { sieveN = val; document.getElementById('sieveN').value 
 document.getElementById('sieveN').addEventListener('input', e => { sieveN = parseInt(e.target.value, 10); buildSieve(); });
 
 function buildSieve() {
-  if (sTimer) { clearInterval(sTimer); sTimer = null; document.getElementById('sPlayBtn').textContent = '▶ Lejátszás'; }
+  if (sTimer) { clearInterval(sTimer); sTimer = null; document.getElementById('sPlayBtn').textContent = ' Lejátszás'; }
   document.getElementById('sieveNVal').textContent = sieveN;
   document.getElementById('sieveSqrt').textContent = Math.sqrt(sieveN).toFixed(2);
 
@@ -139,7 +105,7 @@ function buildSieve() {
       if (!already) spf[m] = p;
       sEvents.push({
         type: 'cross', p, mult: m, isP2: m === p * p,
-        msg: m === p * p ? `<b>p² = ${m}</b> az első újonnan kihúzott többszöröse ${p}-nek!`
+        msg: m === p * p ? `<b>p² = ${m}</b>az első újonnan kihúzott többszöröse ${p}-nek!`
           : (already ? `${m} = ${p}⋅${m / p} már korábban ki lett húzva (${spf[m]} többszöröseként).` : `Kihúzzuk ${m} = ${p}⋅${m / p} számot (legkisebb prímosztója: ${p}).`),
         spf: [...spf], primes: new Set(confirmedPrimes), cutoff: false
       });
@@ -148,7 +114,7 @@ function buildSieve() {
   for (let x = limit + 1; x <= sieveN; x++) if (spf[x] === 0) confirmedPrimes.add(x);
   sEvents.push({
     type: 'done', p: null, mult: null, isP2: false,
-    msg: `<b>Leállási korlát: p &gt; √${sieveN} (≈ ${Math.sqrt(sieveN).toFixed(2)})!</b> Minden kihúzatlan szám már garantáltan PRÍM — összesen <b>${confirmedPrimes.size} db</b> prím van ${sieveN}-ig.`,
+    msg: `<b>Leállási korlát: p &gt; √${sieveN} (≈ ${Math.sqrt(sieveN).toFixed(2)})!</b>Minden kihúzatlan szám már garantáltan PRÍM — összesen <b>${confirmedPrimes.size} db</b>prím van ${sieveN}-ig.`,
     spf: [...spf], primes: new Set(confirmedPrimes), cutoff: true
   });
   sIdx = 0; renderSieve();
@@ -163,13 +129,13 @@ function sieveNextPrime() {
   sIdx = sEvents.length - 1; renderSieve();
 }
 function toggleSievePlay() {
-  if (sTimer) { clearInterval(sTimer); sTimer = null; document.getElementById('sPlayBtn').textContent = '▶ Lejátszás'; return; }
+  if (sTimer) { clearInterval(sTimer); sTimer = null; document.getElementById('sPlayBtn').textContent = ' Lejátszás'; return; }
   if (sIdx >= sEvents.length - 1) sIdx = 0;
-  document.getElementById('sPlayBtn').textContent = '⏸ Szünet';
+  document.getElementById('sPlayBtn').textContent = ' Szünet';
   const spd = 630 - parseInt(document.getElementById('sSpeed').value, 10);
   sTimer = setInterval(() => {
     if (sIdx < sEvents.length - 1) { sIdx++; renderSieve(); }
-    else { clearInterval(sTimer); sTimer = null; document.getElementById('sPlayBtn').textContent = '▶ Lejátszás'; }
+    else { clearInterval(sTimer); sTimer = null; document.getElementById('sPlayBtn').textContent = ' Lejátszás'; }
   }, Math.max(25, spd));
 }
 
@@ -185,7 +151,7 @@ function renderSieve() {
     if (n === 1) { html += `<div class="sieve-cell unit">1<span class="tag">egység</span></div>`; continue; }
     const sp = ev.spf[n], isP = ev.primes.has(n), isActP = ev.p === n, isCurMult = ev.mult === n;
     let cls = 'sieve-cell', style = '', tag = '';
-    if (sp > 0) {
+    if (sp >0) {
       usedPrimes.add(sp);
       const col = colForPrime(sp);
       style = `background:color-mix(in srgb, ${col} 22%, transparent); border-color:${col}; color:${col}; text-decoration:line-through;`;
@@ -194,14 +160,14 @@ function renderSieve() {
     if (isActP) cls += ' active-prime';
     if (isCurMult && ev.isP2) { cls += ' p2-start'; tag = 'p²!'; }
     else if (isCurMult) cls += ' active-prime';
-    html += `<div class="${cls}" style="${style}"><span>${n}</span><span class="tag">${tag}</span></div>`;
+    html += `<div class="${cls}"style="${style}"><span>${n}</span><span class="tag">${tag}</span></div>`;
   }
   document.getElementById('sieveGrid').innerHTML = html;
 
-  const pList = Array.from(usedPrimes).sort((a, b) => a - b);
+  const pList = Array.from(usedPrimes).sort((a, b) =>a - b);
   document.getElementById('sieveLegend').innerHTML =
-    `<span class="legend-chip"><span class="swatch" style="background:var(--success);"></span>Kiemelt prím</span>` +
-    pList.map(p => `<span class="legend-chip"><span class="swatch" style="background:${colForPrime(p)};"></span>legkisebb osztó: ${p}</span>`).join('');
+    `<span class="legend-chip"><span class="swatch"style="background:var(--success);"></span>Kiemelt prím</span>` +
+    pList.map(p => `<span class="legend-chip"><span class="swatch"style="background:${colForPrime(p)};"></span>legkisebb osztó: ${p}</span>`).join('');
 }
 
 buildSieve();

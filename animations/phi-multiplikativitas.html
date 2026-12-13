@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu"data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
 <title>Az Euler-féle φ függvény: multiplikativitás &amp; ∑φ(d)=n</title>
-<style>
-  :root {
+<style> :root {
     --bg: #f8fafc;
     --surface: #ffffff;
     --surface-alt: #f1f5f9;
@@ -158,137 +157,21 @@
 </style>
 </head>
 <body>
-<div class="plain-top">
-  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2005.%20V.%20R%C3%89SZ%20-%20SZ%C3%81MELM%C3%89LETI%20F%C3%9CGGV%C3%89NYEK.md">Jegyzet: Az Euler-féle φ függvény: multiplikativitás &amp; ∑φ(d)=n</a>
-  <h1>Az Euler-féle φ függvény: multiplikativitás &amp; ∑φ(d)=n</h1>
-</div>
-
-<main class="container">
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="mult">1. φ(ab) = φ(a)φ(b) táblázatos bizonyítása</button>
-    <button class="tab-btn" data-tab="sumphi">2. ∑_{d∣n} φ(d) = n törtek egyszerűsítése</button>
-  </div>
-
-  <!-- ================= TAB 1: PHI MULTIPLICATIVITY ================= -->
-  <section id="tab-mult" class="tab-panel active">
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span>Paraméterek: (a, b) rács</span>
-            <span id="multCoprimeBadge" class="pill"></span>
-          </div>
-          <div class="presets">
-            <button class="preset-chip" data-mult="3,4">(3, 4) — jegyzet példa</button>
-            <button class="preset-chip" data-mult="4,5">(4, 5) — relatív prím</button>
-            <button class="preset-chip" data-mult="3,7">(3, 7) — prímek</button>
-            <button class="preset-chip" data-mult="2,4">(2, 4) — NEM relatív prím!</button>
-            <button class="preset-chip" data-mult="4,6">(4, 6) — NEM relatív prím!</button>
-          </div>
-
-          <div class="controls-row">
-            <label class="ctrl-group">a (oszlopok):
-              <input type="range" id="multARange" min="2" max="9" value="3">
-              <input type="number" id="multANum" min="2" max="9" value="3">
-            </label>
-            <label class="ctrl-group">b (sorok):
-              <input type="range" id="multBRange" min="2" max="9" value="4">
-              <input type="number" id="multBNum" min="2" max="9" value="4">
-            </label>
-          </div>
-
-          <div class="playback-bar">
-            <button class="btn btn-sm" id="mFirst">⏮ Első</button>
-            <button class="btn btn-sm" id="mPrev">◀ Előző</button>
-            <button class="btn btn-sm btn-primary" id="mPlay">▶ Lejátszás</button>
-            <button class="btn btn-sm" id="mNext">Következő ▶</button>
-            <button class="btn btn-sm" id="mLast">Vége ⏭</button>
-            <label class="speed-wrap">Sebesség
-              <input type="range" id="mSpeed" min="500" max="2500" step="200" value="1300">
-            </label>
-          </div>
-
-          <div id="multBanner" class="banner"></div>
-          <div id="multDetails" class="info-box"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span>b × a táblázat: 1, 2, …, ab</span>
-            <span id="multStepCounter" class="muted"></span>
-          </div>
-          <div class="svg-wrap" id="multSvgWrap"></div>
-          <div class="legend">
-            <span class="legend-item"><span class="dot" style="background:var(--danger-soft);border-color:var(--danger)"></span> Kihúzott oszlop ((j, a) &gt; 1)</span>
-            <span class="legend-item"><span class="dot" style="background:var(--success)"></span> Mind a-hoz, mind b-hez rel. prím</span>
-            <span class="legend-item"><span class="dot" style="background:var(--primary-soft)"></span> Túlélő oszlop, de (x, b) &gt; 1</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= TAB 2: SUM PHI(d) = n ================= -->
-  <section id="tab-sumphi" class="tab-panel">
-    <div class="card">
-      <div class="card-title">
-        <span>Törtek egyszerűsítése és csoportosítása nevező szerint</span>
-        <span id="sumStepLabel" class="muted"></span>
-      </div>
-
-      <div class="presets">
-        <button class="preset-chip" data-sumn="6">n = 6 (jegyzet példa)</button>
-        <button class="preset-chip" data-sumn="12">n = 12</button>
-        <button class="preset-chip" data-sumn="15">n = 15</button>
-        <button class="preset-chip" data-sumn="16">n = 16</button>
-        <button class="preset-chip" data-sumn="20">n = 20</button>
-      </div>
-
-      <div class="controls-row">
-        <label class="ctrl-group">n =
-          <input type="range" id="sumNRange" min="2" max="24" value="6">
-          <input type="number" id="sumNNum" min="2" max="24" value="6">
-        </label>
-        <span id="sumFormulaPreview" class="math"></span>
-      </div>
-
-      <div class="playback-bar">
-        <button class="btn btn-sm" id="sFirst">⏮ Első</button>
-        <button class="btn btn-sm" id="sPrev">◀ Előző</button>
-        <button class="btn btn-sm btn-primary" id="sPlay">▶ Lejátszás</button>
-        <button class="btn btn-sm" id="sNext">Következő ▶</button>
-        <button class="btn btn-sm" id="sLast">Vége ⏭</button>
-        <label class="speed-wrap">Sebesség
-          <input type="range" id="sSpeed" min="500" max="2500" step="200" value="1300">
-        </label>
-      </div>
-
-      <div id="sumBanner" class="banner"></div>
-
-      <div style="margin-bottom:0.4rem;font-weight:700;font-size:0.9rem;">Kiinduló n tört (kattints vagy vidd fölé az egeret!):</div>
-      <div id="fracStrip" class="frac-strip"></div>
-
-      <div id="bucketsSection">
-        <div style="margin-bottom:0.5rem;font-weight:700;font-size:0.9rem;">Osztók szerinti „vödrök” (d ∣ n):</div>
-        <div id="bucketsGrid" class="buckets-grid"></div>
-      </div>
-
-      <div id="sumSummaryBox" class="info-box"></div>
-    </div>
-  </section>
-</main>
-
-<script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<div class="plain-top"> <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2005.%20V.%20R%C3%89SZ%20-%20SZ%C3%81MELM%C3%89LETI%20F%C3%9CGGV%C3%89NYEK.md">Jegyzet: Az Euler-féle φ függvény: multiplikativitás &amp; ∑φ(d)=n</a> <h1>Az Euler-féle φ függvény: multiplikativitás &amp; ∑φ(d)=n</h1>
+</div> <main class="container"> <div class="tabs"> <button class="tab-btn active"data-tab="mult">1. φ(ab) = φ(a)φ(b) táblázatos bizonyítása</button> <button class="tab-btn"data-tab="sumphi">2. ∑_{d∣n} φ(d) = n törtek egyszerűsítése</button> </div> <!-- ================= TAB 1: PHI MULTIPLICATIVITY ================= --> <section id="tab-mult"class="tab-panel active"> <div class="grid-2"> <div> <div class="card"> <div class="card-title"> <span>Paraméterek: (a, b) rács</span> <span id="multCoprimeBadge"class="pill"></span> </div> <div class="presets"> <button class="preset-chip"data-mult="3,4">(3, 4) — jegyzet példa</button> <button class="preset-chip"data-mult="4,5">(4, 5) — relatív prím</button> <button class="preset-chip"data-mult="3,7">(3, 7) — prímek</button> <button class="preset-chip"data-mult="2,4">(2, 4) — NEM relatív prím!</button> <button class="preset-chip"data-mult="4,6">(4, 6) — NEM relatív prím!</button> </div> <div class="controls-row"> <label class="ctrl-group">a (oszlopok):
+              <input type="range"id="multARange"min="2"max="9"value="3"> <input type="number"id="multANum"min="2"max="9"value="3"> </label> <label class="ctrl-group">b (sorok):
+              <input type="range"id="multBRange"min="2"max="9"value="4"> <input type="number"id="multBNum"min="2"max="9"value="4"> </label> </div> <div class="playback-bar"> <button class="btn btn-sm"id="mFirst">Első</button> <button class="btn btn-sm"id="mPrev">Előző</button> <button class="btn btn-sm btn-primary"id="mPlay">Lejátszás</button> <button class="btn btn-sm"id="mNext">Következő </button> <button class="btn btn-sm"id="mLast">Vége </button> <label class="speed-wrap">Sebesség
+              <input type="range"id="mSpeed"min="500"max="2500"step="200"value="1300"> </label> </div> <div id="multBanner"class="banner"></div> <div id="multDetails"class="info-box"></div> </div> </div> <div> <div class="card"> <div class="card-title"> <span>b × a táblázat: 1, 2, …, ab</span> <span id="multStepCounter"class="muted"></span> </div> <div class="svg-wrap"id="multSvgWrap"></div> <div class="legend"> <span class="legend-item"><span class="dot"style="background:var(--danger-soft);border-color:var(--danger)"></span>Kihúzott oszlop ((j, a) &gt; 1)</span> <span class="legend-item"><span class="dot"style="background:var(--success)"></span>Mind a-hoz, mind b-hez rel. prím</span> <span class="legend-item"><span class="dot"style="background:var(--primary-soft)"></span>Túlélő oszlop, de (x, b) &gt; 1</span> </div> </div> </div> </div> </section> <!-- ================= TAB 2: SUM PHI(d) = n ================= --> <section id="tab-sumphi"class="tab-panel"> <div class="card"> <div class="card-title"> <span>Törtek egyszerűsítése és csoportosítása nevező szerint</span> <span id="sumStepLabel"class="muted"></span> </div> <div class="presets"> <button class="preset-chip"data-sumn="6">n = 6 (jegyzet példa)</button> <button class="preset-chip"data-sumn="12">n = 12</button> <button class="preset-chip"data-sumn="15">n = 15</button> <button class="preset-chip"data-sumn="16">n = 16</button> <button class="preset-chip"data-sumn="20">n = 20</button> </div> <div class="controls-row"> <label class="ctrl-group">n =
+          <input type="range"id="sumNRange"min="2"max="24"value="6"> <input type="number"id="sumNNum"min="2"max="24"value="6"> </label> <span id="sumFormulaPreview"class="math"></span> </div> <div class="playback-bar"> <button class="btn btn-sm"id="sFirst">Első</button> <button class="btn btn-sm"id="sPrev">Előző</button> <button class="btn btn-sm btn-primary"id="sPlay">Lejátszás</button> <button class="btn btn-sm"id="sNext">Következő </button> <button class="btn btn-sm"id="sLast">Vége </button> <label class="speed-wrap">Sebesség
+          <input type="range"id="sSpeed"min="500"max="2500"step="200"value="1300"> </label> </div> <div id="sumBanner"class="banner"></div> <div style="margin-bottom:0.4rem;font-weight:700;font-size:0.9rem;">Kiinduló n tört (kattints vagy vidd fölé az egeret!):</div> <div id="fracStrip"class="frac-strip"></div> <div id="bucketsSection"> <div style="margin-bottom:0.5rem;font-weight:700;font-size:0.9rem;">Osztók szerinti „vödrök” (d ∣ n):</div> <div id="bucketsGrid"class="buckets-grid"></div> </div> <div id="sumSummaryBox"class="info-box"></div> </div> </section>
+</main> <script>document.documentElement.setAttribute('data-theme', 'dark');
 (function() {
   const root = document.documentElement;
   
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b =>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p =>p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
     });
@@ -300,7 +183,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
   const multState = { a: 3, b: 4, step: 3, timer: null };
   function stopMult() {
     if (multState.timer) { clearInterval(multState.timer); multState.timer = null; }
-    document.getElementById('mPlay').textContent = '▶ Lejátszás';
+    document.getElementById('mPlay').textContent = ' Lejátszás';
   }
 
   function renderMult() {
@@ -308,7 +191,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const g = gcd(a, b), coprime = g === 1;
     const badge = document.getElementById('multCoprimeBadge');
     badge.className = 'pill ' + (coprime ? 'pill-ok' : 'pill-bad');
-    badge.textContent = coprime ? `(a, b) = 1 — Multiplikatív!` : `(a, b) = ${g} > 1 — Nem rel. prím!`;
+    badge.textContent = coprime ? `(a, b) = 1 — Multiplikatív!` : `(a, b) = ${g} >1 — Nem rel. prím!`;
 
     document.getElementById('multStepCounter').textContent = `${step + 1} / 4. lépés`;
     const banner = document.getElementById('multBanner');
@@ -319,11 +202,11 @@ document.documentElement.setAttribute('data-theme', 'dark');
       banner.innerHTML = `<strong>0. lépés: A b × a táblázat felépítése</strong>Az 1, 2, …, ${a * b} számokat ${b} sorba és ${a} oszlopba írjuk. A j-edik oszlop elemei i·${a} + j alakúak, tehát mindegyik ≡ j (mod ${a}).`;
     } else if (step === 1) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>1. lépés: Oszlopok szűrése (a-hoz relatív prímek)</strong>Mivel egy oszlop minden eleme ≡ j (mod ${a}), pontosan akkor relatív prímek ${a}-hoz, ha (j, ${a}) = 1. A pirossal áthúzott oszlopok kiesnek, <strong>φ(${a}) = ${pa}</strong> oszlop marad!`;
+      banner.innerHTML = `<strong>1. lépés: Oszlopok szűrése (a-hoz relatív prímek)</strong>Mivel egy oszlop minden eleme ≡ j (mod ${a}), pontosan akkor relatív prímek ${a}-hoz, ha (j, ${a}) = 1. A pirossal áthúzott oszlopok kiesnek, <strong>φ(${a}) = ${pa}</strong>oszlop marad!`;
     } else if (step === 2) {
       banner.className = 'banner ' + (coprime ? '' : 'warn');
       banner.innerHTML = coprime
-        ? `<strong>2. lépés: Túlélő oszlopok modulo b (TMR-tulajdonság)</strong>Mivel (${a}, ${b}) = 1, minden megmaradt oszlopban a ${b} darab szám (i·${a} + j, i=0…${b - 1}) <strong>teljes maradékrendszert</strong> alkot mod ${b}! Így minden oszlopban pontosan φ(${b}) = ${pb} szám relatív prím ${b}-hez.`
+        ? `<strong>2. lépés: Túlélő oszlopok modulo b (TMR-tulajdonság)</strong>Mivel (${a}, ${b}) = 1, minden megmaradt oszlopban a ${b} darab szám (i·${a} + j, i=0…${b - 1}) <strong>teljes maradékrendszert</strong>alkot mod ${b}! Így minden oszlopban pontosan φ(${b}) = ${pb} szám relatív prím ${b}-hez.`
         : `<strong>2. lépés: Miért romlik el, ha (a, b) = ${g} &gt; 1?</strong>Az i·${a} + j elemek mod ${b} értékei csak ${b / g} különböző maradékot vesznek fel és ismétlődnek! A túlélő oszlopok NEM alkotnak teljes maradékrendszert mod ${b}!`;
     } else {
       banner.className = 'banner ' + (coprime ? 'success' : 'danger');
@@ -343,8 +226,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         (coprime ? `<span class="pill pill-ok">TMR mod ${b} ✓</span>` : `<span class="pill pill-bad">NEM TMR! (ismétlődik)</span>`) + `</div>`;
     }
     det.innerHTML = `
-      <div>φ(${a}) = <span class="math">${pa}</span>, &nbsp;φ(${b}) = <span class="math">${pb}</span>, &nbsp;φ(${a})·φ(${b}) = <span class="math">${pa * pb}</span>, &nbsp;φ(${a * b}) = <strong class="math" style="color:${coprime ? 'var(--success)' : 'var(--danger)'};">${pab}</strong></div>
-      ${colReport}
+      <div>φ(${a}) = <span class="math">${pa}</span>, &nbsp;φ(${b}) = <span class="math">${pb}</span>, &nbsp;φ(${a})·φ(${b}) = <span class="math">${pa * pb}</span>, &nbsp;φ(${a * b}) = <strong class="math"style="color:${coprime ? 'var(--success)' : 'var(--danger)'};">${pab}</strong></div> ${colReport}
     `;
 
     const wrap = document.getElementById('multSvgWrap');
@@ -353,15 +235,15 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const padL = 36, padT = 46, padR = 20, padB = 20;
     const w = padL + a * cellW + padR, h = padT + b * cellH + padB;
 
-    let svg = `<svg viewBox="0 0 ${w} ${h}" width="${Math.min(w, 600)}" style="max-width:100%;height:auto;">`;
+    let svg = `<svg viewBox="0 0 ${w} ${h}"width="${Math.min(w, 600)}"style="max-width:100%;height:auto;">`;
     for (let j = 1; j <= a; j++) {
       const x = padL + (j - 1) * cellW + cellW / 2, copA = gcd(j, a) === 1, colCrossed = step >= 1 && !copA;
-      svg += `<text class="mono" x="${x}" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="${colCrossed ? 'var(--danger)' : 'var(--text)'}">j=${j}</text>`;
-      svg += `<text x="${x}" y="35" text-anchor="middle" font-size="10" fill="${colCrossed ? 'var(--danger)' : 'var(--muted)'}">${copA ? '(j,a)=1' : 'oszlop kiesik'}</text>`;
+      svg += `<text class="mono"x="${x}"y="20"text-anchor="middle"font-size="11.5"font-weight="700"fill="${colCrossed ? 'var(--danger)' : 'var(--text)'}">j=${j}</text>`;
+      svg += `<text x="${x}"y="35"text-anchor="middle"font-size="10"fill="${colCrossed ? 'var(--danger)' : 'var(--muted)'}">${copA ? '(j,a)=1' : 'oszlop kiesik'}</text>`;
     }
 
     for (let i = 0; i < b; i++) {
-      svg += `<text class="mono" x="${padL - 10}" y="${padT + i * cellH + cellH / 2 + 4}" text-anchor="end" font-size="10.5" fill="var(--muted)">i=${i}</text>`;
+      svg += `<text class="mono"x="${padL - 10}"y="${padT + i * cellH + cellH / 2 + 4}"text-anchor="end"font-size="10.5"fill="var(--muted)">i=${i}</text>`;
       for (let j = 1; j <= a; j++) {
         const val = i * a + j, x0 = padL + (j - 1) * cellW, y0 = padT + i * cellH;
         const copA = gcd(j, a) === 1, copB = gcd(val, b) === 1, both = copA && copB;
@@ -371,19 +253,19 @@ document.documentElement.setAttribute('data-theme', 'dark');
         if (step >= 2 && copA && both) { fill = 'var(--success)'; stroke = 'var(--success)'; textCol = '#fff'; }
 
         svg += `<g opacity="${opacity}">`;
-        svg += `<rect x="${x0 + 2}" y="${y0 + 2}" width="${cellW - 4}" height="${cellH - 4}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
-        svg += `<text class="mono" x="${x0 + cellW / 2}" y="${y0 + cellH / 2 + (step >= 2 && copA ? -1 : 5)}" text-anchor="middle" font-size="14" font-weight="700" fill="${textCol}">${val}</text>`;
+        svg += `<rect x="${x0 + 2}"y="${y0 + 2}"width="${cellW - 4}"height="${cellH - 4}"rx="7"fill="${fill}"stroke="${stroke}"stroke-width="1.5"/>`;
+        svg += `<text class="mono"x="${x0 + cellW / 2}"y="${y0 + cellH / 2 + (step >= 2 && copA ? -1 : 5)}"text-anchor="middle"font-size="14"font-weight="700"fill="${textCol}">${val}</text>`;
         if (step >= 2 && copA) {
-          svg += `<text class="mono" x="${x0 + cellW / 2}" y="${y0 + cellH - 8}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${both ? 'rgba(255,255,255,0.92)' : 'var(--muted)'}">≡${val % b} (${b})</text>`;
+          svg += `<text class="mono"x="${x0 + cellW / 2}"y="${y0 + cellH - 8}"text-anchor="middle"font-size="9.5"font-weight="600"fill="${both ? 'rgba(255,255,255,0.92)' : 'var(--muted)'}">≡${val % b} (${b})</text>`;
         }
         svg += `</g>`;
       }
     }
     if (step >= 1) {
       for (let j = 1; j <= a; j++) {
-        if (gcd(j, a) > 1) {
+        if (gcd(j, a) >1) {
           const cx = padL + (j - 1) * cellW + cellW / 2;
-          svg += `<line x1="${cx}" y1="${padT - 2}" x2="${cx}" y2="${padT + b * cellH + 2}" stroke="var(--danger)" stroke-width="2.5" stroke-dasharray="5 4" stroke-opacity="0.7"/>`;
+          svg += `<line x1="${cx}"y1="${padT - 2}"x2="${cx}"y2="${padT + b * cellH + 2}"stroke="var(--danger)"stroke-width="2.5"stroke-dasharray="5 4"stroke-opacity="0.7"/>`;
         }
       }
     }
@@ -398,9 +280,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
     document.getElementById('multBRange').value = b; document.getElementById('multBNum').value = b;
     renderMult();
   }
-  ['multARange', 'multANum'].forEach(id => document.getElementById(id).addEventListener('input', e => { stopMult(); syncMultInputs(parseInt(e.target.value, 10) || 3, multState.b); }));
-  ['multBRange', 'multBNum'].forEach(id => document.getElementById(id).addEventListener('input', e => { stopMult(); syncMultInputs(multState.a, parseInt(e.target.value, 10) || 4); }));
-  document.querySelectorAll('[data-mult]').forEach(btn => btn.addEventListener('click', () => {
+  ['multARange', 'multANum'].forEach(id =>document.getElementById(id).addEventListener('input', e => { stopMult(); syncMultInputs(parseInt(e.target.value, 10) || 3, multState.b); }));
+  ['multBRange', 'multBNum'].forEach(id =>document.getElementById(id).addEventListener('input', e => { stopMult(); syncMultInputs(multState.a, parseInt(e.target.value, 10) || 4); }));
+  document.querySelectorAll('[data-mult]').forEach(btn =>btn.addEventListener('click', () => {
     stopMult(); const [a, b] = btn.dataset.mult.split(',').map(Number); multState.step = 0; syncMultInputs(a, b);
   }));
   document.getElementById('mFirst').addEventListener('click', () => { stopMult(); multState.step = 0; renderMult(); });
@@ -411,7 +293,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     if (multState.timer) { stopMult(); return; }
     if (multState.step >= 3) multState.step = 0;
     renderMult();
-    document.getElementById('mPlay').textContent = '⏸ Szünet';
+    document.getElementById('mPlay').textContent = ' Szünet';
     const sp = Number(document.getElementById('mSpeed').value);
     multState.timer = setInterval(() => {
       if (multState.step < 3) { multState.step++; renderMult(); }
@@ -422,7 +304,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
   const sumState = { n: 6, step: 2, hlK: null, timer: null };
   function stopSum() {
     if (sumState.timer) { clearInterval(sumState.timer); sumState.timer = null; }
-    document.getElementById('sPlay').textContent = '▶ Lejátszás';
+    document.getElementById('sPlay').textContent = ' Lejátszás';
   }
 
   function renderSumPhi() {
@@ -433,18 +315,18 @@ document.documentElement.setAttribute('data-theme', 'dark');
     for (let k = 1; k <= n; k++) { const g = gcd(k, n); fracs.push({ k, n, g, a: k / g, d: n / g }); }
 
     document.getElementById('sumStepLabel').textContent = `${step + 1} / 3. lépés`;
-    document.getElementById('sumFormulaPreview').textContent = `∑_{d∣${n}} φ(d) = ${divs.map(d => phi(d)).join(' + ')} = ${n}`;
+    document.getElementById('sumFormulaPreview').textContent = `∑_{d∣${n}} φ(d) = ${divs.map(d =>phi(d)).join(' + ')} = ${n}`;
 
     const banner = document.getElementById('sumBanner');
     if (step === 0) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>1. lépés: A(z) ${n} darab tört felírása</strong>Felírjuk a 1/${n}, 2/${n}, …, ${n}/${n} törteket. Összesen pontosan <strong>${n}</strong> törtünk van.`;
+      banner.innerHTML = `<strong>1. lépés: A(z) ${n} darab tört felírása</strong>Felírjuk a 1/${n}, 2/${n}, …, ${n}/${n} törteket. Összesen pontosan <strong>${n}</strong>törtünk van.`;
     } else if (step === 1) {
       banner.className = 'banner';
       banner.innerHTML = `<strong>2. lépés: Egyszerűsítés legegyszerűbb alakra</strong>Minden k/${n} törtet elosztunk g = (k, ${n})-nel: k/${n} = a/d, ahol d = ${n}/g osztója ${n}-nek, és (a, d) = 1.`;
     } else {
       banner.className = 'banner success';
-      banner.innerHTML = `<strong>3. lépés: Csoportosítás a redukált nevezők (d ∣ ${n}) szerint</strong>Minden rögzített d ∣ ${n} nevezőhöz pontosan az 1 ≤ a ≤ d, (a, d) = 1 számlálók jelennek meg, tehát pontosan <strong>φ(d)</strong> darab tört! Összeadva: ∑ φ(d) = ${n}.`;
+      banner.innerHTML = `<strong>3. lépés: Csoportosítás a redukált nevezők (d ∣ ${n}) szerint</strong>Minden rögzített d ∣ ${n} nevezőhöz pontosan az 1 ≤ a ≤ d, (a, d) = 1 számlálók jelennek meg, tehát pontosan <strong>φ(d)</strong>darab tört! Összeadva: ∑ φ(d) = ${n}.`;
     }
 
     const strip = document.getElementById('fracStrip');
@@ -465,25 +347,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
     if (step < 2) {
       sec.style.opacity = '0.35';
       grid.innerHTML = divs.map(d => `
-        <div class="bucket">
-          <div class="bucket-head"><span>d = ${d} vödör</span><span class="pill pill-info">φ(${d}) = ${phi(d)}</span></div>
-          <div class="muted">Lépj a 3. lépésre a besoroláshoz…</div>
-        </div>`).join('');
+        <div class="bucket"> <div class="bucket-head"><span>d = ${d} vödör</span><span class="pill pill-info">φ(${d}) = ${phi(d)}</span></div> <div class="muted">Lépj a 3. lépésre a besoroláshoz…</div> </div>`).join('');
     } else {
       sec.style.opacity = '1';
       grid.innerHTML = '';
       divs.forEach(d => {
-        const items = fracs.filter(f => f.d === d);
+        const items = fracs.filter(f =>f.d === d);
         const bDiv = document.createElement('div');
         bDiv.className = 'bucket';
         bDiv.innerHTML = `
-          <div class="bucket-head"><span>d = ${d}</span><span class="pill pill-ok">φ(${d}) = ${items.length}</span></div>
-          <div class="bucket-items">
-            ${items.map(f => `
-              <div class="frac-card ${hlK === f.k ? 'hl' : ''}" data-fk="${f.k}">
-                <span class="frac-num">${f.a}</span><span class="frac-den">${f.d}</span>
-                <span style="font-size:0.68rem;color:var(--muted);margin-top:2px;">=${f.k}/${n}</span>
-              </div>`).join('')}
+          <div class="bucket-head"><span>d = ${d}</span><span class="pill pill-ok">φ(${d}) = ${items.length}</span></div> <div class="bucket-items"> ${items.map(f => `
+              <div class="frac-card ${hlK === f.k ? 'hl' : ''}"data-fk="${f.k}"> <span class="frac-num">${f.a}</span><span class="frac-den">${f.d}</span> <span style="font-size:0.68rem;color:var(--muted);margin-top:2px;">=${f.k}/${n}</span> </div>`).join('')}
           </div>`;
         bDiv.querySelectorAll('.frac-card').forEach(el => {
           el.addEventListener('click', () => {
@@ -499,9 +373,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
     const sumBox = document.getElementById('sumSummaryBox');
     if (hlK !== null) {
       const f = fracs[hlK - 1];
-      sumBox.innerHTML = `Kijelölt tört: <span class="math">${f.k}/${n}</span> &nbsp;|&nbsp; gcd(${f.k}, ${n}) = <span class="math">${f.g}</span> &nbsp;⇒&nbsp; legegyszerűbb alak: <strong class="math" style="color:var(--primary);">${f.a}/${f.d}</strong> (a <strong>d = ${f.d}</strong> vödörbe kerül, mert ${f.a} · (${n}/${f.d}) = ${f.k}).`;
+      sumBox.innerHTML = `Kijelölt tört: <span class="math">${f.k}/${n}</span> &nbsp;|&nbsp; gcd(${f.k}, ${n}) = <span class="math">${f.g}</span> &nbsp;⇒&nbsp; legegyszerűbb alak: <strong class="math"style="color:var(--primary);">${f.a}/${f.d}</strong> (a <strong>d = ${f.d}</strong>vödörbe kerül, mert ${f.a} · (${n}/${f.d}) = ${f.k}).`;
     } else {
-      sumBox.innerHTML = `Összesítés: <span class="math">${divs.map(d => `φ(${d})`).join(' + ')} = ${divs.map(d => phi(d)).join(' + ')} = <strong>${n}</strong></span>.`;
+      sumBox.innerHTML = `Összesítés: <span class="math">${divs.map(d => `φ(${d})`).join(' + ')} = ${divs.map(d =>phi(d)).join(' + ')} = <strong>${n}</strong></span>.`;
     }
   }
 
@@ -510,8 +384,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
     document.getElementById('sumNRange').value = n; document.getElementById('sumNNum').value = n;
     renderSumPhi();
   }
-  ['sumNRange', 'sumNNum'].forEach(id => document.getElementById(id).addEventListener('input', e => { stopSum(); syncSumN(parseInt(e.target.value, 10) || 6); }));
-  document.querySelectorAll('[data-sumn]').forEach(btn => btn.addEventListener('click', () => { stopSum(); sumState.step = 0; syncSumN(Number(btn.dataset.sumn)); }));
+  ['sumNRange', 'sumNNum'].forEach(id =>document.getElementById(id).addEventListener('input', e => { stopSum(); syncSumN(parseInt(e.target.value, 10) || 6); }));
+  document.querySelectorAll('[data-sumn]').forEach(btn =>btn.addEventListener('click', () => { stopSum(); sumState.step = 0; syncSumN(Number(btn.dataset.sumn)); }));
   document.getElementById('sFirst').addEventListener('click', () => { stopSum(); sumState.step = 0; renderSumPhi(); });
   document.getElementById('sPrev').addEventListener('click', () => { stopSum(); sumState.step = Math.max(0, sumState.step - 1); renderSumPhi(); });
   document.getElementById('sNext').addEventListener('click', () => { stopSum(); sumState.step = Math.min(2, sumState.step + 1); renderSumPhi(); });
@@ -520,7 +394,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     if (sumState.timer) { stopSum(); return; }
     if (sumState.step >= 2) sumState.step = 0;
     renderSumPhi();
-    document.getElementById('sPlay').textContent = '⏸ Szünet';
+    document.getElementById('sPlay').textContent = ' Szünet';
     const sp = Number(document.getElementById('sSpeed').value);
     sumState.timer = setInterval(() => {
       if (sumState.step < 2) { sumState.step++; renderSumPhi(); }

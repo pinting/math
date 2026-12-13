@@ -1,11 +1,6 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Páros gráfok és BFS-rétegezés</title>
-  <style>
-    :root {
+<html lang="hu"data-theme="dark">
+<head> <meta charset="UTF-8" /> <meta name="viewport"content="width=device-width, initial-scale=1.0" /> <title>Páros gráfok és BFS-rétegezés</title> <style> :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
@@ -110,62 +105,8 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-  <div class="plain-top">
-  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.05.%20III.%20R%C3%89SZ%20-%20P%C3%A1ros%20gr%C3%A1fok%2C%20bonyolults%C3%A1g%20%C3%A9s%20%C3%A9lsz%C3%ADnez%C3%A9s.md">Jegyzet: Páros gráfok és BFS-rétegezés</a>
-  <h1>Páros gráfok és BFS-rétegezés</h1>
-</div>
-
-  <main class="container">
-
-    <div class="card">
-      <div class="card-title">
-        <span>Gráf kiválasztása és BFS gyökér (v₀)</span>
-        <span id="bfsStatusPill" class="pill pill-ok">Páros gráf (χ ≤ 2)</span>
-      </div>
-      <div class="toolbar" style="margin-bottom:0;">
-        <button class="btn btn-sm bfs-preset" data-preset="crown" type="button">Páros korona (K₃,₃)</button>
-        <button class="btn btn-sm bfs-preset" data-preset="cube" type="button">3D kocka (Q₃)</button>
-        <button class="btn btn-sm bfs-preset" data-preset="c5" type="button">C₅ páratlan kör</button>
-        <button class="btn btn-sm bfs-preset" data-preset="petersen" type="button">Petersen-gráf</button>
-        <button class="btn btn-sm bfs-preset" data-preset="jegyzet8" type="button">Jegyzet példája (χ=3, Δ=5)</button>
-        <button id="bfsLayoutBtn" class="btn btn-sm btn-active" type="button">📊 Rétegzett elrendezés (A/B)</button>
-        <button id="bfsEdgeEditBtn" class="btn btn-sm" type="button">🔗 Él kapcsolgatása</button>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title">
-          <span>Szélességi keresés (BFS) és paritásos színezés</span>
-          <span id="bfsStepCounter" class="mono" style="font-size:0.82rem;color:var(--muted);">1 / 1</span>
-        </div>
-        <div class="controls-bar">
-          <button id="bFirst" class="btn btn-sm" type="button">⏮ Első</button>
-          <button id="bPrev" class="btn btn-sm" type="button">◀ Előző</button>
-          <button id="bPlay" class="btn btn-sm btn-primary" type="button">▶ Lejátszás</button>
-          <button id="bNext" class="btn btn-sm" type="button">Következő ▶</button>
-          <button id="bLast" class="btn btn-sm" type="button">Vége ⏭</button>
-          <div class="speed-wrap">
-            <label for="bSpeed">Sebesség:</label>
-            <input id="bSpeed" type="range" min="300" max="1800" step="50" value="950" />
-          </div>
-        </div>
-        <div id="bfsBanner" class="step-banner"></div>
-        <div class="svg-wrap">
-          <svg id="bfsSvg" class="graph-svg" viewBox="0 0 640 410" preserveAspectRatio="xMidYMid meet"></svg>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Osztályok (A / B) és páratlan kör bizonyítása</div>
-        <div id="bfsDetails"></div>
-      </div>
-    </div>
-  </main>
-
-  <script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.05.%20III.%20R%C3%89SZ%20-%20P%C3%A1ros%20gr%C3%A1fok%2C%20bonyolults%C3%A1g%20%C3%A9s%20%C3%A9lsz%C3%ADnez%C3%A9s.md">Jegyzet: Páros gráfok és BFS-rétegezés</a> <h1>Páros gráfok és BFS-rétegezés</h1>
+</div> <main class="container"> <div class="card"> <div class="card-title"> <span>Gráf kiválasztása és BFS gyökér (v₀)</span> <span id="bfsStatusPill"class="pill pill-ok">Páros gráf (χ ≤ 2)</span> </div> <div class="toolbar"style="margin-bottom:0;"> <button class="btn btn-sm bfs-preset"data-preset="crown"type="button">Páros korona (K₃,₃)</button> <button class="btn btn-sm bfs-preset"data-preset="cube"type="button">3D kocka (Q₃)</button> <button class="btn btn-sm bfs-preset"data-preset="c5"type="button">C₅ páratlan kör</button> <button class="btn btn-sm bfs-preset"data-preset="petersen"type="button">Petersen-gráf</button> <button class="btn btn-sm bfs-preset"data-preset="jegyzet8"type="button">Jegyzet példája (χ=3, Δ=5)</button> <button id="bfsLayoutBtn"class="btn btn-sm btn-active"type="button">Rétegzett elrendezés (A/B)</button> <button id="bfsEdgeEditBtn"class="btn btn-sm"type="button">Él kapcsolgatása</button> </div> </div> <div class="grid-2"> <div class="card"> <div class="card-title"> <span>Szélességi keresés (BFS) és paritásos színezés</span> <span id="bfsStepCounter"class="mono"style="font-size:0.82rem;color:var(--muted);">1 / 1</span> </div> <div class="controls-bar"> <button id="bFirst"class="btn btn-sm"type="button">Első</button> <button id="bPrev"class="btn btn-sm"type="button">Előző</button> <button id="bPlay"class="btn btn-sm btn-primary"type="button">Lejátszás</button> <button id="bNext"class="btn btn-sm"type="button">Következő </button> <button id="bLast"class="btn btn-sm"type="button">Vége </button> <div class="speed-wrap"> <label for="bSpeed">Sebesség:</label> <input id="bSpeed"type="range"min="300"max="1800"step="50"value="950" /> </div> </div> <div id="bfsBanner"class="step-banner"></div> <div class="svg-wrap"> <svg id="bfsSvg"class="graph-svg"viewBox="0 0 640 410"preserveAspectRatio="xMidYMid meet"></svg> </div> </div> <div class="card"> <div class="card-title">Osztályok (A / B) és páratlan kör bizonyítása</div> <div id="bfsDetails"></div> </div> </div> </main> <script>document.documentElement.setAttribute('data-theme', 'dark');
     (function () {
       const SVG_NS = 'http://www.w3.org/2000/svg';
       
@@ -223,7 +164,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
             [180, 95], [320, 60], [460, 105], [320, 195],
             [95, 205], [210, 245], [140, 340], [320, 335]
           ];
-          coords.forEach(([x, y], i) => bNodes.push({ id: i, label: `v${i + 1}`, x, y }));
+          coords.forEach(([x, y], i) =>bNodes.push({ id: i, label: `v${i + 1}`, x, y }));
           bEdges = [[1,0],[1,3],[1,2],[2,3],[0,3],[0,4],[4,5],[4,6],[5,3],[5,7],[6,7],[3,7]];
         }
         rebuildBfs();
@@ -236,7 +177,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
         const dist = new Array(n).fill(-1);
         const parent = new Array(n).fill(-1);
-        const order = [bRoot, ...Array.from({ length: n }, (_, i) => i).filter(i => i !== bRoot)];
+        const order = [bRoot, ...Array.from({ length: n }, (_, i) =>i).filter(i =>i !== bRoot)];
         const bfsSteps = [];
 
         for (const seed of order) {
@@ -244,7 +185,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const q = [seed];
           dist[seed] = 0;
           bfsSteps.push({ v: seed, d: 0, parent: -1 });
-          while (q.length > 0) {
+          while (q.length >0) {
             const u = q.shift();
             for (const v of adj[u]) {
               if (dist[v] === -1) {
@@ -274,7 +215,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const frames = [];
         const vis = new Set();
         const treeEdges = [];
-        const lbl = (id) => bNodes[id].label;
+        const lbl = (id) =>bNodes[id].label;
 
         frames.push({
           status: 'running', visited: new Set(), treeEdges: [], badEdge: null,
@@ -300,8 +241,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
           if (dist[u] % 2 === dist[v] % 2) {
             let pu = [u], pv = [v];
             let a = u, b = v;
-            while (dist[a] > dist[b]) { a = parent[a]; pu.push(a); }
-            while (dist[b] > dist[a]) { b = parent[b]; pv.push(b); }
+            while (dist[a] >dist[b]) { a = parent[a]; pu.push(a); }
+            while (dist[b] >dist[a]) { b = parent[b]; pv.push(b); }
             while (a !== b) { a = parent[a]; b = parent[b]; pu.push(a); pv.push(b); }
             const w = a;
             const cycNodes = new Set([...pu, ...pv]);
@@ -376,8 +317,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
           }
         }
 
-        const getPos = (id) => bLayered ? frame.layerCoords[id] : bNodes[id];
-        const hasEdgeIn = (list, u, v) => list.some(([a, b]) => (a === u && b === v) || (a === v && b === u));
+        const getPos = (id) =>bLayered ? frame.layerCoords[id] : bNodes[id];
+        const hasEdgeIn = (list, u, v) =>list.some(([a, b]) => (a === u && b === v) || (a === v && b === u));
 
         bEdges.forEach(([u, v]) => {
           const p1 = getPos(u), p2 = getPos(v);
@@ -462,26 +403,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
           }
         });
         document.getElementById('bfsDetails').innerHTML = `
-          <div class="stat-box">
-            <strong>Kattints egy csúcsra</strong> új gyökérnek (<span class="mono">v₀ = ${bNodes[bRoot].label}</span>), vagy kapcsold be az él-szerkesztést!
-          </div>
-          <div class="stat-box">
-            <strong style="color:var(--primary);">A osztály (körök, páros távolság):</strong><br/>
-            <span class="mono">${A.join(', ') || '—'}</span>
-          </div>
-          <div class="stat-box">
-            <strong style="color:var(--accent);">B osztály (négyzetek, páratlan távolság):</strong><br/>
-            <span class="mono">${B.join(', ') || '—'}</span>
-          </div>
-          ${frame.oddFound ? `
-          <div class="stat-box" style="border-left:4px solid var(--danger);">
-            <strong>Páratlan kör levezetése (35. szakasz):</strong><br/>
-            • Ütköző él: <span class="mono">${bNodes[frame.oddFound.u].label}–${bNodes[frame.oddFound.v].label}</span><br/>
-            • Közös ős (LCA): <span class="mono">w = ${bNodes[frame.oddFound.w].label}</span><br/>
-            • Ágak hossza: <span class="mono">${frame.oddFound.len1}</span> és <span class="mono">${frame.oddFound.len2}</span> (azonos paritásúak!)<br/>
-            • Kör hossza: <span class="mono">${frame.oddFound.len1} + ${frame.oddFound.len2} + 1 = ${frame.oddFound.totalLen}</span> (páratlan!)<br/>
-            • Kör: <span class="mono">${frame.oddFound.cyclePathStr}</span>
-          </div>` : ''}
+          <div class="stat-box"> <strong>Kattints egy csúcsra</strong>új gyökérnek (<span class="mono">v₀ = ${bNodes[bRoot].label}</span>), vagy kapcsold be az él-szerkesztést!
+          </div> <div class="stat-box"> <strong style="color:var(--primary);">A osztály (körök, páros távolság):</strong><br/> <span class="mono">${A.join(', ') || '—'}</span> </div> <div class="stat-box"> <strong style="color:var(--accent);">B osztály (négyzetek, páratlan távolság):</strong><br/> <span class="mono">${B.join(', ') || '—'}</span> </div> ${frame.oddFound ? `
+          <div class="stat-box"style="border-left:4px solid var(--danger);"> <strong>Páratlan kör levezetése (35. szakasz):</strong><br/> • Ütköző él: <span class="mono">${bNodes[frame.oddFound.u].label}–${bNodes[frame.oddFound.v].label}</span><br/> • Közös ős (LCA): <span class="mono">w = ${bNodes[frame.oddFound.w].label}</span><br/> • Ágak hossza: <span class="mono">${frame.oddFound.len1}</span>és <span class="mono">${frame.oddFound.len2}</span> (azonos paritásúak!)<br/> • Kör hossza: <span class="mono">${frame.oddFound.len1} + ${frame.oddFound.len2} + 1 = ${frame.oddFound.totalLen}</span> (páratlan!)<br/> • Kör: <span class="mono">${frame.oddFound.cyclePathStr}</span> </div>` : ''}
         `;
 
         document.getElementById('bFirst').disabled = bFrameIdx === 0;
@@ -491,19 +415,19 @@ document.documentElement.setAttribute('data-theme', 'dark');
       }
 
       function rebuildBfs() { stopBfsPlay(); bFrames = computeBfsFrames().frames; bFrameIdx = 0; renderBfs(); }
-      function stopBfsPlay() { if (bTimer) { clearInterval(bTimer); bTimer = null; } document.getElementById('bPlay').textContent = '▶ Lejátszás'; }
+      function stopBfsPlay() { if (bTimer) { clearInterval(bTimer); bTimer = null; } document.getElementById('bPlay').textContent = ' Lejátszás'; }
 
-      document.querySelectorAll('.bfs-preset').forEach(b => b.addEventListener('click', () => loadBfsPreset(b.getAttribute('data-preset'))));
+      document.querySelectorAll('.bfs-preset').forEach(b =>b.addEventListener('click', () =>loadBfsPreset(b.getAttribute('data-preset'))));
       document.getElementById('bfsLayoutBtn').addEventListener('click', (ev) => { bLayered = !bLayered; ev.currentTarget.classList.toggle('btn-active', bLayered); renderBfs(); });
       document.getElementById('bfsEdgeEditBtn').addEventListener('click', (ev) => { bEditMode = !bEditMode; bPickA = null; ev.currentTarget.classList.toggle('btn-active', bEditMode); renderBfs(); });
       document.getElementById('bFirst').addEventListener('click', () => { stopBfsPlay(); bFrameIdx = 0; renderBfs(); });
-      document.getElementById('bPrev').addEventListener('click', () => { stopBfsPlay(); if (bFrameIdx > 0) { bFrameIdx--; renderBfs(); } });
+      document.getElementById('bPrev').addEventListener('click', () => { stopBfsPlay(); if (bFrameIdx >0) { bFrameIdx--; renderBfs(); } });
       document.getElementById('bNext').addEventListener('click', () => { stopBfsPlay(); if (bFrameIdx < bFrames.length - 1) { bFrameIdx++; renderBfs(); } });
       document.getElementById('bLast').addEventListener('click', () => { stopBfsPlay(); bFrameIdx = bFrames.length - 1; renderBfs(); });
       document.getElementById('bPlay').addEventListener('click', () => {
         if (bTimer) { stopBfsPlay(); return; }
         if (bFrameIdx >= bFrames.length - 1) bFrameIdx = 0;
-        document.getElementById('bPlay').textContent = '⏸ Szünet';
+        document.getElementById('bPlay').textContent = ' Szünet';
         const delay = 1950 - parseInt(document.getElementById('bSpeed').value, 10);
         bTimer = setInterval(() => {
           if (bFrameIdx < bFrames.length - 1) { bFrameIdx++; renderBfs(); } else stopBfsPlay();

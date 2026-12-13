@@ -1,11 +1,6 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catalan-rekurzió és bijekciók</title>
-  <style>
-    :root {
+<html lang="hu"data-theme="dark">
+<head> <meta charset="UTF-8" /> <meta name="viewport"content="width=device-width, initial-scale=1.0" /> <title>Catalan-rekurzió és bijekciók</title> <style> :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
@@ -161,85 +156,10 @@
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
 </style>
 </head>
-<body>
-  <div class="plain-top">
-  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2002.03.%20II.%20R%C3%89SZ%20-%20A%20Catalan-sz%C3%A1mok%20alkalmaz%C3%A1sai%20%C3%A9s%20%C3%B6sszefoglal%C3%A1s.md">Jegyzet: Catalan-rekurzió és bijekciók</a>
-  <h1>Catalan-rekurzió és bijekciók</h1>
-</div>
-
-  <main class="container">
-    <div class="card">
-      <div class="card-header">
-        <div class="controls-row">
-          <strong>n =</strong>
-          <button class="btn bij-n" data-n="2" type="button">n = 2 (C₂ = 2)</button>
-          <button class="btn bij-n preset-active" data-n="3" type="button">n = 3 (C₃ = 5)</button>
-          <button class="btn bij-n" data-n="4" type="button">n = 4 (C₄ = 14)</button>
-          <button class="btn bij-n" data-n="5" type="button">n = 5 (C₅ = 42)</button>
-        </div>
-        <div class="controls-row">
-          <button class="btn" id="bijPrev" type="button">◀ Előző szerkezet</button>
-          <span style="font-family:var(--mono); font-weight:800; padding:0 0.5rem;" id="bijCounter">1 / 5</span>
-          <button class="btn" id="bijNext" type="button">Következő szerkezet ▶</button>
-          <button class="btn btn-accent" id="bijRand" type="button">🎲 Véletlen</button>
-        </div>
-      </div>
-
-      <div class="banner" id="bijBanner"></div>
-      <div class="rec-strip" id="bijRecStrip"></div>
-    </div>
-
-    <div class="grid-3">
-      <!-- Panel 1: Dyck Path -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">1. Dyck-út ((0,0) → (n,n))</h2>
-          <span style="font-size:0.78rem; color:var(--muted);">Első visszatérés: (k,k)</span>
-        </div>
-        <div class="expr-box" id="dyckWordBox" style="font-size:1rem;"></div>
-        <div class="svg-wrap">
-          <svg id="bijDyckSvg" width="360" height="320" viewBox="0 0 360 320"></svg>
-        </div>
-        <p style="font-size:0.81rem; color:var(--muted); margin:0.55rem 0 0;">
-          A kék doboz a <em>C<sub>k−1</sub></em> (belső), a lila a <em>C<sub>n−k</sub></em> (hátralévő) részt mutatja. A fenti rekurziós sáv elemeire kattintva közvetlenül ugorhatsz adott <em>k</em>-hoz!
-        </p>
-      </div>
-
-      <!-- Panel 2: Polygon Triangulation -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">2. Konvex (n+2)-szög háromszögelése</h2>
-          <span style="font-size:0.78rem; color:var(--muted);">T<sub>n+2</sub> = C<sub>n</sub></span>
-        </div>
-        <div class="expr-box" id="triInfoBox" style="font-size:0.95rem;"></div>
-        <div class="svg-wrap">
-          <svg id="bijPolySvg" width="360" height="320" viewBox="0 0 360 320"></svg>
-        </div>
-        <div class="controls-row" style="margin-top:0.55rem; justify-content:space-between;">
-          <span style="font-size:0.8rem; color:var(--muted);">Kattints két nem szomszédos csúcsra átló húzásához!</span>
-          <button class="btn" id="clearUserDiags" type="button" style="padding:0.25rem 0.6rem; font-size:0.78rem;">↺ Szinkron vissza</button>
-        </div>
-      </div>
-
-      <!-- Panel 3: Parenthesization & Binary Tree -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">3. Zárójelezés &amp; Bináris fa</h2>
-          <span style="font-size:0.78rem; color:var(--muted);">n+1 tényező, n szorzás</span>
-        </div>
-        <div class="expr-box" id="parenExprBox"></div>
-        <div class="svg-wrap">
-          <svg id="bijTreeSvg" width="360" height="320" viewBox="0 0 360 320"></svg>
-        </div>
-        <p style="font-size:0.81rem; color:var(--muted); margin:0.55rem 0 0;">
-          A gyökér az utolsó szorzás: bal oldalon <em>k</em> levél (<em>C<sub>k−1</sub></em> mód), jobb oldalon <em>n+1−k</em> levél (<em>C<sub>n−k</sub></em> mód).
-        </p>
-      </div>
-    </div>
-  </main>
-
-  <script>
-document.documentElement.setAttribute('data-theme', 'dark');
+<body> <div class="plain-top"> <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2002.03.%20II.%20R%C3%89SZ%20-%20A%20Catalan-sz%C3%A1mok%20alkalmaz%C3%A1sai%20%C3%A9s%20%C3%B6sszefoglal%C3%A1s.md">Jegyzet: Catalan-rekurzió és bijekciók</a> <h1>Catalan-rekurzió és bijekciók</h1>
+</div> <main class="container"> <div class="card"> <div class="card-header"> <div class="controls-row"> <strong>n =</strong> <button class="btn bij-n"data-n="2"type="button">n = 2 (C₂ = 2)</button> <button class="btn bij-n preset-active"data-n="3"type="button">n = 3 (C₃ = 5)</button> <button class="btn bij-n"data-n="4"type="button">n = 4 (C₄ = 14)</button> <button class="btn bij-n"data-n="5"type="button">n = 5 (C₅ = 42)</button> </div> <div class="controls-row"> <button class="btn"id="bijPrev"type="button">Előző szerkezet</button> <span style="font-family:var(--mono); font-weight:800; padding:0 0.5rem;"id="bijCounter">1 / 5</span> <button class="btn"id="bijNext"type="button">Következő szerkezet </button> <button class="btn btn-accent"id="bijRand"type="button">Véletlen</button> </div> </div> <div class="banner"id="bijBanner"></div> <div class="rec-strip"id="bijRecStrip"></div> </div> <div class="grid-3"> <!-- Panel 1: Dyck Path --> <div class="card"> <div class="card-header"> <h2 class="card-title">1. Dyck-út ((0,0) → (n,n))</h2> <span style="font-size:0.78rem; color:var(--muted);">Első visszatérés: (k,k)</span> </div> <div class="expr-box"id="dyckWordBox"style="font-size:1rem;"></div> <div class="svg-wrap"> <svg id="bijDyckSvg"width="360"height="320"viewBox="0 0 360 320"></svg> </div> <p style="font-size:0.81rem; color:var(--muted); margin:0.55rem 0 0;">A kék doboz a <em>C<sub>k−1</sub></em> (belső), a lila a <em>C<sub>n−k</sub></em> (hátralévő) részt mutatja. A fenti rekurziós sáv elemeire kattintva közvetlenül ugorhatsz adott <em>k</em>-hoz!
+        </p> </div> <!-- Panel 2: Polygon Triangulation --> <div class="card"> <div class="card-header"> <h2 class="card-title">2. Konvex (n+2)-szög háromszögelése</h2> <span style="font-size:0.78rem; color:var(--muted);">T<sub>n+2</sub> = C<sub>n</sub></span> </div> <div class="expr-box"id="triInfoBox"style="font-size:0.95rem;"></div> <div class="svg-wrap"> <svg id="bijPolySvg"width="360"height="320"viewBox="0 0 360 320"></svg> </div> <div class="controls-row"style="margin-top:0.55rem; justify-content:space-between;"> <span style="font-size:0.8rem; color:var(--muted);">Kattints két nem szomszédos csúcsra átló húzásához!</span> <button class="btn"id="clearUserDiags"type="button"style="padding:0.25rem 0.6rem; font-size:0.78rem;">↺ Szinkron vissza</button> </div> </div> <!-- Panel 3: Parenthesization & Binary Tree --> <div class="card"> <div class="card-header"> <h2 class="card-title">3. Zárójelezés &amp; Bináris fa</h2> <span style="font-size:0.78rem; color:var(--muted);">n+1 tényező, n szorzás</span> </div> <div class="expr-box"id="parenExprBox"></div> <div class="svg-wrap"> <svg id="bijTreeSvg"width="360"height="320"viewBox="0 0 360 320"></svg> </div> <p style="font-size:0.81rem; color:var(--muted); margin:0.55rem 0 0;">A gyökér az utolsó szorzás: bal oldalon <em>k</em>levél (<em>C<sub>k−1</sub></em>mód), jobb oldalon <em>n+1−k</em>levél (<em>C<sub>n−k</sub></em>mód).
+        </p> </div> </div> </main> <script>document.documentElement.setAttribute('data-theme', 'dark');
     (function () {
       'use strict';
 
@@ -262,7 +182,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       }
 
       function binom(n, k) {
-        if (k < 0 || k > n) return 0;
+        if (k < 0 || k >n) return 0;
         k = Math.min(k, n - k);
         let res = 1;
         for (let i = 1; i <= k; i++) {
@@ -317,7 +237,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const sp = splitDyck(word);
         const v = a + sp.k;
         const diags = [];
-        if (v > a + 1) diags.push([a, v]);
+        if (v >a + 1) diags.push([a, v]);
         if (v < b - 1) diags.push([v, b]);
         return diags.concat(dyckToDiags(sp.d1, a, v)).concat(dyckToDiags(sp.d2, v, b));
       }
@@ -327,7 +247,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const hasEdge = (u, v) => {
           const lo = Math.min(u, v), hi = Math.max(u, v);
           if (hi - lo === 1) return true;
-          return diags.some(([x, y]) => x === lo && y === hi);
+          return diags.some(([x, y]) =>x === lo && y === hi);
         };
         for (let v = a + 1; v < b; v++) {
           if (hasEdge(a, v) && hasEdge(v, b)) {
@@ -360,7 +280,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
       function setN3(val) {
         n3 = val;
-        document.querySelectorAll('.bij-n').forEach(b => b.classList.toggle('preset-active', Number(b.dataset.n) === n3));
+        document.querySelectorAll('.bij-n').forEach(b =>b.classList.toggle('preset-active', Number(b.dataset.n) === n3));
         bijList = generateDyckWords(n3);
         bijIdx = 0;
         userSelectedVert = null;
@@ -376,7 +296,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
         document.getElementById('bijCounter').textContent = `${bijIdx + 1} / ${bijList.length}`;
         document.getElementById('bijBanner').innerHTML = `
-          <strong>Szinkronizált C<sub>${n3}</sub>-rekurzió (k = ${k}):</strong> Az első visszatérés a <strong>(${k}, ${k})</strong> pontban történik, ami a(z) <strong>${n3 + 2}-szögben</strong> az <strong>{1, ${k + 1}, ${n3 + 2}}</strong> csúcsháromszögnek, a szorzatban pedig az <strong>(${k} tényező) · (${n3 + 1 - k} tényező)</strong> felbontásnak felel meg!
+          <strong>Szinkronizált C<sub>${n3}</sub>-rekurzió (k = ${k}):</strong>Az első visszatérés a <strong>(${k}, ${k})</strong>pontban történik, ami a(z) <strong>${n3 + 2}-szögben</strong>az <strong>{1, ${k + 1}, ${n3 + 2}}</strong>csúcsháromszögnek, a szorzatban pedig az <strong>(${k} tényező) · (${n3 + 1 - k} tényező)</strong>felbontásnak felel meg!
         `;
 
         const recStrip = document.getElementById('bijRecStrip');
@@ -389,7 +309,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           span.innerHTML = `C<sub>${kk - 1}</sub>·C<sub>${n3 - kk}</sub> (${catalan(kk - 1) * catalan(n3 - kk)})`;
           span.title = `Ugrás az első k = ${kk} szerkezetre`;
           span.addEventListener('click', () => {
-            const idx = bijList.findIndex(w => splitDyck(w).k === kk);
+            const idx = bijList.findIndex(w =>splitDyck(w).k === kk);
             if (idx !== -1) {
               bijIdx = idx;
               userDiags = null;
@@ -414,22 +334,22 @@ document.documentElement.setAttribute('data-theme', 'dark');
         const stepPx = (DW - 2 * dPad) / n3;
         const dPt = (x, y) => ({ X: dPad + x * stepPx, Y: DH - dPad - y * stepPx });
         let dSvg = '';
-        if (k > 1) {
+        if (k >1) {
           const b1a = dPt(1, k - 1), b1b = dPt(k, 0);
-          dSvg += `<rect x="${b1a.X}" y="${b1a.Y}" width="${b1b.X - b1a.X}" height="${b1b.Y - b1a.Y}" fill="${P.primary}" fill-opacity="0.14"/>`;
+          dSvg += `<rect x="${b1a.X}"y="${b1a.Y}"width="${b1b.X - b1a.X}"height="${b1b.Y - b1a.Y}"fill="${P.primary}"fill-opacity="0.14"/>`;
         }
-        if (n3 - k > 0) {
+        if (n3 - k >0) {
           const b2a = dPt(k, n3), b2b = dPt(n3, k);
-          dSvg += `<rect x="${b2a.X}" y="${b2a.Y}" width="${b2b.X - b2a.X}" height="${b2b.Y - b2a.Y}" fill="${P.accent}" fill-opacity="0.14"/>`;
+          dSvg += `<rect x="${b2a.X}"y="${b2a.Y}"width="${b2b.X - b2a.X}"height="${b2b.Y - b2a.Y}"fill="${P.accent}"fill-opacity="0.14"/>`;
         }
         for (let i = 0; i <= n3; i++) {
           const a = dPt(i, 0), b = dPt(i, n3);
-          dSvg += `<line x1="${a.X}" y1="${a.Y}" x2="${b.X}" y2="${b.Y}" stroke="${P.grid}" stroke-width="1"/>`;
+          dSvg += `<line x1="${a.X}"y1="${a.Y}"x2="${b.X}"y2="${b.Y}"stroke="${P.grid}"stroke-width="1"/>`;
           const c = dPt(0, i), d = dPt(n3, i);
-          dSvg += `<line x1="${c.X}" y1="${c.Y}" x2="${d.X}" y2="${d.Y}" stroke="${P.grid}" stroke-width="1"/>`;
+          dSvg += `<line x1="${c.X}"y1="${c.Y}"x2="${d.X}"y2="${d.Y}"stroke="${P.grid}"stroke-width="1"/>`;
         }
         const da = dPt(0, 0), db = dPt(n3, n3);
-        dSvg += `<line x1="${da.X}" y1="${da.Y}" x2="${db.X}" y2="${db.Y}" stroke="${P.muted}" stroke-dasharray="4,4" stroke-width="1.4"/>`;
+        dSvg += `<line x1="${da.X}"y1="${da.Y}"x2="${db.X}"y2="${db.Y}"stroke="${P.muted}"stroke-dasharray="4,4"stroke-width="1.4"/>`;
 
         let cx = 0, cy = 0;
         for (let i = 0; i < word.length; i++) {
@@ -439,14 +359,14 @@ document.documentElement.setAttribute('data-theme', 'dark');
           let col = P.warn;
           if (i >= 1 && i < 2 * k - 1) col = P.primary;
           else if (i >= 2 * k) col = P.accent;
-          dSvg += `<line x1="${pA.X}" y1="${pA.Y}" x2="${pB.X}" y2="${pB.Y}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+          dSvg += `<line x1="${pA.X}"y1="${pA.Y}"x2="${pB.X}"y2="${pB.Y}"stroke="${col}"stroke-width="4"stroke-linecap="round"/>`;
           cx = nx; cy = ny;
         }
         const retP = dPt(k, k);
-        dSvg += `<circle cx="${da.X}" cy="${da.Y}" r="4.5" fill="${P.text}"/>`;
-        dSvg += `<circle cx="${db.X}" cy="${db.Y}" r="4.5" fill="${P.text}"/>`;
-        dSvg += `<circle cx="${retP.X}" cy="${retP.Y}" r="6.5" fill="${P.surface}" stroke="${P.danger}" stroke-width="3"/>`;
-        dSvg += `<text x="${retP.X - 8}" y="${retP.Y - 10}" text-anchor="end" fill="${P.danger}" font-size="12" font-weight="800">(${k},${k})</text>`;
+        dSvg += `<circle cx="${da.X}"cy="${da.Y}"r="4.5"fill="${P.text}"/>`;
+        dSvg += `<circle cx="${db.X}"cy="${db.Y}"r="4.5"fill="${P.text}"/>`;
+        dSvg += `<circle cx="${retP.X}"cy="${retP.Y}"r="6.5"fill="${P.surface}"stroke="${P.danger}"stroke-width="3"/>`;
+        dSvg += `<text x="${retP.X - 8}"y="${retP.Y - 10}"text-anchor="end"fill="${P.danger}"font-size="12"font-weight="800">(${k},${k})</text>`;
         dyckSvg.innerHTML = dSvg;
 
         // ---- 2. Polygon Triangulation SVG ----
@@ -469,19 +389,19 @@ document.documentElement.setAttribute('data-theme', 'dark');
         let pSvg = '';
         if (userDiags === null) {
           const p1 = vCoord(1), pk = vCoord(k + 1), pm = vCoord(m);
-          pSvg += `<polygon points="${p1.x},${p1.y} ${pk.x},${pk.y} ${pm.x},${pm.y}" fill="${P.warn}" fill-opacity="0.16"/>`;
+          pSvg += `<polygon points="${p1.x},${p1.y} ${pk.x},${pk.y} ${pm.x},${pm.y}"fill="${P.warn}"fill-opacity="0.16"/>`;
         }
         for (let i = 1; i <= m; i++) {
           const j = i === m ? 1 : i + 1;
           const pa = vCoord(i), pb = vCoord(j);
           const isBase = (i === m && j === 1);
-          pSvg += `<line x1="${pa.x}" y1="${pa.y}" x2="${pb.x}" y2="${pb.y}" stroke="${isBase ? P.danger : P.muted}" stroke-width="${isBase ? 4 : 2.2}"/>`;
+          pSvg += `<line x1="${pa.x}"y1="${pa.y}"x2="${pb.x}"y2="${pb.y}"stroke="${isBase ? P.danger : P.muted}"stroke-width="${isBase ? 4 : 2.2}"/>`;
         }
         activeDiags.forEach(([u, v]) => {
           const pa = vCoord(u), pb = vCoord(v);
           const isApexEdge = (u === 1 && v === k + 1) || (u === k + 1 && v === m);
           const col = userDiags !== null ? P.primary : (isApexEdge ? P.warn : (v <= k + 1 ? P.primary : P.accent));
-          pSvg += `<line x1="${pa.x}" y1="${pa.y}" x2="${pb.x}" y2="${pb.y}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+          pSvg += `<line x1="${pa.x}"y1="${pa.y}"x2="${pb.x}"y2="${pb.y}"stroke="${col}"stroke-width="3.2"stroke-linecap="round"/>`;
         });
         for (let i = 1; i <= m; i++) {
           const p = vCoord(i);
@@ -491,11 +411,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const stroke = isSel ? P.danger : (isApex ? P.warn : P.text);
           const lx = cxP + (R + 20) * Math.cos(p.ang);
           const ly = cyP + (R + 20) * Math.sin(p.ang) + 4;
-          pSvg += `<g class="poly-v" data-v="${i}" style="cursor:pointer;">
-            <circle cx="${p.x}" cy="${p.y}" r="14" fill="transparent"/>
-            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 8.5 : 6.5}" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/>
-            <text x="${lx}" y="${ly}" text-anchor="middle" fill="${isApex ? P.warn : P.text}" font-size="12.5" font-weight="800" font-family="monospace">${i}</text>
-          </g>`;
+          pSvg += `<g class="poly-v"data-v="${i}"style="cursor:pointer;"> <circle cx="${p.x}"cy="${p.y}"r="14"fill="transparent"/> <circle cx="${p.x}"cy="${p.y}"r="${isSel ? 8.5 : 6.5}"fill="${fill}"stroke="${stroke}"stroke-width="2.4"/> <text x="${lx}"y="${ly}"text-anchor="middle"fill="${isApex ? P.warn : P.text}"font-size="12.5"font-weight="800"font-family="monospace">${i}</text> </g>`;
         }
         polySvg.innerHTML = pSvg;
 
@@ -520,7 +436,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
               return;
             }
             let base = userDiags !== null ? userDiags.slice() : dyckToDiags(word, 1, m).slice();
-            const existsIdx = base.findIndex(([x, y]) => x === a && y === b);
+            const existsIdx = base.findIndex(([x, y]) =>x === a && y === b);
             if (existsIdx !== -1) {
               base.splice(existsIdx, 1);
             } else {
@@ -579,24 +495,24 @@ document.documentElement.setAttribute('data-theme', 'dark');
           const isRoot = node === laid;
           const leftCol = isRoot ? P.primary : sideColor;
           const rightCol = isRoot ? P.accent : sideColor;
-          tSvg += `<line x1="${node.x}" y1="${node.y}" x2="${node.left.x}" y2="${node.left.y}" stroke="${leftCol}" stroke-width="2.8"/>`;
-          tSvg += `<line x1="${node.x}" y1="${node.y}" x2="${node.right.x}" y2="${node.right.y}" stroke="${rightCol}" stroke-width="2.8"/>`;
+          tSvg += `<line x1="${node.x}"y1="${node.y}"x2="${node.left.x}"y2="${node.left.y}"stroke="${leftCol}"stroke-width="2.8"/>`;
+          tSvg += `<line x1="${node.x}"y1="${node.y}"x2="${node.right.x}"y2="${node.right.y}"stroke="${rightCol}"stroke-width="2.8"/>`;
           drawEdges(node.left, leftCol);
           drawEdges(node.right, rightCol);
         }
         function drawNodes(node, sideColor) {
           if (node.leaf) {
-            tSvg += `<circle cx="${node.x}" cy="${node.y}" r="13" fill="${P.surface}" stroke="${sideColor}" stroke-width="2.2"/>`;
-            tSvg += `<text x="${node.x}" y="${node.y + 4.5}" text-anchor="middle" fill="${P.text}" font-size="13" font-weight="800" font-family="monospace">${node.leaf}</text>`;
+            tSvg += `<circle cx="${node.x}"cy="${node.y}"r="13"fill="${P.surface}"stroke="${sideColor}"stroke-width="2.2"/>`;
+            tSvg += `<text x="${node.x}"y="${node.y + 4.5}"text-anchor="middle"fill="${P.text}"font-size="13"font-weight="800"font-family="monospace">${node.leaf}</text>`;
             return;
           }
           const isRoot = node === laid;
           const col = isRoot ? P.warn : sideColor;
           drawNodes(node.left, isRoot ? P.primary : sideColor);
           drawNodes(node.right, isRoot ? P.accent : sideColor);
-          tSvg += `<circle cx="${node.x}" cy="${node.y}" r="${isRoot ? 8.5 : 6.5}" fill="${col}" stroke="${P.surface}" stroke-width="2"/>`;
+          tSvg += `<circle cx="${node.x}"cy="${node.y}"r="${isRoot ? 8.5 : 6.5}"fill="${col}"stroke="${P.surface}"stroke-width="2"/>`;
           if (isRoot) {
-            tSvg += `<text x="${node.x}" y="${node.y - 13}" text-anchor="middle" fill="${P.warn}" font-size="11" font-weight="800">gyökér (·)</text>`;
+            tSvg += `<text x="${node.x}"y="${node.y - 13}"text-anchor="middle"fill="${P.warn}"font-size="11"font-weight="800">gyökér (·)</text>`;
           }
         }
         drawEdges(laid, P.primary);
@@ -605,7 +521,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
       }
 
       document.querySelectorAll('.bij-n').forEach(b => {
-        b.addEventListener('click', () => setN3(Number(b.dataset.n)));
+        b.addEventListener('click', () =>setN3(Number(b.dataset.n)));
       });
       document.getElementById('bijPrev').addEventListener('click', () => {
         bijIdx = (bijIdx - 1 + bijList.length) % bijList.length;

@@ -174,7 +174,7 @@ Most mindkét oldalt elosztva $p_1^{\alpha_1}$-gyel, az $n / p_1^{\alpha_1}$ sz�
 
 ### 2.1. Eratoszthenész szitája
 
-> **Interaktív animáció:** [Eratoszthenész szitája](../../../animations/eratoszthenesz-szitaja.html)
+> **Algoritmikus példa:** [Eratoszthenész szitája](../../../animations/eratoszthenesz-szitaja.html)
 
 Eratoszthenész (i. e. 276 körül – i. e. 194 körül) az észak-afrikai Kürénében született, és az alexandriai könyvtár vezetőjeként működött. Matematikus, földrajztudós, csillagász, filozófus, költő és zenész volt egy személyben; nevéhez fűződik a Föld kerületének első tudományos meghatározása is. Fiatal korában „Bétának” becézték, arra utalva, hogy sok mindennel foglalkozik, de mindenben csak a második legjobb (a béta a görög ábécé második betűje); később sokoldalúságáért inkább „Pentatlosznak”, öttusázónak nevezték.
 
@@ -596,7 +596,7 @@ A fő nehézség tehát annak bizonyítása, hogy $\mathbb{Z}$-ben a kitüntetet
 
 ### 3.3. Az euklideszi algoritmus
 
-> **Interaktív animáció:** [Euklideszi & Kiterjesztett euklideszi algoritmus (Bézout)](../../../animations/euklideszi-algoritmus.html)
+> **Algoritmikus példa:** [Euklideszi & Kiterjesztett euklideszi algoritmus (Bézout)](../../../animations/euklideszi-algoritmus.html)
 
 Az euklideszi algoritmus nevét az ókori görög matematikusról, Eukleidészről kapta, aki az *Elemek* című művében írta le (i. e. 300 körül). Ez az egyik legrégebbi, ma is gyakran használt algoritmus.
 

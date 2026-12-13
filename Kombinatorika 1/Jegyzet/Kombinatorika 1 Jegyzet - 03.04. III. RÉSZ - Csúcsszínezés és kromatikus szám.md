@@ -114,7 +114,7 @@ Ebben a gráfban a csúcsokat sikerült $3$ színnel ($1, 2, 3$) jól kiszínezn
 
 ## 34. A kromatikus szám becslései: klikkszám és mohó színezés
 
-> **Interaktív animáció:** [Mohó csúcsszínezés & Brooks-tétel (Lovász-sorrend)](../../animations/moho-szines-brooks.html)
+> **Algoritmikus példa:** [Mohó csúcsszínezés & Brooks-tétel (Lovász-sorrend)](../../animations/moho-szines-brooks.html)
 
 Egy tetszőleges gráf kromatikus számának közvetlen kiszámítása nehéz feladat. Szükségünk van olyan könnyen számolható gráftulajdonságokra, amelyek alsó és felső korlátot adnak $\chi(G)$-re.
 
