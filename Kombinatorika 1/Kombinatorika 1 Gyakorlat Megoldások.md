@@ -2697,7 +2697,7 @@ Jelölje $x$ a hatodik csúcs fokszámát!
   scale=1.05,
   v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
 ]
-  \node[v, fill=yellow!20, label=above:{$v_1 \ (d=5)$}] (v1) at (0, 0) {$v_1$};
+  \node[v, fill=yellow!20, label=below:{$v_1 \ (d=5)$}] (v1) at (0, 0) {$v_1$};
   \node[v, label=above:{$v_2 \ (d=4)$}] (v2) at (90:2) {$v_2$};
   \node[v, label=right:{$v_3 \ (d=3)$}] (v3) at (18:2) {$v_3$};
   \node[v, label=below right:{$v_4 \ (d=3)$}] (v4) at (-54:2) {$v_4$};
@@ -5517,11 +5517,11 @@ A palotában összesen **22 ajtó** (él) található:
   \node[corridor] (F1) at (2.2, 3.5) {$F_1$ \scriptsize (2)};
   \node[corridor] (F2) at (2.2, 0.5) {$F_2$ \scriptsize (2)};
   \node[hall] (K1) at (1.8, 2) {$K_1$ \scriptsize (4)};
-  \node[oddroom] (B1) at (3.3, 2.6) {$B_1$ \scriptsize (3)};
-  \node[oddroom] (B2) at (3.3, 1.4) {$B_2$ \scriptsize (3)};
+  \node[oddroom] (B1) at (3.1, 2.6) {$B_1$ \scriptsize (3)};
+  \node[oddroom] (B2) at (3.1, 1.4) {$B_2$ \scriptsize (3)};
 
-  \node[oddroom] (B3) at (4.7, 2.6) {$B_3$ \scriptsize (3)};
-  \node[oddroom] (B4) at (4.7, 1.4) {$B_4$ \scriptsize (3)};
+  \node[oddroom] (B3) at (4.9, 2.6) {$B_3$ \scriptsize (3)};
+  \node[oddroom] (B4) at (4.9, 1.4) {$B_4$ \scriptsize (3)};
   \node[hall] (K2) at (6.2, 2) {$K_2$ \scriptsize (4)};
   \node[corridor] (F3) at (5.8, 3.5) {$F_3$ \scriptsize (2)};
   \node[corridor] (F4) at (5.8, 0.5) {$F_4$ \scriptsize (2)};
@@ -6667,7 +6667,7 @@ Mivel a két duális gráfnak eltérő a fokszámsorozata ($7$-es fokú csúcs a
     \node[pt, label=below right:{\scriptsize $F$}] (F1) at (3.4, -0.7) {};
     \draw[thick] (A1) -- (B1) -- (C1) -- (D1) -- (A1) -- (C1);
     \draw[thick] (C1) -- (E1) -- (F1) -- (C1);
-    \node at (1.7, -1.65) {\scriptsize 1. síkrajz: duális fokszámok $(7,3,3,3)$};
+    \node at (1.7, -1.95) {\scriptsize 1. síkrajz: duális fokszámok $(7,3,3,3)$};
   \end{scope}
 
   % 2. rajz: belul
@@ -6680,7 +6680,7 @@ Mivel a két duális gráfnak eltérő a fokszámsorozata ($7$-es fokú csúcs a
     \node[pt, label=below:{\tiny $F$}] (F2) at (1.8, 0.25) {};
     \draw[thick] (A2) -- (B2) -- (C2) -- (D2) -- (A2) -- (C2);
     \draw[thick] (C2) -- (E2) -- (F2) -- (C2);
-    \node at (1.5, -1.65) {\scriptsize 2. síkrajz: duális fokszámok $(6,4,3,3)$};
+    \node at (1.5, -1.95) {\scriptsize 2. síkrajz: duális fokszámok $(6,4,3,3)$};
   \end{scope}
 \end{tikzpicture}
 \end{adjustbox}
@@ -7497,7 +7497,7 @@ $$\alpha(\overline{C_3}) = \mathbf{3}, \qquad \nu(\overline{C_3}) = \mathbf{0}, 
     \draw[dashed, black!30] (a1)--(a2)--(a3)--(a4)--(a1);
     \draw[very thick, red!80!black] (a1)--(a3);
     \draw[very thick, red!80!black] (a2)--(a4);
-    \node at (0, -1.55) {\scriptsize $\overline{C_4} \cong 2K_2$: $\nu=2, \varrho=2$};
+    \node at (0, -1.85) {\scriptsize $\overline{C_4} \cong 2K_2$: $\nu=2, \varrho=2$};
   \end{scope}
 
   % C5 komplementere (n=5)
@@ -7509,7 +7509,7 @@ $$\alpha(\overline{C_3}) = \mathbf{3}, \qquad \nu(\overline{C_3}) = \mathbf{0}, 
     \draw[thick, black!45] (b1)--(b3)--(b5)--(b2)--(b4)--(b1);
     \draw[very thick, red!80!black] (b1)--(b3);
     \draw[very thick, red!80!black] (b2)--(b4);
-    \node at (0, -1.55) {\scriptsize $\overline{C_5} \cong C_5$: $\nu=2, \varrho=3$};
+    \node at (0, -1.85) {\scriptsize $\overline{C_5} \cong C_5$: $\nu=2, \varrho=3$};
   \end{scope}
 
   % C6 komplementere (n=6)
@@ -7523,7 +7523,7 @@ $$\alpha(\overline{C_3}) = \mathbf{3}, \qquad \nu(\overline{C_3}) = \mathbf{0}, 
     \draw[very thick, red!80!black] (c1)--(c4);
     \draw[very thick, red!80!black] (c2)--(c5);
     \draw[very thick, red!80!black] (c3)--(c6);
-    \node at (0, -1.55) {\scriptsize $\overline{C_6}$: $3$ főátló, $\nu=3, \varrho=3$};
+    \node at (0, -1.85) {\scriptsize $\overline{C_6}$: $3$ főátló, $\nu=3, \varrho=3$};
   \end{scope}
 \end{tikzpicture}
 \end{adjustbox}
@@ -9788,12 +9788,12 @@ $$P = v_1 v_2 \dots v_m.$$
   \draw[very thick] (v1) -- (v2) -- (dots1) -- (vi) -- (dots2) -- (vj) -- (dots3) -- (vm);
 
   % Hurkok (v1-bol vi-be es vj-be)
-  \draw[thick, blue!80!black] (v1) to[bend left=35] node[above, font=\scriptsize] {$v_1 v_i \text{ húr}$} (vi);
-  \draw[thick, red!80!black] (v1) to[bend left=45] node[above, font=\scriptsize] {$v_1 v_j \text{ húr}$} (vj);
+  \draw[thick, blue!80!black] (v1) to[bend left=42] node[above, font=\scriptsize] {$v_1 v_i \text{ húr}$} (vi);
+  \draw[thick, red!80!black] (v1) to[bend left=50] node[above, font=\scriptsize] {$v_1 v_j \text{ húr}$} (vj);
 
   % Feliratok a harom korre
-  \node[font=\footnotesize, blue!80!black] at (1.6, 0.7) {$C_1 \ (h=i)$};
-  \node[font=\footnotesize, red!80!black] at (2.6, 1.4) {$C_2 \ (h=j)$};
+  \node[font=\footnotesize, blue!80!black] at (1.6, 0.42) {$C_1 \ (h=i)$};
+  \node[font=\footnotesize, red!80!black] at (3.2, 0.72) {$C_2 \ (h=j)$};
   \node[font=\footnotesize, green!50!black] at (4.2, -0.5) {$C_3 \ (h=j-i+2)$};
 \end{tikzpicture}
 \end{adjustbox}
@@ -10619,12 +10619,12 @@ $$P = v_1 v_2 \dots v_m.$$
   \draw[very thick] (v1) -- (v2) -- (dots1) -- (vi) -- (dots2) -- (vj) -- (dots3) -- (vm);
 
   % Hurkok (v1-bol vi-be es vj-be)
-  \draw[thick, blue!80!black] (v1) to[bend left=35] node[above, font=\scriptsize] {$v_1 v_i \text{ húr}$} (vi);
-  \draw[thick, red!80!black] (v1) to[bend left=45] node[above, font=\scriptsize] {$v_1 v_j \text{ húr}$} (vj);
+  \draw[thick, blue!80!black] (v1) to[bend left=42] node[above, font=\scriptsize] {$v_1 v_i \text{ húr}$} (vi);
+  \draw[thick, red!80!black] (v1) to[bend left=50] node[above, font=\scriptsize] {$v_1 v_j \text{ húr}$} (vj);
 
   % Feliratok a harom korre
-  \node[font=\footnotesize, blue!80!black] at (1.6, 0.7) {$C_1 \ (h=i)$};
-  \node[font=\footnotesize, red!80!black] at (2.6, 1.4) {$C_2 \ (h=j)$};
+  \node[font=\footnotesize, blue!80!black] at (1.6, 0.42) {$C_1 \ (h=i)$};
+  \node[font=\footnotesize, red!80!black] at (3.2, 0.72) {$C_2 \ (h=j)$};
   \node[font=\footnotesize, green!50!black] at (4.2, -0.5) {$C_3 \ (h=j-i+2)$};
 \end{tikzpicture}
 \end{adjustbox}

@@ -6,7 +6,7 @@ A kombinatorika a véges struktúrák tudománya. Ebben a félévben három nagy
 - **gráfelmélet**: pontok és az őket összekötő vonalak rendszereinek vizsgálata;
 - **halmazrendszerek**: egy alaphalmaz részhalmazainak családjai.
 
-Az első három rész a leszámlálással és a gráfelmélettel foglalkozik; a negyedik rész végén, a Sperner- és az Erdős–Ko–Rado-tételnél jutunk el a halmazrendszerekhez.
+Az első három rész a leszámlálással és a gráfelmélettel foglalkozik; a negyedik rész végén, a Sperner-, az Erdős–Ko–Rado- és a Bollobás-tételnél jutunk el a halmazrendszerekhez.
 
 Az első rész a leszámlálásról szól. A kérdések egyszerűen hangzanak („hány átlója van egy konvex 100-szögnek?”, „hányféleképpen ülhet le öt házaspár egy kerek asztal köré?”), a válaszhoz azonban rendszerezett gondolkodásra van szükség. Ennek az eszköztárát építjük fel.
 

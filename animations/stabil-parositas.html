@@ -962,7 +962,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       var cond2 = bp.curXofY === -1 ? (yStr + ' szabad') : (xStr + ' >_' + yStr + ' X' + (bp.curXofY + 1));
       html += '<div class="blocking-item">' +
         '<strong>(' + xStr + ', ' + yStr + ')</strong> blokkoló pár:<br>' +
-        '<span class="mono">' + cond1 + '</span>és <span class="mono">' + cond2 + '</span> — kölcsönösen jobban járnának egymással!</div>';
+        '<span class="mono">' + cond1 + '</span> és <span class="mono">' + cond2 + '</span> — kölcsönösen jobban járnának egymással!</div>';
     });
     el.innerHTML = html;
   }

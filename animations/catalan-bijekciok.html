@@ -369,9 +369,11 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
         const dyckBox = document.getElementById('dyckWordBox');
         dyckBox.innerHTML = `<span style="color:${P.warn}">J</span><span style="color:${P.primary}">${sp.d1 || 'ε'}</span><span style="color:${P.warn}">F</span><span style="color:${P.accent}">${sp.d2 || 'ε'}</span>`;
         const dyckSvg = document.getElementById('bijDyckSvg');
-        const DW = 360, DH = 320, dPad = 36;
-        const stepPx = (DW - 2 * dPad) / n3;
-        const dPt = (x, y) => ({ X: dPad + x * stepPx, Y: DH - dPad - y * stepPx });
+        const DW = 360, DH = 320, dPad = 34;
+        const stepPx = (Math.min(DW, DH) - 2 * dPad) / n3;
+        const xOff = (DW - n3 * stepPx) / 2;
+        const yOff = (DH - n3 * stepPx) / 2;
+        const dPt = (x, y) => ({ X: xOff + x * stepPx, Y: DH - yOff - y * stepPx });
         let dSvg = '';
         if (k >1) {
           const b1a = dPt(1, k - 1), b1b = dPt(k, 0);

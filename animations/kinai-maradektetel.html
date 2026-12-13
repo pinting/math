@@ -111,7 +111,7 @@
   .banner.success { border-left-color: var(--success); background: var(--success-soft); }
   .banner.danger { border-left-color: var(--danger); background: var(--danger-soft); }
   .banner.warn { border-left-color: var(--warn); background: var(--warn-soft); }
-  .banner strong { display: block; margin-bottom: 0.2rem; }
+  .banner > strong:first-child { display: block; margin-bottom: 0.2rem; }
 
   .steps-list { display: flex; flex-direction: column; gap: 0.5rem; }
   .step-item { padding: 0.65rem 0.85rem; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-alt); cursor: pointer; transition: all 0.15s; font-size: 0.89rem; }
@@ -511,7 +511,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     curLabel.textContent = `x = ${curPt.x} → (${curPt.c}, ${curPt.r})`;
 
     const cell = Math.max(26, Math.min(44, Math.floor(380 / Math.max(m1, m2))));
-    const padL = 44, padT = 36, padR = 20, padB = 26;
+    const padL = 44, padT = 46, padR = 20, padB = 26;
     const w = padL + m1 * cell + padR, h = padT + m2 * cell + padB;
 
     const visitedMap = new Map();

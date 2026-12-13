@@ -16,11 +16,11 @@ Egyenlőség pontosan akkor áll fenn, ha az $a_i$ számok mind egyenlők.
 
 *Bizonyítás.* Legyen $G$ egy $n$ csúcsú, $e = |E(G)|$ élű gráf, amelyben nincs háromszög. Ha két $x \ne y$ csúcs össze van kötve egy éllel, akkor **nincs közös szomszédjuk** (egy közös szomszéd $x$-szel és $y$-nal háromszöget alkotna), tehát a szomszédaik száma együtt legfeljebb $n$:
 $$\deg(x) + \deg(y) \le n \qquad \text{minden } xy \in E(G) \text{ élre.}$$
-Annyi ilyen egyenlőtlenségünk van, ahány él ($e$ darab). Adjuk össze ezeket az összes $xy \in E(G)$ élre! A jobb oldalon $e \cdot n$ áll. A bal oldalon minden egyes $x \in V(G)$ csúcs $\deg(x)$ pontosan annyiszor fordul elő, ahány él illeszkedik $x$-re, vagyis $\deg(x)$-szer! Így a bal oldal összege $\sum_{x \in V(G)} \deg(x)^2$.
+Annyi ilyen egyenlőtlenségünk van, ahány él ($e$ darab). Adjuk össze ezeket az összes $xy \in E(G)$ élre! A jobb oldalon $e \cdot n$ áll. A bal oldalon minden egyes $x \in V(G)$ csúcs $\deg(x)$ foka pontosan annyiszor fordul elő, ahány él illeszkedik $x$-re, vagyis $\deg(x)$-szer! Így a bal oldal összege $\sum_{x \in V(G)} \deg(x)^2$.
 
-Alkalmazzuk most a $(*)$ számtani–négyzetes közép egyenlőtlenséget a $a_x = \deg(x)$ számokra, és használjuk a kézfogási lemmát ($\sum_{x \in V(G)} \deg(x) = 2e$):
+Alkalmazzuk most a $(*)$ számtani–négyzetes közép egyenlőtlenséget az $a_x = \deg(x)$ számokra, és használjuk a kézfogási lemmát ($\sum_{x \in V(G)} \deg(x) = 2e$):
 $$\frac{1}{n}(2e)^2 = \frac{1}{n}\left(\sum_{x \in V(G)} \deg(x)\right)^2 \le \sum_{x \in V(G)} \deg(x)^2 \le e \cdot n.$$
-Ebből
+Ebből ($e = 0$ esetén az állítás triviális, $e > 0$ esetén pedig $e$-vel osztva)
 $$\frac{4e^2}{n} \le e \cdot n \implies 4e^2 \le e n^2 \implies e \le \frac{n^2}{4}.$$
 Mivel $e$ egész, $e \le \lfloor n^2/4 \rfloor$.
 
@@ -56,7 +56,7 @@ A kettőt összevetve:
 $$\sum_{x \in V(G)} \binom{\deg(x)}{2} \le \binom{n}{2}.$$
 Szorozzuk meg mindkét oldalt $2$-vel:
 $$\sum_{x \in V(G)} \big(\deg(x)^2 - \deg(x)\big) \le n(n - 1), \qquad \sum_{x \in V(G)} \deg(x)^2 - \sum_{x \in V(G)} \deg(x) \le n(n - 1).$$
-A kézfogási lemma szerint $\sum_{x \in V(G)} \deg(x) = 2e$, a számtani–négyzetes közép egyenlőtlenség $(*)$ szerint pedig $\sum_{x \in V(G)} \deg(x)^2 \ge \frac{1}{n}\left(\sum_{x \in V(G)} \deg(x)\right)^2 = \frac{1}{n}(2e)^2$. Így
+A kézfogási lemma szerint $\sum_{x \in V(G)} \deg(x) = 2e$ (ahol $e = |E(G)|$), a számtani–négyzetes közép egyenlőtlenség $(*)$ szerint pedig $\sum_{x \in V(G)} \deg(x)^2 \ge \frac{1}{n}\left(\sum_{x \in V(G)} \deg(x)\right)^2 = \frac{1}{n}(2e)^2$. Így
 $$\frac{1}{n}(2e)^2 - 2e \le \sum_{x \in V(G)} \deg(x)^2 - 2e \le n(n - 1),$$
 ahonnan $n$-nel szorozva és rendezve egy $e$-ben másodfokú egyenlőtlenséget kapunk:
 $$4e^2 - 2ne - n^2(n - 1) \le 0.$$
@@ -136,7 +136,7 @@ Mivel $n_2 \ge n_1 + 2$, fennáll, hogy $n_2 - n_1 \ge 2$, tehát $(n_2 - n_1) -
 Ezt ismételve elérhető, hogy az osztályok közötti méretkülönbség legfeljebb $1$ legyen, miközben az élszám minden lépésben szigorúan nő — ez a kiegyenlített osztályelosztás pedig éppen a $T(n, r)$ Turán-gráf. $\blacksquare$
 
 ::: kiegeszites
-**Kiegészítés — a Turán-tétel felső korlátjának bizonyítása** (az 1. lépés, indukcióval $n$ szerint, $r$ rögzített). Ha $n \le r$, akkor $T(n, r) = K_n$, és nincs mit bizonyítani. Legyen $n > r$, és $G$ egy $K_{r+1}$-mentes, $n$ csúcsú gráf **maximális** élszámmal. Ekkor $G$ tartalmaz $K_r$-et: $G$ nem teljes (hiszen $n \ge r + 1$), és bármely új élt hozzávéve keletkezne egy $K_{r+1}$, amelyből az új él egyik végpontját elhagyva egy $G$-beli $K_r$ marad.
+**Kiegészítés — a Turán-tétel felső korlátjának teljes bizonyítása** (a fenti kétlépéses gondolatmenet helyett közvetlenül, indukcióval $n$ szerint, $r$ rögzített). Ha $n \le r$, akkor $T(n, r) = K_n$, és nincs mit bizonyítani. Legyen $n > r$, és $G$ egy $K_{r+1}$-mentes, $n$ csúcsú gráf **maximális** élszámmal. Ekkor $G$ tartalmaz $K_r$-et: $G$ nem teljes (hiszen $n \ge r + 1$), és bármely új élt hozzávéve keletkezne egy $K_{r+1}$, amelyből az új él egyik végpontját elhagyva egy $G$-beli $K_r$ marad.
 
 Legyen $Q$ egy $K_r$ csúcshalmaza. A $G$ éleit három csoportba osztjuk:
 
@@ -165,7 +165,7 @@ A fő kérdés: **adott városban bizonyos feltételek mellett legfeljebb hány 
 
 > **Tétel (Sperner, 1928).** Ha $\mathcal{F} = \{C_1, \dots, C_m\}$ az $[n]$ részhalmazaiból álló Sperner-rendszer, akkor
 > $$m = |\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}.$$
-> Egyenlőség pontosan akkor áll fenn, ha minden $i$-re $|C_i| = \lfloor n/2 \rfloor$, vagy (páratlan $n$ esetén) minden $i$-re $|C_i| = \lceil n/2 \rceil$.
+> Egyenlőség pontosan akkor áll fenn, ha $\mathcal{F}$ az $[n]$ összes $\lfloor n/2 \rfloor$ elemű részhalmazából áll, vagy (páratlan $n$ esetén) az összes $\lceil n/2 \rceil$ elemű részhalmazából.
 
 Például **páros, $2k$ elemű** alaphalmaz esetén a maximális méretű Sperner-rendszer az összes $k$ elemű részhalmaz családja ($\binom{2k}{k}$ taggal), **páratlan, $2k + 1$ elemű** alaphalmaz esetén pedig az összes $k$ elemű vagy az összes $k + 1$ elemű részhalmaz családja ($\binom{2k+1}{k} = \binom{2k+1}{k+1}$ taggal). (Az egyenlőségi állítást az előadáson tényként mondtuk ki, nem bizonyítottuk.)
 
@@ -222,7 +222,7 @@ A kulcsmegfigyelés: **egy Sperner-rendszer minden láncból legfeljebb egy tago
 
 *Bizonyítás (a Hall-tétellel).* Készítsünk gráfot a $V$ részhalmazaiból! A gráfnak $n + 1$ **szintje** van: a $0$-adik szinten az üres halmaz ($\binom{n}{0} = 1$ darab), az $1$. szinten az egyeleműek ($\binom{n}{1}$), és általában az $i$-edik szinten az $i$ elemű részhalmazok találhatók ($\binom{n}{i}$ darab), egészen az $n$-edik szintig ($V$, $\binom{n}{n} = 1$ darab). Két szomszédos szint ($i$-edik szinten $A$, $(i+1)$-edik szinten $B$) között pontosan akkor húzunk be élt, ha $B \supset A$.
 
-Tekintsük a két szomszédos szint közötti páros gráfot, és keressünk benne **a kisebbik szintet fedő maximális párosítást**:
+Tekintsük a két szomszédos szint közötti páros gráfot, és keressünk benne **a kisebbik (vagy egyenlő) szintet fedő párosítást**:
 
 - *Az alsó félben ($i < n/2$):* az $i$-edik szint kisebb (vagy egyenlő) méretű, mint az $(i+1)$-edik. Azt állítjuk, hogy a Hall-tétel szerint létezik az $i$-edik szintet fedő párosítás. Legyen ugyanis $X$ az $i$-edik szint egy tetszőleges részhalmaza, és $N(X)$ a szomszédainak halmaza az $(i+1)$-edik szinten. Számoljuk össze az $X$ és $N(X)$ közötti éleket kétféleképpen:
   - *felfelé:* $X$ minden $i$ elemű halmaza $(n - i)$ darab $(i+1)$-elemű részhalmazba bővíthető, tehát az élek száma $|X| \cdot (n - i)$;
@@ -230,8 +230,8 @@ Tekintsük a két szomszédos szint közötti páros gráfot, és keressünk ben
 
   Tehát
   $$|X| \cdot (n - i) \le |N(X)| \cdot (i + 1), \qquad |N(X)| \ge |X| \cdot \frac{n - i}{i + 1} \ge |X|,$$
-  hiszen az alsó félben voltunk ($i < n/2$, vagyis $i \le \frac{n-1}{2}$, így $i + 1 \le n - i$, azaz $\frac{n - i}{i + 1} \ge 1$). A Hall-feltétel teljesül, tehát létezik az $i$-edik szintet fedő párosítás felfelé.
-- *A felső félben ($i > n/2$, azaz az $(i-1)$-edik és $i$-edik szint között, ha $i > \lfloor n/2 \rfloor$):* szimmetriából (komplementerképzéssel, $A \mapsto V \setminus A$) ugyanígy létezik az $i$-edik szintet fedő párosítás lefelé, a kisebbik szint irányába.
+  hiszen az alsó félben voltunk ($i < n/2$, vagyis $i \le \frac{n-1}{2}$, így $i + 1 \le n - i$, azaz $\frac{n - i}{i + 1} \ge 1$). A Hall-feltétel teljesül, tehát létezik az $i$-edik szintet fedő párosítás felfelé. (Páratlan $n$ esetén $i = \lfloor n/2 \rfloor$ is ide tartozik: a két középső, $\lfloor n/2 \rfloor$-edik és $\lceil n/2 \rceil$-edik szint azonos méretű, ezért a köztük kapott párosítás **mindkét** szintet lefedi.)
+- *A felső félben ($i > \lceil n/2 \rceil$, azaz az $(i-1)$-edik és $i$-edik szint között):* szimmetriából (komplementerképzéssel, $A \mapsto V \setminus A$, amely az $i$-edik szintet az $(n - i)$-edikre viszi, ahol $n - i < n/2$) ugyanígy létezik az $i$-edik szintet fedő párosítás lefelé, a nagyobbik szint irányába.
 
 Most **csak a párosítások éleit nézzük** (minden szomszédos szintpár között vegyük az egy-egy kiválasztott párosítást)! Ebben a részgráfban minden csúcsból **legfeljebb két él indul** (legfeljebb egy felfelé és legfeljebb egy lefelé, hiszen két különböző párosításból jöhet rá él), és mivel az élek csak szomszédos szintek között felfelé haladnak, a gráf komponensei **láncokra bomlanak**.
 
@@ -289,10 +289,10 @@ Most **csak a párosítások éleit nézzük** (minden szomszédos szintpár kö
 
 Hány lánc van így?
 
-- A középső ($\lfloor n/2 \rfloor$-edik) szintig **bárhonnan el tudunk jutni** a láncokon haladva: a középső szint alatti minden csúcsnak van párja felfelé, a fölötte levő minden csúcsnak pedig van párja lefelé. Így minden lánc eléri a középső szintet (a láncok egy része pedig csupán $1$ darab pont a középső szinten).
-- Egy lánc egy szintből **legfeljebb egy** csúcsot tartalmazhat, így a középső szintből is pontosan egyet (illetve legfeljebb egyet) tartalmaz.
+- A középső ($\lfloor n/2 \rfloor$-edik) szintig **bárhonnan el tudunk jutni** a láncokon haladva: a középső szint alatti minden csúcsnak van párja felfelé, a fölötte levő minden csúcsnak pedig van párja lefelé (páratlan $n$ esetén az $\lceil n/2 \rceil$-edik szint minden csúcsának is az azonos méretű $\lfloor n/2 \rfloor$-edik szinten). Így minden lánc eléri a középső szintet (a láncok egy része pedig csupán $1$ darab pont a középső szinten).
+- Egy lánc egy szintből **legfeljebb egy** csúcsot tartalmazhat, így az előző ponttal együtt a középső szintből **pontosan egy** csúcsot tartalmaz.
 
-Következésképpen a középső szint mérete felső korlát a láncok számára: legfeljebb (és pontosan) $\binom{n}{\lfloor n/2 \rfloor}$ darab lánc van! Mivel pedig a Sperner-rendszer minden láncból legfeljebb egy halmazt tartalmazhat, $|\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}$. $\blacksquare$
+Következésképpen a láncok száma pontosan a középső szint mérete, vagyis $\binom{n}{\lfloor n/2 \rfloor}$! Mivel pedig a Sperner-rendszer minden láncból legfeljebb egy halmazt tartalmazhat, $|\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}$. $\blacksquare$
 
 ## 58. Metsző halmazrendszerek: az Erdős–Ko–Rado-tétel
 

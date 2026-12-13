@@ -931,11 +931,11 @@ A palotában összesen **22 ajtó** (él) található:
   \node[corridor] (F1) at (2.2, 3.5) {$F_1$ \scriptsize (2)};
   \node[corridor] (F2) at (2.2, 0.5) {$F_2$ \scriptsize (2)};
   \node[hall] (K1) at (1.8, 2) {$K_1$ \scriptsize (4)};
-  \node[oddroom] (B1) at (3.3, 2.6) {$B_1$ \scriptsize (3)};
-  \node[oddroom] (B2) at (3.3, 1.4) {$B_2$ \scriptsize (3)};
+  \node[oddroom] (B1) at (3.1, 2.6) {$B_1$ \scriptsize (3)};
+  \node[oddroom] (B2) at (3.1, 1.4) {$B_2$ \scriptsize (3)};
 
-  \node[oddroom] (B3) at (4.7, 2.6) {$B_3$ \scriptsize (3)};
-  \node[oddroom] (B4) at (4.7, 1.4) {$B_4$ \scriptsize (3)};
+  \node[oddroom] (B3) at (4.9, 2.6) {$B_3$ \scriptsize (3)};
+  \node[oddroom] (B4) at (4.9, 1.4) {$B_4$ \scriptsize (3)};
   \node[hall] (K2) at (6.2, 2) {$K_2$ \scriptsize (4)};
   \node[corridor] (F3) at (5.8, 3.5) {$F_3$ \scriptsize (2)};
   \node[corridor] (F4) at (5.8, 0.5) {$F_4$ \scriptsize (2)};

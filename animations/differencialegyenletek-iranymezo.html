@@ -152,12 +152,12 @@ function PL(svg, o) {
   for (let t = Math.ceil(x0 / sx - 1e-9) * sx; t <= x1 + 1e-9; t += sx) {
     const px = X(t);
     g += `<line x1="${px}" y1="${pt}" x2="${px}" y2="${H - pb}" style="stroke:var(--line);stroke-width:1;opacity:.55"/>`;
-    if (Math.abs(t) > sx * 1e-6 || o.y0lab) g += `<text x="${px}" y="${ax + (ax > H - 24 ? -5 : 14)}" text-anchor="middle" font-size="11" style="fill:var(--muted)">${lab(Math.round(t / sx) * sx)}</text>`;
+    if (Math.abs(t) > sx * 1e-6 || o.y0lab) { const anc = px < pl + 18 ? 'start' : px > W - pr - 18 ? 'end' : 'middle'; g += `<text x="${px}" y="${ax + (ax > H - 24 ? -5 : 14)}" text-anchor="${anc}" font-size="11" style="fill:var(--muted)">${lab(Math.round(t / sx) * sx)}</text>`; }
   }
   for (let t = Math.ceil(y0 / sy - 1e-9) * sy; t <= y1 + 1e-9; t += sy) {
     const py = Y(t);
     g += `<line x1="${pl}" y1="${py}" x2="${W - pr}" y2="${py}" style="stroke:var(--line);stroke-width:1;opacity:.55"/>`;
-    if (Math.abs(t) > sy * 1e-6) g += `<text x="${ay + (ay < 30 ? 4 : -4)}" y="${py + 4}" text-anchor="${ay < 30 ? 'start' : 'end'}" font-size="11" style="fill:var(--muted)">${fm(Math.round(t / sy) * sy, 4)}</text>`;
+    if (Math.abs(t) > sy * 1e-6 && Math.abs(py - ax) > 16) g += `<text x="${ay + (ay < 30 ? 4 : -4)}" y="${py + 4}" text-anchor="${ay < 30 ? 'start' : 'end'}" font-size="11" style="fill:var(--muted)">${fm(Math.round(t / sy) * sy, 4)}</text>`;
   }
   g += `<line x1="${pl}" y1="${ax}" x2="${W - pr}" y2="${ax}" style="stroke:var(--muted);stroke-width:1.2"/>`;
   g += `<line x1="${ay}" y1="${pt}" x2="${ay}" y2="${H - pb}" style="stroke:var(--muted);stroke-width:1.2"/>`;
@@ -197,7 +197,7 @@ function PL(svg, o) {
     dot(x, y, st = {}) {
       if (!isFinite(y)) return P;
       top += `<circle cx="${X(x)}" cy="${cl(Y(y))}" r="${st.r || 5}" style="fill:${st.hollow ? 'var(--bg)' : st.c || 'var(--c0)'};stroke:${st.c || 'var(--c0)'};stroke-width:2"/>`;
-      if (st.lab) { const px = X(x), py = cl(Y(y)), up = st.below ? 18 : -10; top += `<text x="${Math.max(18, Math.min(W - 18, px))}" y="${Math.max(12, Math.min(H - 4, py + up))}" text-anchor="middle" font-size="12" style="fill:${st.lc || 'var(--fg)'};paint-order:stroke;stroke:var(--bg);stroke-width:4px">${st.lab}</text>`; }
+      if (st.lab) { const px = X(x), py = cl(Y(y)), up = st.below ? 18 : -10, hw = Math.max(18, String(st.lab).length * 4 + 6); top += `<text x="${Math.max(hw, Math.min(W - hw, px))}" y="${Math.max(12, Math.min(H - 4, py + up))}" text-anchor="middle" font-size="12" style="fill:${st.lc || 'var(--fg)'};paint-order:stroke;stroke:var(--bg);stroke-width:4px">${st.lab}</text>`; }
       return P;
     },
     text(x, y, s, st = {}) { top += `<text x="${X(x) + (st.dx || 0)}" y="${Y(y) + (st.dy || 0)}" text-anchor="${st.anchor || 'middle'}" font-size="${st.fs || 12}" style="fill:${st.c || 'var(--fg)'};paint-order:stroke;stroke:var(--bg);stroke-width:4px">${s}</text>`; return P; },

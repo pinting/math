@@ -228,7 +228,7 @@ Jelölje $x$ a hatodik csúcs fokszámát!
   scale=1.05,
   v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
 ]
-  \node[v, fill=yellow!20, label=above:{$v_1 \ (d=5)$}] (v1) at (0, 0) {$v_1$};
+  \node[v, fill=yellow!20, label=below:{$v_1 \ (d=5)$}] (v1) at (0, 0) {$v_1$};
   \node[v, label=above:{$v_2 \ (d=4)$}] (v2) at (90:2) {$v_2$};
   \node[v, label=right:{$v_3 \ (d=3)$}] (v3) at (18:2) {$v_3$};
   \node[v, label=below right:{$v_4 \ (d=3)$}] (v4) at (-54:2) {$v_4$};

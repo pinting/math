@@ -424,7 +424,7 @@ Mivel a két duális gráfnak eltérő a fokszámsorozata ($7$-es fokú csúcs a
     \node[pt, label=below right:{\scriptsize $F$}] (F1) at (3.4, -0.7) {};
     \draw[thick] (A1) -- (B1) -- (C1) -- (D1) -- (A1) -- (C1);
     \draw[thick] (C1) -- (E1) -- (F1) -- (C1);
-    \node at (1.7, -1.65) {\scriptsize 1. síkrajz: duális fokszámok $(7,3,3,3)$};
+    \node at (1.7, -1.95) {\scriptsize 1. síkrajz: duális fokszámok $(7,3,3,3)$};
   \end{scope}
 
   % 2. rajz: belul
@@ -437,7 +437,7 @@ Mivel a két duális gráfnak eltérő a fokszámsorozata ($7$-es fokú csúcs a
     \node[pt, label=below:{\tiny $F$}] (F2) at (1.8, 0.25) {};
     \draw[thick] (A2) -- (B2) -- (C2) -- (D2) -- (A2) -- (C2);
     \draw[thick] (C2) -- (E2) -- (F2) -- (C2);
-    \node at (1.5, -1.65) {\scriptsize 2. síkrajz: duális fokszámok $(6,4,3,3)$};
+    \node at (1.5, -1.95) {\scriptsize 2. síkrajz: duális fokszámok $(6,4,3,3)$};
   \end{scope}
 \end{tikzpicture}
 \end{adjustbox}

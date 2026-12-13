@@ -405,15 +405,15 @@
   const cyc = (k, s = 0) => Array.from({ length: k }, (_, i) => [s + i, s + (i + 1) % k]);
   const allPairs = (k, s = 0) => { const E = []; for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) E.push([s + i, s + j]); return E; };
   const PRESETS = {
-    Petersen: () => ({ V: ring(5, 190).concat(ring(5, 85)), E: cyc(5).concat([[5, 7], [7, 9], [9, 6], [6, 8], [8, 5]], [0, 1, 2, 3, 4].map(i => [i, i + 5])) }),
+    Petersen: () => ({ V: ring(5, 168).concat(ring(5, 78)), E: cyc(5).concat([[5, 7], [7, 9], [9, 6], [6, 8], [8, 5]], [0, 1, 2, 3, 4].map(i => [i, i + 5])) }),
     K4: () => ({ V: ring(3, 175, -90).concat([{ x: CX, y: CY + 30 }]), E: allPairs(4) }),
     K5: () => ({ V: ring(5, 175), E: allPairs(5) }),
     'K3,3': () => ({ V: [0, 1, 2].map(i => ({ x: 150 + 150 * i, y: 90 })).concat([0, 1, 2].map(i => ({ x: 150 + 150 * i, y: 350 }))), E: [0, 1, 2].flatMap(i => [3, 4, 5].map(j => [i, j])) }),
     C5: () => ({ V: ring(5, 170), E: cyc(5) }),
     C6: () => ({ V: ring(6, 170), E: cyc(6) }),
     P4: () => ({ V: [0, 1, 2, 3].map(i => ({ x: 120 + 120 * i, y: i % 2 ? 260 : 180 })), E: [[0, 1], [1, 2], [2, 3]] }),
-    'Kocka Q3': () => ({ V: ring(4, 190, -135).concat(ring(4, 80, -135)), E: cyc(4).concat(cyc(4, 4), [0, 1, 2, 3].map(i => [i, i + 4])) }),
-    'Kerék W6': () => ({ V: ring(6, 180).concat([{ x: CX, y: CY }]), E: cyc(6).concat([0, 1, 2, 3, 4, 5].map(i => [i, 6])) }),
+    'Kocka Q3': () => ({ V: ring(4, 168, -135).concat(ring(4, 76, -135)), E: cyc(4).concat(cyc(4, 4), [0, 1, 2, 3].map(i => [i, i + 4])) }),
+    'Kerék W6': () => ({ V: ring(6, 166).concat([{ x: CX, y: CY }]), E: cyc(6).concat([0, 1, 2, 3, 4, 5].map(i => [i, 6])) }),
     'Csillag K1,5': () => ({ V: [{ x: CX, y: CY }].concat(ring(5, 170)), E: [1, 2, 3, 4, 5].map(i => [0, i]) }),
     'K2,3': () => ({ V: [0, 1].map(i => ({ x: 200 + 200 * i, y: 100 })).concat([0, 1, 2].map(i => ({ x: 120 + 180 * i, y: 340 }))), E: [0, 1].flatMap(i => [2, 3, 4].map(j => [i, j])) }),
     'Két háromszög': () => ({ V: ring(3, 110, -90, 160, 220).concat(ring(3, 110, -90, 440, 220)), E: cyc(3).concat(cyc(3, 3)) })

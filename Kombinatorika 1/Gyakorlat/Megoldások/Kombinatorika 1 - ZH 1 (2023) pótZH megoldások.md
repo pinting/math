@@ -266,12 +266,12 @@ $$P = v_1 v_2 \dots v_m.$$
   \draw[very thick] (v1) -- (v2) -- (dots1) -- (vi) -- (dots2) -- (vj) -- (dots3) -- (vm);
 
   % Hurkok (v1-bol vi-be es vj-be)
-  \draw[thick, blue!80!black] (v1) to[bend left=35] node[above, font=\scriptsize] {$v_1 v_i \text{ húr}$} (vi);
-  \draw[thick, red!80!black] (v1) to[bend left=45] node[above, font=\scriptsize] {$v_1 v_j \text{ húr}$} (vj);
+  \draw[thick, blue!80!black] (v1) to[bend left=42] node[above, font=\scriptsize] {$v_1 v_i \text{ húr}$} (vi);
+  \draw[thick, red!80!black] (v1) to[bend left=50] node[above, font=\scriptsize] {$v_1 v_j \text{ húr}$} (vj);
 
   % Feliratok a harom korre
-  \node[font=\footnotesize, blue!80!black] at (1.6, 0.7) {$C_1 \ (h=i)$};
-  \node[font=\footnotesize, red!80!black] at (2.6, 1.4) {$C_2 \ (h=j)$};
+  \node[font=\footnotesize, blue!80!black] at (1.6, 0.42) {$C_1 \ (h=i)$};
+  \node[font=\footnotesize, red!80!black] at (3.2, 0.72) {$C_2 \ (h=j)$};
   \node[font=\footnotesize, green!50!black] at (4.2, -0.5) {$C_3 \ (h=j-i+2)$};
 \end{tikzpicture}
 \end{adjustbox}

@@ -306,10 +306,11 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     for (var lv2 = 0; lv2 <= n; lv2++) {
       var arr = levels[lv2];
       var y = H - 55 - lv2 * ((H - 110) / n);
-      var span = Math.min(580, Math.max(120, (arr.length - 1) * 100));
-      var x0 = (W - span) / 2;
+      var span = Math.min(460, Math.max(120, (arr.length - 1) * 92));
+      var xCenter = W / 2 - 18;
+      var x0 = xCenter - span / 2;
       for (var idx = 0; idx < arr.length; idx++) {
-        pos[arr[idx]] = { x: arr.length === 1 ? W / 2 : x0 + idx * (span / (arr.length - 1)), y: y };
+        pos[arr[idx]] = { x: arr.length === 1 ? xCenter : x0 + idx * (span / (arr.length - 1)), y: y };
       }
     }
 
@@ -368,8 +369,8 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
 
     for (var lv3 = 0; lv3 <= n; lv3++) {
       var yL = H - 55 - lv3 * ((H - 110) / n);
-      svg.appendChild(svgEl('text', { x: 24, y: yL + 4, fill: '#64748b', 'font-size': 12, 'font-weight': 700 }, '|' + lv3 + '|'));
-      svg.appendChild(svgEl('text', { x: W - 26, y: yL + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 12 }, 'C(' + n + ',' + lv3 + ')=' + binom(n, lv3)));
+      svg.appendChild(svgEl('text', { x: 18, y: yL + 4, fill: '#64748b', 'font-size': 12, 'font-weight': 700 }, '|' + lv3 + '|'));
+      svg.appendChild(svgEl('text', { x: W - 14, y: yL + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 12 }, 'C(' + n + ',' + lv3 + ')=' + binom(n, lv3)));
     }
 
     for (var a2 = 0; a2 < total; a2++) {

@@ -80,7 +80,7 @@ Ez pontosan akkor egész, ha $a + b$ páros, és pontosan akkor esik $0$ és $a$
   \draw[axis] (-0.4, 0) -- (6.7, 0) node[right] {\footnotesize $x$};
   \draw[axis] (0, -2.4) -- (0, 4.4) node[above] {\footnotesize $y$};
   \draw[cone] (0,0) -- (4.3, 4.3) node[above right] {\scriptsize $y=x$};
-  \draw[cone] (0,0) -- (2.3, -2.3) node[below right] {\scriptsize $y=-x$};
+  \draw[cone] (0,0) -- (2.3, -2.3) node[right] {\scriptsize $y=-x$};
 
   \draw[pathstep] (0,0) -- (1,1);
   \draw[pathstep] (1,1) -- (2,2);
@@ -92,7 +92,7 @@ Ez pontosan akkor egész, ha $a + b$ páros, és pontosan akkor esik $0$ és $a$
   \node[pt, label=below left:{\footnotesize $(0,0)$}] at (0,0) {};
   \node[pt, label=right:{\footnotesize $(6,2)$}] at (6,2) {};
 
-  \node[align=center] at (3.2, -3.2) {\footnotesize Ferde út $(0,0)$-ból $(6,2)$-be: $6$ lépésből $f = \frac{6+2}{2} = 4$ felfelé, \\ \footnotesize $\ell = 2$ lefelé; összesen $\binom{6}{4} = 15$ út.};
+  \node[align=center] at (3.2, -3.5) {\footnotesize Ferde út $(0,0)$-ból $(6,2)$-be: $6$ lépésből $f = \frac{6+2}{2} = 4$ felfelé, \\ \footnotesize $\ell = 2$ lefelé; összesen $\binom{6}{4} = 15$ út.};
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
@@ -132,7 +132,7 @@ Valójában többet is kaptunk: egy **kölcsönösen egyértelmű megfeleltetés
   \draw[pathalt] (B) -- (Palt) -- (M);
   \draw[draw=black!30, dashed] (Palt) -- (Mp);
 
-  \node[align=center] at (3.0, -2.55) {\footnotesize A tükrözési elv: $|BP| + |PM| = |BP| + |PM'| \ge |BM'|$, \\ \footnotesize egyenlőség a $P^*$ metszéspontban áll fenn.};
+  \node[align=center] at (3.0, -2.75) {\footnotesize A tükrözési elv: $|BP| + |PM| = |BP| + |PM'| \ge |BM'|$, \\ \footnotesize egyenlőség a $P^*$ metszéspontban áll fenn.};
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
@@ -185,12 +185,12 @@ Feleltessük meg minden sorrendnek egy rácsutat (töröttvonalat): az $1$ euró
   }
 
   \draw[diag] (-0.2, -0.2) -- (4.5, 4.5) node[right] {\footnotesize $y = x$ \scriptsize (egyenleg $\ge 0$)};
-  \draw[forbidden] (-0.2, 0.8) -- (3.5, 4.5) node[above right] {\footnotesize $y = x + 1$ \scriptsize (tiltott egyenes)};
+  \draw[forbidden] (-0.2, 0.8) -- (3.8, 4.8) node[above] {\footnotesize $y = x + 1$ \scriptsize (tiltott egyenes)};
 
   \draw[goodpath] (0,0) -- (1,0) -- (2,0) -- (2,1) -- (3,1) -- (3,2) -- (3,3) -- (4,3) -- (4,4);
 
   \node[pt, label=below left:{\footnotesize $(0,0)$}] at (0,0) {};
-  \node[pt, label=above right:{\footnotesize $(4,4)$}] at (4,4) {};
+  \node[pt, label=below right:{\footnotesize $(4,4)$}] at (4,4) {};
 
   \node[align=center] at (2.4, -1.25) {\footnotesize Jó sorrend (Dyck-út): az út végig az $y = x$ átlón vagy alatta halad ($x \ge y$), \\ \footnotesize így elkerüli a tiltott egyenest.};
 \end{tikzpicture}
@@ -235,8 +235,8 @@ A két eljárás egymás inverze, mert a tükrözés nem változtat az első ér
     \draw (0.08, \y) -- (-0.08, \y) node[left] {\scriptsize \y};
   }
 
-  \draw[diag] (-0.2, -0.2) -- (4.4, 4.4) node[right] {\scriptsize $y = x$};
-  \draw[forbidden] (-0.3, 0.7) -- (4.2, 5.2) node[above] {\footnotesize $y = x + 1$ \scriptsize (tiltott egyenes)};
+  \draw[diag] (-0.2, -0.2) -- (4.5, 4.5) node[above right] {\scriptsize $y = x$};
+  \draw[forbidden] (-0.3, 0.7) -- (4.3, 5.3) node[above right] {\footnotesize $y = x + 1$ \scriptsize (tiltott egyenes)};
 
   \draw[commonpath] (0,0) -- (1,0) -- (1,1) -- (1,2);
   \draw[origtail] (1,2) -- (2,2) -- (3,2) -- (3,3) -- (4,3) -- (4,4);
@@ -245,8 +245,9 @@ A két eljárás egymás inverze, mert a tükrözés nem változtat az első ér
 
   \node[pt, label=below left:{\footnotesize $(0,0)$}] at (0,0) {};
   \node[hitpt, label=above left:{\small $T(1,2)$}] at (1,2) {};
-  \node[pt, label=right:{\small $(4,4) = (n,n)$}] at (4,4) {};
-  \node[pt, label=above:{\small $(3,5) = (n-1, n+1)$}] at (3,5) {};
+  \node[pt, label=below right:{\small $(4,4) = (n,n)$}] at (4,4) {};
+  \node[pt] at (3,5) {};
+  \node[above] at (2.15, 5.12) {\small $(3,5) = (n-1, n+1)$};
 
   \node at (2.0, -1.4) {\footnotesize\begin{tabular}{c}
     André tükrözése: az első érintési pont ($T$) utáni szakaszt tükrözve \\

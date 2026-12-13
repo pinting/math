@@ -106,8 +106,10 @@ $$f(x) = x^4 - 2x^2 + 1$$
       plot (\x, {(\x*\x - 1)*(\x*\x - 1)});
   \end{scope}
   \fill[red!85!black] (0, 1) circle (2.2pt) node[above right] {\scriptsize Max $(0; 1)$};
-  \fill[red!85!black] (-1, 0) circle (2.2pt) node[below=3pt] {\scriptsize Min $(-1; 0)$};
-  \fill[red!85!black] (1, 0) circle (2.2pt) node[below=3pt] {\scriptsize Min $(1; 0)$};
+  \fill[red!85!black] (-1, 0) circle (2.2pt);
+  \node[below] at (-1, -0.45) {\scriptsize Min $(-1; 0)$};
+  \fill[red!85!black] (1, 0) circle (2.2pt);
+  \node[below] at (1, -0.45) {\scriptsize Min $(1; 0)$};
   \fill[green!55!black] (-0.61, 0.40) rectangle (-0.54, 0.49);
   \fill[green!55!black] (0.54, 0.40) rectangle (0.61, 0.49);
 \end{tikzpicture}

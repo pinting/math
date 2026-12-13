@@ -147,7 +147,7 @@ $$\alpha(\overline{C_3}) = \mathbf{3}, \qquad \nu(\overline{C_3}) = \mathbf{0}, 
     \draw[dashed, black!30] (a1)--(a2)--(a3)--(a4)--(a1);
     \draw[very thick, red!80!black] (a1)--(a3);
     \draw[very thick, red!80!black] (a2)--(a4);
-    \node at (0, -1.55) {\scriptsize $\overline{C_4} \cong 2K_2$: $\nu=2, \varrho=2$};
+    \node at (0, -1.85) {\scriptsize $\overline{C_4} \cong 2K_2$: $\nu=2, \varrho=2$};
   \end{scope}
 
   % C5 komplementere (n=5)
@@ -159,7 +159,7 @@ $$\alpha(\overline{C_3}) = \mathbf{3}, \qquad \nu(\overline{C_3}) = \mathbf{0}, 
     \draw[thick, black!45] (b1)--(b3)--(b5)--(b2)--(b4)--(b1);
     \draw[very thick, red!80!black] (b1)--(b3);
     \draw[very thick, red!80!black] (b2)--(b4);
-    \node at (0, -1.55) {\scriptsize $\overline{C_5} \cong C_5$: $\nu=2, \varrho=3$};
+    \node at (0, -1.85) {\scriptsize $\overline{C_5} \cong C_5$: $\nu=2, \varrho=3$};
   \end{scope}
 
   % C6 komplementere (n=6)
@@ -173,7 +173,7 @@ $$\alpha(\overline{C_3}) = \mathbf{3}, \qquad \nu(\overline{C_3}) = \mathbf{0}, 
     \draw[very thick, red!80!black] (c1)--(c4);
     \draw[very thick, red!80!black] (c2)--(c5);
     \draw[very thick, red!80!black] (c3)--(c6);
-    \node at (0, -1.55) {\scriptsize $\overline{C_6}$: $3$ főátló, $\nu=3, \varrho=3$};
+    \node at (0, -1.85) {\scriptsize $\overline{C_6}$: $3$ főátló, $\nu=3, \varrho=3$};
   \end{scope}
 \end{tikzpicture}
 \end{adjustbox}

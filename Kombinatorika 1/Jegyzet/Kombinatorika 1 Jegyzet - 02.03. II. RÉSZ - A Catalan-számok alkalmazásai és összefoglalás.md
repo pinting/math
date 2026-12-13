@@ -36,7 +36,7 @@ A független választás elve szerint rögzített $k$ mellett $C_{k-1}\,C_{n-k}$
   \draw[axis] (-0.3, 0) -- (5.8, 0) node[right] {\footnotesize $x$};
   \draw[axis] (0, -0.3) -- (0, 5.8) node[above] {\footnotesize $y$};
 
-  \draw[diag] (-0.2, -0.2) -- (5.5, 5.5) node[right] {\footnotesize $y = x$};
+  \draw[diag] (-0.2, -0.2) -- (5.6, 5.6) node[above right] {\footnotesize $y = x$};
 
   \draw[pathp] (0,0) -- (1,0) node[midway, below=1pt] {\scriptsize $J$};
   \draw[pathp] (1,0) -- (2,0) -- (2,1) -- (3,1) -- (3,2);
@@ -45,7 +45,7 @@ A független választás elve szerint rögzített $k$ mellett $C_{k-1}\,C_{n-k}$
 
   \node[pt, label=below left:{\footnotesize $(0,0)$}] at (0,0) {};
   \node[retpt, label=above left:{\footnotesize $(k,k)=(3,3)$}] at (3,3) {};
-  \node[pt, label=above right:{\footnotesize $(n,n)=(5,5)$}] at (5,5) {};
+  \node[pt, label=below right:{\footnotesize $(n,n)=(5,5)$}] at (5,5) {};
 
   \node at (2.52, 0.48) {\footnotesize $C_{k-1}$};
   \node at (4.52, 3.48) {\footnotesize $C_{n-k}$};

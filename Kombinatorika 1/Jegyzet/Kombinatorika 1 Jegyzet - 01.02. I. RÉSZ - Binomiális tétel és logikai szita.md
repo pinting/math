@@ -142,8 +142,8 @@ Ellenőrizzük egy Venn-diagrammal! Belülről kifelé haladva: mindhárom nyelv
   circ/.style={draw=black!75, thick},
   reg/.style={font=\small\bfseries}
 ]
-  \draw[rounded corners=6pt, draw=black!65, thick, fill=black!3] (-2.85, -2.65) rectangle (2.85, 2.35);
-  \node[anchor=north west] at (-2.7, 2.22) {\footnotesize Összesen: $80$};
+  \draw[rounded corners=6pt, draw=black!65, thick, fill=black!3] (-2.85, -2.65) rectangle (2.85, 2.55);
+  \node[anchor=north west] at (-2.7, 2.45) {\footnotesize Összesen: $80$};
 
   \draw[circ, fill=white, fill opacity=0.45] (-0.75, 0.45) circle (1.25);
   \draw[circ, fill=white, fill opacity=0.45] (0.75, 0.45) circle (1.25);
@@ -153,8 +153,8 @@ Ellenőrizzük egy Venn-diagrammal! Belülről kifelé haladva: mindhárom nyelv
   \draw[circ] (0.75, 0.45) circle (1.25);
   \draw[circ] (0.0, -0.85) circle (1.25);
 
-  \node at (-1.85, 1.88) {\footnotesize $A$ ($25$)};
-  \node at (1.85, 1.88) {\footnotesize $N$ ($24$)};
+  \node at (-2.05, 1.65) {\footnotesize $A$ ($25$)};
+  \node at (2.05, 1.65) {\footnotesize $N$ ($24$)};
   \node at (0.0, -2.35) {\footnotesize $F$ ($23$)};
 
   \node[reg] at (-1.21, 0.71) {$7$};

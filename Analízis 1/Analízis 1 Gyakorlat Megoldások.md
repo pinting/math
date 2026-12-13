@@ -8631,7 +8631,8 @@ Elemezzük sorban az összes adott információ grafikai jelentését $x = -1$ k
     \draw (0.07, \y) -- (-0.07, \y) node[left] {\scriptsize $\y$};
   }
   % Erinto y = 1 - x
-  \draw[dashed, black!70, thick] (-2.6, 3.6) -- (1.1, -0.1) node[right] {\scriptsize érintő: $y = 1 - x$};
+  \draw[dashed, black!70, thick] (-2.6, 3.6) -- (1.1, -0.1);
+  \node[above right] at (-2.4, 3.45) {\scriptsize érintő: $y = 1 - x$};
   % Mintagorbe: f(x) = 2 - (x+1) + 0.45*(x+1)^3
   \draw[draw=blue!80!black, very thick, domain=-2.45:0.45, samples=80]
     plot (\x, {2 - (\x + 1) + 0.45*(\x + 1)*(\x + 1)*(\x + 1)});
@@ -8723,9 +8724,9 @@ Legyen az $R = 1$ sugarú gömbbe írt egyenes körkúp magassága $m$ és alapk
   \draw[dashed] (T) -- (C);
   \draw[dashed] (O) -- node[above right=-1pt] {\scriptsize $1$} (B);
   \draw (0.12, -0.3333) -- (0.12, -0.2133) -- (0, -0.2133);
-  \node[pt, label=left:{\scriptsize $O$}] at (O) {};
+  \node[pt, label=above left:{\scriptsize $O$}] at (O) {};
   \node[pt] at (C) {};
-  \node[left] at (-0.02, -0.18) {\scriptsize $m-1$};
+  \node[left] at (-0.04, -0.22) {\scriptsize $m-1$};
   \node[below] at (0.47, -0.35) {\scriptsize $r$};
   \node[right] at (1.05, 0) {\scriptsize gömb ($R=1$)};
 \end{tikzpicture}
@@ -9539,8 +9540,10 @@ $$f(x) = x^4 - 2x^2 + 1$$
       plot (\x, {(\x*\x - 1)*(\x*\x - 1)});
   \end{scope}
   \fill[red!85!black] (0, 1) circle (2.2pt) node[above right] {\scriptsize Max $(0; 1)$};
-  \fill[red!85!black] (-1, 0) circle (2.2pt) node[below=3pt] {\scriptsize Min $(-1; 0)$};
-  \fill[red!85!black] (1, 0) circle (2.2pt) node[below=3pt] {\scriptsize Min $(1; 0)$};
+  \fill[red!85!black] (-1, 0) circle (2.2pt);
+  \node[below] at (-1, -0.45) {\scriptsize Min $(-1; 0)$};
+  \fill[red!85!black] (1, 0) circle (2.2pt);
+  \node[below] at (1, -0.45) {\scriptsize Min $(1; 0)$};
   \fill[green!55!black] (-0.61, 0.40) rectangle (-0.54, 0.49);
   \fill[green!55!black] (0.54, 0.40) rectangle (0.61, 0.49);
 \end{tikzpicture}

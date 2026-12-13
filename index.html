@@ -129,6 +129,20 @@
       background: var(--surface);
     }
 
+    .anim-icon {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      margin-right: 0.45em;
+      vertical-align: -0.2em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .md-body blockquote.anim-callout .anim-icon {
+      color: var(--link);
+    }
+
     .md-body hr {
       border: 0;
       border-top: 1px solid var(--border);
@@ -250,6 +264,14 @@
     .tikz-anchor-above-right { transform: translate(var(--tkz-pad), calc(-100% - var(--tkz-pad))); text-align: left; }
     .tikz-anchor-below-left { transform: translate(calc(-100% - var(--tkz-pad)), var(--tkz-pad)); text-align: right; }
     .tikz-anchor-below-right { transform: translate(var(--tkz-pad), var(--tkz-pad)); text-align: left; }
+    .tikz-anchor-exact-north { transform: translate(-50%, 0); }
+    .tikz-anchor-exact-south { transform: translate(-50%, -100%); }
+    .tikz-anchor-exact-east { transform: translate(-100%, -50%); text-align: right; }
+    .tikz-anchor-exact-west { transform: translate(0, -50%); text-align: left; }
+    .tikz-anchor-exact-north-west { transform: translate(0, 0); text-align: left; }
+    .tikz-anchor-exact-north-east { transform: translate(-100%, 0); text-align: right; }
+    .tikz-anchor-exact-south-west { transform: translate(0, -100%); text-align: left; }
+    .tikz-anchor-exact-south-east { transform: translate(-100%, -100%); text-align: right; }
 
     .tikz-fallback {
       margin: 1rem 0;
@@ -320,7 +342,13 @@
       if (!window.katex) return;
       el.innerHTML = el.innerHTML.replace(
         /(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$|(?<!\\)\$([^$\n]+?)(?<!\\)\$/g,
-        (_, d, i) => (d !== undefined ? renderKatexString(d, true) : renderKatexString(i, false))
+        (_, d, i) => {
+          const raw = (d !== undefined ? d : i)
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&amp;/g, '&');
+          return renderKatexString(raw, d !== undefined);
+        }
       );
     }
 
@@ -440,6 +468,9 @@
         } else {
           tn.replaceWith(fig);
         }
+        if (window.Tikz2Svg && window.Tikz2Svg.fit && fig.classList && fig.classList.contains('tikz-figure')) {
+          window.Tikz2Svg.fit(fig);
+        }
       }
 
       // Generate stable heading IDs for anchor links
@@ -455,6 +486,21 @@
       });
 
       // Route links cleanly for both GitHub Pages & nested relative paths
+      const makeComputerIcon = () => {
+        const span = document.createElement('span');
+        span.className = 'anim-icon-wrap';
+        span.title = 'Algoritmikus példa';
+        span.setAttribute('role', 'img');
+        span.setAttribute('aria-label', 'Algoritmikus példa');
+        span.innerHTML =
+          '<svg class="anim-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" ' +
+          'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="1.5" y="2" width="13" height="9" rx="1.5"/>' +
+          '<path d="M5.5 14h5M8 11v3"/>' +
+          '</svg>';
+        return span;
+      };
+
       out.querySelectorAll('a[href]').forEach((a) => {
         const href = a.getAttribute('href');
         if (!href || href.startsWith('#') || /^[a-zA-Z]+:/.test(href)) return;
@@ -464,6 +510,27 @@
           a.setAttribute('href', animMatch[1]);
           const bq = a.closest('blockquote');
           if (bq) bq.classList.add('anim-callout');
+
+          // Replace "Algoritmikus példa:" label with a little computer icon
+          const prev = a.previousSibling;
+          if (prev && prev.nodeType === Node.TEXT_NODE && /Algoritmikus példa:\s*$/.test(prev.nodeValue)) {
+            const rest = prev.nodeValue.replace(/Algoritmikus példa:\s*$/, '');
+            if (rest) {
+              prev.nodeValue = rest;
+              a.parentNode.insertBefore(makeComputerIcon(), a);
+            } else {
+              prev.replaceWith(makeComputerIcon());
+            }
+          } else if (
+            prev && prev.nodeType === Node.TEXT_NODE && /^\s*$/.test(prev.nodeValue) &&
+            prev.previousSibling && prev.previousSibling.nodeName === 'STRONG' &&
+            prev.previousSibling.textContent.trim() === 'Algoritmikus példa:'
+          ) {
+            prev.previousSibling.replaceWith(makeComputerIcon());
+            prev.remove();
+          } else if (prev && prev.nodeName === 'STRONG' && prev.textContent.trim() === 'Algoritmikus példa:') {
+            prev.replaceWith(makeComputerIcon());
+          }
           return;
         }
 

@@ -52,7 +52,7 @@ A kombinatorika a véges struktúrák tudománya. Ebben a félévben három nagy
 - **gráfelmélet**: pontok és az őket összekötő vonalak rendszereinek vizsgálata;
 - **halmazrendszerek**: egy alaphalmaz részhalmazainak családjai.
 
-Az első három rész a leszámlálással és a gráfelmélettel foglalkozik; a negyedik rész végén, a Sperner- és az Erdős–Ko–Rado-tételnél jutunk el a halmazrendszerekhez.
+Az első három rész a leszámlálással és a gráfelmélettel foglalkozik; a negyedik rész végén, a Sperner-, az Erdős–Ko–Rado- és a Bollobás-tételnél jutunk el a halmazrendszerekhez.
 
 Az első rész a leszámlálásról szól. A kérdések egyszerűen hangzanak („hány átlója van egy konvex 100-szögnek?”, „hányféleképpen ülhet le öt házaspár egy kerek asztal köré?”), a válaszhoz azonban rendszerezett gondolkodásra van szükség. Ennek az eszköztárát építjük fel.
 
@@ -444,8 +444,8 @@ Ellenőrizzük egy Venn-diagrammal! Belülről kifelé haladva: mindhárom nyelv
   circ/.style={draw=black!75, thick},
   reg/.style={font=\small\bfseries}
 ]
-  \draw[rounded corners=6pt, draw=black!65, thick, fill=black!3] (-2.85, -2.65) rectangle (2.85, 2.35);
-  \node[anchor=north west] at (-2.7, 2.22) {\footnotesize Összesen: $80$};
+  \draw[rounded corners=6pt, draw=black!65, thick, fill=black!3] (-2.85, -2.65) rectangle (2.85, 2.55);
+  \node[anchor=north west] at (-2.7, 2.45) {\footnotesize Összesen: $80$};
 
   \draw[circ, fill=white, fill opacity=0.45] (-0.75, 0.45) circle (1.25);
   \draw[circ, fill=white, fill opacity=0.45] (0.75, 0.45) circle (1.25);
@@ -455,8 +455,8 @@ Ellenőrizzük egy Venn-diagrammal! Belülről kifelé haladva: mindhárom nyelv
   \draw[circ] (0.75, 0.45) circle (1.25);
   \draw[circ] (0.0, -0.85) circle (1.25);
 
-  \node at (-1.85, 1.88) {\footnotesize $A$ ($25$)};
-  \node at (1.85, 1.88) {\footnotesize $N$ ($24$)};
+  \node at (-2.05, 1.65) {\footnotesize $A$ ($25$)};
+  \node at (2.05, 1.65) {\footnotesize $N$ ($24$)};
   \node at (0.0, -2.35) {\footnotesize $F$ ($23$)};
 
   \node[reg] at (-1.21, 0.71) {$7$};
@@ -1056,7 +1056,7 @@ Ez pontosan akkor egész, ha $a + b$ páros, és pontosan akkor esik $0$ és $a$
   \draw[axis] (-0.4, 0) -- (6.7, 0) node[right] {\footnotesize $x$};
   \draw[axis] (0, -2.4) -- (0, 4.4) node[above] {\footnotesize $y$};
   \draw[cone] (0,0) -- (4.3, 4.3) node[above right] {\scriptsize $y=x$};
-  \draw[cone] (0,0) -- (2.3, -2.3) node[below right] {\scriptsize $y=-x$};
+  \draw[cone] (0,0) -- (2.3, -2.3) node[right] {\scriptsize $y=-x$};
 
   \draw[pathstep] (0,0) -- (1,1);
   \draw[pathstep] (1,1) -- (2,2);
@@ -1068,7 +1068,7 @@ Ez pontosan akkor egész, ha $a + b$ páros, és pontosan akkor esik $0$ és $a$
   \node[pt, label=below left:{\footnotesize $(0,0)$}] at (0,0) {};
   \node[pt, label=right:{\footnotesize $(6,2)$}] at (6,2) {};
 
-  \node[align=center] at (3.2, -3.2) {\footnotesize Ferde út $(0,0)$-ból $(6,2)$-be: $6$ lépésből $f = \frac{6+2}{2} = 4$ felfelé, \\ \footnotesize $\ell = 2$ lefelé; összesen $\binom{6}{4} = 15$ út.};
+  \node[align=center] at (3.2, -3.5) {\footnotesize Ferde út $(0,0)$-ból $(6,2)$-be: $6$ lépésből $f = \frac{6+2}{2} = 4$ felfelé, \\ \footnotesize $\ell = 2$ lefelé; összesen $\binom{6}{4} = 15$ út.};
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
@@ -1108,7 +1108,7 @@ Valójában többet is kaptunk: egy **kölcsönösen egyértelmű megfeleltetés
   \draw[pathalt] (B) -- (Palt) -- (M);
   \draw[draw=black!30, dashed] (Palt) -- (Mp);
 
-  \node[align=center] at (3.0, -2.55) {\footnotesize A tükrözési elv: $|BP| + |PM| = |BP| + |PM'| \ge |BM'|$, \\ \footnotesize egyenlőség a $P^*$ metszéspontban áll fenn.};
+  \node[align=center] at (3.0, -2.75) {\footnotesize A tükrözési elv: $|BP| + |PM| = |BP| + |PM'| \ge |BM'|$, \\ \footnotesize egyenlőség a $P^*$ metszéspontban áll fenn.};
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
@@ -1161,12 +1161,12 @@ Feleltessük meg minden sorrendnek egy rácsutat (töröttvonalat): az $1$ euró
   }
 
   \draw[diag] (-0.2, -0.2) -- (4.5, 4.5) node[right] {\footnotesize $y = x$ \scriptsize (egyenleg $\ge 0$)};
-  \draw[forbidden] (-0.2, 0.8) -- (3.5, 4.5) node[above right] {\footnotesize $y = x + 1$ \scriptsize (tiltott egyenes)};
+  \draw[forbidden] (-0.2, 0.8) -- (3.8, 4.8) node[above] {\footnotesize $y = x + 1$ \scriptsize (tiltott egyenes)};
 
   \draw[goodpath] (0,0) -- (1,0) -- (2,0) -- (2,1) -- (3,1) -- (3,2) -- (3,3) -- (4,3) -- (4,4);
 
   \node[pt, label=below left:{\footnotesize $(0,0)$}] at (0,0) {};
-  \node[pt, label=above right:{\footnotesize $(4,4)$}] at (4,4) {};
+  \node[pt, label=below right:{\footnotesize $(4,4)$}] at (4,4) {};
 
   \node[align=center] at (2.4, -1.25) {\footnotesize Jó sorrend (Dyck-út): az út végig az $y = x$ átlón vagy alatta halad ($x \ge y$), \\ \footnotesize így elkerüli a tiltott egyenest.};
 \end{tikzpicture}
@@ -1211,8 +1211,8 @@ A két eljárás egymás inverze, mert a tükrözés nem változtat az első ér
     \draw (0.08, \y) -- (-0.08, \y) node[left] {\scriptsize \y};
   }
 
-  \draw[diag] (-0.2, -0.2) -- (4.4, 4.4) node[right] {\scriptsize $y = x$};
-  \draw[forbidden] (-0.3, 0.7) -- (4.2, 5.2) node[above] {\footnotesize $y = x + 1$ \scriptsize (tiltott egyenes)};
+  \draw[diag] (-0.2, -0.2) -- (4.5, 4.5) node[above right] {\scriptsize $y = x$};
+  \draw[forbidden] (-0.3, 0.7) -- (4.3, 5.3) node[above right] {\footnotesize $y = x + 1$ \scriptsize (tiltott egyenes)};
 
   \draw[commonpath] (0,0) -- (1,0) -- (1,1) -- (1,2);
   \draw[origtail] (1,2) -- (2,2) -- (3,2) -- (3,3) -- (4,3) -- (4,4);
@@ -1221,8 +1221,9 @@ A két eljárás egymás inverze, mert a tükrözés nem változtat az első ér
 
   \node[pt, label=below left:{\footnotesize $(0,0)$}] at (0,0) {};
   \node[hitpt, label=above left:{\small $T(1,2)$}] at (1,2) {};
-  \node[pt, label=right:{\small $(4,4) = (n,n)$}] at (4,4) {};
-  \node[pt, label=above:{\small $(3,5) = (n-1, n+1)$}] at (3,5) {};
+  \node[pt, label=below right:{\small $(4,4) = (n,n)$}] at (4,4) {};
+  \node[pt] at (3,5) {};
+  \node[above] at (2.15, 5.12) {\small $(3,5) = (n-1, n+1)$};
 
   \node at (2.0, -1.4) {\footnotesize\begin{tabular}{c}
     André tükrözése: az első érintési pont ($T$) utáni szakaszt tükrözve \\
@@ -1345,7 +1346,7 @@ A független választás elve szerint rögzített $k$ mellett $C_{k-1}\,C_{n-k}$
   \draw[axis] (-0.3, 0) -- (5.8, 0) node[right] {\footnotesize $x$};
   \draw[axis] (0, -0.3) -- (0, 5.8) node[above] {\footnotesize $y$};
 
-  \draw[diag] (-0.2, -0.2) -- (5.5, 5.5) node[right] {\footnotesize $y = x$};
+  \draw[diag] (-0.2, -0.2) -- (5.6, 5.6) node[above right] {\footnotesize $y = x$};
 
   \draw[pathp] (0,0) -- (1,0) node[midway, below=1pt] {\scriptsize $J$};
   \draw[pathp] (1,0) -- (2,0) -- (2,1) -- (3,1) -- (3,2);
@@ -1354,7 +1355,7 @@ A független választás elve szerint rögzített $k$ mellett $C_{k-1}\,C_{n-k}$
 
   \node[pt, label=below left:{\footnotesize $(0,0)$}] at (0,0) {};
   \node[retpt, label=above left:{\footnotesize $(k,k)=(3,3)$}] at (3,3) {};
-  \node[pt, label=above right:{\footnotesize $(n,n)=(5,5)$}] at (5,5) {};
+  \node[pt, label=below right:{\footnotesize $(n,n)=(5,5)$}] at (5,5) {};
 
   \node at (2.52, 0.48) {\footnotesize $C_{k-1}$};
   \node at (4.52, 3.48) {\footnotesize $C_{n-k}$};
@@ -4963,7 +4964,7 @@ Az eredmény: $(X_1, Y_3)$, $(X_2, Y_1)$, $(X_3, Y_2)$. Ellenőrizzük: $Y_1$ jo
 
 # IV. RÉSZ: ÖSSZEFÜGGŐSÉG, EXTREMÁLIS GRÁFELMÉLET ÉS HALMAZRENDSZEREK
 
-Az eddigi kérdések többsége **létezési** kérdés volt: van-e a gráfban Euler-körséta, Hamilton-kör, teljes párosítás? Ebben a részben **mennyiségi** kérdéseket teszünk fel. Mennyire „erősen” összefüggő egy gráf: hány csúcs vagy él kiesését bírja ki? Mekkorának kell lennie egy gráfnak ahhoz, hogy biztosan legyen benne egy adott alakzat (Ramsey), és legfeljebb hány éle lehet, ha nincs benne (Turán)? Végül egy alaphalmaz részhalmazaiból álló családokat vizsgálunk: legfeljebb hány tagjuk lehet, ha a tagok bizonyos módon viszonyulnak egymáshoz (Sperner, Erdős–Ko–Rado)? Ezek az **extremális kombinatorika** kérdései. A bizonyításokban a korábbi eszközök — skatulyaelv, kettős leszámlálás, indukció, a Hall-tétel — mind visszatérnek, a végén pedig egy új eszköz, a lineáris algebra is megjelenik.
+Az eddigi kérdések többsége **létezési** kérdés volt: van-e a gráfban Euler-körséta, Hamilton-kör, teljes párosítás? Ebben a részben **mennyiségi** kérdéseket teszünk fel. Mennyire „erősen” összefüggő egy gráf: hány csúcs vagy él kiesését bírja ki? Mekkorának kell lennie egy gráfnak ahhoz, hogy biztosan legyen benne egy adott alakzat (Ramsey), és legfeljebb hány éle lehet, ha nincs benne (Turán)? Végül egy alaphalmaz részhalmazaiból álló családokat vizsgálunk: legfeljebb hány tagjuk lehet, ha a tagok bizonyos módon viszonyulnak egymáshoz (Sperner, Erdős–Ko–Rado, Bollobás)? Ezek az **extremális kombinatorika** kérdései. A bizonyításokban a korábbi eszközök — skatulyaelv, kettős leszámlálás, indukció, a Hall-tétel — mind visszatérnek, a végén pedig egy új eszköz, a lineáris algebra is megjelenik.
 
 Az első témakörünk a **többszörös összefüggőség**. Ezt az előadás rendjét követve **Menger tételeivel** kezdjük, mert ezek adják majd a legfontosabb eszközt ahhoz, hogy a többszörös összefüggőséget utakkal jellemezzük.
 
@@ -5563,11 +5564,11 @@ Egyenlőség pontosan akkor áll fenn, ha az $a_i$ számok mind egyenlők.
 
 *Bizonyítás.* Legyen $G$ egy $n$ csúcsú, $e = |E(G)|$ élű gráf, amelyben nincs háromszög. Ha két $x \ne y$ csúcs össze van kötve egy éllel, akkor **nincs közös szomszédjuk** (egy közös szomszéd $x$-szel és $y$-nal háromszöget alkotna), tehát a szomszédaik száma együtt legfeljebb $n$:
 $$\deg(x) + \deg(y) \le n \qquad \text{minden } xy \in E(G) \text{ élre.}$$
-Annyi ilyen egyenlőtlenségünk van, ahány él ($e$ darab). Adjuk össze ezeket az összes $xy \in E(G)$ élre! A jobb oldalon $e \cdot n$ áll. A bal oldalon minden egyes $x \in V(G)$ csúcs $\deg(x)$ pontosan annyiszor fordul elő, ahány él illeszkedik $x$-re, vagyis $\deg(x)$-szer! Így a bal oldal összege $\sum_{x \in V(G)} \deg(x)^2$.
+Annyi ilyen egyenlőtlenségünk van, ahány él ($e$ darab). Adjuk össze ezeket az összes $xy \in E(G)$ élre! A jobb oldalon $e \cdot n$ áll. A bal oldalon minden egyes $x \in V(G)$ csúcs $\deg(x)$ foka pontosan annyiszor fordul elő, ahány él illeszkedik $x$-re, vagyis $\deg(x)$-szer! Így a bal oldal összege $\sum_{x \in V(G)} \deg(x)^2$.
 
-Alkalmazzuk most a $(*)$ számtani–négyzetes közép egyenlőtlenséget a $a_x = \deg(x)$ számokra, és használjuk a kézfogási lemmát ($\sum_{x \in V(G)} \deg(x) = 2e$):
+Alkalmazzuk most a $(*)$ számtani–négyzetes közép egyenlőtlenséget az $a_x = \deg(x)$ számokra, és használjuk a kézfogási lemmát ($\sum_{x \in V(G)} \deg(x) = 2e$):
 $$\frac{1}{n}(2e)^2 = \frac{1}{n}\left(\sum_{x \in V(G)} \deg(x)\right)^2 \le \sum_{x \in V(G)} \deg(x)^2 \le e \cdot n.$$
-Ebből
+Ebből ($e = 0$ esetén az állítás triviális, $e > 0$ esetén pedig $e$-vel osztva)
 $$\frac{4e^2}{n} \le e \cdot n \implies 4e^2 \le e n^2 \implies e \le \frac{n^2}{4}.$$
 Mivel $e$ egész, $e \le \lfloor n^2/4 \rfloor$.
 
@@ -5603,7 +5604,7 @@ A kettőt összevetve:
 $$\sum_{x \in V(G)} \binom{\deg(x)}{2} \le \binom{n}{2}.$$
 Szorozzuk meg mindkét oldalt $2$-vel:
 $$\sum_{x \in V(G)} \big(\deg(x)^2 - \deg(x)\big) \le n(n - 1), \qquad \sum_{x \in V(G)} \deg(x)^2 - \sum_{x \in V(G)} \deg(x) \le n(n - 1).$$
-A kézfogási lemma szerint $\sum_{x \in V(G)} \deg(x) = 2e$, a számtani–négyzetes közép egyenlőtlenség $(*)$ szerint pedig $\sum_{x \in V(G)} \deg(x)^2 \ge \frac{1}{n}\left(\sum_{x \in V(G)} \deg(x)\right)^2 = \frac{1}{n}(2e)^2$. Így
+A kézfogási lemma szerint $\sum_{x \in V(G)} \deg(x) = 2e$ (ahol $e = |E(G)|$), a számtani–négyzetes közép egyenlőtlenség $(*)$ szerint pedig $\sum_{x \in V(G)} \deg(x)^2 \ge \frac{1}{n}\left(\sum_{x \in V(G)} \deg(x)\right)^2 = \frac{1}{n}(2e)^2$. Így
 $$\frac{1}{n}(2e)^2 - 2e \le \sum_{x \in V(G)} \deg(x)^2 - 2e \le n(n - 1),$$
 ahonnan $n$-nel szorozva és rendezve egy $e$-ben másodfokú egyenlőtlenséget kapunk:
 $$4e^2 - 2ne - n^2(n - 1) \le 0.$$
@@ -5683,7 +5684,7 @@ Mivel $n_2 \ge n_1 + 2$, fennáll, hogy $n_2 - n_1 \ge 2$, tehát $(n_2 - n_1) -
 Ezt ismételve elérhető, hogy az osztályok közötti méretkülönbség legfeljebb $1$ legyen, miközben az élszám minden lépésben szigorúan nő — ez a kiegyenlített osztályelosztás pedig éppen a $T(n, r)$ Turán-gráf. $\blacksquare$
 
 ::: kiegeszites
-**Kiegészítés — a Turán-tétel felső korlátjának bizonyítása** (az 1. lépés, indukcióval $n$ szerint, $r$ rögzített). Ha $n \le r$, akkor $T(n, r) = K_n$, és nincs mit bizonyítani. Legyen $n > r$, és $G$ egy $K_{r+1}$-mentes, $n$ csúcsú gráf **maximális** élszámmal. Ekkor $G$ tartalmaz $K_r$-et: $G$ nem teljes (hiszen $n \ge r + 1$), és bármely új élt hozzávéve keletkezne egy $K_{r+1}$, amelyből az új él egyik végpontját elhagyva egy $G$-beli $K_r$ marad.
+**Kiegészítés — a Turán-tétel felső korlátjának teljes bizonyítása** (a fenti kétlépéses gondolatmenet helyett közvetlenül, indukcióval $n$ szerint, $r$ rögzített). Ha $n \le r$, akkor $T(n, r) = K_n$, és nincs mit bizonyítani. Legyen $n > r$, és $G$ egy $K_{r+1}$-mentes, $n$ csúcsú gráf **maximális** élszámmal. Ekkor $G$ tartalmaz $K_r$-et: $G$ nem teljes (hiszen $n \ge r + 1$), és bármely új élt hozzávéve keletkezne egy $K_{r+1}$, amelyből az új él egyik végpontját elhagyva egy $G$-beli $K_r$ marad.
 
 Legyen $Q$ egy $K_r$ csúcshalmaza. A $G$ éleit három csoportba osztjuk:
 
@@ -5712,7 +5713,7 @@ A fő kérdés: **adott városban bizonyos feltételek mellett legfeljebb hány 
 
 > **Tétel (Sperner, 1928).** Ha $\mathcal{F} = \{C_1, \dots, C_m\}$ az $[n]$ részhalmazaiból álló Sperner-rendszer, akkor
 > $$m = |\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}.$$
-> Egyenlőség pontosan akkor áll fenn, ha minden $i$-re $|C_i| = \lfloor n/2 \rfloor$, vagy (páratlan $n$ esetén) minden $i$-re $|C_i| = \lceil n/2 \rceil$.
+> Egyenlőség pontosan akkor áll fenn, ha $\mathcal{F}$ az $[n]$ összes $\lfloor n/2 \rfloor$ elemű részhalmazából áll, vagy (páratlan $n$ esetén) az összes $\lceil n/2 \rceil$ elemű részhalmazából.
 
 Például **páros, $2k$ elemű** alaphalmaz esetén a maximális méretű Sperner-rendszer az összes $k$ elemű részhalmaz családja ($\binom{2k}{k}$ taggal), **páratlan, $2k + 1$ elemű** alaphalmaz esetén pedig az összes $k$ elemű vagy az összes $k + 1$ elemű részhalmaz családja ($\binom{2k+1}{k} = \binom{2k+1}{k+1}$ taggal). (Az egyenlőségi állítást az előadáson tényként mondtuk ki, nem bizonyítottuk.)
 
@@ -5769,7 +5770,7 @@ A kulcsmegfigyelés: **egy Sperner-rendszer minden láncból legfeljebb egy tago
 
 *Bizonyítás (a Hall-tétellel).* Készítsünk gráfot a $V$ részhalmazaiból! A gráfnak $n + 1$ **szintje** van: a $0$-adik szinten az üres halmaz ($\binom{n}{0} = 1$ darab), az $1$. szinten az egyeleműek ($\binom{n}{1}$), és általában az $i$-edik szinten az $i$ elemű részhalmazok találhatók ($\binom{n}{i}$ darab), egészen az $n$-edik szintig ($V$, $\binom{n}{n} = 1$ darab). Két szomszédos szint ($i$-edik szinten $A$, $(i+1)$-edik szinten $B$) között pontosan akkor húzunk be élt, ha $B \supset A$.
 
-Tekintsük a két szomszédos szint közötti páros gráfot, és keressünk benne **a kisebbik szintet fedő maximális párosítást**:
+Tekintsük a két szomszédos szint közötti páros gráfot, és keressünk benne **a kisebbik (vagy egyenlő) szintet fedő párosítást**:
 
 - *Az alsó félben ($i < n/2$):* az $i$-edik szint kisebb (vagy egyenlő) méretű, mint az $(i+1)$-edik. Azt állítjuk, hogy a Hall-tétel szerint létezik az $i$-edik szintet fedő párosítás. Legyen ugyanis $X$ az $i$-edik szint egy tetszőleges részhalmaza, és $N(X)$ a szomszédainak halmaza az $(i+1)$-edik szinten. Számoljuk össze az $X$ és $N(X)$ közötti éleket kétféleképpen:
   - *felfelé:* $X$ minden $i$ elemű halmaza $(n - i)$ darab $(i+1)$-elemű részhalmazba bővíthető, tehát az élek száma $|X| \cdot (n - i)$;
@@ -5777,8 +5778,8 @@ Tekintsük a két szomszédos szint közötti páros gráfot, és keressünk ben
 
   Tehát
   $$|X| \cdot (n - i) \le |N(X)| \cdot (i + 1), \qquad |N(X)| \ge |X| \cdot \frac{n - i}{i + 1} \ge |X|,$$
-  hiszen az alsó félben voltunk ($i < n/2$, vagyis $i \le \frac{n-1}{2}$, így $i + 1 \le n - i$, azaz $\frac{n - i}{i + 1} \ge 1$). A Hall-feltétel teljesül, tehát létezik az $i$-edik szintet fedő párosítás felfelé.
-- *A felső félben ($i > n/2$, azaz az $(i-1)$-edik és $i$-edik szint között, ha $i > \lfloor n/2 \rfloor$):* szimmetriából (komplementerképzéssel, $A \mapsto V \setminus A$) ugyanígy létezik az $i$-edik szintet fedő párosítás lefelé, a kisebbik szint irányába.
+  hiszen az alsó félben voltunk ($i < n/2$, vagyis $i \le \frac{n-1}{2}$, így $i + 1 \le n - i$, azaz $\frac{n - i}{i + 1} \ge 1$). A Hall-feltétel teljesül, tehát létezik az $i$-edik szintet fedő párosítás felfelé. (Páratlan $n$ esetén $i = \lfloor n/2 \rfloor$ is ide tartozik: a két középső, $\lfloor n/2 \rfloor$-edik és $\lceil n/2 \rceil$-edik szint azonos méretű, ezért a köztük kapott párosítás **mindkét** szintet lefedi.)
+- *A felső félben ($i > \lceil n/2 \rceil$, azaz az $(i-1)$-edik és $i$-edik szint között):* szimmetriából (komplementerképzéssel, $A \mapsto V \setminus A$, amely az $i$-edik szintet az $(n - i)$-edikre viszi, ahol $n - i < n/2$) ugyanígy létezik az $i$-edik szintet fedő párosítás lefelé, a nagyobbik szint irányába.
 
 Most **csak a párosítások éleit nézzük** (minden szomszédos szintpár között vegyük az egy-egy kiválasztott párosítást)! Ebben a részgráfban minden csúcsból **legfeljebb két él indul** (legfeljebb egy felfelé és legfeljebb egy lefelé, hiszen két különböző párosításból jöhet rá él), és mivel az élek csak szomszédos szintek között felfelé haladnak, a gráf komponensei **láncokra bomlanak**.
 
@@ -5836,10 +5837,10 @@ Most **csak a párosítások éleit nézzük** (minden szomszédos szintpár kö
 
 Hány lánc van így?
 
-- A középső ($\lfloor n/2 \rfloor$-edik) szintig **bárhonnan el tudunk jutni** a láncokon haladva: a középső szint alatti minden csúcsnak van párja felfelé, a fölötte levő minden csúcsnak pedig van párja lefelé. Így minden lánc eléri a középső szintet (a láncok egy része pedig csupán $1$ darab pont a középső szinten).
-- Egy lánc egy szintből **legfeljebb egy** csúcsot tartalmazhat, így a középső szintből is pontosan egyet (illetve legfeljebb egyet) tartalmaz.
+- A középső ($\lfloor n/2 \rfloor$-edik) szintig **bárhonnan el tudunk jutni** a láncokon haladva: a középső szint alatti minden csúcsnak van párja felfelé, a fölötte levő minden csúcsnak pedig van párja lefelé (páratlan $n$ esetén az $\lceil n/2 \rceil$-edik szint minden csúcsának is az azonos méretű $\lfloor n/2 \rfloor$-edik szinten). Így minden lánc eléri a középső szintet (a láncok egy része pedig csupán $1$ darab pont a középső szinten).
+- Egy lánc egy szintből **legfeljebb egy** csúcsot tartalmazhat, így az előző ponttal együtt a középső szintből **pontosan egy** csúcsot tartalmaz.
 
-Következésképpen a középső szint mérete felső korlát a láncok számára: legfeljebb (és pontosan) $\binom{n}{\lfloor n/2 \rfloor}$ darab lánc van! Mivel pedig a Sperner-rendszer minden láncból legfeljebb egy halmazt tartalmazhat, $|\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}$. $\blacksquare$
+Következésképpen a láncok száma pontosan a középső szint mérete, vagyis $\binom{n}{\lfloor n/2 \rfloor}$! Mivel pedig a Sperner-rendszer minden láncból legfeljebb egy halmazt tartalmazhat, $|\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}$. $\blacksquare$
 
 ## 58. Metsző halmazrendszerek: az Erdős–Ko–Rado-tétel
 
