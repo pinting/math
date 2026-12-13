@@ -1651,6 +1651,8 @@ A gráfelmélet a XX. században fejlődött igazán önálló tudományterület
 
 ## 17. Gráfok, egyszerű gráfok, izomorfia
 
+> **Algoritmikus példa:** [Gráf-labor: interaktív szerkesztő és tételellenőrző](../animations/graf-labor.html)
+
 Egy gráf pontokból és az őket összekötő vonalakból áll. Rajzoljunk le néhányat:
 
 1. egy háromszög és egy hozzá csatlakozó négyszög;
@@ -3726,6 +3728,8 @@ A $K_7$-nek $n = 7$ csúcsa és $e = 21 = 3 \cdot 7$ éle van: éppen a korláto
 
 ## 42. Az Euler-féle poliédertétel és a szabályos testek
 
+> **Algoritmikus példa:** [Platóni testek, élszám-korlátok és lap-egyenletrendszer](../animations/poliederek-elszam-korlatok.html)
+
 Euler eredetileg nem síkgráfokra, hanem **testekre** fogalmazta meg a formuláját.
 
 > **Tétel (Euler-féle poliédertétel).** Ha egy konvex, síklapokkal határolt test (konvex poliéder) csúcsainak száma $c$, éleinek száma $\text{é}$, lapjainak száma $l$, akkor
@@ -4047,6 +4051,8 @@ A duális csúcsainak fokszáma a tartományok határoló éleinek száma, így 
 \end{center}
 
 ## 46. Gráfparaméterek: független és lefogó halmazok
+
+> **Algoritmikus példa:** [Gráfparaméterek (α, τ, ν, ρ) és a Gallai-tételek](../animations/grafparameterek-gallai.html)
 
 Egy **gráfparaméter** egy gráfhoz rendelt szám, amely nem függ a gráf lerajzolásától (izomorf gráfokra ugyanaz). Eddig ezekkel találkoztunk:
 

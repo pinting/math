@@ -259,7 +259,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
 
     if (!valid) {
       banner.className = 'banner danger';
-      banner.innerHTML = `<strong>Érvénytelen paraméterek</strong>Ellenőrizd, hogy p (${pOk ? 'prím ✓' : 'NEM prím '}) és q (${qOk ? 'prím ✓' : 'NEM prím '}) különböző prímek, gcd(e, φ(N)) = 1, és 0 ≤ M &lt; N.`;
+      banner.innerHTML = `<strong>Érvénytelen paraméterek</strong> Ellenőrizd, hogy p (${pOk ? 'prím ✓' : 'NEM prím '}) és q (${qOk ? 'prím ✓' : 'NEM prím '}) különböző prímek, gcd(e, φ(N)) = 1, és 0 ≤ M &lt; N.`;
       detail.innerHTML = '';
       return;
     }
@@ -267,28 +267,28 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const st = rsaState.stage;
     if (st === 0) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>1. fázis: Kulcsgenerálás (Bővített euklideszi algoritmus)</strong>Kiszámítjuk N = ${p}·${q} = ${N} és φ(N) = ${p - 1}·${q - 1} = ${phiN}, majd megoldjuk az ${e}·d ≡ 1 (mod ${phiN}) kongruenciát.`;
+      banner.innerHTML = `<strong>1. fázis: Kulcsgenerálás (Bővített euklideszi algoritmus)</strong> Kiszámítjuk N = ${p}·${q} = ${N} és φ(N) = ${p - 1}·${q - 1} = ${phiN}, majd megoldjuk az ${e}·d ≡ 1 (mod ${phiN}) kongruenciát.`;
       const rowsHtml = eg.rows.map(r => `<tr><td>${r.oldR}</td><td>${r.r}</td><td>${r.q === null ? '—' : r.q}</td><td>${r.rem === null ? '—' : r.rem}</td><td>${r.oldS}</td><td>${r.oldT}</td></tr>`).join('');
       detail.innerHTML = `
         <div class="grid-2"> <div class="info-box"style="margin-top:0;"> <div><strong>Nyilvános kulcs:</strong> <span class="math">(N, e) = (${N}, ${e})</span></div> <div style="margin-top:0.35rem;"><strong>Titkos kulcs:</strong> <span class="math">p=${p}, q=${q}, φ(N)=${phiN}, <strong style="color:var(--success);">d = ${d}</strong></span></div> <div class="muted"style="margin-top:0.35rem;">Ellenőrzés: ${e} · ${d} = ${BigInt(e) * d} ≡ ${(BigInt(e) * d) % phiN} (mod ${phiN}) ✓</div> </div> <div class="tbl-scroll"> <table class="data-tbl"> <thead><tr><th>rᵢ₋₁</th><th>rᵢ</th><th>qᵢ</th><th>maradék</th><th>xᵢ</th><th>yᵢ</th></tr></thead> <tbody>${rowsHtml}</tbody> </table> </div> </div>`;
     } else if (st === 1) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>2. fázis: Titkosítás gyors moduláris hatványozással (Square-and-Multiply)</strong>A nyilvános kulcs birtokában bárki kiszámíthatja C ≡ Mᵉ mod N-et mindössze ${enc.bits.length} négyzetreemeléssel!`;
+      banner.innerHTML = `<strong>2. fázis: Titkosítás gyors moduláris hatványozással (Square-and-Multiply)</strong> A nyilvános kulcs birtokában bárki kiszámíthatja C ≡ Mᵉ mod N-et mindössze ${enc.bits.length} négyzetreemeléssel!`;
       const rowsHtml = enc.trace.map(t => `<tr><td>${t.i + 1}</td><td>${t.bit}</td><td>${t.prev}² ≡ ${t.sq}</td><td>${t.bit === '1' ? `${t.sq}·${M} ≡ <strong>${t.next}</strong>` : `${t.next}`}</td></tr>`).join('');
       detail.innerHTML = `
         <div class="info-box"style="margin-top:0;"> <div>Kitevő binárisan: <span class="math">${e} = (${enc.bits})₂</span> &nbsp;|&nbsp; Titkosított üzenet: <strong class="math"style="color:var(--primary);font-size:1.1em;">C = ${enc.result}</strong></div> </div> <div class="tbl-scroll"style="margin-top:0.6rem;"> <table class="data-tbl"> <thead><tr><th>Lépés</th><th>Bit</th><th>Négyzetreemelés (mod ${N})</th><th>Szorzás M-mel (ha bit=1)</th></tr></thead> <tbody>${rowsHtml}</tbody> </table> </div>`;
     } else if (st === 2) {
       banner.className = 'banner success';
-      banner.innerHTML = `<strong>3. fázis: Visszafejtés a d = ${d} titkos kulccsal</strong>Mivel e·d ≡ 1 (mod φ(N)), Euler tétele (és a CRT) garantálja, hogy Cᵈ ≡ Mᵉᵈ ≡ M (mod ${N})!`;
+      banner.innerHTML = `<strong>3. fázis: Visszafejtés a d = ${d} titkos kulccsal</strong> Mivel e·d ≡ 1 (mod φ(N)), Euler tétele (és a CRT) garantálja, hogy Cᵈ ≡ Mᵉᵈ ≡ M (mod ${N})!`;
       const rowsHtml = dec.trace.map(t => `<tr><td>${t.i + 1}</td><td>${t.bit}</td><td>${t.prev}² ≡ ${t.sq}</td><td>${t.bit === '1' ? `${t.sq}·${enc.result} ≡ <strong>${t.next}</strong>` : `${t.next}`}</td></tr>`).join('');
       detail.innerHTML = `
         <div class="info-box"style="margin-top:0;"> <div>Titkos kitevő binárisan: <span class="math">d = ${d} = (${dec.bits})₂</span> (${dec.bits.length} lépés) &nbsp;|&nbsp; Visszafejtett üzenet: <strong class="math"style="color:var(--success);font-size:1.1em;">M' = ${dec.result}</strong> ${dec.result === BigInt(M) ? '== M ✓' : ''}</div> </div> <div class="tbl-scroll"style="margin-top:0.6rem;"> <table class="data-tbl"> <thead><tr><th>Lépés</th><th>Bit</th><th>Négyzetreemelés (mod ${N})</th><th>Szorzás C-vel (ha bit=1)</th></tr></thead> <tbody>${rowsHtml}</tbody> </table> </div>`;
     } else {
       banner.className = 'banner warn';
-      banner.innerHTML = `<strong>4. fázis: Éva nézete — A faktorizációs szűk keresztmetszet</strong>Éva csak az (N=${N}, e=${e}, C=${enc.result}) értékeket látja. A d kulcs megszerzéséhez N-et kellene prímtényezőkre bontania!`;
+      banner.innerHTML = `<strong>4. fázis: Éva nézete — A faktorizációs szűk keresztmetszet</strong> Éva csak az (N=${N}, e=${e}, C=${enc.result}) értékeket látja. A d kulcs megszerzéséhez N-et kellene prímtényezőkre bontania!`;
       const smallFactor = Math.min(p, q), trialSteps = Math.floor((smallFactor - 1) / 2);
       detail.innerHTML = `
-        <div class="grid-2"> <div class="info-box"style="margin-top:0;"> <div><strong>Aliz &amp; Bob munkája (gyors):</strong></div> <div class="muted"style="margin-top:0.25rem;">Titkosítás: ${enc.bits.length} bitművelet szintű lépés (<span class="math">O(log e · (log N)²)</span>).<br>Visszafejtés: ${dec.bits.length} lépés.</div> </div> <div class="info-box"style="margin-top:0;border-color:var(--danger);"> <div><strong>Éva támadása (N = ${N} faktorizálása):</strong></div> <div class="muted"style="margin-top:0.25rem;">Kis játékpéldánál próbaosztással ${trialSteps} páratlan osztó után megtalálja p = ${smallFactor}-t (és q = ${Number(N) / smallFactor}-t).<br><strong>Valódi 2048 bites RSA esetén</strong>N ≈ 10⁶¹⁷: próbaosztással ≈ 10³⁰⁸ lépés, a legjobb ismert algoritmussal (GNFS) is évezredekig tart!</div> <button class="btn btn-sm btn-accent"id="rsaSimFactorBtn"style="margin-top:0.5rem;">Játék-faktorizálás szimulálása</button> <div id="rsaFactorOut"class="math"style="margin-top:0.4rem;font-size:0.84rem;"></div> </div> </div>`;
+        <div class="grid-2"> <div class="info-box"style="margin-top:0;"> <div><strong>Aliz &amp; Bob munkája (gyors):</strong></div> <div class="muted"style="margin-top:0.25rem;">Titkosítás: ${enc.bits.length} bitművelet szintű lépés (<span class="math">O(log e · (log N)²)</span>).<br>Visszafejtés: ${dec.bits.length} lépés.</div> </div> <div class="info-box"style="margin-top:0;border-color:var(--danger);"> <div><strong>Éva támadása (N = ${N} faktorizálása):</strong></div> <div class="muted"style="margin-top:0.25rem;">Kis játékpéldánál próbaosztással ${trialSteps} páratlan osztó után megtalálja p = ${smallFactor}-t (és q = ${Number(N) / smallFactor}-t).<br><strong>Valódi 2048 bites RSA esetén</strong> N ≈ 10⁶¹⁷: próbaosztással ≈ 10³⁰⁸ lépés, a legjobb ismert algoritmussal (GNFS) is évezredekig tart!</div> <button class="btn btn-sm btn-accent"id="rsaSimFactorBtn"style="margin-top:0.5rem;">Játék-faktorizálás szimulálása</button> <div id="rsaFactorOut"class="math"style="margin-top:0.4rem;font-size:0.84rem;"></div> </div> </div>`;
       document.getElementById('rsaSimFactorBtn').addEventListener('click', () => {
         const tested = [2];
         let found = null;

@@ -441,16 +441,16 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       banner.className = 'banner' + (lvlNodes.length === 0 ? ' danger' : '');
       banner.innerHTML = `<strong>${s}. fázis: Felemelés mod ${prevK} → mod ${modK}</strong>` +
         `Minden h (mod ${prevK}) jelöltre h + ${prevK}·t alakban keresünk gyököt a Taylor-képlettel: f(h) + f'(h)·${prevK}t ≡ 0 (mod ${modK}). ` +
-        `Ezen a szinten <strong>${lvlNodes.length}</strong>érvényes megoldás van mod ${modK}.`;
+        `Ezen a szinten <strong>${lvlNodes.length}</strong> érvényes megoldás van mod ${modK}.`;
     } else if (s <= Math.max(...henselState.trees.map(t =>t.alpha))) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>Más prímhatványok befejezése</strong>A kiválasztott ${tr.p}^${tr.alpha} ág már elérte a végső szintet; más prímhatvány faktorok magasabb hatványon emelkednek.`;
+      banner.innerHTML = `<strong>Más prímhatványok befejezése</strong> A kiválasztott ${tr.p}^${tr.alpha} ág már elérte a végső szintet; más prímhatvány faktorok magasabb hatványon emelkednek.`;
     } else {
       const cnt = henselState.crtSolutions.length;
       banner.className = 'banner ' + (cnt >0 ? 'success' : 'danger');
       banner.innerHTML = `<strong>Végső fázis: CRT-összeragasztás modulo ${henselState.n}</strong>` +
         (cnt >0
-          ? `A független prímhatvány megoldások kombinálásával <strong>${cnt}</strong>megoldást kapunk mod ${henselState.n}.`
+          ? `A független prímhatvány megoldások kombinálásával <strong>${cnt}</strong> megoldást kapunk mod ${henselState.n}.`
           : `Legalább egy prímhatványnál nincs megoldás, így mod ${henselState.n} sincs megoldás.`);
     }
 
@@ -586,7 +586,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       return;
     }
     if (sols.length === 0) {
-      body.innerHTML = `Valamelyik prímhatványnál nincs megoldás, így a CRT-szorzat <strong>0</strong>megoldást ad modulo ${henselState.n}.`;
+      body.innerHTML = `Valamelyik prímhatványnál nincs megoldás, így a CRT-szorzat <strong>0</strong> megoldást ad modulo ${henselState.n}.`;
       return;
     }
     const factorHeaders = henselState.trees.map(t => `<th>mod ${t.finalMod}</th>`).join('');

@@ -296,7 +296,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       '<div class="metric-box"><div class="metric-label">Összes k-halmaz C(n, k)</div><div class="metric-val mono">' + binom(n, k) + '</div></div>';
 
     document.getElementById('ekrExplain').innerHTML =
-      '<p style="margin:0 0 8px 0;"><strong>Kettős leszámlálás:</strong>Az összesen <span class="mono">(n−1)! = ' + fact(n - 1) + '</span>ciklikus sorrend mindegyikében legfeljebb <span class="mono">k = ' + k + '</span>darab ℱ-beli ív lehet (ha <span class="mono">2k ≤ n</span>).</p>' +
+      '<p style="margin:0 0 8px 0;"><strong>Kettős leszámlálás:</strong> Az összesen <span class="mono">(n−1)! = ' + fact(n - 1) + '</span>ciklikus sorrend mindegyikében legfeljebb <span class="mono">k = ' + k + '</span>darab ℱ-beli ív lehet (ha <span class="mono">2k ≤ n</span>).</p>' +
       '<p style="margin:0 0 8px 0;">Minden klub <span class="mono">k!(n−k)!</span>körbeültetésben szerepel egyben, így:</p>' +
       '<div class="metric-box mono"style="font-size:0.86rem;">m · k!(n−k)! ≤ (n−1)! · k  ⇒  m ≤ C(' + (n - 1) + ', ' + (k - 1) + ') = ' + binom(n - 1, k - 1) + '</div>' +
       (!appliesEKR ? '<p style="margin:8px 0 0 0;color:var(--warn);font-weight:600;">Figyelem: mivel 2k &gt; n, a két k-hosszú ív közös része ' + overlap.length + ' elemű, így a párosításból nem következik korlát — valójában m ≤ C(n,k) = ' + binom(n, k) + '.</p>' : '');

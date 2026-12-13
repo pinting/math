@@ -511,7 +511,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const ban = document.getElementById('sarBanner');
     if (sarStep === 0) {
       ban.className = 'banner';
-      ban.innerHTML = '<strong>Sarrus-szabály:</strong>A zöld főátlókkal párhuzamos szorzatokat összeadjuk (+), a piros mellékátlókkal párhuzamosakat kivonjuk (−). (Csak 3×3-ra működik!)';
+      ban.innerHTML = '<strong>Sarrus-szabály:</strong> A zöld főátlókkal párhuzamos szorzatokat összeadjuk (+), a piros mellékátlókkal párhuzamosakat kivonjuk (−). (Csak 3×3-ra működik!)';
     } else {
       const t = terms[sarStep - 1];
       const fStr = t.cells.map(([r, c]) => `(${sarM[r][c % 3]})`).join('·');
@@ -739,7 +739,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       if (lapLine >= dN) lapLine = 0;
 
       ban.className = 'banner accent';
-      ban.innerHTML = `Kifejtés a(z) <strong>${lapLine + 1}. ${lapType === 'row' ? 'sor' : 'oszlop'}</strong>szerint. Tipp: válassz olyan sort vagy oszlopot, amelyben sok <strong>0</strong>van — azok tagjai kiesnek!`;
+      ban.innerHTML = `Kifejtés a(z) <strong>${lapLine + 1}. ${lapType === 'row' ? 'sor' : 'oszlop'}</strong> szerint. Tipp: válassz olyan sort vagy oszlopot, amelyben sok <strong>0</strong> van — azok tagjai kiesnek!`;
 
       let th = '<table class="det-table"><tr><th></th>';
       for (let c = 0; c < dN; c++) {

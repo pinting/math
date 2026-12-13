@@ -451,7 +451,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const transpCount = transps.length;
 
     document.getElementById('pCycleBox').innerHTML = `<strong>Diszjunkt ciklusfelbontás:</strong> ${cycStr} <span class="muted">(fixpontokkal: ${allCycStr})</span>`;
-    document.getElementById('pTranspBox').innerHTML = `<strong>Cserék szorzataként:</strong> ${transps.length ? transps.join('') : '0 csere (id)'} → <strong>${transpCount}</strong>db csere ⇒ (−1)<sup>${transpCount}</sup> = ${sgn}`;
+    document.getElementById('pTranspBox').innerHTML = `<strong>Cserék szorzataként:</strong> ${transps.length ? transps.join('') : '0 csere (id)'} → <strong>${transpCount}</strong> db csere ⇒ (−1)<sup>${transpCount}</sup> = ${sgn}`;
     const invPairsStr = invs.length ? invs.map(p => `(${p[2]}, ${p[3]})`).join(', ') : 'nincs';
     document.getElementById('pInvBox').innerHTML = `<strong>Inverziók száma I = ${invs.length}:</strong> ${invPairsStr}<br>sgn = (−1)<sup>${invs.length}</sup> = <strong>${sgn === 1 ? '+1' : '−1'}</strong>`;
 
@@ -518,10 +518,10 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
 
     svg.innerHTML = out;
     const msgs = [
-      `<strong>0. Identitás:</strong>Felcseréljük a(z) i=${a} és j=${b} elemeket. Köztük pontosan <strong>k = ${b} − ${a} − 1 = ${k}</strong>darab köztes elem (narancs) áll.`,
-      `<strong>1. lépés (+k inverzió):</strong>A nagyobb ${b} elem az elejére kerülve megelőzi a nála kisebb ${k} köztes elemet → <strong>+${k} inverzió</strong>.`,
-      `<strong>2. lépés (+k újabb inverzió):</strong>A kisebb ${a} elem a végére kerülve a nála nagyobb ${k} köztes elem mögé jut → még <strong>+${k} inverzió</strong>.`,
-      `<strong>3. lépés (+1 inverzió):</strong>Maga a (${b}, ${a}) pár is inverzióba kerül! Összesen: k + k + 1 = <strong>2·${k} + 1 = ${2*k+1}</strong> (páratlan!) ⇒ előjel = (−1)<sup>${2*k+1}</sup> = <strong>−1</strong>.`
+      `<strong>0. Identitás:</strong> Felcseréljük a(z) i=${a} és j=${b} elemeket. Köztük pontosan <strong>k = ${b} − ${a} − 1 = ${k}</strong> darab köztes elem (narancs) áll.`,
+      `<strong>1. lépés (+k inverzió):</strong> A nagyobb ${b} elem az elejére kerülve megelőzi a nála kisebb ${k} köztes elemet → <strong>+${k} inverzió</strong>.`,
+      `<strong>2. lépés (+k újabb inverzió):</strong> A kisebb ${a} elem a végére kerülve a nála nagyobb ${k} köztes elem mögé jut → még <strong>+${k} inverzió</strong>.`,
+      `<strong>3. lépés (+1 inverzió):</strong> Maga a (${b}, ${a}) pár is inverzióba kerül! Összesen: k + k + 1 = <strong>2·${k} + 1 = ${2*k+1}</strong> (páratlan!) ⇒ előjel = (−1)<sup>${2*k+1}</sup> = <strong>−1</strong>.`
     ];
     document.getElementById('swBanner').innerHTML = msgs[swStep];
     ['swStep0','swStep1','swStep2','swStep3'].forEach((id, idx) => {

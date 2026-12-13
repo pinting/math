@@ -170,8 +170,8 @@ function renderEf() {
   const banner = document.getElementById('efBanner');
   banner.className = isBij ? 'banner success' : 'banner danger';
   banner.innerHTML = isBij
-    ? `<b>(a, m) = (${efA}, ${efM}) = 1 ⇒ BIJEKCIÓ („keveredés”)!</b>A ${efMode === 'reduced' ? 'redukált' : 'teljes'} maradékrendszer ${src.length} eleme pontosan ugyanazt a ${src.length} elemet járja be más sorrendben.`
-    : `<b>(a, m) = (${efA}, ${efM}) = ${d} &gt; 1 ⇒ ÖSSZEOMLÁS!</b>Több nyíl ugyanabba a maradékosztályba fut be (ütközések!), ezért nem kaphatjuk vissza a teljes halmazt.`;
+    ? `<b>(a, m) = (${efA}, ${efM}) = 1 ⇒ BIJEKCIÓ („keveredés”)!</b> A ${efMode === 'reduced' ? 'redukált' : 'teljes'} maradékrendszer ${src.length} eleme pontosan ugyanazt a ${src.length} elemet járja be más sorrendben.`
+    : `<b>(a, m) = (${efA}, ${efM}) = ${d} &gt; 1 ⇒ ÖSSZEOMLÁS!</b> Több nyíl ugyanabba a maradékosztályba fut be (ütközések!), ezért nem kaphatjuk vissza a teljes halmazt.`;
 
   const svg = document.getElementById('efSvg'), cx = 200, cy = 200, R = 152;
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -215,7 +215,7 @@ function renderEf() {
 
   const proofBox = document.getElementById('efProofBox');
   if (efB !== 0 || !isBij) {
-    proofBox.innerHTML = `Az Euler–Fermat tétel bizonyításához válassz <b>b = 0</b>eltolást és <b>(a, m) = 1</b>szorzót (redukált maradékrendszeren)!`;
+    proofBox.innerHTML = `Az Euler–Fermat tétel bizonyításához válassz <b>b = 0</b> eltolást és <b>(a, m) = 1</b> szorzót (redukált maradékrendszeren)!`;
   } else {
     proofBox.innerHTML = `
       <div>Redukált maradékrendszer R = {${redElems.join(', ')}}, mérete <b>φ(${efM}) = ${phi}</b>.</div> <div style="margin-top:6px;">Mivel (${efA}, ${efM}) = 1, a {${redElems.map(r =>mod(efA*r, efM)).join(', ')}} halmaz ugyanazokból a maradékosztályokból áll!</div> <div class="mono"style="margin-top:6px;">∏ rᵢ ≡ ${prodR} (mod ${efM}) &nbsp;(relatív prím ${efM}-hez!)<br> ∏ (${efA}⋅rᵢ) = ${efA}<sup>${phi}</sup> ⋅ ∏ rᵢ ≡ ${aPowPhi} ⋅ ${prodR} ≡ ${prodAR} (mod ${efM})</div> <div style="margin-top:6px; color:var(--success); font-weight:700;">Egyszerűsítve ∏ rᵢ-vel: ${efA}<sup>φ(${efM})</sup> = ${efA}<sup>${phi}</sup> ≡ 1 (mod ${efM})!</div> `;

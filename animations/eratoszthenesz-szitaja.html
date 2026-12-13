@@ -144,7 +144,7 @@ function buildSieve() {
       if (!already) spf[m] = p;
       sEvents.push({
         type: 'cross', p, mult: m, isP2: m === p * p,
-        msg: m === p * p ? `<b>p² = ${m}</b>az első újonnan kihúzott többszöröse ${p}-nek!`
+        msg: m === p * p ? `<b>p² = ${m}</b> az első újonnan kihúzott többszöröse ${p}-nek!`
           : (already ? `${m} = ${p}⋅${m / p} már korábban ki lett húzva (${spf[m]} többszöröseként).` : `Kihúzzuk ${m} = ${p}⋅${m / p} számot (legkisebb prímosztója: ${p}).`),
         spf: [...spf], primes: new Set(confirmedPrimes), cutoff: false
       });
@@ -153,7 +153,7 @@ function buildSieve() {
   for (let x = limit + 1; x <= sieveN; x++) if (spf[x] === 0) confirmedPrimes.add(x);
   sEvents.push({
     type: 'done', p: null, mult: null, isP2: false,
-    msg: `<b>Leállási korlát: p &gt; √${sieveN} (≈ ${Math.sqrt(sieveN).toFixed(2)})!</b>Minden kihúzatlan szám már garantáltan PRÍM — összesen <b>${confirmedPrimes.size} db</b>prím van ${sieveN}-ig.`,
+    msg: `<b>Leállási korlát: p &gt; √${sieveN} (≈ ${Math.sqrt(sieveN).toFixed(2)})!</b> Minden kihúzatlan szám már garantáltan PRÍM — összesen <b>${confirmedPrimes.size} db</b> prím van ${sieveN}-ig.`,
     spf: [...spf], primes: new Set(confirmedPrimes), cutoff: true
   });
   sIdx = 0; renderSieve();

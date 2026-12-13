@@ -232,7 +232,7 @@ function testGaussWantzel() {
   const phiPow2 = (phi & (phi - 1)) === 0;
   res.className = oddOk ? 'banner success' : 'banner danger';
   res.innerHTML = `
-    <div><b>n = ${n}</b>prímtényezős felbontása: <span class="mono">${fStr.join(' ⋅ ')}</span></div> <div>Euler-függvény: <b>φ(${n}) = ${phi}</b> (${phiPow2 ? '2-hatvány ✓' : 'NEM 2-hatvány ✗'})</div> <div><b>Eredmény:</b>A szabályos ${n}-szög körzővel és vonalzóval <b>${oddOk ? 'SZERKESZTHETŐ ✓' : 'NEM SZERKESZTHETŐ ✗'}</b>.</div> `;
+    <div><b>n = ${n}</b> prímtényezős felbontása: <span class="mono">${fStr.join(' ⋅ ')}</span></div> <div>Euler-függvény: <b>φ(${n}) = ${phi}</b> (${phiPow2 ? '2-hatvány ✓' : 'NEM 2-hatvány ✗'})</div> <div><b>Eredmény:</b> A szabályos ${n}-szög körzővel és vonalzóval <b>${oddOk ? 'SZERKESZTHETŐ ✓' : 'NEM SZERKESZTHETŐ ✗'}</b>.</div> `;
 }
 
 let polyN = 5, polyStep = 0, polyTimer = null;

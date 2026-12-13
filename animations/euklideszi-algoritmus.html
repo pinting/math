@@ -181,7 +181,7 @@ function renderEuStep() {
     banner.innerHTML = `<b>Osztási lépés (${cur.idx + 1}/${eqs.length}):</b> ${e.rPrev2} = ${e.rPrev1} ⋅ <b>${e.q}</b> + <b>${e.r}</b>. ${e.r === 0 ? `A maradék 0, ezért <b>(${a}, ${b}) = ${d}</b>!` : `Kivágunk ${e.q} db ${e.rPrev1}×${e.rPrev1}-es négyzetet, marad egy ${e.rPrev1}×${e.r}-es téglalap.`}`;
   } else {
     banner.className = 'banner success';
-    banner.innerHTML = `<b>Visszahelyettesítés (${cur.idx + 1}/${backSteps.length}):</b>Alulról felfelé kifejezzük (${a}, ${b}) = <b>${d}</b>-t ${a} és ${b} lineáris kombinációjaként: <b>${d} = ${a}⋅(${gcdRow.x}) + ${b}⋅(${gcdRow.y})</b>.`;
+    banner.innerHTML = `<b>Visszahelyettesítés (${cur.idx + 1}/${backSteps.length}):</b> Alulról felfelé kifejezzük (${a}, ${b}) = <b>${d}</b>-t ${a} és ${b} lineáris kombinációjaként: <b>${d} = ${a}⋅(${gcdRow.x}) + ${b}⋅(${gcdRow.y})</b>.`;
   }
 
   document.getElementById('euEqList').innerHTML = eqs.slice(0, divCount).map((e, i) => `<div class="eq-item ${cur.phase === 'div' && cur.idx === i ? 'active' : ''}"onclick="euStepGo(${i})"style="cursor:pointer;"> (${i + 1}) &nbsp; ${e.rPrev2} = ${e.rPrev1} ⋅ ${e.q} + <b>${e.r}</b> </div>`

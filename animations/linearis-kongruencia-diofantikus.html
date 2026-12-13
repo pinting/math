@@ -157,10 +157,10 @@ function renderLin() {
   const banner = document.getElementById('linBanner');
   if (!solvable) {
     banner.className = 'banner danger';
-    banner.innerHTML = `<b>Nincs megoldás!</b>d = (${a}, ${m}) = <b>${d}</b>, de ${d} ∤ ${b}. Ezért a ${a}x + ${m}y = ${b} egyenes egyetlen egész rácsponton sem megy át!`;
+    banner.innerHTML = `<b>Nincs megoldás!</b> d = (${a}, ${m}) = <b>${d}</b>, de ${d} ∤ ${b}. Ezért a ${a}x + ${m}y = ${b} egyenes egyetlen egész rácsponton sem megy át!`;
   } else {
     banner.className = 'banner success';
-    banner.innerHTML = `<b>d = (${a}, ${m}) = ${d} ∣ ${b} ⇒ pontosan ${d} db megoldás mod ${m}:</b>x ≡ ${sols.join(', ')} (mod ${m}).`;
+    banner.innerHTML = `<b>d = (${a}, ${m}) = ${d} ∣ ${b} ⇒ pontosan ${d} db megoldás mod ${m}:</b> x ≡ ${sols.join(', ')} (mod ${m}).`;
   }
 
   const stepsBox = document.getElementById('linStepsText');
@@ -169,7 +169,7 @@ function renderLin() {
   } else {
     stepsBox.innerHTML = `
       <div><b>1. Osztás d = ${d}-vel:</b> ${aP}x ≡ ${bP} (mod ${mP})</div> ${linStep >= 1 ? `<div><b>2. Inverz (Kiterjesztett Euklidesz):</b> (${aP}, ${mP}) = 1 ⇒ egyetlen megoldás mod ${mP}: <b>x₀ = ${x0}</b></div>` : ''}
-      ${linStep >= 2 ? `<div><b>3. Felemelés mod ${m}-re:</b>x = ${x0} + t⋅${mP} (t = 0…${d-1}) ⇒ <b>{${sols.join(', ')}}</b></div>` : ''}
+      ${linStep >= 2 ? `<div><b>3. Felemelés mod ${m}-re:</b> x = ${x0} + t⋅${mP} (t = 0…${d-1}) ⇒ <b>{${sols.join(', ')}}</b></div>` : ''}
     `;
   }
 
@@ -247,7 +247,7 @@ function drawDiophCanvas() {
       }
     }
     document.getElementById('linDiophNote').innerHTML =
-      `A zöld pontok az <b>${a}x + ${m}y = ${b}</b>egyenes rácspontjai: minden szomszédos rácspont közti lépésvektor <b>(+${mP}, −${aP})</b>.`;
+      `A zöld pontok az <b>${a}x + ${m}y = ${b}</b> egyenes rácspontjai: minden szomszédos rácspont közti lépésvektor <b>(+${mP}, −${aP})</b>.`;
   } else {
     document.getElementById('linDiophNote').innerHTML =
       `A piros egyenes (${a}x + ${m}y = ${b}) <b>elkerüli az összes egész rácspontot</b>, mert a bal oldal mindig osztható ${d}-vel, a jobb oldal (${b}) viszont nem!`;

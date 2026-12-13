@@ -489,12 +489,12 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       badge.className = 'pill pill-ok';
       badge.textContent = `gcd(${m1},${m2}) = 1 • Bijekció`;
       sub.innerHTML = crtState.count === 3
-        ? `Az első két egyenlet (${m1} × ${m2}) átlós pályája mind a(z) <strong>${m1 * m2}</strong>cellát pontosan egyszer érinti!`
-        : `Az x = 0…${m1 * m2 - 1} számok átlósan bejárják mind a(z) <strong>${m1 * m2}</strong>cellát — ezért van pontosan egy megoldás mod ${m1 * m2}.`;
+        ? `Az első két egyenlet (${m1} × ${m2}) átlós pályája mind a(z) <strong>${m1 * m2}</strong> cellát pontosan egyszer érinti!`
+        : `Az x = 0…${m1 * m2 - 1} számok átlósan bejárják mind a(z) <strong>${m1 * m2}</strong> cellát — ezért van pontosan egy megoldás mod ${m1 * m2}.`;
     } else {
       badge.className = 'pill pill-bad';
       badge.textContent = `gcd(${m1},${m2}) = ${g} >1 • Ütközés!`;
-      sub.innerHTML = `Mivel (${m1}, ${m2}) = ${g} >1, a pálya <strong>${L}</strong>lépés után körbeér és ütközik: csak ${L} cella érhető el a(z) ${m1 * m2}-ből, a többi üresen marad!`;
+      sub.innerHTML = `Mivel (${m1}, ${m2}) = ${g} >1, a pálya <strong>${L}</strong> lépés után körbeér és ütközik: csak ${L} cella érhető el a(z) ${m1 * m2}-ből, a többi üresen marad!`;
     }
     renderTorusSVG();
   }

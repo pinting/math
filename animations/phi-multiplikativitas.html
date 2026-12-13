@@ -238,20 +238,20 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
 
     if (step === 0) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>0. lépés: A b × a táblázat felépítése</strong>Az 1, 2, …, ${a * b} számokat ${b} sorba és ${a} oszlopba írjuk. A j-edik oszlop elemei i·${a} + j alakúak, tehát mindegyik ≡ j (mod ${a}).`;
+      banner.innerHTML = `<strong>0. lépés: A b × a táblázat felépítése</strong> Az 1, 2, …, ${a * b} számokat ${b} sorba és ${a} oszlopba írjuk. A j-edik oszlop elemei i·${a} + j alakúak, tehát mindegyik ≡ j (mod ${a}).`;
     } else if (step === 1) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>1. lépés: Oszlopok szűrése (a-hoz relatív prímek)</strong>Mivel egy oszlop minden eleme ≡ j (mod ${a}), pontosan akkor relatív prímek ${a}-hoz, ha (j, ${a}) = 1. A pirossal áthúzott oszlopok kiesnek, <strong>φ(${a}) = ${pa}</strong>oszlop marad!`;
+      banner.innerHTML = `<strong>1. lépés: Oszlopok szűrése (a-hoz relatív prímek)</strong> Mivel egy oszlop minden eleme ≡ j (mod ${a}), pontosan akkor relatív prímek ${a}-hoz, ha (j, ${a}) = 1. A pirossal áthúzott oszlopok kiesnek, <strong>φ(${a}) = ${pa}</strong> oszlop marad!`;
     } else if (step === 2) {
       banner.className = 'banner ' + (coprime ? '' : 'warn');
       banner.innerHTML = coprime
-        ? `<strong>2. lépés: Túlélő oszlopok modulo b (TMR-tulajdonság)</strong>Mivel (${a}, ${b}) = 1, minden megmaradt oszlopban a ${b} darab szám (i·${a} + j, i=0…${b - 1}) <strong>teljes maradékrendszert</strong>alkot mod ${b}! Így minden oszlopban pontosan φ(${b}) = ${pb} szám relatív prím ${b}-hez.`
-        : `<strong>2. lépés: Miért romlik el, ha (a, b) = ${g} &gt; 1?</strong>Az i·${a} + j elemek mod ${b} értékei csak ${b / g} különböző maradékot vesznek fel és ismétlődnek! A túlélő oszlopok NEM alkotnak teljes maradékrendszert mod ${b}!`;
+        ? `<strong>2. lépés: Túlélő oszlopok modulo b (TMR-tulajdonság)</strong> Mivel (${a}, ${b}) = 1, minden megmaradt oszlopban a ${b} darab szám (i·${a} + j, i=0…${b - 1}) <strong>teljes maradékrendszert</strong> alkot mod ${b}! Így minden oszlopban pontosan φ(${b}) = ${pb} szám relatív prím ${b}-hez.`
+        : `<strong>2. lépés: Miért romlik el, ha (a, b) = ${g} &gt; 1?</strong> Az i·${a} + j elemek mod ${b} értékei csak ${b / g} különböző maradékot vesznek fel és ismétlődnek! A túlélő oszlopok NEM alkotnak teljes maradékrendszert mod ${b}!`;
     } else {
       banner.className = 'banner ' + (coprime ? 'success' : 'danger');
       banner.innerHTML = coprime
-        ? `<strong>3. lépés: Összesítés — φ(${a}·${b}) = φ(${a})·φ(${b})</strong>Összesen φ(${a}) = ${pa} oszlopban oszloponként φ(${b}) = ${pb} zöld szám van, tehát φ(${a * b}) = ${pa} · ${pb} = <strong>${pab}</strong>.`
-        : `<strong>3. lépés: Ellenpélda — φ(${a}·${b}) ≠ φ(${a})·φ(${b})!</strong>Valójában φ(${a * b}) = <strong>${pab}</strong>, míg φ(${a})·φ(${b}) = ${pa} · ${pb} = <strong>${pa * pb}</strong>! (A közös prímosztók miatt az a-hoz relatív prím számok közül nem ugyanaz a hányad esik ki b-vel.)`;
+        ? `<strong>3. lépés: Összesítés — φ(${a}·${b}) = φ(${a})·φ(${b})</strong> Összesen φ(${a}) = ${pa} oszlopban oszloponként φ(${b}) = ${pb} zöld szám van, tehát φ(${a * b}) = ${pa} · ${pb} = <strong>${pab}</strong>.`
+        : `<strong>3. lépés: Ellenpélda — φ(${a}·${b}) ≠ φ(${a})·φ(${b})!</strong> Valójában φ(${a * b}) = <strong>${pab}</strong>, míg φ(${a})·φ(${b}) = ${pa} · ${pb} = <strong>${pa * pb}</strong>! (A közös prímosztók miatt az a-hoz relatív prím számok közül nem ugyanaz a hányad esik ki b-vel.)`;
     }
 
     const det = document.getElementById('multDetails');
@@ -359,13 +359,13 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const banner = document.getElementById('sumBanner');
     if (step === 0) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>1. lépés: A(z) ${n} darab tört felírása</strong>Felírjuk a 1/${n}, 2/${n}, …, ${n}/${n} törteket. Összesen pontosan <strong>${n}</strong>törtünk van.`;
+      banner.innerHTML = `<strong>1. lépés: A(z) ${n} darab tört felírása</strong> Felírjuk a 1/${n}, 2/${n}, …, ${n}/${n} törteket. Összesen pontosan <strong>${n}</strong> törtünk van.`;
     } else if (step === 1) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>2. lépés: Egyszerűsítés legegyszerűbb alakra</strong>Minden k/${n} törtet elosztunk g = (k, ${n})-nel: k/${n} = a/d, ahol d = ${n}/g osztója ${n}-nek, és (a, d) = 1.`;
+      banner.innerHTML = `<strong>2. lépés: Egyszerűsítés legegyszerűbb alakra</strong> Minden k/${n} törtet elosztunk g = (k, ${n})-nel: k/${n} = a/d, ahol d = ${n}/g osztója ${n}-nek, és (a, d) = 1.`;
     } else {
       banner.className = 'banner success';
-      banner.innerHTML = `<strong>3. lépés: Csoportosítás a redukált nevezők (d ∣ ${n}) szerint</strong>Minden rögzített d ∣ ${n} nevezőhöz pontosan az 1 ≤ a ≤ d, (a, d) = 1 számlálók jelennek meg, tehát pontosan <strong>φ(d)</strong>darab tört! Összeadva: ∑ φ(d) = ${n}.`;
+      banner.innerHTML = `<strong>3. lépés: Csoportosítás a redukált nevezők (d ∣ ${n}) szerint</strong> Minden rögzített d ∣ ${n} nevezőhöz pontosan az 1 ≤ a ≤ d, (a, d) = 1 számlálók jelennek meg, tehát pontosan <strong>φ(d)</strong> darab tört! Összeadva: ∑ φ(d) = ${n}.`;
     }
 
     const strip = document.getElementById('fracStrip');
@@ -412,7 +412,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const sumBox = document.getElementById('sumSummaryBox');
     if (hlK !== null) {
       const f = fracs[hlK - 1];
-      sumBox.innerHTML = `Kijelölt tört: <span class="math">${f.k}/${n}</span> &nbsp;|&nbsp; gcd(${f.k}, ${n}) = <span class="math">${f.g}</span> &nbsp;⇒&nbsp; legegyszerűbb alak: <strong class="math"style="color:var(--primary);">${f.a}/${f.d}</strong> (a <strong>d = ${f.d}</strong>vödörbe kerül, mert ${f.a} · (${n}/${f.d}) = ${f.k}).`;
+      sumBox.innerHTML = `Kijelölt tört: <span class="math">${f.k}/${n}</span> &nbsp;|&nbsp; gcd(${f.k}, ${n}) = <span class="math">${f.g}</span> &nbsp;⇒&nbsp; legegyszerűbb alak: <strong class="math"style="color:var(--primary);">${f.a}/${f.d}</strong> (a <strong>d = ${f.d}</strong> vödörbe kerül, mert ${f.a} · (${n}/${f.d}) = ${f.k}).`;
     } else {
       sumBox.innerHTML = `Összesítés: <span class="math">${divs.map(d => `φ(${d})`).join(' + ')} = ${divs.map(d =>phi(d)).join(' + ')} = <strong>${n}</strong></span>.`;
     }

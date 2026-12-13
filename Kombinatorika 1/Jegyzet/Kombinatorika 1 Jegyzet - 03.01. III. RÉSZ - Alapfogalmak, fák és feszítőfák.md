@@ -4,6 +4,8 @@ A gráfelmélet a XX. században fejlődött igazán önálló tudományterület
 
 ## 17. Gráfok, egyszerű gráfok, izomorfia
 
+> **Algoritmikus példa:** [Gráf-labor: interaktív szerkesztő és tételellenőrző](../../animations/graf-labor.html)
+
 Egy gráf pontokból és az őket összekötő vonalakból áll. Rajzoljunk le néhányat:
 
 1. egy háromszög és egy hozzá csatlakozó négyszög;

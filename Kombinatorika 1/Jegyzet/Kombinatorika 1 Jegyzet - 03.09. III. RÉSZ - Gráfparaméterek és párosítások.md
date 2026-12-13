@@ -1,5 +1,7 @@
 ## 46. Gráfparaméterek: független és lefogó halmazok
 
+> **Algoritmikus példa:** [Gráfparaméterek (α, τ, ν, ρ) és a Gallai-tételek](../../animations/grafparameterek-gallai.html)
+
 Egy **gráfparaméter** egy gráfhoz rendelt szám, amely nem függ a gráf lerajzolásától (izomorf gráfokra ugyanaz). Eddig ezekkel találkoztunk:
 
 | jelölés | jelentés |

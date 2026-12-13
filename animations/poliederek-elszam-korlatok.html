@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platóni testek, síkgráf élszám-korlátok és lapok</title>
+<style>
+  :root {
+    --bg: #08090c;
+    --surface: #0e1014;
+    --surface-alt: #14171d;
+    --border: #232730;
+    --border-strong: #2a2f3a;
+    --text: #d4d8df;
+    --fg: #e2e8f0;
+    --muted: #8b949e;
+    --ok: #4ade80;
+    --bad: #f87171;
+    --hl: #fbbf24;
+    --c0: #f87171; --c1: #60a5fa; --c2: #4ade80; --c3: #a78bfa; --c4: #fb923c;
+    --c5: #2dd4bf; --c6: #facc15; --c7: #f472b6; --c8: #c084fc; --c9: #94a3b8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+  .plain-top { max-width: 1080px; margin: 16px auto 4px; padding: 0 20px; }
+  .plain-top a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .plain-top a:hover { color: var(--text); text-decoration: underline; }
+  .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--fg); }
+  main { max-width: 1080px; margin: 0 auto; padding: 14px 20px 48px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  .panel h2 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 700; color: var(--fg); }
+  .hint { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .calc { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.86rem; font-family: var(--mono); margin-bottom: 10px; }
+  button, input, select {
+    font-family: inherit; font-size: 0.84rem; color: var(--text);
+    background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: 6px;
+  }
+  input[type="number"] { width: 72px; padding: 5px 8px; font-family: var(--mono); text-align: center; }
+  select { padding: 5px 8px; }
+  button { padding: 5px 10px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+  button:hover { background: #1c2029; border-color: #4b5563; color: #fff; }
+  .chip.on { background: #1f2430; border-color: #6b7280; color: #fff; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+  .fig { display: block; width: 100%; height: auto; aspect-ratio: 600 / 440; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+  .note { font-size: 0.88rem; margin: 8px 0 0; }
+  .note p { margin: 0 0 6px; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .mut { color: var(--muted); font-size: 0.83rem; }
+  .scroll { overflow-x: auto; margin-top: 10px; }
+  table.t { border-collapse: collapse; font-family: var(--mono); font-size: 0.83rem; width: 100%; }
+  table.t th, table.t td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+  table.t th { color: var(--muted); font-weight: 600; }
+  table.t td.n, table.t th.n { text-align: right; }
+  table.t tr.active td { background: #14171d; color: #fff; }
+</style>
+</head>
+<body>
+<div class="plain-top">
+  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.07.%20III.%20R%C3%89SZ%20-%20Kuratowski-t%C3%A9tel%2C%20fel%C3%BCletek%20%C3%A9s%20poli%C3%A9derek.md">Jegyzet: Kuratowski-tétel, felületek és poliéderek</a>
+  <h1>Platóni testek, élszám-korlátok és lap-egyenletrendszer</h1>
+</div>
+
+<main>
+  <section class="panel">
+    <h2>1. Platóni testek (síkba vetített Schlegel-diagram)</h2>
+    <p class="hint">Minden lap p-szög, minden csúcsban q lap találkozik. Az Euler-formula szerint 1/p + 1/q = 1/2 + 1/e &gt; 1/2, ezért pontosan 5 szabályos test létezik.</p>
+    <div class="row" id="plCh"></div>
+    <div class="split">
+      <div>
+        <svg id="plSvg" class="fig" viewBox="0 0 600 440" aria-label="Platóni test Schlegel-diagramja"></svg>
+        <div class="row" id="plSub" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <div class="note" id="plNote"></div>
+        <div class="scroll"><table class="t" id="plTab"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Síkgráf élszám-korlátok (bőség alapján)</h2>
+    <p class="hint">A korlát sérülése bizonyítja a nem-síkbarajzolhatóságot; teljesülése önmagában nem elégséges.</p>
+    <div class="calc">
+      n = <input id="spN" type="number" min="1" value="10">
+      e = <input id="spE" type="number" min="0" value="15">
+      c = <input id="spC" type="number" min="1" value="1">
+      <select id="spG" aria-label="Bőség">
+        <option value="3">általános (kör ≥ 3)</option>
+        <option value="4">háromszögmentes / páros (≥ 4)</option>
+        <option value="5" selected>bőség ≥ 5</option>
+        <option value="6">bőség ≥ 6</option>
+      </select>
+    </div>
+    <div class="row" id="spEx"></div>
+    <div class="note" id="spOut"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Lapok egyenletrendszere (csak k- és l-szögek)</h2>
+    <p class="hint">t = e − n + 2, t_k + t_l = t és k·t_k + l·t_l = 2e (pl. focilabda / fullerén: n = 60, e = 90, k = 5, l = 6).</p>
+    <div class="calc">
+      n = <input id="flN" type="number" value="60">
+      e = <input id="flE" type="number" value="90">
+      k = <input id="flK" type="number" value="5">
+      l = <input id="flL" type="number" value="6">
+    </div>
+    <div class="note" id="flOut"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = s => document.querySelector(s);
+  const col = k => `var(--c${k % 10})`;
+  const SUBD = '₀₁₂₃₄₅₆₇₈₉';
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const f2 = x => { const r = Math.round(x * 100) / 100; return Number.isInteger(r) ? String(r) : String(r).replace('.', ','); };
+  const tsub = k => 't' + String(k).replace(/\d/g, d => SUBD[d]);
+
+  const CX = 300, CY = 220;
+  const ring = (k, r, off = -90, cx = CX, cy = CY) => Array.from({ length: k }, (_, i) => {
+    const a = (off + 360 * i / k) * Math.PI / 180;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+  });
+  const cyc = (k, s = 0) => Array.from({ length: k }, (_, i) => [s + i, s + (i + 1) % k]);
+  const allPairs = (k, s = 0) => { const E = []; for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) E.push([s + i, s + j]); return E; };
+
+  function distSeg(p, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy;
+    let t = L ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / L : 0; t = Math.max(0, Math.min(1, t));
+    return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+  }
+  function planarFaces(V, E, W, H) {
+    const n = V.length, rot = Array.from({ length: n }, () => []);
+    E.forEach(([u, v]) => { rot[u].push(v); rot[v].push(u); });
+    for (let v = 0; v < n; v++) rot[v].sort((a, b) => Math.atan2(V[a].y - V[v].y, V[a].x - V[v].x) - Math.atan2(V[b].y - V[v].y, V[b].x - V[v].x));
+    const key = (u, v) => u * 64 + v, faceOf = new Map(), faces = [];
+    for (const [a, b] of E) for (const [u0, v0] of [[a, b], [b, a]]) {
+      if (faceOf.has(key(u0, v0))) continue;
+      const fi = faces.length, darts = []; let u = u0, v = v0, guard = 0;
+      while (!faceOf.has(key(u, v)) && guard++ < 4 * E.length + 4) {
+        faceOf.set(key(u, v), fi); darts.push([u, v]);
+        const r = rot[v], i = r.indexOf(u), w = r[(i + 1) % r.length];
+        u = v; v = w;
+      }
+      let area = 0; for (const [p, q] of darts) area += V[p].x * V[q].y - V[q].x * V[p].y;
+      faces.push({ darts, deg: darts.length, area: area / 2, pts: [] });
+    }
+    const outer = faces.length ? faces.reduce((bi, F, i) => F.area > faces[bi].area ? i : bi, 0) : -1;
+    const step = 10;
+    for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) {
+      const p = { x, y }; let best = Infinity, bd = null;
+      for (const [a, b] of E) {
+        const A = V[a], B = V[b];
+        if ((A.y > y) === (B.y > y)) continue;
+        const xi = A.x + (y - A.y) * (B.x - A.x) / (B.y - A.y);
+        if (xi > x && xi < best) { best = xi; bd = (B.y > A.y) ? [b, a] : [a, b]; }
+      }
+      const f = bd ? faceOf.get(key(bd[0], bd[1])) : outer;
+      if (f == null || f < 0) continue;
+      let md = Infinity; for (const [a, b] of E) md = Math.min(md, distSeg(p, V[a], V[b]));
+      for (const q of V) md = Math.min(md, Math.hypot(q.x - x, q.y - y) - 6);
+      faces[f].pts.push({ x, y, md });
+    }
+    faces.forEach(F => {
+      let b = null; for (const q of F.pts) if (!b || q.md > b.md) b = q;
+      if (b) F.label = { x: b.x, y: b.y };
+      else { let sx = 0, sy = 0; F.darts.forEach(([u]) => { sx += V[u].x; sy += V[u].y; }); F.label = { x: sx / F.deg, y: sy / F.deg }; }
+      delete F.pts;
+    });
+    return { faces, faceOf: (u, v) => faceOf.get(key(u, v)), outer };
+  }
+  function gsvg(V, E, o = {}) {
+    const R = o.R || 10; let h = '';
+    E.forEach(([u, v]) => {
+      h += `<line x1="${V[u].x}" y1="${V[u].y}" x2="${V[v].x}" y2="${V[v].y}" stroke-linecap="round" style="stroke:#64748b;stroke-width:2.1"/>`;
+    });
+    h += o.mid || '';
+    V.forEach(p => {
+      h += `<circle cx="${p.x}" cy="${p.y}" r="${R}" style="fill:#14171d;stroke:#e2e8f0;stroke-width:1.8"/>`;
+    });
+    return h + (o.top || '');
+  }
+  function dualSvg(V, E, pf, lp, sw = 1.8) {
+    const { faces, outer, faceOf } = pf, st = `style="fill:none;stroke:var(--hl);stroke-width:${sw};stroke-dasharray:5 4"`;
+    let h = '';
+    E.forEach(([u, v]) => {
+      const f1 = faceOf(u, v), f2 = faceOf(v, u), m = { x: (V[u].x + V[v].x) / 2, y: (V[u].y + V[v].y) / 2 };
+      const end = (x, y) => `<circle cx="${x}" cy="${y}" r="3.8" style="fill:var(--bg);stroke:var(--hl);stroke-width:1.5"/>`;
+      if (f1 !== outer && f2 !== outer) {
+        const a = lp(faces[f1]), b = lp(faces[f2]);
+        h += `<path d="M${a.x} ${a.y}Q${2 * m.x - (a.x + b.x) / 2} ${2 * m.y - (a.y + b.y) / 2} ${b.x} ${b.y}" ${st}/>`;
+      } else {
+        const a = lp(faces[f1 === outer ? f2 : f1]), dx = m.x - a.x, dy = m.y - a.y, d = Math.hypot(dx, dy) || 1;
+        const e = { x: m.x + dx / d * 32, y: m.y + dy / d * 32 };
+        h += `<path d="M${a.x} ${a.y}L${m.x} ${m.y}L${e.x} ${e.y}" ${st}/>` + end(e.x, e.y);
+      }
+    });
+    return h;
+  }
+
+  const SOLIDS = {
+    Tetraéder: { p: 3, q: 3, dual: 'Tetraéder', g: () => ({ V: ring(3, 175, -90).concat([{ x: CX, y: CY + 30 }]), E: allPairs(4) }) },
+    Kocka: { p: 4, q: 3, dual: 'Oktaéder', g: () => ({ V: ring(4, 190, -135).concat(ring(4, 80, -135)), E: cyc(4).concat(cyc(4, 4), [0, 1, 2, 3].map(i => [i, i + 4])) }) },
+    Oktaéder: { p: 3, q: 4, dual: 'Kocka', g: () => ({ V: ring(3, 195, -90).concat(ring(3, 70, 90)), E: cyc(3).concat(cyc(3, 3), [[0, 4], [0, 5], [1, 5], [1, 3], [2, 3], [2, 4]]) }) },
+    Dodekaéder: { p: 5, q: 3, dual: 'Ikozaéder', g: () => {
+      const V = ring(5, 200).concat(Array.from({ length: 10 }, (_, j) => ring(10, j % 2 ? 118 : 140)[j]), ring(5, 62, -90 + 36));
+      const E = cyc(5).concat(cyc(10, 5), [0, 1, 2, 3, 4].map(i => [i, 5 + 2 * i]), [0, 1, 2, 3, 4].map(i => [5 + 2 * i + 1, 15 + i]), cyc(5, 15));
+      return { V, E };
+    } },
+    Ikozaéder: { p: 3, q: 5, dual: 'Dodekaéder', g: () => {
+      const V = ring(3, 205, -90).concat(ring(6, 1, -90).map((_, k) => ring(6, k % 2 ? 72 : 112, -90)[k]), ring(3, 40, 90));
+      const E = cyc(3).concat(cyc(6, 3), cyc(3, 9), [[0, 8], [0, 3], [0, 4], [1, 4], [1, 5], [1, 6], [2, 6], [2, 7], [2, 8]],
+        [[3, 10], [3, 11], [4, 11], [5, 11], [5, 9], [6, 9], [7, 9], [7, 10], [8, 10]]);
+      return { V, E };
+    } }
+  };
+
+  const S = { cur: 'Kocka', dual: false };
+  function renderSolidButtons() {
+    $('#plCh').innerHTML = Object.keys(SOLIDS).map(k => `<button class="chip${k === S.cur ? ' on' : ''}" data-k="${k}">${k}</button>`).join('');
+    $('#plCh').onclick = e => { const b = e.target.closest('button[data-k]'); if (!b) return; S.cur = b.dataset.k; renderSolidButtons(); pl(); };
+  }
+  $('#plSub').onclick = e => { if (e.target.closest('button')) { S.dual = !S.dual; pl(); } };
+
+  function pl() {
+    const s = SOLIDS[S.cur], { V, E } = s.g(), pf = planarFaces(V, E, 600, 440), { faces, outer } = pf;
+    const lp = F => ({ x: clamp(F.label.x, 20, 580), y: clamp(F.label.y, 16, 430) });
+    let mid = faces.map((F, i) => i === outer ? '' : `<polygon points="${F.darts.map(([u]) => V[u].x + ',' + V[u].y).join(' ')}" style="fill:${col(i)};opacity:.14"/>`).join('');
+    if (S.dual) mid += dualSvg(V, E, pf, lp, 1.8);
+    const top = S.dual ? faces.map((F, i) => { if (i === outer) return ''; const p = lp(F); return `<rect x="${p.x - 5.5}" y="${p.y - 5.5}" width="11" height="11" rx="2" style="fill:var(--hl)"/>`; }).join('') : '';
+    $('#plSvg').innerHTML = gsvg(V, E, { R: 9, mid, top });
+    $('#plSub').innerHTML = `<button class="chip${S.dual ? ' on' : ''}">Duális rárajzolása</button>`;
+    const e = E.length, c = V.length, l = faces.length;
+    $('#plNote').innerHTML =
+      `<p><strong>${S.cur}:</strong> minden lap ${s.p}-szög, minden csúcsban ${s.q} lap találkozik ⇒ c = ${c}, é = ${e}, l = ${l}; c − é + l = ${c - e + l} <span class="ok">✓</span> (a külső tartomány is lap).</p>` +
+      `<p class="mut">${S.dual ? `Duálisa: ${s.dual} (p és q szerepet cserél; a külső lap csúcsa a rajzon kívül van).` : `Duális párja: ${s.dual}.`}</p>`;
+
+    $('#plTab').innerHTML =
+      '<tr><th>Test</th><th class="n">p</th><th class="n">q</th><th class="n">c</th><th class="n">é</th><th class="n">l</th><th>Duális</th></tr>' +
+      Object.entries(SOLIDS).map(([k, sd]) => {
+        const ee = 1 / (1 / sd.p + 1 / sd.q - 0.5);
+        return `<tr class="${k === S.cur ? 'active' : ''}"><td>${k}</td><td class="n">${sd.p}</td><td class="n">${sd.q}</td><td class="n">${Math.round(2 * ee / sd.q)}</td><td class="n">${Math.round(ee)}</td><td class="n">${Math.round(2 * ee / sd.p)}</td><td>${sd.dual}</td></tr>`;
+      }).join('');
+  }
+  renderSolidButtons();
+  pl();
+
+  // Edge-bound checker
+  const EX = { 'K₅': [5, 10, 3], 'K₃,₃': [6, 9, 4], 'Petersen': [10, 15, 5], 'K₄': [4, 6, 3], 'Kocka': [8, 12, 4], 'K₆ − 3 él': [6, 12, 3] };
+  $('#spEx').innerHTML = Object.keys(EX).map(k => `<button class="chip" data-k="${k}">${k}</button>`).join('');
+  $('#spEx').onclick = e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const [n, m, g] = EX[b.dataset.k];
+    $('#spN').value = n; $('#spE').value = m; $('#spG').value = g;
+    sp();
+  };
+  function sp() {
+    const n = +$('#spN').value, e = +$('#spE').value, c = Math.max(1, +$('#spC').value || 1), p = +$('#spG').value;
+    if (n < 3) { $('#spOut').innerHTML = '<p class="mut">n ≥ 3 szükséges a korlátokhoz.</p>'; return; }
+    const bound = p * (n - 2) / (p - 2);
+    const okb = e <= bound + 1e-9;
+    const formula = p === 3 ? 'e ≤ 3n − 6' : p === 4 ? 'e ≤ 2n − 4' : `e ≤ ${p}(n − 2)/${p - 2}`;
+    const lines = [
+      `<p>${formula}: ${e} ≤ ${f2(bound)} ${okb ? '<span class="ok">✓ teljesül (nem zárja ki a síkbarajzolhatóságot)</span>' : '<span class="bad">✗ sérül ⇒ nem síkbarajzolható</span>'}</p>`
+    ];
+    if (okb) {
+      const t = e - n + c + 1;
+      lines.push(`<p>Síkrajz esetén t = e − n + c + 1 = ${t} tartomány; ${p}t ≤ 2e: ${p * t} ≤ ${2 * e}.</p>`);
+    }
+    lines.push(`<p class="mut">Levezetés: n − e + t = 2 és ${p}t ≤ 2e ⇒ e ≤ ${p}(n − 2)/(${p} − 2). Következmény: síkgráfban δ ≤ 5 (háromszögmentesben δ ≤ 3).</p>`);
+    $('#spOut').innerHTML = lines.join('');
+  }
+  ['#spN', '#spE', '#spC', '#spG'].forEach(s => $(s).addEventListener('input', sp));
+  sp();
+
+  // Face equation system
+  function fl() {
+    const n = +$('#flN').value, e = +$('#flE').value, k = +$('#flK').value, l = +$('#flL').value, t = e - n + 2;
+    if (k === l || k < 3 || l < 3) { $('#flOut').innerHTML = '<p class="mut">k ≠ l és k, l ≥ 3 szükséges.</p>'; return; }
+    const tl = (2 * e - k * t) / (l - k), tk = t - tl;
+    const valid = Number.isInteger(tk) && Number.isInteger(tl) && tk >= 0 && tl >= 0;
+    $('#flOut').innerHTML =
+      `<p>t = e − n + 2 = ${t}. Egyenletrendszer: ${tsub(k)} + ${tsub(l)} = ${t} és ${k}·${tsub(k)} + ${l}·${tsub(l)} = 2e = ${2 * e} ⇒ <strong>${tsub(k)} = ${f2(tk)}, ${tsub(l)} = ${f2(tl)}</strong>` +
+      (valid ? ' <span class="ok">✓</span>' : ' <span class="bad">(nem nemnegatív egész ⇒ nincs ilyen síkgráf)</span>') + '</p>';
+  }
+  ['#flN', '#flE', '#flK', '#flL'].forEach(s => $(s).addEventListener('input', fl));
+  fl();
+})();
+</script>
+</body>
+</html>

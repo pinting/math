@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Differenciálegyenletek: iránymező</title>
+<style>
+  :root {
+    --bg: #08090c;
+    --surface: #0e1014;
+    --surface-alt: #14171d;
+    --border: #232730;
+    --border-strong: #2a2f3a;
+    --line: #232730;
+    --text: #d4d8df;
+    --fg: #e2e8f0;
+    --muted: #8b949e;
+    --ok: #4ade80;
+    --bad: #f87171;
+    --hl: #fbbf24;
+    --c0: #f87171; --c1: #60a5fa; --c2: #4ade80; --c3: #a78bfa; --c4: #fb923c;
+    --c5: #2dd4bf; --c6: #facc15; --c7: #f472b6; --c8: #c084fc; --c9: #94a3b8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; font-size: 15px; }
+  .plain-top { max-width: 960px; margin: 16px auto 4px; padding: 0 20px; }
+  .plain-top a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .plain-top a:hover { color: var(--text); text-decoration: underline; }
+  .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--fg); }
+  main { max-width: 960px; margin: 0 auto; padding: 14px 20px 52px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  h3 { font-size: 0.92rem; font-weight: 700; margin: 16px 0 8px; color: var(--fg); }
+  .hint { color: var(--muted); font-size: 0.85rem; margin: 0 0 12px; }
+  button, input, select {
+    font-family: inherit; font-size: 0.85rem; color: var(--text);
+    background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: 6px;
+  }
+  input[type="text"], input[type="number"], select { padding: 6px 9px; font-family: var(--mono); font-size: 0.88rem; }
+  button { padding: 6px 11px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+  button:hover { background: #1c2029; border-color: #4b5563; color: #fff; }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .lab { color: var(--muted); font-size: 0.83rem; }
+  .chip { padding: 4px 10px; font-size: 0.82rem; }
+  .chip.on { background: #1f2430; border-color: #6b7280; color: #fff; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .mut { color: var(--muted); font-size: 0.84rem; }
+  .f { display: block; margin: 8px 0; padding: 8px 11px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; overflow-x: auto; font-family: var(--mono); font-size: 0.9rem; color: var(--fg); }
+  svg { display: block; width: 100%; }
+  svg text { font-family: var(--mono); }
+  .plot { width: 100%; height: 320px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); user-select: none; -webkit-user-select: none; touch-action: none; }
+  .plot.sm { height: 165px; }
+  .plot.tall { height: 370px; }
+  @media (max-width: 600px) { .plot { height: 250px; } .plot.tall { height: 300px; } }
+  .scroll { overflow-x: auto; margin-top: 8px; }
+  table.t { border-collapse: collapse; font-family: var(--mono); font-size: 0.83rem; width: 100%; }
+  table.t th, table.t td { border-bottom: 1px solid var(--border); padding: 5px 8px; text-align: left; vertical-align: top; }
+  table.t th { font-weight: 600; color: var(--muted); }
+  table.t td.n, table.t th.n { text-align: right; white-space: nowrap; }
+  .mx { font-family: var(--mono); line-height: 2.1; overflow-x: auto; overflow-y: hidden; }
+  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; line-height: 1.3; }
+  .fr > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
+  .fr > span:last-child { padding: 1px 3px 0; }
+  .ol { border-top: 1px solid currentColor; padding-top: 1px; margin-left: 1px; }
+  sup { font-size: 72%; line-height: 0; }
+  .sl { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) minmax(0, 6.5em); gap: 4px 10px; align-items: center; margin: 4px 0; font-size: 0.86rem; }
+  .sl output { text-align: right; white-space: nowrap; font-family: var(--mono); color: var(--fg); }
+  input[type="range"] { accent-color: var(--c1); width: 100%; padding: 0; border: 0; background: transparent; min-height: 28px; }
+  .kv { display: grid; grid-template-columns: minmax(0, 12.5em) minmax(0, 1fr); gap: 5px 12px; font-size: 0.86rem; margin: 10px 0; }
+  .kv .k { color: var(--muted); font-weight: 600; }
+  .kv > div:not(.k) { font-family: var(--mono); font-size: 0.84rem; }
+  @media (max-width: 560px) { .kv { grid-template-columns: 1fr; gap: 1px; } .kv .k { margin-top: 6px; } }
+  .sub { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 400; }
+  @media (max-width: 560px) { .hidesm { display: none; } }
+  .note { font-size: 0.87rem; margin: 8px 0 4px; min-height: 20px; }
+  .note p { margin: 0 0 6px; }
+  .err { color: var(--bad); font-size: 0.84rem; min-height: 18px; }
+  .inp { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 0 0 8px; }
+  .inp input[type="text"] { flex: 1 1 14em; }
+  .lg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.81rem; color: var(--muted); margin: 6px 0 8px; }
+  .lg i { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid; vertical-align: middle; margin-right: 5px; }
+  .lg i.d { border-top-style: dashed; }
+  ol.lh { margin: 10px 0 4px; padding-left: 22px; font-size: 0.88rem; }
+  ol.lh li { margin: 4px 0; }
+  ol.lh .ty { color: var(--hl); font-size: 0.83rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="plain-top">
+  <a href="../index.html?file=Anal%C3%ADzis%201%2FJegyzet%2FAnal%C3%ADzis%201%20Jegyzet%20-%2014.%20XIII.%20R%C3%89SZ%20-%20A%20DIFFERENCI%C3%81LSZ%C3%81M%C3%8DT%C3%81S%20ALKALMAZ%C3%81SAI.md">Jegyzet: XIII. rész – A differenciálszámítás alkalmazásai</a>
+  <h1>Differenciálegyenletek: iránymező</h1>
+</div>
+
+<main>
+  <section class="panel">
+    <p class="hint">Kattints vagy húzz a grafikonon a kezdeti érték (t₀, y₀) beállításához. Minden pontban a kis szakasz az egyenlet által adott meredekséget mutatja.</p>
+    <div class="row" id="deM"></div>
+    <div class="row" id="deP"></div>
+    <svg class="plot tall" id="deSvg" aria-label="Iránymező és megoldásgörbe"></svg>
+    <div class="lg"><span><i style="border-color:var(--muted)"></i>iránymező</span><span><i style="border-color:var(--c0)"></i>megoldásgörbe</span><span>● mért / keresett adat</span></div>
+    <div class="sl" id="deKs"><label for="deK">k</label><input type="range" id="deK" step="any"><output id="deKo"></output></div>
+    <div class="sl" id="deTs"><label for="deT">T∞ (környezet)</label><input type="range" id="deT" min="0" max="40" step="0.5" value="20"><output id="deTo"></output></div>
+    <div class="kv" id="deKv"></div>
+    <ol class="lh" id="deSteps"></ol>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+/* ===== közös segédek ===== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SUPN = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+/* szám kiírása vesszővel, d értékes jegyre */
+function fm(x, d = 5) {
+  if (x === null || x === undefined || Number.isNaN(x)) return '–';
+  if (!isFinite(x)) return x > 0 ? '+∞' : '−∞';
+  if (Math.abs(x) < 1e-12) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e6 || a < 1e-4) { const e = Math.floor(Math.log10(a)), m = x / Math.pow(10, e); return (+m.toPrecision(Math.min(d, 4))).toString().replace('.', ',').replace('-', '−') + '·10' + String(e).split('').map(c => SUPN[c]).join(''); }
+  return String(+x.toPrecision(d)).replace('.', ',').replace('-', '−');
+}
+function chipRow(el, items, cur, cb) {
+  el.innerHTML = items.map(([k, t]) => `<button class="chip${k === cur ? ' on' : ''}" data-k="${esc(k)}">${t}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button[data-k]'); if (!b) return; el.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.k); };
+}
+function setChip(el, k) { el.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.k === k)); }
+function niceStep(range, n) {
+  const raw = range / Math.max(1, n), p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+  return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+}
+/* grafikon valódi pixelmérettel; visszaadja a leképezést és egy rajzoló szerszámkészletet */
+function PL(svg, o) {
+  const W = Math.max(200, svg.clientWidth || 600), H = Math.max(100, svg.clientHeight || 300);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const [x0, x1] = o.xr, [y0, y1] = o.yr;
+  const pl = 6, pr = 6, pt = 6, pb = 6;
+  const X = x => pl + (x - x0) / (x1 - x0) * (W - pl - pr);
+  const Y = y => pt + (y1 - y) / (y1 - y0) * (H - pt - pb);
+  const ix = px => x0 + (px - pl) / (W - pl - pr) * (x1 - x0);
+  const iy = py => y1 - (py - pt) / (H - pt - pb) * (y1 - y0);
+  const cl = v => Math.max(-3 * H, Math.min(4 * H, v));
+  let g = '', top = '';
+  const narrow = W < 420;
+  const sx = o.sx || niceStep(x1 - x0, W / (narrow ? 70 : 80)), sy = o.sy || niceStep(y1 - y0, H / 45);
+  const ax = Math.min(Math.max(Y(0), pt), H - pb), ay = Math.min(Math.max(X(0), pl), W - pr);
+  const lab = v => (o.xfmt ? o.xfmt(v) : fm(v, 4));
+  for (let t = Math.ceil(x0 / sx - 1e-9) * sx; t <= x1 + 1e-9; t += sx) {
+    const px = X(t);
+    g += `<line x1="${px}" y1="${pt}" x2="${px}" y2="${H - pb}" style="stroke:var(--line);stroke-width:1;opacity:.55"/>`;
+    if (Math.abs(t) > sx * 1e-6 || o.y0lab) g += `<text x="${px}" y="${ax + (ax > H - 24 ? -5 : 14)}" text-anchor="middle" font-size="11" style="fill:var(--muted)">${lab(Math.round(t / sx) * sx)}</text>`;
+  }
+  for (let t = Math.ceil(y0 / sy - 1e-9) * sy; t <= y1 + 1e-9; t += sy) {
+    const py = Y(t);
+    g += `<line x1="${pl}" y1="${py}" x2="${W - pr}" y2="${py}" style="stroke:var(--line);stroke-width:1;opacity:.55"/>`;
+    if (Math.abs(t) > sy * 1e-6) g += `<text x="${ay + (ay < 30 ? 4 : -4)}" y="${py + 4}" text-anchor="${ay < 30 ? 'start' : 'end'}" font-size="11" style="fill:var(--muted)">${fm(Math.round(t / sy) * sy, 4)}</text>`;
+  }
+  g += `<line x1="${pl}" y1="${ax}" x2="${W - pr}" y2="${ax}" style="stroke:var(--muted);stroke-width:1.2"/>`;
+  g += `<line x1="${ay}" y1="${pt}" x2="${ay}" y2="${H - pb}" style="stroke:var(--muted);stroke-width:1.2"/>`;
+  const P = {
+    W, H, X, Y, ix, iy, x0, x1, y0, y1,
+    add(s) { g += s; return P; },
+    top(s) { top += s; return P; },
+    curve(f, st = {}) {
+      const N = st.n || Math.round(W * 2);
+      let d = '', pen = false, pp = 0;
+      for (let i = 0; i <= N; i++) {
+        const x = (st.a ?? x0) + ((st.b ?? x1) - (st.a ?? x0)) * i / N, y = f(x);
+        if (!isFinite(y)) { pen = false; continue; }
+        const px = X(x), py = cl(Y(y));
+        if (pen && Math.abs(py - pp) > H * (st.jump || 0.9)) pen = false;
+        d += (pen ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+        pen = true; pp = py;
+      }
+      g += `<path d="${d}" style="fill:none;stroke:${st.c || 'var(--c1)'};stroke-width:${st.w || 2.4};${st.dash ? 'stroke-dasharray:' + st.dash + ';' : ''}opacity:${st.o ?? 1}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      return P;
+    },
+    param(gx, fy, t0, t1, st = {}) {
+      const N = st.n || 400; let d = '';
+      for (let i = 0; i <= N; i++) { const t = t0 + (t1 - t0) * i / N, a = gx(t), b = fy(t); if (isFinite(a) && isFinite(b)) d += (d ? 'L' : 'M') + X(a).toFixed(1) + ' ' + cl(Y(b)).toFixed(1); }
+      g += `<path d="${d}" style="fill:none;stroke:${st.c || 'var(--c1)'};stroke-width:${st.w || 2.4};${st.dash ? 'stroke-dasharray:' + st.dash + ';' : ''}" stroke-linejoin="round"/>`;
+      return P;
+    },
+    line(xa, ya, xb, yb, st = {}) {
+      g += `<line x1="${X(xa)}" y1="${cl(Y(ya))}" x2="${X(xb)}" y2="${cl(Y(yb))}" style="stroke:${st.c || 'var(--c0)'};stroke-width:${st.w || 2};${st.dash ? 'stroke-dasharray:' + st.dash + ';' : ''}opacity:${st.o ?? 1}"/>`;
+      return P;
+    },
+    /* egyenes y = m(x − a) + b a teljes szélességben */
+    ray(m, a, b, st = {}) { return P.line(x0, m * (x0 - a) + b, x1, m * (x1 - a) + b, st); },
+    vline(x, st = {}) { g += `<line x1="${X(x)}" y1="${pt}" x2="${X(x)}" y2="${H - pb}" style="stroke:${st.c || 'var(--muted)'};stroke-width:${st.w || 1.5};stroke-dasharray:${st.dash || '5 4'};opacity:${st.o ?? 1}"/>`; return P; },
+    hline(y, st = {}) { g += `<line x1="${pl}" y1="${Y(y)}" x2="${W - pr}" y2="${Y(y)}" style="stroke:${st.c || 'var(--muted)'};stroke-width:${st.w || 1.5};stroke-dasharray:${st.dash || '5 4'};opacity:${st.o ?? 1}"/>`; return P; },
+    band(xa, xb, st = {}) { const a = Math.max(x0, Math.min(xa, xb)), b = Math.min(x1, Math.max(xa, xb)); if (b > a) g += `<rect x="${X(a)}" y="${pt}" width="${X(b) - X(a)}" height="${H - pt - pb}" style="fill:${st.c || 'var(--hl)'};opacity:${st.o ?? 0.12}"/>`; return P; },
+    dot(x, y, st = {}) {
+      if (!isFinite(y)) return P;
+      top += `<circle cx="${X(x)}" cy="${cl(Y(y))}" r="${st.r || 5}" style="fill:${st.hollow ? 'var(--bg)' : st.c || 'var(--c0)'};stroke:${st.c || 'var(--c0)'};stroke-width:2"/>`;
+      if (st.lab) { const px = X(x), py = cl(Y(y)), up = st.below ? 18 : -10; top += `<text x="${Math.max(18, Math.min(W - 18, px))}" y="${Math.max(12, Math.min(H - 4, py + up))}" text-anchor="middle" font-size="12" style="fill:${st.lc || 'var(--fg)'};paint-order:stroke;stroke:var(--bg);stroke-width:4px">${st.lab}</text>`; }
+      return P;
+    },
+    text(x, y, s, st = {}) { top += `<text x="${X(x) + (st.dx || 0)}" y="${Y(y) + (st.dy || 0)}" text-anchor="${st.anchor || 'middle'}" font-size="${st.fs || 12}" style="fill:${st.c || 'var(--fg)'};paint-order:stroke;stroke:var(--bg);stroke-width:4px">${s}</text>`; return P; },
+    done() { svg.innerHTML = g + top; return P; }
+  };
+  return P;
+}
+/* húzás egy grafikonon: a callback adatkoordinátákat kap */
+function dragPlot(svg, getMap, onDown, onMove, onUp) {
+  let on = false;
+  const pt = e => { const r = svg.getBoundingClientRect(), m = getMap(); if (!m) return null; return { x: m.ix((e.clientX - r.left) * m.W / r.width), y: m.iy((e.clientY - r.top) * m.H / r.height), px: (e.clientX - r.left) * m.W / r.width, py: (e.clientY - r.top) * m.H / r.height }; };
+  svg.addEventListener('pointerdown', e => { const p = pt(e); if (!p) return; on = onDown ? onDown(p) !== false : true; if (on) { try { svg.setPointerCapture(e.pointerId); } catch (err) {} if (onMove) onMove(p); e.preventDefault(); } });
+  svg.addEventListener('pointermove', e => { if (!on) return; const p = pt(e); if (p && onMove) onMove(p); });
+  const end = () => { if (on && onUp) onUp(); on = false; };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+}
+/* újrarajzolás méretváltozáskor */
+function onResize(el, fn) { let w = 0; const ro = new ResizeObserver(() => { if (el.clientWidth !== w) { w = el.clientWidth; fn(); } }); ro.observe(el); return ro; }
+/* ===== differenciálegyenletek: iránymező ===== */
+{
+  const LN2 = Math.LN2;
+  const MODELS = {
+    g: { lab: 'f′ = k·f (növekedés, bomlás)', tr: [0, 10], yr: [0, 10], kr: [-1, 1], k: 0.3, init: [0, 1] },
+    n: { lab: 'T′ = k(T − T∞) (newton)', tr: [0, 40], yr: [0, 100], kr: [-0.4, 0], k: -0.08, init: [0, 90], Tinf: 20 },
+    h: { lab: 'h′ = −g·t (szabadesés)', tr: [0, 4.5], yr: [0, 110], init: [0, 100] }
+  };
+  const PB = {
+    e1: { lab: '1. baktérium', m: 'g', k: Math.log(4) / 3, kr: [0, 1], init: [0, 500], tr: [0, 8], yr: [0, 12000], marks: [[3, 2000, 'N(3) = 2000'], [5, 500 * Math.pow(4, 5 / 3), 'N(5) ≈ 5040'], [3 * Math.log(20) / Math.log(4), 10000, '10 000: ≈ 6,48 h']], steps: [
+      ['egyenlet', 'N′ = kN, így N(t) = N₀eᵏᵗ = 500eᵏᵗ.'], ['k', 'N(3) = 2000: e^(3k) = 4, k = log 4 / 3 ≈ 0,4621 /óra. tehát N(t) = 500·4^(t/3).'], ['5 óra múlva', 'N(5) = 500·4^(5/3) ≈ 5040.'], ['10 000-hez', 'e^(kt) = 20, t = log 20 / k = 3·log 20 / log 4 ≈ 6,48 óra ≈ 6 óra 29 perc.']] },
+    e2: { lab: '2. kisváros', m: 'g', k: 0.025, kr: [0, 0.1], init: [0, 12000], tr: [0, 40], yr: [0, 35000], marks: [[10, 12000 * Math.exp(0.25), 'P(10) ≈ 15 408'], [LN2 / 0.025, 24000, 'duplázódás: ≈ 27,7 év']], steps: [
+      ['egyenlet', 'P′ = 0,025P, P(t) = 12000·e^(0,025t).'], ['10 év múlva', 'P(10) = 12000·e^0,25 ≈ 15 408 fő.'], ['duplázódás', 'e^(0,025t) = 2, t = log 2 / 0,025 ≈ 27,73 év.']] },
+    e3: { lab: '3. szén-14', m: 'g', k: -LN2 / 5730, kr: [-5e-4, 0], init: [0, 1], tr: [0, 20000], yr: [0, 1.1], marks: [[5730, 0.5, 'felezési idő'], [5730 * Math.log(0.35) / Math.log(0.5), 0.35, '35%: ≈ 8679 év']], steps: [
+      ['egyenlet', 'm′ = −km, m(t) = m₀e^(−kt) (itt a görbe az m/m₀ arányt mutatja).'], ['k', 'felezési idő 5730 év: e^(−5730k) = 1/2, k = log 2 / 5730 ≈ 1,21·10⁻⁴ /év.'], ['a lelet kora', 'e^(−kt) = 0,35, t = −log 0,35 / k = 5730·log 0,35 / log 0,5 ≈ 8679 év.']] },
+    e4: { lab: '4. jód-131', m: 'g', k: -LN2 / 8, kr: [-0.3, 0], init: [0, 80], tr: [0, 40], yr: [0, 90], marks: [[16, 20, 'm(16) = 20'], [24, 10, 'm(24) = 10'], [32, 5, '5 mg: 32. nap']], steps: [
+      ['egyenlet', 'm′ = −km, m(t) = 80e^(−kt).'], ['k', 'm(16) = 20: e^(−16k) = 1/4, k = log 4 / 16 = log 2 / 8: a felezési idő 8 nap, m(t) = 80·(1/2)^(t/8).'], ['24 nap', 'm(24) = 80·(1/2)³ = 10 mg.'], ['5 mg', '(1/2)^(t/8) = 1/16 = (1/2)⁴, t = 32 nap.']] },
+    e5: { lab: '5. kávé', m: 'n', k: Math.log(5 / 7) / 5, kr: [-0.4, 0], Tinf: 22, init: [0, 92], tr: [0, 40], yr: [0, 100], marks: [[5, 72, 'T(5) = 72'], [15, 22 + 70 * Math.pow(5 / 7, 3), 'T(15) ≈ 47,5'], [5 * Math.log(9 / 35) / Math.log(5 / 7), 40, '40 °C: ≈ 20,2 perc']], steps: [
+      ['egyenlet', 'T′ = k(T − 22), T(t) = 22 + Ce^(kt); T(0) = 92 ⇒ C = 70.'], ['k', 'T(5) = 72: e^(5k) = 50/70 = 5/7, k = log(5/7)/5 ≈ −0,0673 /perc.'], ['15 perc', 'T(15) = 22 + 70·(5/7)³ = 22 + 70·125/343 ≈ 47,51 °C.'], ['40 °C', 'e^(kt) = 18/70 = 9/35, t = 5·log(9/35)/log(5/7) ≈ 20,18 perc.']] },
+    e6: { lab: '6. holttest', m: 'n', k: Math.log(2 / 3), kr: [-1, 0], Tinf: 20, init: [0, 29], tr: [-3, 4], yr: [15, 40], marks: [[1, 26, '15:00: 26 °C'], [Math.log(17 / 9) / Math.log(2 / 3), 37, '37 °C: ≈ 12:26']], steps: [
+      ['egyenlet', 't = 0 a 14:00 (órában mérünk): T(t) = 20 + Ce^(kt), T(0) = 29 ⇒ C = 9.'], ['k', 'T(1) = 26: e^k = 6/9 = 2/3, k = log(2/3) ≈ −0,405 /óra.'], ['halál időpontja', '20 + 9e^(kt) = 37: e^(kt) = 17/9, t = log(17/9)/log(2/3) ≈ −1,5685 óra ≈ −1 óra 34 perc.'], ['válasz', 'a halál kb. <b>12:26</b>-kor állt be. (az iránymezőn a görbe a negatív időkbe is folytatódik.)']] },
+    leves: { lab: 'leves (jegyzet)', m: 'n', k: Math.log(75 / 80), kr: [-0.4, 0], Tinf: 20, init: [0, 100], tr: [0, 30], yr: [0, 110], marks: [[1, 95, 'T(1) = 95'], [10, 20 + 80 * Math.pow(75 / 80, 10), 'T(10) ≈ 61,96'], [Math.log(25 / 80) / Math.log(75 / 80), 45, '45 °C: ≈ 18,02 perc']], steps: [
+      ['egyenlet', 'T(t) = 20 + 80e^(kt) (100 °C-os leves, 20 °C-os szoba).'], ['k', 'egy perc múlva 95 °C: e^k = 75/80, k = log(75/80) ≈ −0,064539.'], ['10 perc', 'T(10) = 20 + 80·(75/80)¹⁰ ≈ <b>61,96 °C</b>. (a jegyzetben 61,55 szerepel, de az a k ≈ −0,0645-ből számolva nem jön ki; a nyomtatott változatban a 95 helyén 55 is elírás.)'], ['45 °C', 'e^(kt) = 25/80, t = log(25/80)/k ≈ 18,02 perc.']] },
+    c14: { lab: 'szén-14 (jegyzet)', m: 'g', k: -LN2 / 5700, kr: [-5e-4, 0], init: [0, 1], tr: [0, 12000], yr: [0, 1.1], marks: [[5700, 0.5, 'T = 5700 év'], [2000, Math.pow(2, -2000 / 5700), '2000 év: ≈ 78,4%']], steps: [
+      ['k', 'a jegyzet 5700 éves felezési idővel számol (a feladatlap 5730-cal): k = −log 2 / 5700.'], ['2000 év', 'f(t₀ + 2000)/f(t₀) = e^(−2000·log 2 / 5700) ≈ 0,784, tehát kb. <b>21,6%</b> bomlik el.']] }
+  };
+  let model = 'g', cur = null, map = null;
+  const svg = $('#deSvg'), sK = $('#deK'), sT = $('#deT');
+  function setModel(m, pb) {
+    model = m; const M = MODELS[m];
+    cur = { m, tr: (pb || M).tr, yr: (pb || M).yr, init: (pb || M).init.slice(), marks: pb ? pb.marks : [], steps: pb ? pb.steps : null };
+    $('#deKs').hidden = m === 'h'; $('#deTs').hidden = m !== 'n';
+    const kr = (pb && pb.kr) || M.kr;
+    if (kr) { sK.min = kr[0]; sK.max = kr[1]; sK.value = pb ? pb.k : M.k; }
+    if (m === 'n') sT.value = pb ? pb.Tinf : M.Tinf;
+    draw();
+  }
+  const slope = (t, y) => { const k = +sK.value; return model === 'g' ? k * y : model === 'n' ? k * (y - +sT.value) : -9.81 * t; };
+  function sol(t) {
+    const [t0, y0] = cur.init, k = +sK.value;
+    if (model === 'g') return y0 * Math.exp(k * (t - t0));
+    if (model === 'n') { const Ti = +sT.value; return Ti + (y0 - Ti) * Math.exp(k * (t - t0)); }
+    return y0 - 9.81 / 2 * (t * t - t0 * t0);
+  }
+  function draw() {
+    if (!cur) return;
+    const k = +sK.value, Ti = +sT.value;
+    $('#deKo').textContent = fm(k, 4); $('#deTo').textContent = fm(Ti, 3) + ' °C';
+    const P = PL(svg, { xr: cur.tr, yr: cur.yr });
+    const nx = P.W < 420 ? 14 : 22, ny = P.H < 280 ? 11 : 15;
+    const dt = (cur.tr[1] - cur.tr[0]) / nx, dy = (cur.yr[1] - cur.yr[0]) / ny, sxp = (P.W - 12) / (cur.tr[1] - cur.tr[0]), syp = (P.H - 12) / (cur.yr[1] - cur.yr[0]);
+    for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
+      const t = cur.tr[0] + (i + 0.5) * dt, y = cur.yr[0] + (j + 0.5) * dy;
+      if (t > cur.tr[1] || y > cur.yr[1]) continue;
+      const m = slope(t, y), vx = sxp, vy = m * syp, n = Math.hypot(vx, vy), L = Math.min(dt * sxp, dy * syp) * 0.36;
+      const ux = vx / n * L, uy = vy / n * L, cx = P.X(t), cy = P.Y(y);
+      P.add(`<line x1="${cx - ux}" y1="${cy + uy}" x2="${cx + ux}" y2="${cy - uy}" style="stroke:var(--muted);stroke-width:1.3;opacity:.75"/>`);
+    }
+    if (model === 'n') P.hline(Ti, { c: 'var(--c5)', dash: '6 4', o: 0.8 });
+    P.curve(sol, { c: 'var(--c0)', w: 2.6 });
+    cur.marks.forEach(([t, y, l]) => P.dot(t, y, { c: 'var(--c2)', r: 4.5, lab: l, below: y > (cur.yr[0] + cur.yr[1]) / 2 }));
+    P.dot(cur.init[0], cur.init[1], { c: 'var(--c0)', r: 6, lab: 'kezdeti érték', below: cur.init[1] > (cur.yr[0] + cur.yr[1]) * 0.75 });
+    map = P.done();
+    const [t0, y0] = cur.init, kv = [];
+    if (model === 'g') {
+      const C = y0 * Math.exp(-k * t0);
+      kv.push(['megoldás', `f(t) = C·e^(kt), C = ${fm(C, 5)}: f(t) = ${fm(C, 5)}·e^(${fm(k, 4)}·t)`]);
+      if (Math.abs(k) > 1e-12) kv.push([k > 0 ? 'duplázódási idő' : 'felezési idő', `log 2 / |k| = ${fm(LN2 / Math.abs(k), 5)}`]);
+    } else if (model === 'n') {
+      const C = (y0 - Ti) * Math.exp(-k * t0);
+      kv.push(['megoldás', `T(t) = T∞ + C·e^(kt) = ${fm(Ti, 4)} ${C < 0 ? '−' : '+'} ${fm(Math.abs(C), 5)}·e^(${fm(k, 4)}·t)`]);
+      kv.push(['helyettesítés', 'f = T − T∞-re f′ = k·f, ezért ilyen alakú minden megoldás']);
+    } else {
+      kv.push(['megoldás', `h(t) = −g·t²/2 + c, c = ${fm(y0 + 9.81 * t0 * t0 / 2, 5)} (g = 9,81)`]);
+      kv.push(['földet ér', `t = √(2c/g) ≈ ${fm(Math.sqrt(2 * (y0 + 9.81 * t0 * t0 / 2) / 9.81), 4)}`]);
+    }
+    $('#deKv').innerHTML = kv.map(([a, b]) => `<div class="k">${a}</div><div>${b}</div>`).join('');
+    $('#deSteps').innerHTML = cur.steps ? cur.steps.map(([t, h]) => `<li><span class="ty">${t}:</span> ${h}</li>`).join('') : '';
+  }
+  chipRow($('#deM'), Object.keys(MODELS).map(k => [k, MODELS[k].lab]), 'g', k => { setChip($('#deP'), ''); setModel(k); });
+  chipRow($('#deP'), Object.keys(PB).map(k => [k, PB[k].lab]), '', k => { const p = PB[k]; setChip($('#deM'), p.m); setModel(p.m, p); });
+  sK.addEventListener('input', draw); sT.addEventListener('input', draw);
+  dragPlot(svg, () => map, p => { cur.init = [p.x, p.y]; draw(); }, p => { cur.init = [p.x, p.y]; draw(); });
+  onResize(svg, draw);
+  setModel('g');
+}
+})();
+</script>
+</body>
+</html>

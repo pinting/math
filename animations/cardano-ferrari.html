@@ -156,13 +156,13 @@ function updateCardano() {
   const banner = document.getElementById('cardanoBanner');
   if (delta < -1e-7) {
     banner.className = 'banner warn';
-    banner.innerHTML = `<b>Casus Irreducibilis!</b> Δ = (b/2)² + (a/3)³ = <b>${delta.toFixed(3)} &lt; 0</b>. Mindhárom gyök <b>valós és különböző</b>, mégis az u₀, v₀ köbgyökök lelépnek a valós tengelyről és <b>komplex konjugáltakká</b>válnak (összegük uₖ + vₖ = 2⋅Re(uₖ) tiszta valós marad)!`;
+    banner.innerHTML = `<b>Casus Irreducibilis!</b> Δ = (b/2)² + (a/3)³ = <b>${delta.toFixed(3)} &lt; 0</b>. Mindhárom gyök <b>valós és különböző</b>, mégis az u₀, v₀ köbgyökök lelépnek a valós tengelyről és <b>komplex konjugáltakká</b> válnak (összegük uₖ + vₖ = 2⋅Re(uₖ) tiszta valós marad)!`;
   } else if (Math.abs(delta) <= 1e-7) {
     banner.className = 'banner success';
-    banner.innerHTML = `<b>Határeset: Δ = 0!</b>u₀ = v₀ valós, többszörös valós gyök keletkezik.`;
+    banner.innerHTML = `<b>Határeset: Δ = 0!</b> u₀ = v₀ valós, többszörös valós gyök keletkezik.`;
   } else {
     banner.className = 'banner';
-    banner.innerHTML = `<b>Δ = ${delta.toFixed(3)} &gt; 0:</b>u₀ és v₀ a valós tengelyen van! Egy valós gyök (y₀ = u₀ + v₀) és két nem-valós komplex konjugált gyök (y₁, y₂) adódik.`;
+    banner.innerHTML = `<b>Δ = ${delta.toFixed(3)} &gt; 0:</b> u₀ és v₀ a valós tengelyen van! Egy valós gyök (y₀ = u₀ + v₀) és két nem-valós komplex konjugált gyök (y₁, y₂) adódik.`;
   }
 
   document.getElementById('cubicRootsOut').innerHTML = pairs.map((pr, k) => `k=${k}: u<sub>${k}</sub> = ${fmtC(pr.u.re, pr.u.im)}, v<sub>${k}</sub> = ${fmtC(pr.v.re, pr.v.im)} ⇒ <b>y<sub>${k}</sub> = ${fmtC(pr.y.re, pr.y.im)}</b>`

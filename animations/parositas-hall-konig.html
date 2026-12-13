@@ -694,7 +694,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
 
     var certBody = document.getElementById('certBody1');
     if (!cert) {
-      certBody.innerHTML = 'Lépj tovább a végállapotig (<span class="mono">Vége </span>), hogy megjelenjen a <strong>Kőnig-féle minimális lefogó halmaz (L = A₂ ∪ B₁)</strong>és (ha van fedetlen csúcs) a <strong>maximális Hall-hiányú halmaz (X = U ∪ A₁)</strong>!';
+      certBody.innerHTML = 'Lépj tovább a végállapotig (<span class="mono">Vége </span>), hogy megjelenjen a <strong>Kőnig-féle minimális lefogó halmaz (L = A₂ ∪ B₁)</strong> és (ha van fedetlen csúcs) a <strong>maximális Hall-hiányú halmaz (X = U ∪ A₁)</strong>!';
     } else {
       var fmtA = function(arr) { return arr.length ? '{' + arr.map(function(i){return 'a'+(i+1);}).join(', ') + '}' : '∅'; };
       var fmtB = function(arr) { return arr.length ? '{' + arr.map(function(j){return 'b'+(j+1);}).join(', ') + '}' : '∅'; };

@@ -364,7 +364,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       out += `<circle cx="${toX(s)}"cy="${toY(s)}"r="5"fill="${col.success}"/>`;
       out += `<text x="${toX(s)+8}"y="${toY(s)-8}"fill="${col.success}"font-size="13"font-weight="800">z+w</text>`;
       ban.className = 'banner success';
-      ban.innerHTML = '<strong>Összeadás (paralelogramma-szabály):</strong>A komplex számok összeadása pontosan a síkvektorok összeadása.';
+      ban.innerHTML = '<strong>Összeadás (paralelogramma-szabály):</strong> A komplex számok összeadása pontosan a síkvektorok összeadása.';
       stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)}</div> <div class="stat-box">w = ${fmtC(w1)}</div> <div class="stat-box"><strong>z + w = ${fmtC(s)}</strong></div>`;
     } else if (t1Op === 'conj') {
       const zb = C(z1.re, -z1.im);
@@ -372,7 +372,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       out += `<line x1="${cx}"y1="${cy}"x2="${toX(zb)}"y2="${toY(zb)}"stroke="${col.accent}"stroke-width="2.8"marker-end="url(#arrA)"/>`;
       out += `<text x="${toX(zb)+8}"y="${toY(zb)+14}"fill="${col.accent}"font-size="13"font-weight="800">z̄</text>`;
       ban.className = 'banner accent';
-      ban.innerHTML = '<strong>Konjugálás:</strong>A z̄ = a − bi szám a z = a + bi valós tengelyre vett tükörképe. Szorzatuk z·z̄ = |z|² valós nemnegatív szám!';
+      ban.innerHTML = '<strong>Konjugálás:</strong> A z̄ = a − bi szám a z = a + bi valós tengelyre vett tükörképe. Szorzatuk z·z̄ = |z|² valós nemnegatív szám!';
       stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)}</div> <div class="stat-box">z̄ = ${fmtC(zb)}</div> <div class="stat-box">z · z̄ = |z|² = <strong>${fmt(z1.re*z1.re + z1.im*z1.im)}</strong></div>`;
     } else if (t1Op === 'mul') {
       const prod = cMul(z1, w1);
@@ -384,7 +384,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       out += `<line x1="${cx}"y1="${cy}"x2="${toX(prod)}"y2="${toY(prod)}"stroke="${col.success}"stroke-width="3"marker-end="url(#arrG)"/>`;
       out += `<text x="${toX(prod)+8}"y="${toY(prod)-8}"fill="${col.success}"font-size="13"font-weight="800">z·w</text>`;
       ban.className = 'banner success';
-      ban.innerHTML = '<strong>Forgatva nyújtás:</strong>Szorzáskor a hosszok összeszorzódnak (r₁ · r₂), az irányszögek pedig összeadódnak (α + β mod 360°)!';
+      ban.innerHTML = '<strong>Forgatva nyújtás:</strong> Szorzáskor a hosszok összeszorzódnak (r₁ · r₂), az irányszögek pedig összeadódnak (α + β mod 360°)!';
       stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)} &nbsp;|&nbsp; |z| = ${fmt(cAbs(z1))}, α = ${fmt(a1)}°</div> <div class="stat-box">w = ${fmtC(w1)} &nbsp;|&nbsp; |w| = ${fmt(cAbs(w1))}, β = ${fmt(a2)}°</div> <div class="stat-box"><strong>z·w = ${fmtC(prod)}</strong> &nbsp;|&nbsp; |z·w| = ${fmt(cAbs(prod))}, α+β = ${fmt((a1+a2)%360)}°</div>`;
     } else if (t1Op === 'pow') {
       // Spiral z^1 .. z^t1PowStep
@@ -408,7 +408,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       const r = cAbs(z1), ang = cArgDeg(z1);
       document.getElementById('t1PowCounter').textContent = `k = ${t1PowStep} / ${t1N}`;
       ban.className = 'banner accent';
-      ban.innerHTML = `<strong>Moivre-képlet:</strong>z<sup>n</sup> = r<sup>n</sup>(cos nα + i sin nα). Minden hatványozás r-szeres nyújtás és α szögű forgatás — így rajzolódik ki a logaritmikus spirál!`;
+      ban.innerHTML = `<strong>Moivre-képlet:</strong> z<sup>n</sup> = r<sup>n</sup>(cos nα + i sin nα). Minden hatványozás r-szeres nyújtás és α szögű forgatás — így rajzolódik ki a logaritmikus spirál!`;
       stats.innerHTML = `<div class="stat-box">z = ${fmtC(z1)} &nbsp;|&nbsp; r = ${fmt(r)}, α = ${fmt(ang)}°</div> <div class="stat-box"><strong>z<sup>${t1PowStep}</sup> = ${fmtC(last)}</strong></div> <div class="stat-box">r<sup>${t1PowStep}</sup> = ${fmt(Math.pow(r, t1PowStep))}, &nbsp; ${t1PowStep}·α = ${fmt(t1PowStep*ang)}° (≡ ${fmt((t1PowStep*ang)%360)}°)</div>`;
     }
 
@@ -593,17 +593,17 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const ban = document.getElementById('t2Banner');
     if (showSum) {
       ban.className = 'banner success';
-      ban.innerHTML = `<strong>Összeg = 0:</strong>Az összes ${t2N}-edik gyök (és speciálisan az egységgyökök: 1 + ε₁ + … + ε₁<sup>${t2N-1}</sup> = 0) vektorait egymás után fűzve egy zárt szabályos ${t2N}-szöget kapunk, amely pontosan visszatér az origóba!`;
+      ban.innerHTML = `<strong>Összeg = 0:</strong> Az összes ${t2N}-edik gyök (és speciálisan az egységgyökök: 1 + ε₁ + … + ε₁<sup>${t2N-1}</sup> = 0) vektorait egymás után fűzve egy zárt szabályos ${t2N}-szöget kapunk, amely pontosan visszatér az origóba!`;
     } else if (t2Step === 0) {
       ban.className = 'banner';
-      ban.innerHTML = `A(z) z = ${fmtC(t2Z)} szám hossza r = ${fmt(r)}, szöge α = ${fmt(alpha)}°. Az összes ${t2N}-edik gyök a(z) <sup>${t2N}</sup>√r ≈ <strong>${fmt(rootR)}</strong>sugarú körön fog elhelyezkedni.`;
+      ban.innerHTML = `A(z) z = ${fmtC(t2Z)} szám hossza r = ${fmt(r)}, szöge α = ${fmt(alpha)}°. Az összes ${t2N}-edik gyök a(z) <sup>${t2N}</sup>√r ≈ <strong>${fmt(rootR)}</strong> sugarú körön fog elhelyezkedni.`;
     } else if (t2Step === 1) {
       ban.className = 'banner accent';
-      ban.innerHTML = `<strong>Első gyök w₀:</strong>A sugarat ${t2N}-edik gyökre vonjuk (${fmt(rootR)}), a szöget pedig ${t2N}-nel elosztjuk: α/${t2N} = <strong>${fmt(baseAng)}°</strong>.`;
+      ban.innerHTML = `<strong>Első gyök w₀:</strong> A sugarat ${t2N}-edik gyökre vonjuk (${fmt(rootR)}), a szöget pedig ${t2N}-nel elosztjuk: α/${t2N} = <strong>${fmt(baseAng)}°</strong>.`;
     } else {
       const k = t2Step - 1;
       ban.className = 'banner success';
-      ban.innerHTML = `<strong>w<sub>${k}</sub> = w<sub>${k-1}</sub> · ε₁:</strong>Az előző gyököt megszorozzuk ε₁ = cis(${fmt(stepAng)}°)-kal, vagyis elforgatjuk 360°/${t2N} = <strong>${fmt(stepAng)}°</strong>-kal!`;
+      ban.innerHTML = `<strong>w<sub>${k}</sub> = w<sub>${k-1}</sub> · ε₁:</strong> Az előző gyököt megszorozzuk ε₁ = cis(${fmt(stepAng)}°)-kal, vagyis elforgatjuk 360°/${t2N} = <strong>${fmt(stepAng)}°</strong>-kal!`;
     }
 
     document.getElementById('t2Formula').innerHTML = `ε₁ = cos(${fmt(stepAng)}°) + i·sin(${fmt(stepAng)}°), &nbsp; w<sub>k</sub> = w₀ · ε₁<sup>k</sup>`;

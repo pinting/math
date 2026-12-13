@@ -227,12 +227,12 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
 
     if (step === 0) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>0. lépés: Az 1, 2, …, ${m - 1} számok a körön</strong>Kiszámítjuk a (m − 1)! = ${m - 1}! szorzat maradékát modulo ${m}.`;
+      banner.innerHTML = `<strong>0. lépés: Az 1, 2, …, ${m - 1} számok a körön</strong> Kiszámítjuk a (m − 1)! = ${m - 1}! szorzat maradékát modulo ${m}.`;
     } else if (step === 1) {
       banner.className = 'banner ' + (prime ? '' : 'warn');
       banner.innerHTML = prime
-        ? `<strong>1. lépés: Öninverz elemek (x² ≡ 1 mod ${m})</strong>Mivel ${m} prím, x² − 1 = (x−1)(x+1) ≡ 0 csak x ≡ 1 és x ≡ ${m - 1} ≡ −1 esetén teljesül. Minden más elemnek van tőle különböző inverze!`
-        : `<strong>1. lépés: Nullosztók és extra öninverzek!</strong>Mivel ${m} összetett, vannak (j, ${m}) &gt; 1 nullosztók (${zeroDivs.join(', ')}), amelyeknek NINCS inverzük! Emellett öninverzek: {${selfInv.join(', ')}}.`;
+        ? `<strong>1. lépés: Öninverz elemek (x² ≡ 1 mod ${m})</strong> Mivel ${m} prím, x² − 1 = (x−1)(x+1) ≡ 0 csak x ≡ 1 és x ≡ ${m - 1} ≡ −1 esetén teljesül. Minden más elemnek van tőle különböző inverze!`
+        : `<strong>1. lépés: Nullosztók és extra öninverzek!</strong> Mivel ${m} összetett, vannak (j, ${m}) &gt; 1 nullosztók (${zeroDivs.join(', ')}), amelyeknek NINCS inverzük! Emellett öninverzek: {${selfInv.join(', ')}}.`;
     } else if (step < maxStep) {
       const p = pairs[shownPairs - 1];
       banner.className = 'banner';
@@ -240,7 +240,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     } else {
       banner.className = 'banner ' + (prime ? 'success' : 'danger');
       banner.innerHTML = prime
-        ? `<strong>Végeredmény: (${m} − 1)! ≡ −1 (mod ${m}) ✓</strong>Mind a(z) ${pairs.length} pár szorzata 1, így marad 1 · (${m - 1}) = ${m - 1} ≡ <strong>−1 (mod ${m})</strong>.`
+        ? `<strong>Végeredmény: (${m} − 1)! ≡ −1 (mod ${m}) ✓</strong> Mind a(z) ${pairs.length} pár szorzata 1, így marad 1 · (${m - 1}) = ${m - 1} ≡ <strong>−1 (mod ${m})</strong>.`
         : `<strong>Végeredmény: (${m} − 1)! ≡ ${factMod} ≢ −1 (mod ${m}) </strong>` +
           (m === 4 ? `m = 4 esetén 3! = 6 ≡ 2 ≢ −1 (mod 4).` : `Mivel a nullosztók (${zeroDivs.join(', ')}) szorzata osztható ${m}-mel, (${m} − 1)! ≡ <strong>0 (mod ${m})</strong>!`);
     }

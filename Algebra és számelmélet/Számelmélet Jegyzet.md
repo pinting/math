@@ -2119,6 +2119,8 @@ törteket, és hozzuk mindegyiket legegyszerűbb alakra. Mindegyik $\frac{a}{d}$
 
 ### A Möbius-féle megfordítási formula
 
+> **Algoritmikus példa:** [Möbius-inverzió és Dirichlet-szorzás osztópárokon](../animations/mobius-inverzio.html)
+
 Fontos ismerni a **Möbius-féle megfordítási formulát** is: ha ismerjük egy függvény összegzési függvényét, abból visszakaphatjuk magát a függvényt.
 
 > **17.23. Tétel (Möbius-féle megfordítás).** Legyen $f(n)$ számelméleti függvény, és

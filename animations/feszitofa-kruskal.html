@@ -722,23 +722,23 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
         if (!conn && nodes.length >1) {
           compBox.textContent = 'Nem összefüggő!';
           gb.className = 'banner danger';
-          gb.innerHTML = ' A gráf <strong>nem összefüggő</strong>, ezért nincs feszítőfája. Adj hozzá összekötő élt a <strong>Él húzása</strong>eszközzel!';
+          gb.innerHTML = ' A gráf <strong>nem összefüggő</strong>, ezért nincs feszítőfája. Adj hozzá összekötő élt a <strong>Él húzása</strong> eszközzel!';
         } else if (bothDone) {
           const sameSet = kState.accepted.size === pState.remaining.size &&
             Array.from(kState.accepted).every(id =>pState.remaining.has(id));
           if (sameSet) {
             compBox.textContent = `Azonos fa (${kw})`;
             gb.className = 'banner success';
-            gb.innerHTML = ` <strong>Mindkét algoritmus végzett!</strong>Ugyanazt a minimális feszítőfát találták, összsúlya <strong>${kw}</strong>.`;
+            gb.innerHTML = ` <strong>Mindkét algoritmus végzett!</strong> Ugyanazt a minimális feszítőfát találták, összsúlya <strong>${kw}</strong>.`;
           } else {
             compBox.textContent = `Eltérő fák, azonos súly (${kw} = ${pw})`;
             gb.className = 'banner success';
-            gb.innerHTML = ` <strong>Különböző feszítőfák, azonos optimális összsúly (${kw} = ${pw})!</strong>Egyenlő súlyú élek esetén több minimális feszítőfa is létezhet: az egyik algoritmus a sorrend elejéről tart meg élt, a másik onnan töröl — mégis mindkettő minimális összsúlyú fát ad!`;
+            gb.innerHTML = ` <strong>Különböző feszítőfák, azonos optimális összsúly (${kw} = ${pw})!</strong> Egyenlő súlyú élek esetén több minimális feszítőfa is létezhet: az egyik algoritmus a sorrend elejéről tart meg élt, a másik onnan töröl — mégis mindkettő minimális összsúlyú fát ad!`;
           }
         } else {
           compBox.textContent = 'Folyamatban…';
           gb.className = 'banner';
-          gb.innerHTML = `Használd a <strong>Következő  / Lejátszás</strong>gombokat a két mohó stratégia párhuzamos összehasonlításához, vagy szerkeszd szabadon a gráfot (csúcsok húzása, él súlyára kattintás)!`;
+          gb.innerHTML = `Használd a <strong>Következő  / Lejátszás</strong> gombokat a két mohó stratégia párhuzamos összehasonlításához, vagy szerkeszd szabadon a gráfot (csúcsok húzása, él súlyára kattintás)!`;
         }
 
         document.getElementById('btnFirst').disabled = curStep === 0;

@@ -437,9 +437,9 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
         (useCheb ? `<span class="legend-item"><span class="node-dot"style="background:${cPrimary}"></span>Csebisev-csomópontok</span>` : '');
       chipsEl.innerHTML = '';
       infoBan.className = 'banner warn';
-      infoBan.innerHTML = `<strong>Runge-jelenség (${n} csomópont):</strong>Egyenletes felosztásnál a magasabb fokszámú interpoláló polinom a széleken (x ≈ ±1) egyre erősebben oszcillál ahelyett, hogy közeledne f(x)-hez!`;
+      infoBan.innerHTML = `<strong>Runge-jelenség (${n} csomópont):</strong> Egyenletes felosztásnál a magasabb fokszámú interpoláló polinom a széleken (x ≈ ±1) egyre erősebben oszcillál ahelyett, hogy közeledne f(x)-hez!`;
       formBox.innerHTML = `L<sub>${n-1}</sub>(x) = ∑<sub>i=0..${n-1}</sub>f(a<sub>i</sub>)·ℓ<sub>i</sub>(x), &nbsp; a<sub>i</sub> = −1 + 2i/${n-1}`;
-      detailsEl.innerHTML = 'Kapcsold be a <strong>Csebisev-csomópontok</strong>opciót, és növeld az n csúszkát 13–15-re: láthatod, hogyan tűnik el az oszcilláció, ha a széleken sűrítjük a csomópontokat!';
+      detailsEl.innerHTML = 'Kapcsold be a <strong>Csebisev-csomópontok</strong> opciót, és növeld az n csúszkát 13–15-re: láthatod, hogyan tűnik el az oszcilláció, ha a széleken sűrítjük a csomópontokat!';
       return;
     }
 
@@ -488,8 +488,8 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
 
       infoBan.className = 'banner success';
       infoBan.innerHTML = selectedBasis >= 0
-        ? `<strong>ℓ<sub>${selectedBasis}</sub>(a<sub>j</sub>) = δ<sub>${selectedBasis}j</sub>:</strong>A kiválasztott ℓ<sub>${selectedBasis}</sub>(x) bázispolinom a saját pontjában 1 (körök), minden más a<sub>j</sub>csomóponton 0!`
-        : `<strong>Lagrange-elv:</strong>Kattints alul egy b<sub>i</sub>·ℓ<sub>i</sub>(x) elemre a δ<sub>ij</sub>tulajdonság kiemeléséhez! A vastag kék görbe a bázisgörbék összege.`;
+        ? `<strong>ℓ<sub>${selectedBasis}</sub>(a<sub>j</sub>) = δ<sub>${selectedBasis}j</sub>:</strong> A kiválasztott ℓ<sub>${selectedBasis}</sub>(x) bázispolinom a saját pontjában 1 (körök), minden más a<sub>j</sub> csomóponton 0!`
+        : `<strong>Lagrange-elv:</strong> Kattints alul egy b<sub>i</sub>·ℓ<sub>i</sub>(x) elemre a δ<sub>ij</sub> tulajdonság kiemeléséhez! A vastag kék görbe a bázisgörbék összege.`;
       formBox.innerHTML = 'f(x) = ' + sorted.map((p, i) => `${fmtNum(p.y)}·ℓ<sub>${i}</sub>(x)`).join(' + ');
       detailsEl.innerHTML = sorted.map((p, i) => {
         const others = sorted.filter((_, j) =>j !== i).map(q => `(x − ${fmtNum(q.x)})`).join('');
@@ -532,10 +532,10 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
 
       const nBan = document.getElementById('nBanner');
       if (newtonStep === 1) {
-        nBan.innerHTML = `<strong>1. pont (a₀ = ${fmtNum(sorted[0].x)}, b₀ = ${fmtNum(sorted[0].y)}):</strong>A kezdő konstans P₀(x) = ${fmtNum(coeffs[0])}.`;
+        nBan.innerHTML = `<strong>1. pont (a₀ = ${fmtNum(sorted[0].x)}, b₀ = ${fmtNum(sorted[0].y)}):</strong> A kezdő konstans P₀(x) = ${fmtNum(coeffs[0])}.`;
       } else {
         const idx = newtonStep - 1;
-        nBan.innerHTML = `<strong>${newtonStep}. pont hozzáadása (a<sub>${idx}</sub> = ${fmtNum(sorted[idx].x)}, b<sub>${idx}</sub> = ${fmtNum(sorted[idx].y)}):</strong>A lila korrekciós tag minden korábbi csomóponton <strong>0-ba van szegezve</strong> (lila körök a tengelyen), így nem rontja el az előző pontokat, c<sub>${idx}</sub> = ${fmtNum(coeffs[idx])} pedig beállítja az új pont értékét!`;
+        nBan.innerHTML = `<strong>${newtonStep}. pont hozzáadása (a<sub>${idx}</sub> = ${fmtNum(sorted[idx].x)}, b<sub>${idx}</sub> = ${fmtNum(sorted[idx].y)}):</strong> A lila korrekciós tag minden korábbi csomóponton <strong>0-ba van szegezve</strong> (lila körök a tengelyen), így nem rontja el az előző pontokat, c<sub>${idx}</sub> = ${fmtNum(coeffs[idx])} pedig beállítja az új pont értékét!`;
       }
 
       infoBan.className = 'banner';

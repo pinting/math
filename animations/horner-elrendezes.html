@@ -318,7 +318,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const zBanner = document.getElementById('hZeroCheck');
     if (zeroTerms.length >0) {
       zBanner.style.display = 'block';
-      zBanner.innerHTML = `<strong>Hiányzó hatvány ellenőrzése:</strong>A(z) ${zeroTerms.join(', ')} tag együtthatója <strong>0</strong> — ezt kötelező beírni a Horner-táblázat megfelelő oszlopába!`;
+      zBanner.innerHTML = `<strong>Hiányzó hatvány ellenőrzése:</strong> A(z) ${zeroTerms.join(', ')} tag együtthatója <strong>0</strong> — ezt kötelező beírni a Horner-táblázat megfelelő oszlopába!`;
     } else {
       zBanner.style.display = 'none';
     }
@@ -356,10 +356,10 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     if (hStep === 0) {
       ban.innerHTML = `Kiindulás: az első sorba felírtuk az összes együtthatót csökkenő hatványsorrendben (a 0-kat is!). A kiértékelési pont: <strong>c = ${fmtNum(hC)}</strong>.`;
     } else if (hStep === 1) {
-      ban.innerHTML = `<strong>1. lépés:</strong>A főegyütthatót (<strong>${fmtNum(hCoeffs[0])}</strong>) egyszerűen lehozzuk a második sor első helyére: b<sub>${n-1}</sub> = ${fmtNum(b[0])}.`;
+      ban.innerHTML = `<strong>1. lépés:</strong> A főegyütthatót (<strong>${fmtNum(hCoeffs[0])}</strong>) egyszerűen lehozzuk a második sor első helyére: b<sub>${n-1}</sub> = ${fmtNum(b[0])}.`;
     } else if (hStep <= n) {
       const k = hStep - 1;
-      ban.innerHTML = `<strong>${hStep}. lépés:</strong>Az előző eredményt (<strong>${fmtNum(b[k-1])}</strong>) megszorozzuk c = ${fmtNum(hC)}-vel, majd hozzáadjuk a fenti <strong>${fmtNum(hCoeffs[k])}</strong>együtthatót: ${fmtNum(b[k-1])} · ${fmtNum(hC)} + (${fmtNum(hCoeffs[k])}) = <strong>${fmtNum(b[k])}</strong>.`;
+      ban.innerHTML = `<strong>${hStep}. lépés:</strong> Az előző eredményt (<strong>${fmtNum(b[k-1])}</strong>) megszorozzuk c = ${fmtNum(hC)}-vel, majd hozzáadjuk a fenti <strong>${fmtNum(hCoeffs[k])}</strong> együtthatót: ${fmtNum(b[k-1])} · ${fmtNum(hC)} + (${fmtNum(hCoeffs[k])}) = <strong>${fmtNum(b[k])}</strong>.`;
     } else {
       const rem = b[n];
       ban.className = Math.abs(rem) < 1e-9 ? 'banner success' : 'banner accent';
@@ -483,7 +483,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
 
     const cols = hCoeffs.length;
     let html = `<div class="banner ${mult >0 ? 'success' : 'warn'}"style="margin-bottom:8px;">`;
-    if (mult === 0) html += `A(z) <strong>c = ${fmtNum(hC)}</strong>NEM gyöke f(x)-nek, mert az első maradék ${fmtNum(rows[0].rem)} ≠ 0.`;
+    if (mult === 0) html += `A(z) <strong>c = ${fmtNum(hC)}</strong> NEM gyöke f(x)-nek, mert az első maradék ${fmtNum(rows[0].rem)} ≠ 0.`;
     else if (mult === 1) html += `A(z) <strong>c = ${fmtNum(hC)} egyszeres gyök</strong> (multiplicitás: 1): az első maradék 0, a második már nem nulla.`;
     else html += `A(z) <strong>c = ${fmtNum(hC)} pontosan ${mult}-szoros gyök</strong>! A grafikonon a görbe itt ${mult % 2 === 0 ? 'érinti a tengelyt (nem metszi át)' : 'inflexiós ponttal érinti és átmetszi a tengelyt'}.`;
     html += '</div><table class="horner-multi-table"><thead><tr><th>c = ' + fmtNum(hC) + '</th>';

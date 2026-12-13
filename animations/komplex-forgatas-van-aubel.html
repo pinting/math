@@ -321,10 +321,10 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     svg.innerHTML = out;
 
     const msgs = [
-      '<strong>0. Kiindulás:</strong>A z pontot szeretnénk +90°-kal elforgatni a w középpont körül.',
-      '<strong>1. Eltolás az origóba (z − w):</strong>A forgatás középpontját (w) az origóba toljuk, így a relatív vektor z − w.',
-      '<strong>2. Forgatás +90°-kal (i(z − w)):</strong>Az origó körüli +90°-os forgatás egyszerű szorzás i-vel!',
-      '<strong>3. Visszatolás (+ w):</strong>Visszatoljuk a középpontot w-be: az elforgatott pont <strong>z\' = i(z − w) + w</strong>.'
+      '<strong>0. Kiindulás:</strong> A z pontot szeretnénk +90°-kal elforgatni a w középpont körül.',
+      '<strong>1. Eltolás az origóba (z − w):</strong> A forgatás középpontját (w) az origóba toljuk, így a relatív vektor z − w.',
+      '<strong>2. Forgatás +90°-kal (i(z − w)):</strong> Az origó körüli +90°-os forgatás egyszerű szorzás i-vel!',
+      '<strong>3. Visszatolás (+ w):</strong> Visszatoljuk a középpontot w-be: az elforgatott pont <strong>z\' = i(z − w) + w</strong>.'
     ];
     document.getElementById('rBanner').innerHTML = msgs[rStep];
     document.getElementById('rStats').innerHTML = `
@@ -473,10 +473,10 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const ban = document.getElementById('aubelBanner');
     if (area2 <= 0) {
       ban.className = 'banner warn';
-      ban.innerHTML = ' A csúcsok sorrendje óramutató járásával megegyező (CW), így a négyzetek befelé fordultak — az algebrai azonosság <strong>i(U − X) = V − Y</strong>azonban így is pontosan teljesül!';
+      ban.innerHTML = ' A csúcsok sorrendje óramutató járásával megegyező (CW), így a négyzetek befelé fordultak — az algebrai azonosság <strong>i(U − X) = V − Y</strong> azonban így is pontosan teljesül!';
     } else {
       ban.className = 'banner success';
-      ban.innerHTML = '<strong>Van Aubel tétele teljesül!</strong>Mivel <strong>i(U − X) = V − Y</strong>, az XU és YV szakaszok mindig egyenlő hosszúak és merőlegesek egymásra.';
+      ban.innerHTML = '<strong>Van Aubel tétele teljesül!</strong> Mivel <strong>i(U − X) = V − Y</strong>, az XU és YV szakaszok mindig egyenlő hosszúak és merőlegesek egymásra.';
     }
 
     document.getElementById('aubelStats').innerHTML = `

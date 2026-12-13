@@ -106,7 +106,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
       <input type="number"id="gaIm"value="2"style="width:62px;">i
       <label style="margin-left:10px;">b =</label> <input type="number"id="gbRe"value="2"style="width:62px;"> +
       <input type="number"id="gbIm"value="-1"style="width:62px;">i
-      <button class="btn btn-primary"onclick="updateGauss()">Számítás</button> <label style="margin-left:8px;">Kattintás módosítja:</label> <select id="gaussClickMode"> <option value="a">a-t (osztandó)</option> <option value="b">b-t (osztó)</option> </select> <button class="btn btn-accent"id="gaussViewBtn"onclick="toggleGaussView()">Nézet: bℤ[i] rács (eredeti sík)</button> </div> <div id="gaussSummary"class="banner"></div> </div> <div class="grid-2"> <div class="card"> <h3 id="gaussCanvasTitle">Komplex sík: a és az elforgatott-skálázott bℤ[i] négyzetháló</h3> <canvas id="gaussCanvas"class="lattice-canvas"width="560"height="560"></canvas> <div class="muted"style="margin-top:8px; font-size:0.83rem;">Tipp: kattints a rácsra <b>a</b>vagy <b>b</b>áthelyezéséhez! A szaggatott kör sugara <b>(√2/2)|b|</b>: a négyzetháló legközelebbi rácspontja (<b>qb</b>) mindig e körön belül vagy határán van.
+      <button class="btn btn-primary"onclick="updateGauss()">Számítás</button> <label style="margin-left:8px;">Kattintás módosítja:</label> <select id="gaussClickMode"> <option value="a">a-t (osztandó)</option> <option value="b">b-t (osztó)</option> </select> <button class="btn btn-accent"id="gaussViewBtn"onclick="toggleGaussView()">Nézet: bℤ[i] rács (eredeti sík)</button> </div> <div id="gaussSummary"class="banner"></div> </div> <div class="grid-2"> <div class="card"> <h3 id="gaussCanvasTitle">Komplex sík: a és az elforgatott-skálázott bℤ[i] négyzetháló</h3> <canvas id="gaussCanvas"class="lattice-canvas"width="560"height="560"></canvas> <div class="muted"style="margin-top:8px; font-size:0.83rem;">Tipp: kattints a rácsra <b>a</b> vagy <b>b</b> áthelyezéséhez! A szaggatott kör sugara <b>(√2/2)|b|</b>: a négyzetháló legközelebbi rácspontja (<b>qb</b>) mindig e körön belül vagy határán van.
       </div> </div> <div class="card"> <h3>Euklideszi algoritmus a ℤ[i] gyűrűben</h3> <div id="gaussStepExplain"class="banner"></div> <div style="overflow-x:auto;"> <table class="euclid-tbl"id="gaussEuclidTable"></table> </div> <div id="gaussGcdResult"style="margin-top:12px; font-weight:700;"></div> </div> </div>
 </main> <script>document.documentElement.setAttribute('data-theme', 'dark');
 let gA = { re: 7, im: 2 }, gB = { re: 2, im: -1 }, gSteps = [], gActiveStep = 0, gViewNormalized = false;
@@ -184,7 +184,7 @@ function renderGaussUI() {
 
   document.getElementById('gaussStepExplain').className = 'banner';
   document.getElementById('gaussStepExplain').innerHTML =
-    `<b>${gActiveStep + 1}. osztás:</b>a/b = ${st.exactRe.toFixed(2)} + (${st.exactIm.toFixed(2)})i &nbsp;⇒&nbsp; legközelebbi rácspont: <b>q = ${cStr(st.q)}</b>, maradék: <b>r = ${cStr(st.r)}</b> (ν(r)=${st.nr} &lt; ν(b)=${st.nb}).`;
+    `<b>${gActiveStep + 1}. osztás:</b> a/b = ${st.exactRe.toFixed(2)} + (${st.exactIm.toFixed(2)})i &nbsp;⇒&nbsp; legközelebbi rácspont: <b>q = ${cStr(st.q)}</b>, maradék: <b>r = ${cStr(st.r)}</b> (ν(r)=${st.nr} &lt; ν(b)=${st.nb}).`;
 
   let html = '<tr><th>Lépés</th><th>Osztandó (aₖ)</th><th>Osztó (bₖ)</th><th>Hányados (q)</th><th>Maradék (r)</th><th>ν(r) / ν(bₖ)</th></tr>';
   gSteps.forEach((s, idx) => {

@@ -184,7 +184,7 @@ function renderExpStep() {
 
   const pVal = useSym ? cur.curPowSym : cur.curPow, aVal = useSym ? cur.accSym : cur.accAfter;
   document.getElementById('expStepBanner').innerHTML =
-    `<b>3. szakasz (${expStep + 1}/${expRows.length}):</b>j = ${cur.j} (bit = <b>${cur.bit}</b>): a<sup>${cur.pow2}</sup> ≡ <b>${pVal}</b> (mod ${cur.mIn}). ` +
+    `<b>3. szakasz (${expStep + 1}/${expRows.length}):</b> j = ${cur.j} (bit = <b>${cur.bit}</b>): a<sup>${cur.pow2}</sup> ≡ <b>${pVal}</b> (mod ${cur.mIn}). ` +
     (cur.bit ? `Mivel a bit 1, megszorozzuk a gyűjtőt: eredmény ≡ <b>${aVal}</b>.` : `Mivel a bit 0, a gyűjtő változatlan marad (${aVal}).`) +
     (expStep === expRows.length - 1 ? ` &nbsp;⇒&nbsp; <b>Végeredmény: ${cur.aIn}<sup>${cur.kIn}</sup> ≡ ${cur.accAfter} (mod ${cur.mIn})</b>!` : '');
 

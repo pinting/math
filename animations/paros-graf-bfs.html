@@ -442,7 +442,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
           }
         });
         document.getElementById('bfsDetails').innerHTML = `
-          <div class="stat-box"> <strong>Kattints egy csúcsra</strong>új gyökérnek (<span class="mono">v₀ = ${bNodes[bRoot].label}</span>), vagy kapcsold be az él-szerkesztést!
+          <div class="stat-box"> <strong>Kattints egy csúcsra</strong> új gyökérnek (<span class="mono">v₀ = ${bNodes[bRoot].label}</span>), vagy kapcsold be az él-szerkesztést!
           </div> <div class="stat-box"> <strong style="color:var(--primary);">A osztály (körök, páros távolság):</strong><br/> <span class="mono">${A.join(', ') || '—'}</span> </div> <div class="stat-box"> <strong style="color:var(--accent);">B osztály (négyzetek, páratlan távolság):</strong><br/> <span class="mono">${B.join(', ') || '—'}</span> </div> ${frame.oddFound ? `
           <div class="stat-box"style="border-left:4px solid var(--danger);"> <strong>Páratlan kör levezetése (35. szakasz):</strong><br/> • Ütköző él: <span class="mono">${bNodes[frame.oddFound.u].label}–${bNodes[frame.oddFound.v].label}</span><br/> • Közös ős (LCA): <span class="mono">w = ${bNodes[frame.oddFound.w].label}</span><br/> • Ágak hossza: <span class="mono">${frame.oddFound.len1}</span>és <span class="mono">${frame.oddFound.len2}</span> (azonos paritásúak!)<br/> • Kör hossza: <span class="mono">${frame.oddFound.len1} + ${frame.oddFound.len2} + 1 = ${frame.oddFound.totalLen}</span> (páratlan!)<br/> • Kör: <span class="mono">${frame.oddFound.cyclePathStr}</span> </div>` : ''}
         `;

@@ -4,6 +4,8 @@ Most visszatérünk a könyv legelső kérdéseinek egyikéhez: mekkora egy mozg
 
 ## 66. A derivált fogalma
 
+> **Algoritmikus példa:** [A derivált: húrtól az érintőig](../../animations/derivalt-hur-erinto.html)
+
 ### Két kérdés, egy válasz
 
 **A pillanatnyi sebesség.** Ha $s(t)$ a megtett út a $t$ időpontig, akkor a $[t_0, t]$ intervallumon az átlagsebesség $\frac{s(t) - s(t_0)}{t - t_0}$. A pillanatnyi sebesség ennek a határértéke:
@@ -172,6 +174,8 @@ Mivel $(x(\omega), y_0) \in T_{n, \omega|_n} \subset F_n$ teljesül minden $n \g
 Nyilvánvalóan (a 47. szakasz szerint): **$f'(a)$ pontosan akkor létezik, ha mindkét féloldali derivált létezik és egyenlő.**
 
 ## 67. Differenciálási szabályok
+
+> **Algoritmikus példa:** [Deriváló gép: lépésenként, ellenőrzéssel](../../animations/derivalo-gep.html)
 
 A deriváltat ritkán számoljuk a definícióból. Ehelyett — ahogy a határértékeknél — szabályokat bizonyítunk, amelyekkel bonyolult függvények deriváltja egyszerűbbekéből összerakható.
 

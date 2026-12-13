@@ -225,16 +225,16 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const banner = document.getElementById('dhBanner');
     if (st === 0) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>1. lépés: Nyilvános paraméterek megválasztása</strong>Aliz és Bob nyilvánosan megállapodnak egy p = ${p} prímben és egy g = ${g} primitív gyökben. Ezt Éva is hallja.`;
+      banner.innerHTML = `<strong>1. lépés: Nyilvános paraméterek megválasztása</strong> Aliz és Bob nyilvánosan megállapodnak egy p = ${p} prímben és egy g = ${g} primitív gyökben. Ezt Éva is hallja.`;
     } else if (st === 1) {
       banner.className = 'banner warn';
-      banner.innerHTML = `<strong>2. lépés: Titkos kitevők választása</strong>Aliz titokban választja a = ${a}-t, Bob titokban b = ${b}-t. Ezek SOHA nem hagyják el a gépeiket!`;
+      banner.innerHTML = `<strong>2. lépés: Titkos kitevők választása</strong> Aliz titokban választja a = ${a}-t, Bob titokban b = ${b}-t. Ezek SOHA nem hagyják el a gépeiket!`;
     } else if (st === 2) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>3. lépés: Nyilvános kulcsok kiszámítása és cseréje</strong>Aliz elküldi A = ${g}^${a} mod ${p} = <strong>${A}</strong>-t, Bob elküldi B = ${g}^${b} mod ${p} = <strong>${B}</strong>-t a nyilvános csatornán.`;
+      banner.innerHTML = `<strong>3. lépés: Nyilvános kulcsok kiszámítása és cseréje</strong> Aliz elküldi A = ${g}^${a} mod ${p} = <strong>${A}</strong>-t, Bob elküldi B = ${g}^${b} mod ${p} = <strong>${B}</strong>-t a nyilvános csatornán.`;
     } else {
       banner.className = 'banner success';
-      banner.innerHTML = `<strong>4. lépés: Közös titkos kulcs kiszámítása!</strong>Aliz: Bᵃ ≡ ${B}^${a} ≡ <strong>${Ka}</strong> (mod ${p}). Bob: Aᵇ ≡ ${A}^${b} ≡ <strong>${Kb}</strong> (mod ${p}). Mindketten ugyanazt a közös kulcsot kapták: (gᵇ)ᵃ = gᵃᵇ = (gᵃ)ᵇ!`;
+      banner.innerHTML = `<strong>4. lépés: Közös titkos kulcs kiszámítása!</strong> Aliz: Bᵃ ≡ ${B}^${a} ≡ <strong>${Ka}</strong> (mod ${p}). Bob: Aᵇ ≡ ${A}^${b} ≡ <strong>${Kb}</strong> (mod ${p}). Mindketten ugyanazt a közös kulcsot kapták: (gᵇ)ᵃ = gᵃᵇ = (gᵃ)ᵇ!`;
     }
 
     document.getElementById('dhAliceBody').innerHTML = `

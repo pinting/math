@@ -225,7 +225,7 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const banner = document.getElementById('gaussBanner');
     if (step === 0) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>0. lépés:</strong>Vizsgáljuk az a, 2a, …, ${half}a számok maradékait modulo ${p}!`;
+      banner.innerHTML = `<strong>0. lépés:</strong> Vizsgáljuk az a, 2a, …, ${half}a számok maradékait modulo ${p}!`;
     } else if (step < half) {
       const r = rows[step - 1];
       banner.className = 'banner';
@@ -310,19 +310,19 @@ button.active, .btn.active, .tab-btn.active, .preset-chip.active {
     const banner = document.getElementById('eisBanner');
     if (step === 0) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>1. lépés: Rács téglalap S</strong>Tekintsük az 1 ≤ x ≤ ${hp} és 1 ≤ y ≤ ${hq} egész pontokat: összesen <strong>${hp} · ${hq} = ${total}</strong>rácspont.`;
+      banner.innerHTML = `<strong>1. lépés: Rács téglalap S</strong> Tekintsük az 1 ≤ x ≤ ${hp} és 1 ≤ y ≤ ${hq} egész pontokat: összesen <strong>${hp} · ${hq} = ${total}</strong> rácspont.`;
     } else if (step === 1) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>2. lépés: Átló y = (${q}/${p})x</strong>Mivel p és q különböző prímek és x &lt; p, az egyenesen EGYETLEN rácspont sincs: S = S₁ ⊔ S₂.`;
+      banner.innerHTML = `<strong>2. lépés: Átló y = (${q}/${p})x</strong> Mivel p és q különböző prímek és x &lt; p, az egyenesen EGYETLEN rácspont sincs: S = S₁ ⊔ S₂.`;
     } else if (step === 2) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>3. lépés: S₁ számolása oszloponként</strong>Az átló alatti (qx &gt; py) pontok száma oszloponként ⌊${q}x/${p}⌋: |S₁| = ${colCounts.join(' + ')} = <strong>${s1}</strong>, így (${q}/${p}) = (−1)^${s1} = ${qpSign}.`;
+      banner.innerHTML = `<strong>3. lépés: S₁ számolása oszloponként</strong> Az átló alatti (qx &gt; py) pontok száma oszloponként ⌊${q}x/${p}⌋: |S₁| = ${colCounts.join(' + ')} = <strong>${s1}</strong>, így (${q}/${p}) = (−1)^${s1} = ${qpSign}.`;
     } else if (step === 3) {
       banner.className = 'banner';
-      banner.innerHTML = `<strong>4. lépés: S₂ számolása soronként</strong>Az átló feletti (qx &lt; py) pontok száma soronként ⌊${p}y/${q}⌋: |S₂| = ${rowCounts.join(' + ')} = <strong>${s2}</strong>, így (${p}/${q}) = (−1)^${s2} = ${pqSign}.`;
+      banner.innerHTML = `<strong>4. lépés: S₂ számolása soronként</strong> Az átló feletti (qx &lt; py) pontok száma soronként ⌊${p}y/${q}⌋: |S₂| = ${rowCounts.join(' + ')} = <strong>${s2}</strong>, így (${p}/${q}) = (−1)^${s2} = ${pqSign}.`;
     } else {
       banner.className = 'banner success';
-      banner.innerHTML = `<strong>5. lépés: Kvadratikus reciprocitás!</strong>Mivel |S₁| + |S₂| = ${s1} + ${s2} = ${total} = ((p−1)/2)((q−1)/2), ezért (${q}/${p})·(${p}/${q}) = (−1)^(${s1}+${s2}) = (−1)^${total} = <strong>${prodSign}</strong>!`;
+      banner.innerHTML = `<strong>5. lépés: Kvadratikus reciprocitás!</strong> Mivel |S₁| + |S₂| = ${s1} + ${s2} = ${total} = ((p−1)/2)((q−1)/2), ezért (${q}/${p})·(${p}/${q}) = (−1)^(${s1}+${s2}) = (−1)^${total} = <strong>${prodSign}</strong>!`;
     }
 
     const wrap = document.getElementById('eisSvgWrap');

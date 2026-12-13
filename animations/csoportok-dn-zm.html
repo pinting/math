@@ -235,10 +235,10 @@ function drawDn() {
     renderPolygonSVG(document.getElementById('dnSvgSR'), dnN, dnN - 1, 1, 230, 220);
     document.getElementById('dnLabelRS').textContent = `1 ↦ ${dnImg(0, dnN, 1, 1) + 1}, 2 ↦ ${dnImg(1, dnN, 1, 1) + 1} (k=1, s=1)`;
     document.getElementById('dnLabelSR').textContent = `1 ↦ ${dnImg(0, dnN, dnN - 1, 1) + 1}, 2 ↦ ${dnImg(1, dnN, dnN - 1, 1) + 1} (r⁻¹ ∘ s = r^${dnN-1} ∘ s)`;
-    document.getElementById('dnBanner').innerHTML = `<b>Nem-kommutativitás (n = ${dnN} ≥ 3):</b>r ∘ s = r ⋅ s, míg s ∘ r = r⁻¹ ∘ s = r<sup>${dnN-1}</sup> ∘ s. Mivel r ≠ r⁻¹ (n ≥ 3), a két eredmény <b>különbözik</b>!`;
+    document.getElementById('dnBanner').innerHTML = `<b>Nem-kommutativitás (n = ${dnN} ≥ 3):</b> r ∘ s = r ⋅ s, míg s ∘ r = r⁻¹ ∘ s = r<sup>${dnN-1}</sup> ∘ s. Mivel r ≠ r⁻¹ (n ≥ 3), a két eredmény <b>különbözik</b>!`;
     document.getElementById('dnBanner').className = 'banner warn';
   } else {
-    document.getElementById('dnBanner').innerHTML = `Kattints a transzformációkra! A <b>D${dnN}</b>diédercsoport rendje <b>${2 * dnN}</b>. A körbefutó számok a szögcsúcsok, a szögletes zárójelben a helyük látható.`;
+    document.getElementById('dnBanner').innerHTML = `Kattints a transzformációkra! A <b>D${dnN}</b> diédercsoport rendje <b>${2 * dnN}</b>. A körbefutó számok a szögcsúcsok, a szögletes zárójelben a helyük látható.`;
     document.getElementById('dnBanner').className = 'banner';
   }
 }
@@ -269,15 +269,15 @@ function renderZm() {
   const banner = document.getElementById('zmStatusBanner');
   if (zmOp === '+') {
     banner.className = 'banner success';
-    banner.innerHTML = `<b>(ℤ<sub>${zmM}</sub>, +)</b>minden m ≥ 2 esetén <b>kommutatív csoport</b> (Abel-csoport): minden sor és oszlop a {0,…,m−1} permutációja.`;
+    banner.innerHTML = `<b>(ℤ<sub>${zmM}</sub>, +)</b> minden m ≥ 2 esetén <b>kommutatív csoport</b> (Abel-csoport): minden sor és oszlop a {0,…,m−1} permutációja.`;
   } else if (prime) {
     banner.className = 'banner success';
-    banner.innerHTML = `<b>m = ${zmM} prím ⇒ ℤ<sub>${zmM}</sub>TEST!</b>Nincsenek nullosztók; minden a ≠ 0 elemnek van multiplikatív inverze: <b>a⁻¹ ≡ a<sup>${zmM-2}</sup> (mod ${zmM})</b> (zölddel az 1-esek).`;
+    banner.innerHTML = `<b>m = ${zmM} prím ⇒ ℤ<sub>${zmM}</sub> TEST!</b> Nincsenek nullosztók; minden a ≠ 0 elemnek van multiplikatív inverze: <b>a⁻¹ ≡ a<sup>${zmM-2}</sup> (mod ${zmM})</b> (zölddel az 1-esek).`;
   } else {
     const zds = [];
     for (let a = 1; a < zmM; a++) if (gcd(a, zmM) >1) zds.push(a);
     banner.className = 'banner danger';
-    banner.innerHTML = `<b>m = ${zmM} összetett ⇒ ℤ<sub>${zmM}</sub>csak gyűrű (nem test)!</b>Nullosztók (piros): {${zds.join(', ')}}. Egységek (zöld): φ(${zmM}) = ${Array.from({length:zmM-1},(_,i)=>i+1).filter(x=>gcd(x,zmM)===1).length} db.`;
+    banner.innerHTML = `<b>m = ${zmM} összetett ⇒ ℤ<sub>${zmM}</sub> csak gyűrű (nem test)!</b> Nullosztók (piros): {${zds.join(', ')}}. Egységek (zöld): φ(${zmM}) = ${Array.from({length:zmM-1},(_,i)=>i+1).filter(x=>gcd(x,zmM)===1).length} db.`;
   }
 
   let html = `<tr><th>${zmOp === '*' ? '⋅' : '+'}</th>`;
@@ -334,22 +334,22 @@ function selectZmHeader(x) {
   const box = document.getElementById('zmCellInfo');
   if (zmOp === '+') {
     box.className = 'banner';
-    box.innerHTML = `<b>${x} ∈ ℤ<sub>${zmM}</sub></b>additív inverze: ${(zmM - x) % zmM}.`;
+    box.innerHTML = `<b>${x} ∈ ℤ<sub>${zmM}</sub></b> additív inverze: ${(zmM - x) % zmM}.`;
     return;
   }
   if (x === 0) {
     box.className = 'banner';
-    box.innerHTML = `<b>0</b>a szorzás nulleleme (0 ⋅ b = 0 minden b-re).`;
+    box.innerHTML = `<b>0</b> a szorzás nulleleme (0 ⋅ b = 0 minden b-re).`;
   } else if (gcd(x, zmM) === 1) {
     let inv = 1;
     for (let k = 1; k < zmM; k++) if ((x * k) % zmM === 1) inv = k;
-    const fermat = isPrime(zmM) ? ` = ${x}<sup>${zmM - 2}</sup>mod ${zmM}` : '';
+    const fermat = isPrime(zmM) ? ` = ${x}<sup>${zmM - 2}</sup> mod ${zmM}` : '';
     box.className = 'banner success';
     box.innerHTML = `<b>${x} egység (invertálható)</b>, mert lnko(${x}, ${zmM}) = 1. Inverze: <b>${x}⁻¹ = ${inv}</b>${fermat}.`;
   } else {
     const d = gcd(x, zmM);
     box.className = 'banner danger';
-    box.innerHTML = `<b>${x} nullosztó!</b>lnko(${x}, ${zmM}) = ${d} >1, ezért ${x} ⋅ ${zmM / d} ≡ 0 (mod ${zmM}), így nincs inverze.`;
+    box.innerHTML = `<b>${x} nullosztó!</b> lnko(${x}, ${zmM}) = ${d} >1, ezért ${x} ⋅ ${zmM / d} ≡ 0 (mod ${zmM}), így nincs inverze.`;
   }
 }
 
