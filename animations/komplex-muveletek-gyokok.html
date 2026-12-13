@@ -144,6 +144,45 @@
 .plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
 .plain-top a:hover { text-decoration: underline; }
 .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+
+[data-theme="dark"] {
+  --bg: #08090c;
+  --surface: #0e1014;
+  --surface-alt: #14171d;
+  --border: #3e4756;
+  --text: #e2e8f0;
+  --muted: #8b949e;
+}
+body { background: #08090c; color: #d4d8df; }
+.card, .panel, .box {
+  background: #0e1014;
+  border-color: #232730;
+  box-shadow: none;
+}
+button, .btn, .btn-primary, .btn-accent, .btn-success, .btn-danger, .btn-warn,
+.tab-btn, .preset-chip, .pill, .chip {
+  background: #14171d !important;
+  color: #d4d8df !important;
+  border: 1px solid #2a2f3a !important;
+  box-shadow: none !important;
+}
+button:hover, .btn:hover, .tab-btn:hover, .preset-chip:hover {
+  background: #1c2029 !important;
+  border-color: #4b5563 !important;
+  color: #ffffff !important;
+}
+button.active, .btn.active, .tab-btn.active, .preset-chip.active {
+  background: #1f2430 !important;
+  border-color: #6b7280 !important;
+  color: #ffffff !important;
+}
+.banner, .info-box, .status-bar {
+  background: #0e1014 !important;
+  border-color: #2a2f3a !important;
+  color: #d4d8df !important;
+}
+.plain-top a { color: #8b949e; }
+.plain-top a:hover { color: #d4d8df; }
 </style>
 </head>
 <body>
