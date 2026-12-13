@@ -1,7 +1,6 @@
 # University notes
 
-> ### A PDF-eket az `out` mappában találjátok A4 / A5 / A6 lapméretekben!
-> ### The PDFs are in the `out` folder in A4 / A5 / A6 paper sizes!
+> ### [pinting.github.io/university](https://pinting.github.io/university)
 
 ## Build
 
