@@ -1,5 +1,7 @@
 ## 30. Euler-séták és Euler-körséták
 
+> **Interaktív animáció:** [Euler-körséta & Hierholzer-befűzés](../../animations/euler-korseta.html)
+
 A gráfelmélet születését egy **Leonhard Euler** által 1736-ban megoldott feladathoz kötik, a **königsbergi hidak problémájához**. Königsberg városát a Pregel folyó négy részre (két partra és két szigetre) osztotta, és a részeket hét híd kötötte össze. A kérdés: be lehet-e járni a várost úgy, hogy **minden hídon pontosan egyszer** menjünk át?
 
 Modellezzük gráffal: a csúcsok a négy városrész, az élek a hidak. (Ez a gráf nem egyszerű: két városrészt több híd is összeköthet, tehát **többszörös éleket** is megengedünk.) A nagyobbik szigetnek $5$ hídja van, a másik három városrésznek $3$-$3$: a gráf fokszámai $5, 3, 3, 3$.
@@ -108,6 +110,8 @@ A Hamilton-út egy (nem zárt) **lánc**: ha $k$ szemet kiszedünk belőle, legf
 :::
 
 ## 32. Elégséges feltétel: a Dirac- és az Ore-tétel
+
+> **Interaktív animáció:** [Hamilton-kör: Dirac/Ore keresztéles körzárás & Petersen-gráf](../../animations/hamilton-dirac-ore.html)
 
 Az elégséges feltételek azt mondják ki, hogy ha egy gráfnak „elég sok” éle van, akkor van Hamilton-köre.
 

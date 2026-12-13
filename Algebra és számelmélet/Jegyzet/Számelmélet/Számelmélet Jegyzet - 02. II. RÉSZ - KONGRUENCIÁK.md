@@ -160,6 +160,8 @@ $$\varphi(30) = 30 \cdot \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right
 
 ### Az Euler–Fermat-tétel
 
+> **Interaktív animáció:** [Maradékrendszerek & Euler–Fermat „keveredés”](../../../animations/euler-fermat-maradek.html)
+
 Elérkeztünk a számelmélet egyik legnevezetesebb tételéhez.
 
 > **6.13. Tétel (Euler–Fermat).** Ha $(a, m) = 1$, akkor
@@ -214,6 +216,8 @@ Vagyis $p \mid f(m)$. Mivel $m > N_0$, $f(m)$ prím, és osztja a $p$ prím, ez�
 
 ## 7. Moduláris hatványozás
 
+> **Interaktív animáció:** [Moduláris hatványozás (ismételt négyzetre emelés)](../../../animations/modularis-hatvanyozas.html)
+
 Számítsuk ki $2^{331}$ maradékát $17$-tel osztva! Ilyen feladat a titkosítási eljárásokban (24. fejezet) óriási, több száz jegyű számokkal fordul elő, ezért fontos, hogy *gyorsan* el tudjuk végezni.
 
 **1. lépés: a kitevő csökkentése.** A kis Fermat-tétel szerint $2^{16} \equiv 1 \pmod{17}$, így $2^{160} = (2^{16})^{10} \equiv 1$ és $2^{320} \equiv 1 \pmod{17}$. Ezért
@@ -249,6 +253,8 @@ $$3^{26} = 3^{16} \cdot 3^8 \cdot 3^2 \equiv 16 \cdot (-4) \cdot 9 = -576 \equiv
 Tehát $3^{2026} \equiv 30 \pmod{101}$. (Figyeljük meg, mennyit segít, hogy negatív maradékokkal is számolhatunk: $-20$ és $-4$ kisebb számok, mint $81$ és $97$.)
 
 ## 8. Lineáris kongruencia
+
+> **Interaktív animáció:** [Lineáris kongruencia & Diofantikus egyenletek](../../../animations/linearis-kongruencia-diofantikus.html)
 
 Lineáris kongruenciákkal sokoldalú alkalmazhatóságuk miatt már az ókori Indiában is foglalkoztak, például a csillagászatban, az égitestek mozgásának kiszámításakor. A fejezet első részében megnézzük, hogyan oldható meg egy lineáris kongruencia a $\varphi$ függvény segítségével, majd rátérünk Brahmagupta (598–668) indiai matematikus módszerére, amely lényegesen gyorsabb. Brahmaguptáról érdemes megjegyezni, hogy a nullát önálló számként kezelte, és ismertette a negatív számokkal végzett műveletek szabályait is.
 

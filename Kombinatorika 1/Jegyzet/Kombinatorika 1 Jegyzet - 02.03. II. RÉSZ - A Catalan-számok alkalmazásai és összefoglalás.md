@@ -1,5 +1,7 @@
 ## 16. A Catalan-számok rekurziója és alkalmazásai
 
+> **Interaktív animáció:** [Catalan-rekurzió & bijekciók (háromszögelés, zárójelezés, bináris fa)](../../animations/catalan-bijekciok.html)
+
 ### Rekurzió
 
 A Catalan-számokra rekurzió is felírható. A kérdés, amely elvezet hozzá: **mikor ürül ki először a pénztár?**

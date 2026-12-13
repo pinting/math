@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSA titkosítás (4 fázisú szimulátor)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #2563eb;
+    --primary-soft: rgba(37, 99, 235, 0.12);
+    --accent: #7c3aed;
+    --accent-soft: rgba(124, 58, 237, 0.12);
+    --success: #16a34a;
+    --success-soft: rgba(22, 163, 74, 0.14);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.12);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.14);
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-soft: rgba(96, 165, 250, 0.16);
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, 0.16);
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.5; transition: background 0.2s, color 0.2s; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 0.7rem 1.25rem; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 0.75rem; box-shadow: var(--shadow);
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: none;
+    color: var(--text); background: var(--surface-alt); border: 1px solid var(--border);
+    padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; transition: all 0.15s;
+  }
+  .nav-link:hover { border-color: var(--primary); color: var(--primary); }
+  .badge { padding: 0.28rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+  .page-title { font-size: 1.02rem; font-weight: 700; margin: 0; }
+  .btn {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface-alt);
+    color: var(--text); padding: 0.42rem 0.8rem; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 600; font-family: inherit; transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { opacity: 0.9; color: #fff; }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-accent:hover:not(:disabled) { opacity: 0.9; color: #fff; }
+  .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+
+  .container { max-width: 1380px; margin: 0 auto; padding: 1.25rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.15rem; box-shadow: var(--shadow); margin-bottom: 1rem; }
+  .card-title { margin: 0 0 0.7rem 0; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .presets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.8rem; }
+  .preset-chip {
+    font-size: 0.8rem; padding: 0.3rem 0.65rem; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+    cursor: pointer; font-weight: 600; transition: all 0.15s;
+  }
+  .preset-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+  .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem; }
+  .ctrl-group { display: flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; font-weight: 600; }
+  input[type="number"] {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 0.32rem 0.5rem; font-family: var(--mono); font-size: 0.9rem;
+    width: 5.2rem; text-align: center;
+  }
+
+  .playback-bar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem;
+    padding: 0.6rem 0.85rem; background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 0.85rem;
+  }
+
+  .banner { padding: 0.8rem 1rem; border-radius: 10px; border-left: 4px solid var(--primary); background: var(--primary-soft); margin-bottom: 0.85rem; font-size: 0.92rem; }
+  .banner.success { border-left-color: var(--success); background: var(--success-soft); }
+  .banner.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+  .banner.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .banner strong { display: block; margin-bottom: 0.2rem; }
+
+  .math { font-family: var(--mono); font-weight: 600; }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+  .pill { display: inline-block; padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .pill-ok { background: var(--success-soft); color: var(--success); }
+  .pill-bad { background: var(--danger-soft); color: var(--danger); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .tbl-scroll { overflow-x: auto; }
+  table.data-tbl { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.83rem; margin-top: 0.4rem; }
+  table.data-tbl th, table.data-tbl td { border: 1px solid var(--border); padding: 0.38rem 0.5rem; text-align: center; }
+  table.data-tbl th { background: var(--surface-alt); font-weight: 700; }
+
+  .rsa-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; margin-bottom: 0.9rem; }
+  @media (max-width: 900px) { .rsa-stages { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .rsa-stages { grid-template-columns: 1fr; } }
+  .rsa-stage-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; cursor: pointer; transition: all 0.15s; }
+  .rsa-stage-box.active { border-color: var(--primary); background: var(--primary-soft); }
+  .rsa-stage-box.done { border-top: 4px solid var(--success); }
+  .info-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 0.95rem; font-size: 0.88rem; margin-top: 0.65rem; }
+
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+</style>
+</head>
+<body>
+<div class="plain-top">
+  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2007.%20VII.%20R%C3%89SZ%20-%20M%C3%81SODFOK%C3%9A%20KONGRUENCI%C3%81K%20%C3%89S%20TITKOS%C3%8DT%C3%81S.md">Jegyzet: RSA titkosítás (4 fázisú szimulátor)</a>
+  <h1>RSA titkosítás (4 fázisú szimulátor)</h1>
+</div>
+
+<main class="container">
+  <div class="card">
+    <div class="card-title">
+      <span>RSA titkosítás — Interaktív 4 fázisú szimulátor</span>
+      <span id="rsaValidPill" class="pill"></span>
+    </div>
+    <div class="presets">
+      <button class="preset-chip" data-rsa="61,53,17,65">p=61, q=53, e=17, M=65 (klasszikus)</button>
+      <button class="preset-chip" data-rsa="5,11,3,7">p=5, q=11, e=3, M=7 (kis számok)</button>
+      <button class="preset-chip" data-rsa="17,23,5,42">p=17, q=23, e=5, M=42</button>
+    </div>
+    <div class="controls-row">
+      <label class="ctrl-group">p prím = <input type="number" id="rsaP" value="61" min="2" max="997"></label>
+      <label class="ctrl-group">q prím = <input type="number" id="rsaQ" value="53" min="2" max="997"></label>
+      <label class="ctrl-group">e nyilvános kitevő = <input type="number" id="rsaE" value="17" min="2" max="99999"></label>
+      <label class="ctrl-group">M üzenet (&lt; N) = <input type="number" id="rsaM" value="65" min="0" max="999999"></label>
+    </div>
+
+    <div class="playback-bar">
+      <button class="btn btn-sm" id="rFirst">⏮ 1. fázis</button>
+      <button class="btn btn-sm" id="rPrev">◀ Előző</button>
+      <button class="btn btn-sm btn-primary" id="rPlay">▶ Fázisok lejátszása</button>
+      <button class="btn btn-sm" id="rNext">Következő ▶</button>
+      <button class="btn btn-sm" id="rLast">4. fázis ⏭</button>
+    </div>
+
+    <div class="rsa-stages" id="rsaStageBoxes"></div>
+    <div id="rsaBanner" class="banner"></div>
+    <div id="rsaDetailBody"></div>
+  </div>
+</main>
+
+<script>
+document.documentElement.setAttribute('data-theme', 'dark');
+(function() {
+  const root = document.documentElement;
+  
+  function isPrime(n) { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }
+
+  const rsaState = { stage: 0, timer: null };
+  function stopRsa() {
+    if (rsaState.timer) { clearInterval(rsaState.timer); rsaState.timer = null; }
+    document.getElementById('rPlay').textContent = '▶ Fázisok lejátszása';
+  }
+
+  function egcdBigTrace(a, b) {
+    const rows = [];
+    let oldR = a, r = b, oldS = 1n, s = 0n, oldT = 0n, t = 1n;
+    while (r !== 0n) {
+      const q = oldR / r;
+      rows.push({ oldR, r, q, rem: oldR - q * r, oldS, oldT });
+      [oldR, r] = [r, oldR - q * r];
+      [oldS, s] = [s, oldS - q * s];
+      [oldT, t] = [t, oldT - q * t];
+    }
+    rows.push({ oldR, r: 0n, q: null, rem: null, oldS, oldT });
+    return { g: oldR, x: oldS, y: oldT, rows };
+  }
+
+  function modPowTraceBig(base, exp, modN) {
+    const trace = [], bits = exp.toString(2);
+    let cur = 1n;
+    for (let i = 0; i < bits.length; i++) {
+      const bit = bits[i], sq = (cur * cur) % modN;
+      const next = bit === '1' ? (sq * base) % modN : sq;
+      trace.push({ i, bit, prev: cur, sq, next });
+      cur = next;
+    }
+    return { result: cur, bits, trace };
+  }
+
+  function renderRsa() {
+    const p = parseInt(document.getElementById('rsaP').value, 10) || 61;
+    const q = parseInt(document.getElementById('rsaQ').value, 10) || 53;
+    const e = parseInt(document.getElementById('rsaE').value, 10) || 17;
+    const M = parseInt(document.getElementById('rsaM').value, 10) || 0;
+
+    const pOk = isPrime(p), qOk = isPrime(q), diffOk = p !== q;
+    const N = BigInt(p) * BigInt(q), phiN = BigInt(p - 1) * BigInt(q - 1);
+    const eg = egcdBigTrace(BigInt(e), phiN);
+    const eOk = eg.g === 1n && e > 1, mOk = M >= 0 && BigInt(M) < N;
+    const valid = pOk && qOk && diffOk && eOk && mOk;
+
+    const pill = document.getElementById('rsaValidPill');
+    if (!pOk || !qOk || !diffOk) { pill.className = 'pill pill-bad'; pill.textContent = 'p és q különböző prímek legyenek!'; }
+    else if (!eOk) { pill.className = 'pill pill-bad'; pill.textContent = `gcd(e, φ(N)) = ${eg.g} ≠ 1!`; }
+    else if (!mOk) { pill.className = 'pill pill-warn'; pill.textContent = `M < N = ${N} szükséges!`; }
+    else { pill.className = 'pill pill-ok'; pill.textContent = `Érvényes RSA kulcspár (N = ${N})`; }
+
+    const d = ((eg.x % phiN) + phiN) % phiN;
+    const enc = valid ? modPowTraceBig(BigInt(M), BigInt(e), N) : null;
+    const dec = valid ? modPowTraceBig(enc.result, d, N) : null;
+
+    const stageTitles = [
+      { title: '1. Kulcsgenerálás', sub: valid ? `N=${N}, d=${d}` : 'Hiba a bemenetben' },
+      { title: '2. Titkosítás', sub: valid ? `C ≡ ${M}^${e} ≡ ${enc.result}` : '—' },
+      { title: '3. Visszafejtés', sub: valid ? `M ≡ ${enc.result}^${d} ≡ ${dec.result}` : '—' },
+      { title: '4. Éva (Faktorizáció)', sub: `N=${N} feltörése` }
+    ];
+
+    const boxesWrap = document.getElementById('rsaStageBoxes');
+    boxesWrap.innerHTML = '';
+    stageTitles.forEach((s, idx) => {
+      const box = document.createElement('div');
+      box.className = 'rsa-stage-box' + (idx === rsaState.stage ? ' active' : '') + (valid && idx <= rsaState.stage ? ' done' : '');
+      box.innerHTML = `<div style="font-weight:700;font-size:0.9rem;">${s.title}</div><div class="math muted" style="margin-top:0.2rem;">${s.sub}</div>`;
+      box.addEventListener('click', () => { stopRsa(); rsaState.stage = idx; renderRsa(); });
+      boxesWrap.appendChild(box);
+    });
+
+    const banner = document.getElementById('rsaBanner');
+    const detail = document.getElementById('rsaDetailBody');
+
+    if (!valid) {
+      banner.className = 'banner danger';
+      banner.innerHTML = `<strong>Érvénytelen paraméterek</strong>Ellenőrizd, hogy p (${pOk ? 'prím ✓' : 'NEM prím ✕'}) és q (${qOk ? 'prím ✓' : 'NEM prím ✕'}) különböző prímek, gcd(e, φ(N)) = 1, és 0 ≤ M &lt; N.`;
+      detail.innerHTML = '';
+      return;
+    }
+
+    const st = rsaState.stage;
+    if (st === 0) {
+      banner.className = 'banner';
+      banner.innerHTML = `<strong>1. fázis: Kulcsgenerálás (Bővített euklideszi algoritmus)</strong>Kiszámítjuk N = ${p}·${q} = ${N} és φ(N) = ${p - 1}·${q - 1} = ${phiN}, majd megoldjuk az ${e}·d ≡ 1 (mod ${phiN}) kongruenciát.`;
+      const rowsHtml = eg.rows.map(r => `<tr><td>${r.oldR}</td><td>${r.r}</td><td>${r.q === null ? '—' : r.q}</td><td>${r.rem === null ? '—' : r.rem}</td><td>${r.oldS}</td><td>${r.oldT}</td></tr>`).join('');
+      detail.innerHTML = `
+        <div class="grid-2">
+          <div class="info-box" style="margin-top:0;">
+            <div><strong>Nyilvános kulcs:</strong> <span class="math">(N, e) = (${N}, ${e})</span></div>
+            <div style="margin-top:0.35rem;"><strong>Titkos kulcs:</strong> <span class="math">p=${p}, q=${q}, φ(N)=${phiN}, <strong style="color:var(--success);">d = ${d}</strong></span></div>
+            <div class="muted" style="margin-top:0.35rem;">Ellenőrzés: ${e} · ${d} = ${BigInt(e) * d} ≡ ${(BigInt(e) * d) % phiN} (mod ${phiN}) ✓</div>
+          </div>
+          <div class="tbl-scroll">
+            <table class="data-tbl">
+              <thead><tr><th>rᵢ₋₁</th><th>rᵢ</th><th>qᵢ</th><th>maradék</th><th>xᵢ</th><th>yᵢ</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>`;
+    } else if (st === 1) {
+      banner.className = 'banner';
+      banner.innerHTML = `<strong>2. fázis: Titkosítás gyors moduláris hatványozással (Square-and-Multiply)</strong>A nyilvános kulcs birtokában bárki kiszámíthatja C ≡ Mᵉ mod N-et mindössze ${enc.bits.length} négyzetreemeléssel!`;
+      const rowsHtml = enc.trace.map(t => `<tr><td>${t.i + 1}</td><td>${t.bit}</td><td>${t.prev}² ≡ ${t.sq}</td><td>${t.bit === '1' ? `${t.sq}·${M} ≡ <strong>${t.next}</strong>` : `${t.next}`}</td></tr>`).join('');
+      detail.innerHTML = `
+        <div class="info-box" style="margin-top:0;">
+          <div>Kitevő binárisan: <span class="math">${e} = (${enc.bits})₂</span> &nbsp;|&nbsp; Titkosított üzenet: <strong class="math" style="color:var(--primary);font-size:1.1em;">C = ${enc.result}</strong></div>
+        </div>
+        <div class="tbl-scroll" style="margin-top:0.6rem;">
+          <table class="data-tbl">
+            <thead><tr><th>Lépés</th><th>Bit</th><th>Négyzetreemelés (mod ${N})</th><th>Szorzás M-mel (ha bit=1)</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+    } else if (st === 2) {
+      banner.className = 'banner success';
+      banner.innerHTML = `<strong>3. fázis: Visszafejtés a d = ${d} titkos kulccsal</strong>Mivel e·d ≡ 1 (mod φ(N)), Euler tétele (és a CRT) garantálja, hogy Cᵈ ≡ Mᵉᵈ ≡ M (mod ${N})!`;
+      const rowsHtml = dec.trace.map(t => `<tr><td>${t.i + 1}</td><td>${t.bit}</td><td>${t.prev}² ≡ ${t.sq}</td><td>${t.bit === '1' ? `${t.sq}·${enc.result} ≡ <strong>${t.next}</strong>` : `${t.next}`}</td></tr>`).join('');
+      detail.innerHTML = `
+        <div class="info-box" style="margin-top:0;">
+          <div>Titkos kitevő binárisan: <span class="math">d = ${d} = (${dec.bits})₂</span> (${dec.bits.length} lépés) &nbsp;|&nbsp; Visszafejtett üzenet: <strong class="math" style="color:var(--success);font-size:1.1em;">M' = ${dec.result}</strong> ${dec.result === BigInt(M) ? '== M ✓' : ''}</div>
+        </div>
+        <div class="tbl-scroll" style="margin-top:0.6rem;">
+          <table class="data-tbl">
+            <thead><tr><th>Lépés</th><th>Bit</th><th>Négyzetreemelés (mod ${N})</th><th>Szorzás C-vel (ha bit=1)</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+    } else {
+      banner.className = 'banner warn';
+      banner.innerHTML = `<strong>4. fázis: Éva nézete — A faktorizációs szűk keresztmetszet</strong>Éva csak az (N=${N}, e=${e}, C=${enc.result}) értékeket látja. A d kulcs megszerzéséhez N-et kellene prímtényezőkre bontania!`;
+      const smallFactor = Math.min(p, q), trialSteps = Math.floor((smallFactor - 1) / 2);
+      detail.innerHTML = `
+        <div class="grid-2">
+          <div class="info-box" style="margin-top:0;">
+            <div><strong>Aliz &amp; Bob munkája (gyors):</strong></div>
+            <div class="muted" style="margin-top:0.25rem;">Titkosítás: ${enc.bits.length} bitművelet szintű lépés (<span class="math">O(log e · (log N)²)</span>).<br>Visszafejtés: ${dec.bits.length} lépés.</div>
+          </div>
+          <div class="info-box" style="margin-top:0;border-color:var(--danger);">
+            <div><strong>Éva támadása (N = ${N} faktorizálása):</strong></div>
+            <div class="muted" style="margin-top:0.25rem;">Kis játékpéldánál próbaosztással ${trialSteps} páratlan osztó után megtalálja p = ${smallFactor}-t (és q = ${Number(N) / smallFactor}-t).<br><strong>Valódi 2048 bites RSA esetén</strong> N ≈ 10⁶¹⁷: próbaosztással ≈ 10³⁰⁸ lépés, a legjobb ismert algoritmussal (GNFS) is évezredekig tart!</div>
+            <button class="btn btn-sm btn-accent" id="rsaSimFactorBtn" style="margin-top:0.5rem;">🔍 Játék-faktorizálás szimulálása</button>
+            <div id="rsaFactorOut" class="math" style="margin-top:0.4rem;font-size:0.84rem;"></div>
+          </div>
+        </div>`;
+      document.getElementById('rsaSimFactorBtn').addEventListener('click', () => {
+        const tested = [2];
+        let found = null;
+        for (let k = 3; k * k <= Number(N); k += 2) {
+          tested.push(k);
+          if (Number(N) % k === 0) { found = k; break; }
+          if (tested.length > 80) break;
+        }
+        document.getElementById('rsaFactorOut').innerHTML = found
+          ? `Tesztelt osztók (${tested.length} db): ${tested.slice(0, 14).join(', ')}${tested.length > 14 ? ' … ' + found : ''} ⇒ <span style="color:var(--danger);">Találat: ${N} = ${found} × ${Number(N) / found}</span> ⇒ φ(N) = ${(found - 1) * (Number(N) / found - 1)} ⇒ d = ${d}!`
+          : `Több mint 80 lépés után sem talált osztót!`;
+      });
+    }
+  }
+
+  ['rsaP', 'rsaQ', 'rsaE', 'rsaM'].forEach(id => document.getElementById(id).addEventListener('input', () => { stopRsa(); renderRsa(); }));
+  document.querySelectorAll('[data-rsa]').forEach(btn => btn.addEventListener('click', () => {
+    stopRsa(); const [p, q, e, m] = btn.dataset.rsa.split(',').map(Number);
+    document.getElementById('rsaP').value = p; document.getElementById('rsaQ').value = q;
+    document.getElementById('rsaE').value = e; document.getElementById('rsaM').value = m;
+    rsaState.stage = 0; renderRsa();
+  }));
+  document.getElementById('rFirst').addEventListener('click', () => { stopRsa(); rsaState.stage = 0; renderRsa(); });
+  document.getElementById('rPrev').addEventListener('click', () => { stopRsa(); rsaState.stage = Math.max(0, rsaState.stage - 1); renderRsa(); });
+  document.getElementById('rNext').addEventListener('click', () => { stopRsa(); rsaState.stage = Math.min(3, rsaState.stage + 1); renderRsa(); });
+  document.getElementById('rLast').addEventListener('click', () => { stopRsa(); rsaState.stage = 3; renderRsa(); });
+  document.getElementById('rPlay').addEventListener('click', () => {
+    if (rsaState.timer) { stopRsa(); return; }
+    if (rsaState.stage >= 3) rsaState.stage = 0;
+    renderRsa();
+    document.getElementById('rPlay').textContent = '⏸ Szünet';
+    rsaState.timer = setInterval(() => {
+      if (rsaState.stage < 3) { rsaState.stage++; renderRsa(); }
+      else stopRsa();
+    }, 1500);
+  });
+
+  renderRsa();
+})();
+</script>
+</body>
+</html>

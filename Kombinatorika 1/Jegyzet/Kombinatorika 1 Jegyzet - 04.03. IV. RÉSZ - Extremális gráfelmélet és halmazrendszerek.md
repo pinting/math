@@ -67,6 +67,8 @@ $$e \le \frac{2n + \sqrt{4n^2 + 16n^2(n - 1)}}{8} = \frac{n}{4}\left(1 + \sqrt{4
 
 ## 55. Turán tétele
 
+> **Interaktív animáció:** [Turán tétele és a Turán-gráf T(n, r)](../../animations/turan-tetel.html)
+
 Most térjünk át a másik általánosításra: a $K_3$ helyett a $K_{r+1}$ teljes részgráfot tiltjuk meg. Turán Pál 1941-ben válaszolta meg a kérdést: hány éle lehet egy $n$ csúcsú gráfnak, ha nem tartalmaz $K_{r+1}$-et? Ehhez a páros gráfok általánosítására van szükség.
 
 > **Definíció.**
@@ -150,6 +152,8 @@ A $(1 - \frac1r)\frac{n^2}{2}$ korlát: a $\sum_i \binom{n_i}{2}$ összeg $\sum_
 A tétel ellenőrzéseképpen: $n = 11$, $r = 4$ esetén $\left(1 - \frac14\right)\frac{121}{2} = 45{,}375$, és valóban $e\big(T(11, 4)\big) = 45$.
 
 ## 56. Halmazrendszerek: a Sperner-tétel és az LYM-egyenlőtlenség
+
+> **Interaktív animáció:** [Boole-háló, Sperner-tétel & LYM-egyenlőtlenség](../../animations/sperner-boole-halo.html)
 
 Az utolsó szakaszokban a gráfok helyett **halmazrendszerekkel** (**hipergráfokkal**) foglalkozunk — ez a gráfok természetes általánosítása. Legyen $V = \{1, 2, \dots, n\} = [n]$ az alaphalmaz (képzeljük el egy város $n$ lakosának), és legyen $\mathcal{F} = \{C_1, C_2, \dots, C_m\}$ ($C_i \subseteq V$) egy részhalmazokból álló család (**halmazrendszer**; a $C_i$ halmazokat tekinthetjük **kluboknak** vagy **hiperéleknek**). Ha minden $C_i$ kételemű, éppen egy gráf élhalmazát kapjuk.
 
@@ -291,6 +295,8 @@ Hány lánc van így?
 Következésképpen a középső szint mérete felső korlát a láncok számára: legfeljebb (és pontosan) $\binom{n}{\lfloor n/2 \rfloor}$ darab lánc van! Mivel pedig a Sperner-rendszer minden láncból legfeljebb egy halmazt tartalmazhat, $|\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}$. $\blacksquare$
 
 ## 58. Metsző halmazrendszerek: az Erdős–Ko–Rado-tétel
+
+> **Interaktív animáció:** [Erdős–Ko–Rado-tétel: Katona ciklikus módszere](../../animations/katona-ekr.html)
 
 A Sperner-rendszereknél a tiltott viszony a tartalmazás volt. Most egy másik természetes megszorítást vizsgálunk: egy $n$ lakosú városban ($V = \{1, 2, \dots, n\}$) szeretnénk $m$ darab klubot ($\mathcal{F} = \{C_1, \dots, C_m\}$) alakítani úgy, hogy **bármely két klubnak kell legyen közös tagja**!
 

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Körosztási polinomok (Φₙ) és az n-edik egységgyökök</title>
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9; --border: #e2e8f0;
+    --text: #0f172a; --muted: #475569; --primary: #2563eb; --accent: #7c3aed;
+    --success: #16a34a; --danger: #dc2626; --warn: #d97706;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08); --radius: 10px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --surface-alt: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa; --accent: #a78bfa;
+    --success: #4ade80; --danger: #f87171; --warn: #fbbf24;
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow);
+  }
+  .topbar-left, .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .home-link { padding: 5px 10px; border-radius: 7px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: 0.88rem; }
+  .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); }
+  .title-main { font-size: 1.03rem; font-weight: 700; margin: 0; }
+  .note-link { font-size: 0.83rem; font-weight: 600; padding: 5px 10px; border-radius: 7px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+  .btn-icon { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 6px 11px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .card h2, .card h3 { margin-top: 0; font-size: 1.05rem; margin-bottom: 10px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .btn { padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-sm { padding: 4px 9px; font-size: 0.8rem; }
+  label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  .banner { padding: 10px 13px; border-radius: 8px; margin-bottom: 12px; border-left: 4px solid var(--primary); background: color-mix(in srgb, var(--primary) 9%, var(--surface)); font-size: 0.9rem; }
+  .banner.success { border-left-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--surface)); }
+  .banner.warn { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+  .svg-box { width: 100%; display: flex; justify-content: center; align-items: center; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+  .cyclo-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin-top: 10px; }
+  .cyclo-item { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); font-size: 0.86rem; }
+  .legend-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+</style>
+</head>
+<body>
+
+<div class="plain-top">
+  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2005.%20V.%20R%C3%89SZ%20-%20POLINOMEGYENLETEK.md">Jegyzet: Körosztási polinomok (Φₙ) és az n-edik egységgyökök</a>
+  <h1>Körosztási polinomok (Φₙ) és az n-edik egységgyökök</h1>
+</div>
+
+<main class="container">
+  <div class="card">
+    <h2>Körosztási polinomok (Φₙ) és az n-edik egységgyökök rendjei</h2>
+    <div class="controls-row">
+      <label for="cycloN">n = <strong id="cycloNVal">12</strong>:</label>
+      <input type="range" id="cycloN" min="1" max="24" value="12">
+      <button class="btn btn-sm" onclick="setCycloN(6)">n = 6</button>
+      <button class="btn btn-sm" onclick="setCycloN(8)">n = 8</button>
+      <button class="btn btn-sm" onclick="setCycloN(12)">n = 12</button>
+      <button class="btn btn-sm" onclick="setCycloN(15)">n = 15</button>
+      <button class="btn btn-sm btn-accent" onclick="show105Info()">★ n = 105 érdekesség</button>
+    </div>
+    <div id="cyclo105Box" class="banner warn" style="display:none;">
+      <b>Miért híres Φ₁₀₅(x)?</b> 105 = 3 ⋅ 5 ⋅ 7 az <b>első</b> olyan szám, amely 3 különböző páratlan prím szorzata. Sokáig hitték, hogy minden Φₙ(x) együtthatói csak −1, 0, +1 lehetnek (ez 1 ≤ n ≤ 104-re igaz is!), ám <b>Φ₁₀₅(x)</b>-ben megjelenik a <b>−2</b> együttható (az x⁴¹ és x⁷ tagoknál)!
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="svg-box">
+          <svg id="cycloSvg" viewBox="0 0 380 380" width="380" height="380"></svg>
+        </div>
+        <div id="cycloOrbitBanner" class="banner" style="margin-top:10px;">
+          Kattints bármelyik εₖ egységgyökre az egységkörön, hogy lásd a ciklusát (εₖ¹, εₖ², …, εₖᵈ = 1)!
+        </div>
+      </div>
+      <div>
+        <h3>Faktorizáció: xⁿ − 1 = ∏<sub>d∣n</sub> Φ<sub>d</sub>(x)</h3>
+        <div id="cycloFactorBox" class="banner success"></div>
+        <div id="cycloLegend" class="controls-row"></div>
+        <div id="cycloList" class="cyclo-list"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.documentElement.setAttribute('data-theme', 'dark');
+let cycloN = 12, selectedRootK = null;
+const orderPalette = ['#64748b','#16a34a','#2563eb','#7c3aed','#db2777','#d97706','#0891b2','#dc2626','#65a30d','#4f46e5'];
+
+function gcd(a, b) { while (b) { [a, b] = [b, a % b]; } return a; }
+function getDivisors(n) { const d = []; for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i); return d; }
+function polyDivExact(num, den) {
+  const a = [...num], m = den.length - 1, q = new Array(a.length - m).fill(0);
+  for (let i = 0; i <= a.length - 1 - m; i++) {
+    const c = a[i] / den[0]; q[i] = c;
+    for (let j = 0; j <= m; j++) a[i + j] -= c * den[j];
+  }
+  return q;
+}
+function polyMul(a, b) {
+  const res = new Array(a.length + b.length - 1).fill(0);
+  for (let i = 0; i < a.length; i++)
+    for (let j = 0; j < b.length; j++) res[i + j] += a[i] * b[j];
+  return res;
+}
+const phiCache = { 1: [1, -1] };
+function getPhi(n) {
+  if (phiCache[n]) return phiCache[n];
+  let prod = [1];
+  for (const d of getDivisors(n)) if (d < n) prod = polyMul(prod, getPhi(d));
+  const xnMinus1 = new Array(n + 1).fill(0);
+  xnMinus1[0] = 1; xnMinus1[n] = -1;
+  phiCache[n] = polyDivExact(xnMinus1, prod);
+  return phiCache[n];
+}
+function formatPolyHL(coeffs) {
+  const deg = coeffs.length - 1, parts = [];
+  for (let i = 0; i <= deg; i++) {
+    const c = coeffs[i], d = deg - i;
+    if (c === 0) continue;
+    const absC = Math.abs(c);
+    const sign = parts.length === 0 ? (c < 0 ? '−' : '') : (c < 0 ? ' − ' : ' + ');
+    let term = d === 0 ? String(absC) : (d === 1 ? (absC === 1 ? 'x' : absC + 'x') : (absC === 1 ? 'x' : absC + 'x') + `<sup>${d}</sup>`);
+    parts.push(sign + term);
+  }
+  return parts.join('') || '0';
+}
+
+function setCycloN(val) {
+  cycloN = val; selectedRootK = null;
+  document.getElementById('cycloN').value = val;
+  document.getElementById('cycloNVal').textContent = val;
+  drawCyclo();
+}
+document.getElementById('cycloN').addEventListener('input', e => setCycloN(parseInt(e.target.value, 10)));
+function show105Info() {
+  const box = document.getElementById('cyclo105Box');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+function selectRoot(k) { selectedRootK = k; drawCyclo(); }
+
+function drawCyclo() {
+  const divs = getDivisors(cycloN);
+  const colorMap = {};
+  divs.forEach((d, idx) => { colorMap[d] = orderPalette[idx % orderPalette.length]; });
+
+  const svg = document.getElementById('cycloSvg');
+  const cx = 190, cy = 190, R = 140;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const axisCol = isDark ? '#475569' : '#94a3b8';
+  const textCol = isDark ? '#f1f5f9' : '#0f172a';
+
+  let html = '';
+  html += `<line x1="20" y1="${cy}" x2="360" y2="${cy}" stroke="${axisCol}" stroke-width="1.2"/>`;
+  html += `<line x1="${cx}" y1="20" x2="${cx}" y2="360" stroke="${axisCol}" stroke-width="1.2"/>`;
+  html += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${axisCol}" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+
+  if (selectedRootK !== null) {
+    const d = cycloN / gcd(selectedRootK, cycloN);
+    const orbitPts = [];
+    for (let step = 1; step <= d; step++) {
+      const idx = (selectedRootK * step) % cycloN;
+      const ang = -(2 * Math.PI * idx) / cycloN;
+      orbitPts.push({ x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) });
+    }
+    const pathStr = `M ${cx + R} ${cy} ` + orbitPts.map(p => `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    html += `<path d="${pathStr}" fill="none" stroke="${colorMap[d]}" stroke-width="2.3" stroke-dasharray="5,3"/>`;
+    document.getElementById('cycloOrbitBanner').className = 'banner success';
+    document.getElementById('cycloOrbitBanner').innerHTML =
+      `<b>ε<sub>${selectedRootK}</sub> = e<sup>2πi⋅${selectedRootK}/${cycloN}</sup></b> pontos multiplikatív rendje <b>d = ${d}</b> (ezért a <b>Φ<sub>${d}</sub>(x)</b> polinom gyöke). Pályája: ${Array.from({length: d}, (_, s) => `ε<sup>${s+1}</sup>`).join(' → ')} = 1.`;
+  } else {
+    document.getElementById('cycloOrbitBanner').className = 'banner';
+    document.getElementById('cycloOrbitBanner').innerHTML = `Kattints bármelyik εₖ egységgyökre az egységkörön, hogy lásd a ciklusát (εₖ¹, εₖ², …, εₖᵈ = 1)!`;
+  }
+
+  for (let k = 0; k < cycloN; k++) {
+    const d = cycloN / gcd(k, cycloN);
+    const ang = -(2 * Math.PI * k) / cycloN;
+    const x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
+    const lx = cx + (R + 19) * Math.cos(ang), ly = cy + (R + 19) * Math.sin(ang);
+    const isSel = selectedRootK === k;
+    html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isSel ? 9 : 6.5}" fill="${colorMap[d]}" stroke="#fff" stroke-width="1.8" style="cursor:pointer;" onclick="selectRoot(${k})"/>`;
+    if (cycloN <= 18 || d === cycloN || k === 0) {
+      html += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="${textCol}" font-size="10" font-weight="600">${k === 0 ? '1' : `ε${k}`}</text>`;
+    }
+  }
+  svg.innerHTML = html;
+
+  document.getElementById('cycloFactorBox').innerHTML =
+    `x<sup>${cycloN}</sup> − 1 = ${divs.map(d => `Φ<sub>${d}</sub>(x)`).join(' ⋅ ')}`;
+  document.getElementById('cycloLegend').innerHTML = divs.map(d =>
+    `<span style="font-size:0.82rem; font-weight:600;"><span class="legend-dot" style="background:${colorMap[d]};"></span>rend d = ${d} (φ(${d})=${getPhi(d).length - 1} gyök)</span>`
+  ).join(' ');
+  document.getElementById('cycloList').innerHTML = divs.map(d => {
+    const phi = getPhi(d);
+    return `<div class="cyclo-item">
+      <div style="font-weight:700; margin-bottom:3px;"><span class="legend-dot" style="background:${colorMap[d]};"></span>Φ<sub>${d}</sub>(x) (fokszám: ${phi.length - 1})</div>
+      <div class="mono" style="word-break:break-word;">${formatPolyHL(phi)}</div>
+    </div>`;
+  }).join('');
+}
+
+drawCyclo();
+</script>
+</body>
+</html>

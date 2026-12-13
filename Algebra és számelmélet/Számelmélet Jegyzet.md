@@ -228,6 +228,8 @@ Most mindkét oldalt elosztva $p_1^{\alpha_1}$-gyel, az $n / p_1^{\alpha_1}$ sz�
 
 ### 2.1. Eratoszthenész szitája
 
+> **Interaktív animáció:** [Eratoszthenész szitája](../animations/eratoszthenesz-szitaja.html)
+
 Eratoszthenész (i. e. 276 körül – i. e. 194 körül) az észak-afrikai Kürénében született, és az alexandriai könyvtár vezetőjeként működött. Matematikus, földrajztudós, csillagász, filozófus, költő és zenész volt egy személyben; nevéhez fűződik a Föld kerületének első tudományos meghatározása is. Fiatal korában „Bétának” becézték, arra utalva, hogy sok mindennel foglalkozik, de mindenben csak a második legjobb (a béta a görög ábécé második betűje); később sokoldalúságáért inkább „Pentatlosznak”, öttusázónak nevezték.
 
 Eratoszthenész módszere, a **szita**, egy adott határig az összes prímszámot megadja, és finomított változataiban ma is az egyik leghatékonyabb eljárás erre a célra. Nézzük meg, hogyan határozhatjuk meg vele a prímeket $100$-ig.
@@ -648,6 +650,8 @@ A fő nehézség tehát annak bizonyítása, hogy $\mathbb{Z}$-ben a kitüntetet
 
 ### 3.3. Az euklideszi algoritmus
 
+> **Interaktív animáció:** [Euklideszi & Kiterjesztett euklideszi algoritmus (Bézout)](../animations/euklideszi-algoritmus.html)
+
 Az euklideszi algoritmus nevét az ókori görög matematikusról, Eukleidészről kapta, aki az *Elemek* című művében írta le (i. e. 300 körül). Ez az egyik legrégebbi, ma is gyakran használt algoritmus.
 
 Legyen $a$ és $b$ két egész szám, $b \ne 0$. Először elosztjuk $a$-t maradékosan $b$-vel, majd $b$-t a maradékkal, aztán az előző maradékot az új maradékkal, és így tovább — mindig az osztót osztjuk az új maradékkal —, amíg $0$ maradékot nem kapunk:
@@ -1046,6 +1050,8 @@ $$\varphi(30) = 30 \cdot \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right
 
 ### Az Euler–Fermat-tétel
 
+> **Interaktív animáció:** [Maradékrendszerek & Euler–Fermat „keveredés”](../animations/euler-fermat-maradek.html)
+
 Elérkeztünk a számelmélet egyik legnevezetesebb tételéhez.
 
 > **6.13. Tétel (Euler–Fermat).** Ha $(a, m) = 1$, akkor
@@ -1100,6 +1106,8 @@ Vagyis $p \mid f(m)$. Mivel $m > N_0$, $f(m)$ prím, és osztja a $p$ prím, ez�
 
 ## 7. Moduláris hatványozás
 
+> **Interaktív animáció:** [Moduláris hatványozás (ismételt négyzetre emelés)](../animations/modularis-hatvanyozas.html)
+
 Számítsuk ki $2^{331}$ maradékát $17$-tel osztva! Ilyen feladat a titkosítási eljárásokban (24. fejezet) óriási, több száz jegyű számokkal fordul elő, ezért fontos, hogy *gyorsan* el tudjuk végezni.
 
 **1. lépés: a kitevő csökkentése.** A kis Fermat-tétel szerint $2^{16} \equiv 1 \pmod{17}$, így $2^{160} = (2^{16})^{10} \equiv 1$ és $2^{320} \equiv 1 \pmod{17}$. Ezért
@@ -1135,6 +1143,8 @@ $$3^{26} = 3^{16} \cdot 3^8 \cdot 3^2 \equiv 16 \cdot (-4) \cdot 9 = -576 \equiv
 Tehát $3^{2026} \equiv 30 \pmod{101}$. (Figyeljük meg, mennyit segít, hogy negatív maradékokkal is számolhatunk: $-20$ és $-4$ kisebb számok, mint $81$ és $97$.)
 
 ## 8. Lineáris kongruencia
+
+> **Interaktív animáció:** [Lineáris kongruencia & Diofantikus egyenletek](../animations/linearis-kongruencia-diofantikus.html)
 
 Lineáris kongruenciákkal sokoldalú alkalmazhatóságuk miatt már az ókori Indiában is foglalkoztak, például a csillagászatban, az égitestek mozgásának kiszámításakor. A fejezet első részében megnézzük, hogyan oldható meg egy lineáris kongruencia a $\varphi$ függvény segítségével, majd rátérünk Brahmagupta (598–668) indiai matematikus módszerére, amely lényegesen gyorsabb. Brahmaguptáról érdemes megjegyezni, hogy a nullát önálló számként kezelte, és ismertette a negatív számokkal végzett műveletek szabályait is.
 
@@ -1617,6 +1627,8 @@ Eddig egyetlen, lineáris kongruenciával foglalkoztunk. A negyedik részben el�
 
 ## 13. Kínai maradéktétel
 
+> **Interaktív animáció:** [Kínai maradéktétel (CRT) & Tóruszrács](../animations/kinai-maradektetel.html)
+
 A számelmélet egyik legrégebbi tétele a **kínai maradéktétel**. Első ismert megfogalmazása a *Szun Cu* (Sunzi) nevéhez kötött kínai matematikai kézikönyvben, a *Sunzi Suanjing*-ben található, amely a Kr. u. 3–5. századból származik. A tétel több kongruenciából álló, úgynevezett **szimultán kongruenciarendszerek** megoldhatóságára ad választ, sőt van olyan változata is, amelynek bizonyítása meg is konstruálja a megoldást — mi is ilyet mutatunk. A kézikönyv híres feladata így szól:
 
 > *„Van valahány dolgunk, de nem tudjuk, mennyi. Ha hármasával számoljuk őket, kettő marad; ha ötösével, három marad; ha hetesével, kettő marad. Hány dolog van?”*
@@ -1701,6 +1713,8 @@ típusú kongruenciák vizsgálatára, ahol $p$ prím és $\alpha \ge 1$.
 
 ### 14.1. Prímhatvány modulusú kongruenciák
 
+> **Interaktív animáció:** [Prímhatvány modulus & Hensel-felemelés](../animations/hensel-felemeles.html)
+
 A prímhatvány modulusú kongruencia egyszerűen visszavezethető prím modulusúra. Ezt egy példán mutatjuk be.
 
 **Példa.** Oldjuk meg az
@@ -1784,6 +1798,8 @@ Az indukciós feltevés szerint a $g(x) \equiv 0 \pmod p$ kongruenciának legfel
 **Egy fontos következmény.** Ha egy legfeljebb $n$-edfokú $f$ polinomnak modulo $p$ több mint $n$ megoldása van, akkor *minden* együtthatója osztható $p$-vel. (Ez a fokszámtétel kontrapozíciója.) A következő két fejezet mindkét tétele ezen múlik.
 
 ## 15. Wilson tétele
+
+> **Interaktív animáció:** [Wilson tétele: (p−1)! ≡ −1 (mod p) párosítás](../animations/wilson-tetele.html)
 
 A Wilson-tétel első írásos formája Ibn al-Hajszamtól (latinosan Alhazen, kb. 965–1040), arab matematikustól, fizikustól és csillagásztól származik. A történet szerint az egyiptomi kalifa megbízta, hogy a Nílus — a terméshez szükséges — évenkénti áradását folyamszabályozással biztosítsa. Amikor a munka nem járt sikerrel, Ibn al-Hajszam a kalifa haragjától tartva őrültséget színlelt; a kalifa halála után elkobzott vagyonát visszakapta, és haláláig Egyiptomban élt.
 
@@ -1922,6 +1938,8 @@ $$\binom{a}{b} \equiv \binom{n_r}{m_r}\binom{n_{r-1}}{m_{r-1}}\cdots\binom{n_0}{
 Az ötödik rész olyan függvényekkel foglalkozik, amelyek minden pozitív egészhez egy számot rendelnek: hány osztója van, mennyi az osztóinak összege, hány prímtényezője van, hány nála kisebb, hozzá relatív prím szám van. Kiderül, hogy ezek többsége **multiplikatív**, és ezért elég a prímhatványokon ismerni őket. Ebből adódik az Euler-féle $\varphi$ függvény képletének (6.10. Tétel) bizonyítása, és ezzel oldjuk meg a tökéletes számok több mint kétezer éves kérdésének páros felét is.
 
 ## 17. Számelméleti függvények
+
+> **Interaktív animáció:** [φ(ab)=φ(a)φ(b) táblázat & ∑φ(d)=n törtek](../animations/phi-multiplikativitas.html)
 
 Számelméleti függvényekkel már sokszor találkoztunk, csak nem neveztük őket így.
 
@@ -2242,6 +2260,8 @@ A hatodik részben a hatványok maradékait vizsgáljuk közelebbről. Az Euler�
 
 ## 19. Rend
 
+> **Interaktív animáció:** [Rend (oₘ(a)) & Primitív gyökök (h(d)=φ(d))](../animations/rend-primitiv-gyok.html)
+
 Az Euler–Fermat-tételből következik, hogy ha $(a, m) = 1$, akkor van olyan $t$ pozitív egész, amelyre
 $$a^t \equiv 1 \pmod m, \qquad (19.1)$$
 például $t = \varphi(m)$ vagy $t = k\varphi(m)$. Az azonban egyáltalán nem biztos, hogy a legkisebb ilyen pozitív $t$ éppen $\varphi(m)$: az esetek többségében van $\varphi(m)$-nél kisebb pozitív $t$ is.
@@ -2409,6 +2429,8 @@ Valóban, a kis Fermat-tétel szerint $p \mid g^{p-1} - 1 = \left(g^{\frac{p-1}{
 
 ## 21. Diszkrét logaritmus (index)
 
+> **Interaktív animáció:** [Diszkrét logaritmus (index) & Binom kongruencia](../animations/diszkret-logaritmus.html)
+
 Gauss a logaritmusfüggvény moduláris megfelelőjét is megalkotta.
 
 > **21.1. Definíció.** Legyen $p$ prím, $g$ primitív gyök modulo $p$, és $(a, p) = 1$. Az $a$ szám $g$ alapú **diszkrét logaritmusán** vagy **indexén** azt a $0 \le k \le p - 2$ egészet értjük, amelyre
@@ -2482,6 +2504,8 @@ $$p - 1 \ \Big|\ \operatorname{ind} a \cdot \frac{p-1}{e} \iff \frac{p-1}{e} \cd
 **Példa.** Oldható-e az $x^3 \equiv 5 \pmod{13}$ kongruencia? Itt $(3, 12) = 3$, és $5^{12/3} = 5^4 = 625 = 48 \cdot 13 + 1 \equiv 1$, tehát megoldható, és $3$ megoldása van. Az indextáblázattal: $3\operatorname{ind}_2 x \equiv \operatorname{ind}_2 5 = 9 \pmod{12}$, azaz $\operatorname{ind}_2 x \equiv 3 \pmod 4$, tehát $\operatorname{ind}_2 x \in \{3, 7, 11\}$, és $x \equiv 8, 11, 7 \pmod{13}$. (Ellenőrzés: $7^3 = 343 = 26 \cdot 13 + 5$.)
 
 ## 22. Diffie–Hellman-kulcscsere
+
+> **Interaktív animáció:** [Diffie–Hellman-kulcscsere (Aliz, Bob, Éva)](../animations/diffie-hellman.html)
 
 Ha a modulus nagyon nagy, a diszkrét logaritmus kiszámítása — a moduláris hatványozással ellentétben — nagyon lassú. Erre a különbségre épül a kriptográfia egyik leghíresebb eljárása, a **Diffie–Hellman-kulcscsere** (Whitfield Diffie és Martin Hellman, 1976), amely Ralph Merkle egy ötletén alapul. Ez a nyilvános kulcsú kriptográfia egyik legfontosabb fejezete: a felek úgy állapodnak meg egy közös titkos kulcsban, hogy *teljes kommunikációjuk nyilvános*, mégsem tudja más kitalálni a kulcsot.
 
@@ -2697,6 +2721,8 @@ A fenti algoritmusnak van egy lassú lépése: a faktorizálás, ugyanis a fakto
 
 ### A Gauss-lemma
 
+> **Interaktív animáció:** [Gauss-lemma & Kvadratikus reciprocitás rácsa](../animations/kvadratikus-reciprocitas.html)
+
 A 23.6. és a 23.7. Tétel bizonyítása Gauss következő lemmáján alapul.
 
 > **23.8. Lemma (Gauss-lemma).** Legyen $p$ páratlan prím, $(a, p) = 1$. Tekintsük az
@@ -2754,6 +2780,8 @@ $$\left(\frac{q}{p}\right)\left(\frac{p}{q}\right) = (-1)^{\frac{p-1}{2}\cdot\fr
 ami (mivel $\left(\frac{q}{p}\right)^2 = 1$) a bizonyítandó állítás. $\blacksquare$
 
 ### 23.1. A Jacobi-szimbólum
+
+> **Interaktív animáció:** [Jacobi-szimbólum számítási algoritmusa](../animations/jacobi-szimbolum.html)
 
 A Legendre-szimbólum kiszámításának leglassabb lépése az, amikor a „számlálót” prímtényezőkre bontjuk. Ez megkerülhető az úgynevezett Jacobi-szimbólummal.
 
@@ -2860,6 +2888,8 @@ Hoffstein és Lieman nem bizonyítottak semmit a sorozat pszeudovéletlen tulajd
 Ha a Vernam-féle eljárás kulcsaként a fenti, Legendre-szimbólummal megadott sorozatot használjuk, a feleknek elég a $p$ prímben és az $f$ polinom együtthatóiban megállapodniuk. Ezekben a számokban megállapodhatnak például a Diffie–Hellman-kulcscsere segítségével (22. fejezet), vagy a híres RSA-eljárással, amelyről a következő pontban lesz szó.
 
 ### 24.3. Az RSA
+
+> **Interaktív animáció:** [RSA titkosítási eljárás](../animations/rsa-titkositas.html)
 
 Ron Rivest, Adi Shamir és Leonard Adleman 1977-ben alkotta meg az egyik legismertebb titkosítási eljárást, az RSA-t (a név a szerzők nevének kezdőbetűiből ered; a cikk 1978-ban jelent meg). Az RSA évtizedek óta számtalan informatikai és kommunikációs rendszerben játszik jelentős szerepet. Az alkalmazás során nagyon fontos a körültekintő megvalósítás, és hogy az alapvető biztonsági szempontok mellett az apróságoknak tűnő dolgokra is ügyeljünk: ilyen például, hogy az algoritmusban szereplő $p$ és $q$ prímek ne legyenek túl közel egymáshoz; de más fontos feltételek is vannak, amelyek részletezésére nem térünk ki.
 

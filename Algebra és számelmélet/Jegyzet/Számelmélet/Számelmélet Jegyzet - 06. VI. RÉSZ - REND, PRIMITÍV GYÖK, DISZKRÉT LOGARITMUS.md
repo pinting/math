@@ -4,6 +4,8 @@ A hatodik részben a hatványok maradékait vizsgáljuk közelebbről. Az Euler�
 
 ## 19. Rend
 
+> **Interaktív animáció:** [Rend (oₘ(a)) & Primitív gyökök (h(d)=φ(d))](../../../animations/rend-primitiv-gyok.html)
+
 Az Euler–Fermat-tételből következik, hogy ha $(a, m) = 1$, akkor van olyan $t$ pozitív egész, amelyre
 $$a^t \equiv 1 \pmod m, \qquad (19.1)$$
 például $t = \varphi(m)$ vagy $t = k\varphi(m)$. Az azonban egyáltalán nem biztos, hogy a legkisebb ilyen pozitív $t$ éppen $\varphi(m)$: az esetek többségében van $\varphi(m)$-nél kisebb pozitív $t$ is.
@@ -171,6 +173,8 @@ Valóban, a kis Fermat-tétel szerint $p \mid g^{p-1} - 1 = \left(g^{\frac{p-1}{
 
 ## 21. Diszkrét logaritmus (index)
 
+> **Interaktív animáció:** [Diszkrét logaritmus (index) & Binom kongruencia](../../../animations/diszkret-logaritmus.html)
+
 Gauss a logaritmusfüggvény moduláris megfelelőjét is megalkotta.
 
 > **21.1. Definíció.** Legyen $p$ prím, $g$ primitív gyök modulo $p$, és $(a, p) = 1$. Az $a$ szám $g$ alapú **diszkrét logaritmusán** vagy **indexén** azt a $0 \le k \le p - 2$ egészet értjük, amelyre
@@ -244,6 +248,8 @@ $$p - 1 \ \Big|\ \operatorname{ind} a \cdot \frac{p-1}{e} \iff \frac{p-1}{e} \cd
 **Példa.** Oldható-e az $x^3 \equiv 5 \pmod{13}$ kongruencia? Itt $(3, 12) = 3$, és $5^{12/3} = 5^4 = 625 = 48 \cdot 13 + 1 \equiv 1$, tehát megoldható, és $3$ megoldása van. Az indextáblázattal: $3\operatorname{ind}_2 x \equiv \operatorname{ind}_2 5 = 9 \pmod{12}$, azaz $\operatorname{ind}_2 x \equiv 3 \pmod 4$, tehát $\operatorname{ind}_2 x \in \{3, 7, 11\}$, és $x \equiv 8, 11, 7 \pmod{13}$. (Ellenőrzés: $7^3 = 343 = 26 \cdot 13 + 5$.)
 
 ## 22. Diffie–Hellman-kulcscsere
+
+> **Interaktív animáció:** [Diffie–Hellman-kulcscsere (Aliz, Bob, Éva)](../../../animations/diffie-hellman.html)
 
 Ha a modulus nagyon nagy, a diszkrét logaritmus kiszámítása — a moduláris hatványozással ellentétben — nagyon lassú. Erre a különbségre épül a kriptográfia egyik leghíresebb eljárása, a **Diffie–Hellman-kulcscsere** (Whitfield Diffie és Martin Hellman, 1976), amely Ralph Merkle egy ötletén alapul. Ez a nyilvános kulcsú kriptográfia egyik legfontosabb fejezete: a felek úgy állapodnak meg egy közös titkos kulcsban, hogy *teljes kommunikációjuk nyilvános*, mégsem tudja más kitalálni a kulcsot.
 

@@ -150,6 +150,8 @@ A fenti algoritmusnak van egy lassú lépése: a faktorizálás, ugyanis a fakto
 
 ### A Gauss-lemma
 
+> **Interaktív animáció:** [Gauss-lemma & Kvadratikus reciprocitás rácsa](../../../animations/kvadratikus-reciprocitas.html)
+
 A 23.6. és a 23.7. Tétel bizonyítása Gauss következő lemmáján alapul.
 
 > **23.8. Lemma (Gauss-lemma).** Legyen $p$ páratlan prím, $(a, p) = 1$. Tekintsük az
@@ -207,6 +209,8 @@ $$\left(\frac{q}{p}\right)\left(\frac{p}{q}\right) = (-1)^{\frac{p-1}{2}\cdot\fr
 ami (mivel $\left(\frac{q}{p}\right)^2 = 1$) a bizonyítandó állítás. $\blacksquare$
 
 ### 23.1. A Jacobi-szimbólum
+
+> **Interaktív animáció:** [Jacobi-szimbólum számítási algoritmusa](../../../animations/jacobi-szimbolum.html)
 
 A Legendre-szimbólum kiszámításának leglassabb lépése az, amikor a „számlálót” prímtényezőkre bontjuk. Ez megkerülhető az úgynevezett Jacobi-szimbólummal.
 
@@ -313,6 +317,8 @@ Hoffstein és Lieman nem bizonyítottak semmit a sorozat pszeudovéletlen tulajd
 Ha a Vernam-féle eljárás kulcsaként a fenti, Legendre-szimbólummal megadott sorozatot használjuk, a feleknek elég a $p$ prímben és az $f$ polinom együtthatóiban megállapodniuk. Ezekben a számokban megállapodhatnak például a Diffie–Hellman-kulcscsere segítségével (22. fejezet), vagy a híres RSA-eljárással, amelyről a következő pontban lesz szó.
 
 ### 24.3. Az RSA
+
+> **Interaktív animáció:** [RSA titkosítási eljárás](../../../animations/rsa-titkositas.html)
 
 Ron Rivest, Adi Shamir és Leonard Adleman 1977-ben alkotta meg az egyik legismertebb titkosítási eljárást, az RSA-t (a név a szerzők nevének kezdőbetűiből ered; a cikk 1978-ban jelent meg). Az RSA évtizedek óta számtalan informatikai és kommunikációs rendszerben játszik jelentős szerepet. Az alkalmazás során nagyon fontos a körültekintő megvalósítás, és hogy az alapvető biztonsági szempontok mellett az apróságoknak tűnő dolgokra is ügyeljünk: ilyen például, hogy az algoritmusban szereplő $p$ és $q$ prímek ne legyenek túl közel egymáshoz; de más fontos feltételek is vannak, amelyek részletezésére nem térünk ki.
 

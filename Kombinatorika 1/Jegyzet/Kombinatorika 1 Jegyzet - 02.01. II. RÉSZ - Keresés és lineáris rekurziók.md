@@ -4,6 +4,8 @@ Ebben a részben két új gondolat jelenik meg. Az egyik a **keresés**: hány k
 
 ## 9. Keresési feladatok: a barkochba
 
+> **Interaktív animáció:** [Barkochba az Ördög ellen & kettes számrendszer](../../animations/barkochba-ordog.html)
+
 A **barkochba** ismert társasjáték: az egyik játékos gondol valamire, a másik eldöntendő (igen/nem) kérdésekkel próbálja kitalálni. (A játék nevét Bar Kochbáról, a Római Birodalom elleni 132–135-ös zsidó felkelés vezetőjéről kapta.) A matematikai változat a **keresési elmélet** egyik alapfeladata.
 
 > **Feladat.** Valaki gondol egy $x \in \{1, 2, \dots, n\}$ számra. Igen/nem kérdéseket tehetünk fel. Legalább hány kérdés kell ahhoz, hogy **a legrosszabb esetben is** biztosan kitaláljuk $x$-et?

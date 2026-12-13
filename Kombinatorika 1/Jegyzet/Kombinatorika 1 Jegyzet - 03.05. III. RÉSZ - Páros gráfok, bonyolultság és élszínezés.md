@@ -1,5 +1,7 @@
 ## 35. Páros gráfok és a 2-színezhetőség
 
+> **Interaktív animáció:** [Páros gráfok BFS-rétegezése & páratlan kör](../../animations/paros-graf-bfs.html)
+
 A színezések legegyszerűbb nemtriviális esete a $2$ színnel való színezhetőség: mikor elég $2$ szín egy gráf kiszínezéséhez?
 
 - Ha $\chi(G) = 1$, a gráfnak egyáltalán nincs éle.
@@ -240,6 +242,8 @@ Ez azonnal ad egy triviális alsó korlátot:
 \end{center}
 
 ### Vizing tétele: az élkromatikus szám csodája
+
+> **Interaktív animáció:** [Élszínezés: Vizing-tétel (Misra–Gries-legyező)](../../animations/vizing-elszines.html)
 
 Vajon milyen messze eshet $\chi'(G)$ a maximális fokszámtól?
 A válasz a gráfelmélet egyik legszebb és legmeglepőbb tétele:

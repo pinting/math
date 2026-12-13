@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euler-körséta és a Hierholzer-befűzés</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --accent: #7c3aed;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --accent: #a78bfa;
+      --success: #4ade80;
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .nav-btn:hover { border-color: var(--primary); text-decoration: none; }
+    .badge-subject {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+    [data-theme="dark"] .badge-subject {
+      background: rgba(96, 165, 250, 0.15);
+      border-color: rgba(96, 165, 250, 0.3);
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .page-header h1 {
+      margin: 0 0 0.25rem;
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      font-weight: 800;
+    }
+    .page-header p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.44rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; color: #ffffff; }
+    .btn-active { background: rgba(37, 99, 235, 0.14); border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 0.32rem 0.62rem; font-size: 0.79rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin-bottom: 0.7rem;
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .speed-wrap {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .step-banner {
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+    .step-banner.ok { border-left-color: var(--success); }
+    .step-banner.fail { border-left-color: var(--danger); }
+    .step-banner.warn { border-left-color: var(--warn); }
+
+    .svg-wrap {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      position: relative;
+    }
+    svg.graph-svg {
+      width: 100%;
+      height: 400px;
+      display: block;
+      user-select: none;
+    }
+    .mono { font-family: var(--mono); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .pill-ok { background: rgba(22,163,74,0.15); color: var(--success); }
+    .pill-fail { background: rgba(220,38,38,0.15); color: var(--danger); }
+    .pill-warn { background: rgba(217,119,6,0.15); color: var(--warn); }
+
+    .walk-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      min-height: 48px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+    .w-chip {
+      padding: 0.18rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .w-chip.main { border-color: var(--primary); color: var(--primary); }
+    .w-chip.sub { border-color: var(--accent); background: rgba(124, 58, 237, 0.14); color: var(--accent); }
+    .w-chip.splice { border-color: var(--warn); background: rgba(217, 119, 6, 0.18); color: var(--warn); transform: scale(1.06); }
+    .w-arrow { color: var(--muted); font-size: 0.78rem; }
+
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+    }
+    .stat-box {
+      padding: 0.65rem 0.8rem;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .deg-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+    .deg-badge {
+      padding: 0.22rem 0.52rem;
+      border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .deg-badge.odd { border-color: var(--danger); color: var(--danger); background: rgba(220,38,38,0.1); }
+    .deg-badge.even { border-color: var(--success); color: var(--success); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+  
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+</style>
+</head>
+<body>
+  <div class="plain-top">
+  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md">Jegyzet: Euler-körséta és a Hierholzer-befűzés</a>
+  <h1>Euler-körséta és a Hierholzer-befűzés</h1>
+</div>
+
+  <main class="container">
+
+    <div class="card">
+      <div class="card-title">
+        <span>Multigráf-előbeállítások és szerkesztő</span>
+        <span id="eulerStatusPill" class="pill pill-ok">Euler-körséta létezik</span>
+      </div>
+      <div class="toolbar">
+        <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">Példák:</span>
+        <button class="btn btn-sm euler-preset" data-preset="konigsberg" type="button">Königsbergi hidak (5,3,3,3)</button>
+        <button class="btn btn-sm euler-preset" data-preset="houseDiag" type="button">Házikó átlókkal (3,3,4,4,2)</button>
+        <button class="btn btn-sm euler-preset" data-preset="ears" type="button">Páros fokú többfülű gráf</button>
+        <button class="btn btn-sm euler-preset" data-preset="houseOpen" type="button">Házikó átlók nélkül (2,2,3,3,2)</button>
+      </div>
+      <div class="toolbar" style="margin-bottom:0;">
+        <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">Szerkesztő mód:</span>
+        <button class="btn btn-sm btn-active euler-mode" data-mode="move" type="button">✋ Mozgatás</button>
+        <button class="btn btn-sm euler-mode" data-mode="addEdge" type="button">➕ Él hozzáadása</button>
+        <button class="btn btn-sm euler-mode" data-mode="addNode" type="button">⭕ Csúcs hozzáadása</button>
+        <button class="btn btn-sm euler-mode" data-mode="delete" type="button">🗑 Törlés</button>
+        <button id="eulerVirtualBtn" class="btn btn-sm" type="button" style="display:none;">✨ Virtuális él be/ki (2 páratlan közt)</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>Hierholzer-befűzés animáció</span>
+          <span id="eulerStepCounter" class="mono" style="font-size:0.82rem;color:var(--muted);">0 / 0</span>
+        </div>
+        <div class="controls-bar">
+          <button id="eFirst" class="btn btn-sm" type="button">⏮ Első</button>
+          <button id="ePrev" class="btn btn-sm" type="button">◀ Előző</button>
+          <button id="ePlay" class="btn btn-sm btn-primary" type="button">▶ Lejátszás</button>
+          <button id="eNext" class="btn btn-sm" type="button">Következő ▶</button>
+          <button id="eLast" class="btn btn-sm" type="button">Vége ⏭</button>
+          <div class="speed-wrap">
+            <label for="eSpeed">Sebesség:</label>
+            <input id="eSpeed" type="range" min="250" max="1700" step="50" value="950" />
+          </div>
+        </div>
+        <div id="eulerBanner" class="step-banner"></div>
+        <div class="svg-wrap">
+          <svg id="eulerSvg" class="graph-svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="legend-row">
+          <span><span class="legend-dot" style="background:var(--primary);"></span>Fő körvonal</span>
+          <span><span class="legend-dot" style="background:var(--accent);"></span>Befűzendő új körvonal</span>
+          <span><span class="legend-dot" style="background:var(--warn);"></span>Befűzési csúcs (u)</span>
+          <span><span class="legend-dot" style="background:var(--danger);"></span>Páratlan fokszámú csúcs</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Fokszám-paritás &amp; séta felépítése</div>
+        <div class="stat-list">
+          <div class="stat-box">
+            <strong>Fokszámok és paritás (Euler-tétel):</strong>
+            <div id="eulerParityInfo" style="margin-top:0.25rem; color:var(--muted);"></div>
+            <div id="eulerDegBadges" class="deg-badges"></div>
+          </div>
+          <div class="stat-box">
+            <strong>Aktuális fő körvonal / séta:</strong>
+            <div id="eulerMainWalkStrip" class="walk-strip" style="margin-top:0.4rem;"></div>
+          </div>
+          <div class="stat-box" id="eulerSubWalkBox" style="display:none;">
+            <strong>Új al-körvonal (befűzés előtt):</strong>
+            <div id="eulerSubWalkStrip" class="walk-strip" style="margin-top:0.4rem;"></div>
+          </div>
+          <div class="stat-box" style="font-size:0.83rem; color:var(--muted);">
+            <strong>Hogyan működik a Hierholzer-módszer? (30. szakasz):</strong><br/>
+            1. Minden csúcs foka páros ⇒ egy elkezdett vonalban csak a kezdőpontban akadhatunk el (zárt körvonal).<br/>
+            2. Ha marad bejáratlan él, az összefüggőség miatt van olyan <em>u</em> csúcs a körvonalon, amelyből indul bejáratlan él.<br/>
+            3. A bejáratlan élekből <em>u</em>-ból újabb zárt körvonalat építünk, és <strong>befűzzük</strong> <em>u</em>-nál a régibe!
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+document.documentElement.setAttribute('data-theme', 'dark');
+    (function () {
+      
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      let eNodes = [];
+      let eEdges = [];
+      let eNextEdgeId = 1;
+      let eMode = 'move';
+      let eSelectedNode = null;
+      let eDragNode = null;
+      let eVirtualActive = false;
+      let eFrames = [];
+      let eFrameIdx = 0;
+      let eTimer = null;
+
+      function loadEulerPreset(name) {
+        stopEulerPlay();
+        eVirtualActive = false;
+        eSelectedNode = null;
+        eNextEdgeId = 1;
+        const addE = (u, v) => ({ id: eNextEdgeId++, u, v, virtual: false });
+        if (name === 'konigsberg') {
+          eNodes = [
+            { id: 0, label: 'É', x: 320, y: 65 },
+            { id: 1, label: 'Sz₁', x: 245, y: 200 },
+            { id: 2, label: 'K', x: 470, y: 200 },
+            { id: 3, label: 'D', x: 320, y: 335 }
+          ];
+          eEdges = [
+            addE(0, 1), addE(0, 1),
+            addE(1, 3), addE(1, 3),
+            addE(0, 2), addE(1, 2), addE(3, 2)
+          ];
+        } else if (name === 'houseDiag') {
+          eNodes = [
+            { id: 0, label: '1', x: 210, y: 315 },
+            { id: 1, label: '2', x: 430, y: 315 },
+            { id: 2, label: '3', x: 430, y: 155 },
+            { id: 3, label: '4', x: 210, y: 155 },
+            { id: 4, label: '5', x: 320, y: 65 }
+          ];
+          eEdges = [
+            addE(0, 1), addE(1, 2), addE(2, 3), addE(3, 0),
+            addE(3, 4), addE(4, 2), addE(0, 2), addE(1, 3)
+          ];
+        } else if (name === 'houseOpen') {
+          eNodes = [
+            { id: 0, label: '1', x: 210, y: 315 },
+            { id: 1, label: '2', x: 430, y: 315 },
+            { id: 2, label: '3', x: 430, y: 155 },
+            { id: 3, label: '4', x: 210, y: 155 },
+            { id: 4, label: '5', x: 320, y: 65 }
+          ];
+          eEdges = [
+            addE(0, 1), addE(1, 2), addE(2, 3), addE(3, 0),
+            addE(3, 4), addE(4, 2)
+          ];
+        } else {
+          eNodes = [
+            { id: 0, label: '1', x: 185, y: 200 },
+            { id: 1, label: '2', x: 310, y: 95 },
+            { id: 2, label: '3', x: 435, y: 200 },
+            { id: 3, label: '4', x: 310, y: 305 },
+            { id: 4, label: '5', x: 540, y: 120 },
+            { id: 5, label: '6', x: 540, y: 280 },
+            { id: 6, label: '7', x: 95, y: 110 }
+          ];
+          eEdges = [
+            addE(0, 1), addE(1, 2), addE(2, 3), addE(3, 0),
+            addE(2, 4), addE(4, 5), addE(5, 2),
+            addE(0, 6), addE(6, 1), addE(1, 3), addE(3, 2), addE(2, 0)
+          ];
+        }
+        rebuildEuler();
+      }
+
+      function getEulerConnectivityAndParity() {
+        const deg = new Map();
+        eNodes.forEach(n => deg.set(n.id, 0));
+        eEdges.forEach(e => {
+          deg.set(e.u, (deg.get(e.u) || 0) + 1);
+          deg.set(e.v, (deg.get(e.v) || 0) + 1);
+        });
+        const nonIso = eNodes.filter(n => (deg.get(n.id) || 0) > 0);
+        let connected = true;
+        if (nonIso.length > 0) {
+          const seen = new Set([nonIso[0].id]);
+          const q = [nonIso[0].id];
+          while (q.length > 0) {
+            const cur = q.shift();
+            eEdges.forEach(e => {
+              const nxt = e.u === cur ? e.v : e.v === cur ? e.u : null;
+              if (nxt !== null && !seen.has(nxt)) {
+                seen.add(nxt);
+                q.push(nxt);
+              }
+            });
+          }
+          connected = seen.size === nonIso.length;
+        }
+        const oddNodes = eNodes.filter(n => (deg.get(n.id) || 0) % 2 === 1);
+        return { deg, oddNodes, connected, nonIsoCount: nonIso.length };
+      }
+
+      function computeHierholzerFrames() {
+        const activeEdges = eEdges.filter(e => !e.virtual);
+        const info = getEulerConnectivityAndParity();
+
+        const virtualBtn = document.getElementById('eulerVirtualBtn');
+        if (info.oddNodes.length === 2 && info.connected) {
+          virtualBtn.style.display = 'inline-flex';
+          virtualBtn.textContent = eVirtualActive ? '✨ Virtuális él eltávolítása' : '✨ Virtuális él hozzáadása (2 páratlan közt)';
+        } else {
+          virtualBtn.style.display = 'none';
+          eVirtualActive = false;
+        }
+
+        let workEdges = activeEdges.map(e => ({ ...e }));
+        let virtualEdge = null;
+        if (eVirtualActive && info.oddNodes.length === 2 && info.connected) {
+          virtualEdge = { id: 999999, u: info.oddNodes[0].id, v: info.oddNodes[1].id, virtual: true };
+          workEdges.push(virtualEdge);
+        }
+
+        const frames = [];
+        const nodeLabel = (id) => (eNodes.find(n => n.id === id)?.label ?? id);
+
+        if (workEdges.length === 0) {
+          frames.push({
+            status: 'warn', mainWalk: [], subWalk: [],
+            usedEdgeIds: new Set(), mainEdgeIds: new Set(), subEdgeIds: new Set(),
+            spliceNodeId: null, activeNodeId: null, virtualEdge,
+            msg: 'A gráfban nincs él. Adj hozzá éleket a szerkesztővel vagy válassz példát!'
+          });
+          return frames;
+        }
+
+        if (!info.connected) {
+          frames.push({
+            status: 'fail', mainWalk: [], subWalk: [],
+            usedEdgeIds: new Set(), mainEdgeIds: new Set(), subEdgeIds: new Set(),
+            spliceNodeId: null, activeNodeId: null, virtualEdge,
+            msg: 'A gráf éleket tartalmazó része nem összefüggő, így nincs sem Euler-séta, sem Euler-körséta.'
+          });
+          return frames;
+        }
+
+        if (!eVirtualActive && info.oddNodes.length > 2) {
+          frames.push({
+            status: 'fail', mainWalk: [], subWalk: [],
+            usedEdgeIds: new Set(), mainEdgeIds: new Set(), subEdgeIds: new Set(),
+            spliceNodeId: null, activeNodeId: null, virtualEdge: null,
+            msg: `${info.oddNodes.length} páratlan fokú csúcs van (${info.oddNodes.map(n => n.label).join(', ')}). Euler tétele szerint sem Euler-séta, sem Euler-körséta nem létezik!`
+          });
+          return frames;
+        }
+
+        if (!eVirtualActive && info.oddNodes.length === 2) {
+          frames.push({
+            status: 'warn', mainWalk: [], subWalk: [],
+            usedEdgeIds: new Set(), mainEdgeIds: new Set(), subEdgeIds: new Set(),
+            spliceNodeId: null, activeNodeId: null, virtualEdge: null,
+            msg: `Pontosan 2 páratlan fokú csúcs van (${info.oddNodes[0].label} és ${info.oddNodes[1].label}): Euler-körséta nincs, de nyitott Euler-séta létezik! Kattints a "Virtuális él hozzáadása" gombra a Hierholzer-módszerhez!`
+          });
+          return frames;
+        }
+
+        const used = new Set();
+        const mainEdgeIds = new Set();
+        const adj = (vId) => workEdges.filter(e => !used.has(e.id) && (e.u === vId || e.v === vId));
+        const other = (e, vId) => (e.u === vId ? e.v : e.u);
+
+        const startId = virtualEdge ? virtualEdge.u : workEdges[0].u;
+        let mainWalk = [{ v: startId, edgeId: null }];
+
+        frames.push({
+          status: 'running',
+          mainWalk: mainWalk.map(x => ({ ...x })), subWalk: [],
+          usedEdgeIds: new Set(used), mainEdgeIds: new Set(mainEdgeIds), subEdgeIds: new Set(),
+          spliceNodeId: null, activeNodeId: startId, virtualEdge,
+          msg: `1. fázis: Elindulunk a(z) ${nodeLabel(startId)} csúcsból és egy bejáratlan körvonalat építünk.`
+        });
+
+        let cur = startId;
+        while (true) {
+          const avail = adj(cur);
+          if (avail.length === 0) break;
+          let chosen = avail[0];
+          if (virtualEdge && avail.length > 1 && chosen.id === virtualEdge.id) chosen = avail[1];
+          used.add(chosen.id);
+          mainEdgeIds.add(chosen.id);
+          cur = other(chosen, cur);
+          mainWalk.push({ v: cur, edgeId: chosen.id });
+          frames.push({
+            status: 'running',
+            mainWalk: mainWalk.map(x => ({ ...x })), subWalk: [],
+            usedEdgeIds: new Set(used), mainEdgeIds: new Set(mainEdgeIds), subEdgeIds: new Set(),
+            spliceNodeId: null, activeNodeId: cur, virtualEdge,
+            msg: `Kezdeti körvonal építése: lépés a(z) ${nodeLabel(cur)} csúcsba.`
+          });
+        }
+
+        frames.push({
+          status: 'running',
+          mainWalk: mainWalk.map(x => ({ ...x })), subWalk: [],
+          usedEdgeIds: new Set(used), mainEdgeIds: new Set(mainEdgeIds), subEdgeIds: new Set(),
+          spliceNodeId: null, activeNodeId: cur, virtualEdge,
+          msg: `Elakadtunk ${nodeLabel(cur)}-ben — minden belső csúcsnál páros sok élt használtunk, így bezárult az első körvonal (${mainWalk.length - 1} él).`
+        });
+
+        while (used.size < workEdges.length) {
+          let spliceIdx = -1;
+          for (let i = 0; i < mainWalk.length; i++) {
+            if (adj(mainWalk[i].v).length > 0) { spliceIdx = i; break; }
+          }
+          if (spliceIdx === -1) break;
+          const uId = mainWalk[spliceIdx].v;
+
+          frames.push({
+            status: 'running',
+            mainWalk: mainWalk.map(x => ({ ...x })), subWalk: [],
+            usedEdgeIds: new Set(used), mainEdgeIds: new Set(mainEdgeIds), subEdgeIds: new Set(),
+            spliceNodeId: uId, activeNodeId: uId, virtualEdge,
+            msg: `Még maradt ${workEdges.length - used.size} bejáratlan él! A fő körvonalon fekvő ${nodeLabel(uId)} csúcsnak van bejáratlan éle — innen építünk új al-körvonalat.`
+          });
+
+          const subWalk = [{ v: uId, edgeId: null }];
+          const subEdgeIds = new Set();
+          let sCur = uId;
+          while (true) {
+            const avail = adj(sCur);
+            if (avail.length === 0) break;
+            const chosen = avail[0];
+            used.add(chosen.id);
+            subEdgeIds.add(chosen.id);
+            sCur = other(chosen, sCur);
+            subWalk.push({ v: sCur, edgeId: chosen.id });
+            frames.push({
+              status: 'running',
+              mainWalk: mainWalk.map(x => ({ ...x })), subWalk: subWalk.map(x => ({ ...x })),
+              usedEdgeIds: new Set(used), mainEdgeIds: new Set(mainEdgeIds), subEdgeIds: new Set(subEdgeIds),
+              spliceNodeId: uId, activeNodeId: sCur, virtualEdge,
+              msg: `Új al-körvonal építése ${nodeLabel(uId)}-ból: érkezés ${nodeLabel(sCur)} csúcsba.`
+            });
+          }
+
+          frames.push({
+            status: 'running',
+            mainWalk: mainWalk.map(x => ({ ...x })), subWalk: subWalk.map(x => ({ ...x })),
+            usedEdgeIds: new Set(used), mainEdgeIds: new Set(mainEdgeIds), subEdgeIds: new Set(subEdgeIds),
+            spliceNodeId: uId, activeNodeId: uId, virtualEdge,
+            msg: `Az al-körvonal visszaért ${nodeLabel(uId)}-ba (${subWalk.length - 1} él). Most befűzzük a fő körvonalba a ${nodeLabel(uId)} csúcsnál!`
+          });
+
+          mainWalk = [
+            ...mainWalk.slice(0, spliceIdx + 1),
+            ...subWalk.slice(1),
+            ...mainWalk.slice(spliceIdx + 1)
+          ];
+          subEdgeIds.forEach(eid => mainEdgeIds.add(eid));
+
+          frames.push({
+            status: 'running',
+            mainWalk: mainWalk.map(x => ({ ...x })), subWalk: [],
+            usedEdgeIds: new Set(used), mainEdgeIds: new Set(mainEdgeIds), subEdgeIds: new Set(),
+            spliceNodeId: uId, activeNodeId: null, virtualEdge,
+            msg: `Befűzés kész ${nodeLabel(uId)}-nál! A fő körvonal hossza most ${mainWalk.length - 1} él.`
+          });
+        }
+
+        if (virtualEdge) {
+          const vIdx = mainWalk.findIndex((step, idx) => idx > 0 && step.edgeId === virtualEdge.id);
+          if (vIdx !== -1) {
+            const edgeSteps = mainWalk.slice(1);
+            const rotated = [...edgeSteps.slice(vIdx), ...edgeSteps.slice(0, vIdx - 1)];
+            const openStartV = mainWalk[vIdx].v;
+            const openWalk = [{ v: openStartV, edgeId: null }, ...rotated];
+            mainEdgeIds.delete(virtualEdge.id);
+            frames.push({
+              status: 'ok',
+              mainWalk: openWalk, subWalk: [],
+              usedEdgeIds: new Set([...used].filter(id => id !== virtualEdge.id)),
+              mainEdgeIds: new Set(mainEdgeIds), subEdgeIds: new Set(),
+              spliceNodeId: null, activeNodeId: null, virtualEdge: null,
+              msg: `Elhagyjuk a virtuális élt a körsétából — megkaptuk a nyitott Euler-sétát (${nodeLabel(openWalk[0].v)} → ${nodeLabel(openWalk[openWalk.length - 1].v)}, ${openWalk.length - 1} él)!`
+            });
+            return frames;
+          }
+        }
+
+        frames.push({
+          status: 'ok',
+          mainWalk: mainWalk.map(x => ({ ...x })), subWalk: [],
+          usedEdgeIds: new Set(used), mainEdgeIds: new Set(mainEdgeIds), subEdgeIds: new Set(),
+          spliceNodeId: null, activeNodeId: null, virtualEdge,
+          msg: `Kész! Minden (${workEdges.length}) élt pontosan egyszer bejártunk: teljes Euler-körséta!`
+        });
+        return frames;
+      }
+
+      function renderEulerStatusAndWalk(frame) {
+        const info = getEulerConnectivityAndParity();
+        const pill = document.getElementById('eulerStatusPill');
+        const parityInfo = document.getElementById('eulerParityInfo');
+        const badges = document.getElementById('eulerDegBadges');
+
+        if (!info.connected && info.nonIsoCount > 0) {
+          pill.className = 'pill pill-fail';
+          pill.textContent = 'Nem összefüggő';
+          parityInfo.textContent = 'Az élekkel rendelkező csúcsok több komponensbe esnek.';
+        } else if (info.oddNodes.length === 0) {
+          pill.className = 'pill pill-ok';
+          pill.textContent = 'Euler-körséta létezik (0 páratlan)';
+          parityInfo.textContent = 'Minden csúcs foka páros és a gráf összefüggő.';
+        } else if (info.oddNodes.length === 2) {
+          pill.className = 'pill pill-warn';
+          pill.textContent = 'Nyitott Euler-séta létezik (2 páratlan)';
+          parityInfo.textContent = `Két páratlan fokú csúcs: ${info.oddNodes.map(n => n.label).join(', ')}.`;
+        } else {
+          pill.className = 'pill pill-fail';
+          pill.textContent = `Nincs Euler-séta (${info.oddNodes.length} páratlan)`;
+          parityInfo.textContent = `${info.oddNodes.length} páratlan fokú csúcs van — kettőnél több nem megengedett.`;
+        }
+
+        badges.innerHTML = eNodes.map(n => {
+          const d = info.deg.get(n.id) || 0;
+          const isOdd = d % 2 === 1;
+          return `<span class="deg-badge ${isOdd ? 'odd' : 'even'}">${n.label}: ${d}</span>`;
+        }).join('');
+
+        const mainStrip = document.getElementById('eulerMainWalkStrip');
+        const subBox = document.getElementById('eulerSubWalkBox');
+        const subStrip = document.getElementById('eulerSubWalkStrip');
+        const lbl = (id) => eNodes.find(n => n.id === id)?.label ?? id;
+
+        if (!frame || frame.mainWalk.length === 0) {
+          mainStrip.innerHTML = '<span style="color:var(--muted);">—</span>';
+        } else {
+          mainStrip.innerHTML = frame.mainWalk.map((s, idx) => {
+            const cls = s.v === frame.spliceNodeId ? 'w-chip splice' : 'w-chip main';
+            return (idx > 0 ? '<span class="w-arrow">→</span>' : '') + `<span class="${cls}">${lbl(s.v)}</span>`;
+          }).join('');
+        }
+
+        if (frame && frame.subWalk.length > 0) {
+          subBox.style.display = 'block';
+          subStrip.innerHTML = frame.subWalk.map((s, idx) => {
+            return (idx > 0 ? '<span class="w-arrow">→</span>' : '') + `<span class="w-chip sub">${lbl(s.v)}</span>`;
+          }).join('');
+        } else {
+          subBox.style.display = 'none';
+        }
+      }
+
+      function renderEulerSvg(frame) {
+        const svg = document.getElementById('eulerSvg');
+        svg.innerHTML = '';
+        const info = getEulerConnectivityAndParity();
+
+        const allEdges = [...eEdges.filter(e => !e.virtual)];
+        if (frame && frame.virtualEdge) allEdges.push(frame.virtualEdge);
+
+        const pairGroups = new Map();
+        allEdges.forEach(e => {
+          const k = `${Math.min(e.u, e.v)}-${Math.max(e.u, e.v)}`;
+          if (!pairGroups.has(k)) pairGroups.set(k, []);
+          pairGroups.get(k).push(e);
+        });
+
+        const edgeOrderMap = new Map();
+        if (frame) {
+          frame.mainWalk.forEach((s, idx) => { if (s.edgeId != null) edgeOrderMap.set(s.edgeId, idx); });
+          frame.subWalk.forEach((s, idx) => { if (s.edgeId != null) edgeOrderMap.set(s.edgeId, 'u' + idx); });
+        }
+
+        const edgeG = document.createElementNS(SVG_NS, 'g');
+        pairGroups.forEach(group => {
+          const m = group.length;
+          group.forEach((e, idx) => {
+            const n1 = eNodes.find(n => n.id === e.u);
+            const n2 = eNodes.find(n => n.id === e.v);
+            if (!n1 || !n2) return;
+            const offsetIdx = idx - (m - 1) / 2;
+            const dx = n2.x - n1.x, dy = n2.y - n1.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const nx = -dy / len, ny = dx / len;
+            const curve = offsetIdx * 34;
+            const cx = (n1.x + n2.x) / 2 + nx * curve;
+            const cy = (n1.y + n2.y) / 2 + ny * curve;
+
+            const isMain = frame && frame.mainEdgeIds.has(e.id);
+            const isSub = frame && frame.subEdgeIds.has(e.id);
+            const stroke = e.virtual && !isMain && !isSub
+              ? 'var(--warn)'
+              : isSub ? 'var(--accent)'
+              : isMain ? 'var(--primary)'
+              : 'var(--muted)';
+            const sw = (isMain || isSub) ? '3.5' : '2.2';
+
+            const path = document.createElementNS(SVG_NS, 'path');
+            const dStr = m === 1 && !e.virtual
+              ? `M ${n1.x} ${n1.y} L ${n2.x} ${n2.y}`
+              : `M ${n1.x} ${n1.y} Q ${cx} ${cy} ${n2.x} ${n2.y}`;
+            path.setAttribute('d', dStr);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', stroke);
+            path.setAttribute('stroke-width', sw);
+            path.setAttribute('stroke-opacity', (isMain || isSub) ? '0.95' : '0.45');
+            if (e.virtual) path.setAttribute('stroke-dasharray', '6 5');
+            if (eMode === 'delete' && !e.virtual) {
+              path.style.cursor = 'pointer';
+              path.setAttribute('stroke-width', '5');
+              path.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                eEdges = eEdges.filter(x => x.id !== e.id);
+                rebuildEuler();
+              });
+            }
+            edgeG.appendChild(path);
+
+            const ord = edgeOrderMap.get(e.id);
+            if (ord !== undefined) {
+              const mx = 0.25 * n1.x + 0.5 * cx + 0.25 * n2.x;
+              const my = 0.25 * n1.y + 0.5 * cy + 0.25 * n2.y;
+              const bg = document.createElementNS(SVG_NS, 'circle');
+              bg.setAttribute('cx', mx); bg.setAttribute('cy', my); bg.setAttribute('r', '9.5');
+              bg.setAttribute('fill', isSub ? 'var(--accent)' : 'var(--primary)');
+              edgeG.appendChild(bg);
+              const tx = document.createElementNS(SVG_NS, 'text');
+              tx.setAttribute('x', mx); tx.setAttribute('y', my + 3.5);
+              tx.setAttribute('text-anchor', 'middle');
+              tx.setAttribute('font-size', '9.5');
+              tx.setAttribute('font-weight', '700');
+              tx.setAttribute('fill', '#ffffff');
+              tx.textContent = ord;
+              edgeG.appendChild(tx);
+            }
+          });
+        });
+        svg.appendChild(edgeG);
+
+        const nodeG = document.createElementNS(SVG_NS, 'g');
+        eNodes.forEach(n => {
+          const d = info.deg.get(n.id) || 0;
+          const isOdd = d % 2 === 1;
+          const isSplice = frame && frame.spliceNodeId === n.id;
+          const isActive = frame && frame.activeNodeId === n.id;
+          const isSel = eSelectedNode === n.id;
+
+          const g = document.createElementNS(SVG_NS, 'g');
+          g.style.cursor = eMode === 'move' ? 'grab' : 'pointer';
+
+          const c = document.createElementNS(SVG_NS, 'circle');
+          c.setAttribute('cx', n.x); c.setAttribute('cy', n.y);
+          c.setAttribute('r', isActive || isSplice ? '22' : '19');
+          let fill = 'var(--surface)';
+          let stroke = isOdd ? 'var(--danger)' : 'var(--border)';
+          let sw = isOdd ? '3' : '2.2';
+          if (isSel || isActive) { stroke = 'var(--primary)'; sw = '3.4'; fill = 'rgba(37,99,235,0.16)'; }
+          if (isSplice) { stroke = 'var(--warn)'; sw = '3.5'; fill = 'rgba(217,119,6,0.18)'; }
+          c.setAttribute('fill', fill);
+          c.setAttribute('stroke', stroke);
+          c.setAttribute('stroke-width', sw);
+          g.appendChild(c);
+
+          const t = document.createElementNS(SVG_NS, 'text');
+          t.setAttribute('x', n.x); t.setAttribute('y', n.y + 4);
+          t.setAttribute('text-anchor', 'middle');
+          t.setAttribute('font-size', '12');
+          t.setAttribute('font-weight', '700');
+          t.setAttribute('fill', 'var(--text)');
+          t.textContent = n.label;
+          g.appendChild(t);
+
+          g.addEventListener('pointerdown', (ev) => {
+            ev.stopPropagation();
+            if (eMode === 'move') {
+              eDragNode = n.id;
+              g.setPointerCapture(ev.pointerId);
+            } else if (eMode === 'addEdge') {
+              if (eSelectedNode === null) {
+                eSelectedNode = n.id;
+                renderEulerSvg(eFrames[eFrameIdx]);
+              } else if (eSelectedNode !== n.id) {
+                eEdges.push({ id: eNextEdgeId++, u: eSelectedNode, v: n.id, virtual: false });
+                eSelectedNode = null;
+                rebuildEuler();
+              } else {
+                eSelectedNode = null;
+                renderEulerSvg(eFrames[eFrameIdx]);
+              }
+            } else if (eMode === 'delete') {
+              eNodes = eNodes.filter(x => x.id !== n.id);
+              eEdges = eEdges.filter(e => e.u !== n.id && e.v !== n.id);
+              rebuildEuler();
+            }
+          });
+          nodeG.appendChild(g);
+        });
+        svg.appendChild(nodeG);
+      }
+
+      function renderEulerFrame() {
+        const frame = eFrames[eFrameIdx];
+        document.getElementById('eulerStepCounter').textContent = `${eFrameIdx + 1} / ${eFrames.length}`;
+        const banner = document.getElementById('eulerBanner');
+        banner.className = 'step-banner' + (frame.status === 'ok' ? ' ok' : frame.status === 'fail' ? ' fail' : frame.status === 'warn' ? ' warn' : '');
+        banner.textContent = frame.msg;
+        renderEulerStatusAndWalk(frame);
+        renderEulerSvg(frame);
+        document.getElementById('eFirst').disabled = eFrameIdx === 0;
+        document.getElementById('ePrev').disabled = eFrameIdx === 0;
+        document.getElementById('eNext').disabled = eFrameIdx >= eFrames.length - 1;
+        document.getElementById('eLast').disabled = eFrameIdx >= eFrames.length - 1;
+      }
+
+      function rebuildEuler() {
+        stopEulerPlay();
+        eFrames = computeHierholzerFrames();
+        eFrameIdx = 0;
+        renderEulerFrame();
+      }
+
+      function stopEulerPlay() {
+        if (eTimer) { clearInterval(eTimer); eTimer = null; }
+        document.getElementById('ePlay').textContent = '▶ Lejátszás';
+      }
+
+      document.getElementById('eulerSvg').addEventListener('pointermove', (ev) => {
+        if (eDragNode === null) return;
+        const rect = ev.currentTarget.getBoundingClientRect();
+        const x = ((ev.clientX - rect.left) / rect.width) * 640;
+        const y = ((ev.clientY - rect.top) / rect.height) * 400;
+        const node = eNodes.find(n => n.id === eDragNode);
+        if (node) {
+          node.x = Math.max(26, Math.min(614, x));
+          node.y = Math.max(26, Math.min(374, y));
+          renderEulerSvg(eFrames[eFrameIdx]);
+        }
+      });
+      document.getElementById('eulerSvg').addEventListener('click', (ev) => {
+        if (eMode !== 'addNode') return;
+        const rect = ev.currentTarget.getBoundingClientRect();
+        const x = ((ev.clientX - rect.left) / rect.width) * 640;
+        const y = ((ev.clientY - rect.top) / rect.height) * 400;
+        const newId = eNodes.length ? Math.max(...eNodes.map(n => n.id)) + 1 : 0;
+        eNodes.push({ id: newId, label: String(newId + 1), x, y });
+        rebuildEuler();
+      });
+      window.addEventListener('pointerup', () => { eDragNode = null; });
+
+      document.querySelectorAll('.euler-preset').forEach(b => b.addEventListener('click', () => loadEulerPreset(b.getAttribute('data-preset'))));
+      document.querySelectorAll('.euler-mode').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.euler-mode').forEach(x => x.classList.remove('btn-active'));
+          b.classList.add('btn-active');
+          eMode = b.getAttribute('data-mode');
+          eSelectedNode = null;
+          renderEulerSvg(eFrames[eFrameIdx]);
+        });
+      });
+      document.getElementById('eulerVirtualBtn').addEventListener('click', () => {
+        eVirtualActive = !eVirtualActive;
+        rebuildEuler();
+      });
+      document.getElementById('eFirst').addEventListener('click', () => { stopEulerPlay(); eFrameIdx = 0; renderEulerFrame(); });
+      document.getElementById('ePrev').addEventListener('click', () => { stopEulerPlay(); if (eFrameIdx > 0) { eFrameIdx--; renderEulerFrame(); } });
+      document.getElementById('eNext').addEventListener('click', () => { stopEulerPlay(); if (eFrameIdx < eFrames.length - 1) { eFrameIdx++; renderEulerFrame(); } });
+      document.getElementById('eLast').addEventListener('click', () => { stopEulerPlay(); eFrameIdx = eFrames.length - 1; renderEulerFrame(); });
+      document.getElementById('ePlay').addEventListener('click', () => {
+        if (eTimer) { stopEulerPlay(); return; }
+        if (eFrameIdx >= eFrames.length - 1) eFrameIdx = 0;
+        document.getElementById('ePlay').textContent = '⏸ Szünet';
+        const delay = 1950 - parseInt(document.getElementById('eSpeed').value, 10);
+        eTimer = setInterval(() => {
+          if (eFrameIdx < eFrames.length - 1) { eFrameIdx++; renderEulerFrame(); }
+          else stopEulerPlay();
+        }, delay);
+      });
+
+      loadEulerPreset('ears');
+    })();
+  </script>
+</body>
+</html>

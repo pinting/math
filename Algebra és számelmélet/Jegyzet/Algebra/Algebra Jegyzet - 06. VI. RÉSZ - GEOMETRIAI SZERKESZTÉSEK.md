@@ -4,6 +4,8 @@ Az utolsó rész az egész félév anyagát egy régi, gyönyörű kérdésre al
 
 ## 19. Geometriai szerkesztések az algebra szemüvegén keresztül
 
+> **Interaktív animáció:** [Körző–vonalzó szerkesztések & Gauss–Wantzel (17-szög)](../../../animations/korzo-vonalzo-wantzel.html)
+
 Az ókori görög matematikusokat évezredeken át lázban tartotta néhány, látszólag rendkívül egyszerű geometriai feladat. Kikötésük szerint kizárólag egy ideális **körzőt** (amely „összecsukódik”, amint felemelik a papírról) és egy ideális **vonalzót** (amelyen nincsenek jelölések, így csak egyenesek húzására alkalmas) volt szabad használni. Három híres probléma különösen makacsnak bizonyult:
 
 - **A kockakettőzés (déloszi probléma):** hogyan szerkeszthető egy adott kockánál pontosan kétszer akkora térfogatú kocka éle?

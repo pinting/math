@@ -123,6 +123,8 @@ A külső tartomány ugyanolyan teljes jogú tartománya a síkrajznak, mint a b
 
 ## 38. Az Euler-formula síkgráfokra
 
+> **Interaktív animáció:** [Síkgráfok: Euler-formula invariánsa (n − e + t = c + 1)](../../animations/sikgraf-euler-formula.html)
+
 Ha adott egy összefüggő síkbarajzolt gráf, amelynek $n$ csúcsa, $e$ éle és $t$ tartománya van, mi az összefüggés e három mennyiség között?
 Leonhard Euler 1752-ben fedezte fel ezt a csodálatos kapcsolatot a konvex poliéderek csúcsaira, éleire és lapjaira, amely síkgráfokra a következőképpen szól:
 

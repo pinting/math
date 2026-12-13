@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duális gráf (G*) és nem izomorf duálisok</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --accent: #7c3aed;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --accent: #a78bfa;
+      --success: #4ade80;
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40; background: var(--surface);
+      border-bottom: 1px solid var(--border); padding: 0.7rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.75rem;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    }
+    .nav-btn:hover { border-color: var(--primary); text-decoration: none; }
+    .badge-subject {
+      display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; background: rgba(37, 99, 235, 0.12);
+      color: var(--primary); border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+    [data-theme="dark"] .badge-subject { background: rgba(96, 165, 250, 0.15); border-color: rgba(96, 165, 250, 0.3); }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+    .page-header h1 { margin: 0 0 0.25rem; font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 800; }
+    .page-header p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.15rem; box-shadow: var(--shadow); }
+    .card-title { font-size: 0.98rem; font-weight: 700; margin: 0 0 0.7rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.44rem 0.8rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-size: 0.84rem; font-weight: 600; cursor: pointer; user-select: none;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; color: #ffffff; }
+    .btn-active { background: rgba(37, 99, 235, 0.14); border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 0.32rem 0.62rem; font-size: 0.79rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1.1rem; align-items: start; }
+    @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.7rem; }
+    .step-banner {
+      padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--surface-alt);
+      border: 1px solid var(--border); border-left: 4px solid var(--primary); font-size: 0.9rem; margin-bottom: 0.75rem;
+    }
+    .step-banner.ok { border-left-color: var(--success); }
+    .step-banner.fail { border-left-color: var(--danger); }
+
+    .svg-wrap { width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); overflow: hidden; }
+    svg.graph-svg { width: 100%; height: 420px; display: block; user-select: none; }
+    .mono { font-family: var(--mono); }
+    .pill { display: inline-flex; align-items: center; padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .pill-info { background: rgba(37,99,235,0.14); color: var(--primary); }
+    .stat-box { padding: 0.68rem 0.85rem; border-radius: 9px; background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.87rem; margin-bottom: 0.65rem; }
+    .face-chip-list { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-top: 0.45rem; }
+    .face-chip { padding: 0.2rem 0.52rem; border-radius: 7px; font-family: var(--mono); font-size: 0.78rem; font-weight: 700; border: 1px solid var(--border); }
+  
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+</style>
+</head>
+<body>
+  <div class="plain-top">
+  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.08.%20III.%20R%C3%89SZ%20-%20Dualit%C3%A1s%2C%20s%C3%ADkgr%C3%A1fok%20sz%C3%ADnez%C3%A9se%20%C3%A9s%20F%C3%A1ry-t%C3%A9tel.md">Jegyzet: Duális gráf (G*) és nem izomorf duálisok</a>
+  <h1>Duális gráf (G*) és nem izomorf duálisok</h1>
+</div>
+
+  <main class="container">
+
+    <div class="card">
+      <div class="card-title">
+        <span>Duális gráf G* és tartományszínezés (43. &amp; 45. szakasz)</span>
+        <span id="dualDegPill" class="pill pill-info">G* fokszámai</span>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-sm dual-preset" data-preset="sec45_1" type="button">45. szakasz A: Egymás mellett (3,3,4,10)</button>
+        <button class="btn btn-sm dual-preset" data-preset="sec45_2" type="button">45. szakasz B: Beágyazott (3,3,7,7)</button>
+        <button class="btn btn-sm dual-preset" data-preset="k4" type="button">Tetraéder (K₄ — önduális)</button>
+        <button class="btn btn-sm dual-preset" data-preset="cube" type="button">Kocka Q₃ ↔ Oktaéder</button>
+        <button class="btn btn-sm dual-preset" data-preset="tri" type="button">Háromszög (3 párhuzamos él)</button>
+      </div>
+      <div class="toolbar" style="margin-bottom:0;">
+        <button id="dualTogglePrimal" class="btn btn-sm btn-active" type="button">👁 Prímgráf G</button>
+        <button id="dualToggleDual" class="btn btn-sm btn-active" type="button">👁 Duális G*</button>
+        <button id="dualAutoColorBtn" class="btn btn-sm btn-primary" type="button">🎨 Tartományok 4-színezése</button>
+        <button id="dualClearColorBtn" class="btn btn-sm" type="button">Színek törlése</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Kattints bármely tartományra vagy duális csúcsra a színezéshez!</div>
+        <div id="dualBanner" class="step-banner"></div>
+        <div class="svg-wrap">
+          <svg id="dualSvg" class="graph-svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Prím ↔ Duális megfeleltetés</div>
+        <div id="dualStats"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+document.documentElement.setAttribute('data-theme', 'dark');
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const COLOR_PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#d97706'];
+      
+      function signedPolygonArea(pts) {
+        let a = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const p1 = pts[i], p2 = pts[(i + 1) % pts.length];
+          a += p1.x * p2.y - p2.x * p1.y;
+        }
+        return 0.5 * a;
+      }
+
+      function computePlanarFaces(nodes, edges) {
+        const adj = new Map();
+        nodes.forEach(nd => adj.set(nd.id, []));
+        edges.forEach(e => {
+          adj.get(e.u).push({ edgeId: e.id, to: e.v });
+          adj.get(e.v).push({ edgeId: e.id, to: e.u });
+        });
+
+        const compOf = new Map();
+        let compCount = 0;
+        nodes.forEach(nd => {
+          if (compOf.has(nd.id)) return;
+          const q = [nd.id]; compOf.set(nd.id, compCount);
+          while (q.length > 0) {
+            const u = q.shift();
+            for (const item of adj.get(u)) if (!compOf.has(item.to)) { compOf.set(item.to, compCount); q.push(item.to); }
+          }
+          compCount++;
+        });
+
+        nodes.forEach(nd => {
+          const list = adj.get(nd.id);
+          list.sort((a, b) => {
+            const na = nodes.find(x => x.id === a.to), nb = nodes.find(x => x.id === b.to);
+            return Math.atan2(na.y - nd.y, na.x - nd.x) - Math.atan2(nb.y - nd.y, nb.x - nd.x);
+          });
+        });
+
+        const halfEdges = [], heIndex = new Map();
+        edges.forEach(e => {
+          const h1 = { key: `${e.u}->${e.v}#${e.id}`, u: e.u, v: e.v, edgeId: e.id };
+          const h2 = { key: `${e.v}->${e.u}#${e.id}`, u: e.v, v: e.u, edgeId: e.id };
+          heIndex.set(h1.key, halfEdges.length); halfEdges.push(h1);
+          heIndex.set(h2.key, halfEdges.length); halfEdges.push(h2);
+        });
+
+        const nextMap = new Map();
+        halfEdges.forEach(h => {
+          const vList = adj.get(h.v);
+          const idx = vList.findIndex(item => item.edgeId === h.edgeId && item.to === h.u);
+          const chosen = vList[(idx - 1 + vList.length) % vList.length];
+          nextMap.set(h.key, `${h.v}->${chosen.to}#${chosen.edgeId}`);
+        });
+
+        const visited = new Set(), rawCycles = [];
+        halfEdges.forEach(h => {
+          if (visited.has(h.key)) return;
+          const cyc = [];
+          let cur = h.key, guard = 0;
+          while (!visited.has(cur) && guard < 1000) {
+            visited.add(cur);
+            cyc.push(halfEdges[heIndex.get(cur)]);
+            cur = nextMap.get(cur);
+            guard++;
+          }
+          const pts = cyc.map(he => nodes.find(x => x.id === he.u));
+          const area = signedPolygonArea(pts);
+          rawCycles.push({ halfEdges: cyc, pts, area, absArea: Math.abs(area), comp: compOf.get(cyc[0].u) });
+        });
+
+        const boundedFaces = [];
+        for (let c = 0; c < compCount; c++) {
+          const nonZero = rawCycles.filter(rc => rc.comp === c && rc.absArea > 1);
+          if (nonZero.length > 0) {
+            let maxIdx = 0;
+            for (let i = 1; i < nonZero.length; i++) if (nonZero[i].absArea > nonZero[maxIdx].absArea) maxIdx = i;
+            nonZero.forEach((rc, idx) => {
+              if (idx !== maxIdx) boundedFaces.push({ id: boundedFaces.length + 1, pts: rc.pts, halfEdges: rc.halfEdges, area: rc.absArea });
+            });
+          }
+        }
+
+        const heFaceMap = new Map();
+        rawCycles.forEach(rc => {
+          const bf = boundedFaces.find(f => f.halfEdges === rc.halfEdges);
+          const fid = bf ? bf.id : 0;
+          rc.halfEdges.forEach(he => heFaceMap.set(he.key, fid));
+        });
+
+        return { boundedFaces, heFaceMap };
+      }
+
+      let dualPreset = 'sec45_1';
+      let dNodes = [];
+      let dEdges = [];
+      let dFaces = [];
+      let dDualEdges = [];
+      let dFaceColors = {};
+      let dSelectedFace = null;
+      let dShowPrimal = true;
+      let dShowDual = true;
+
+      function loadDualPreset(name) {
+        dualPreset = name;
+        dFaceColors = {};
+        dSelectedFace = null;
+        dNodes = [];
+        dEdges = [];
+        const add = (u, v) => dEdges.push({ id: dEdges.length, u, v });
+
+        if (name === 'sec45_1') {
+          dNodes = [
+            { id: 0, label: 'v', x: 290, y: 205 },
+            { id: 1, label: 'a₁', x: 115, y: 155 },
+            { id: 2, label: 'a₂', x: 185, y: 315 },
+            { id: 3, label: 'b₁', x: 235, y: 65 },
+            { id: 4, label: 'b₂', x: 355, y: 65 },
+            { id: 5, label: 'c₁', x: 405, y: 315 },
+            { id: 6, label: 'c₂', x: 525, y: 215 },
+            { id: 7, label: 'c₃', x: 435, y: 105 }
+          ];
+          [[0,1],[1,2],[2,0], [0,3],[3,4],[4,0], [0,5],[5,6],[6,7],[7,0]].forEach(([a,b]) => add(a,b));
+        } else if (name === 'sec45_2') {
+          dNodes = [
+            { id: 0, label: 'v', x: 255, y: 205 },
+            { id: 1, label: 'a₁', x: 105, y: 135 },
+            { id: 2, label: 'a₂', x: 105, y: 275 },
+            { id: 3, label: 'c₁', x: 395, y: 65 },
+            { id: 4, label: 'c₂', x: 565, y: 205 },
+            { id: 5, label: 'c₃', x: 395, y: 345 },
+            { id: 6, label: 'b₁', x: 385, y: 155 },
+            { id: 7, label: 'b₂', x: 385, y: 255 }
+          ];
+          [[0,1],[1,2],[2,0], [0,3],[3,4],[4,5],[5,0], [0,6],[6,7],[7,0]].forEach(([a,b]) => add(a,b));
+        } else if (name === 'k4') {
+          dNodes = [
+            { id: 0, label: '1', x: 320, y: 70 },
+            { id: 1, label: '2', x: 160, y: 335 },
+            { id: 2, label: '3', x: 480, y: 335 },
+            { id: 3, label: '4', x: 320, y: 240 }
+          ];
+          [[0,1],[1,2],[2,0],[0,3],[1,3],[2,3]].forEach(([a,b]) => add(a,b));
+        } else if (name === 'cube') {
+          const cx = 310, cy = 205;
+          for (let i = 0; i < 4; i++) {
+            const ang = -3 * Math.PI / 4 + (i * Math.PI) / 2;
+            dNodes.push({ id: i, label: String(i + 1), x: cx + 75 * Math.cos(ang), y: cy + 75 * Math.sin(ang) });
+            dNodes.push({ id: 4 + i, label: String(5 + i), x: cx + 160 * Math.cos(ang), y: cy + 160 * Math.sin(ang) });
+          }
+          for (let i = 0; i < 4; i++) { add(i, (i + 1) % 4); add(4 + i, 4 + ((i + 1) % 4)); add(i, 4 + i); }
+        } else {
+          dNodes = [
+            { id: 0, label: '1', x: 320, y: 85 },
+            { id: 1, label: '2', x: 185, y: 310 },
+            { id: 2, label: '3', x: 455, y: 310 }
+          ];
+          [[0,1],[1,2],[2,0]].forEach(([a,b]) => add(a,b));
+        }
+
+        buildDualStructure();
+        renderDual();
+      }
+
+      function buildDualStructure() {
+        const res = computePlanarFaces(dNodes, dEdges);
+        dFaces = [];
+        const outerPos = dualPreset === 'sec45_1'
+          ? { x: 295, y: 382 }
+          : dualPreset === 'sec45_2'
+          ? { x: 255, y: 382 }
+          : { x: 585, y: 55 };
+
+        dFaces.push({ id: 0, label: 'külső', pts: [], dualPos: outerPos, isOuter: true, deg: 0 });
+
+        res.boundedFaces.forEach(f => {
+          let cx = f.pts.reduce((s, p) => s + p.x, 0) / f.pts.length;
+          let cy = f.pts.reduce((s, p) => s + p.y, 0) / f.pts.length;
+          if (dualPreset === 'sec45_2' && f.pts.length === 7) { cx = 478; cy = 205; }
+          dFaces.push({ id: f.id, label: `T${f.id}`, pts: f.pts, dualPos: { x: cx, y: cy }, isOuter: false, area: f.area, deg: 0 });
+        });
+
+        dDualEdges = [];
+        dEdges.forEach(ed => {
+          const fA = res.heFaceMap.get(`${ed.u}->${ed.v}#${ed.id}`);
+          const fB = res.heFaceMap.get(`${ed.v}->${ed.u}#${ed.id}`);
+          const faObj = dFaces.find(f => f.id === fA);
+          const fbObj = dFaces.find(f => f.id === fB);
+          if (faObj) faObj.deg++;
+          if (fbObj) fbObj.deg++;
+          const p1 = dNodes[ed.u], p2 = dNodes[ed.v];
+          dDualEdges.push({ id: ed.id, fA, fB, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2 });
+        });
+      }
+
+      function autoColorDual() {
+        const fIds = dFaces.map(f => f.id);
+        const adj = new Map();
+        fIds.forEach(id => adj.set(id, new Set()));
+        dDualEdges.forEach(de => { if (de.fA !== de.fB) { adj.get(de.fA).add(de.fB); adj.get(de.fB).add(de.fA); } });
+        const col = {};
+        const solve = (idx) => {
+          if (idx === fIds.length) return true;
+          const fid = fIds[idx];
+          for (let c = 1; c <= 4; c++) {
+            let ok = true;
+            for (const nb of adj.get(fid)) if (col[nb] === c) { ok = false; break; }
+            if (ok) { col[fid] = c; if (solve(idx + 1)) return true; delete col[fid]; }
+          }
+          return false;
+        };
+        solve(0);
+        dFaceColors = col;
+        renderDual();
+      }
+
+      function renderDual() {
+        const degSeq = dFaces.map(f => f.deg).sort((a, b) => a - b);
+        document.getElementById('dualDegPill').textContent = `G* fokszámai: ${degSeq.join(', ')}`;
+
+        let conflicts = 0, allColored = true;
+        dFaces.forEach(f => { if (!dFaceColors[f.id]) allColored = false; });
+        dDualEdges.forEach(de => { const ca = dFaceColors[de.fA], cb = dFaceColors[de.fB]; if (ca && cb && ca === cb) conflicts++; });
+
+        const banner = document.getElementById('dualBanner');
+        if (conflicts > 0) {
+          banner.className = 'step-banner fail';
+          banner.textContent = `Ütközés! ${conflicts} szomszédos tartomány (duális él végpontja) azonos színű!`;
+        } else if (allColored) {
+          banner.className = 'step-banner ok';
+          banner.textContent = `Jó tartományszínezés = jó csúcsszínezés G*-ban! (${new Set(Object.values(dFaceColors)).size} színnel)`;
+        } else {
+          banner.className = 'step-banner';
+          banner.textContent = 'Kattints egy tartományra vagy duális csúcsra a színezéshez és a szomszédok kiemeléséhez!';
+        }
+
+        const svg = document.getElementById('dualSvg');
+        svg.innerHTML = '';
+
+        const outerBg = document.createElementNS(SVG_NS, 'rect');
+        outerBg.setAttribute('x', '0'); outerBg.setAttribute('y', '0'); outerBg.setAttribute('width', '640'); outerBg.setAttribute('height', '420');
+        const c0 = dFaceColors[0] || 0;
+        outerBg.setAttribute('fill', c0 ? COLOR_PALETTE[c0 - 1] : 'transparent');
+        outerBg.setAttribute('fill-opacity', c0 ? '0.11' : '0');
+        outerBg.style.cursor = 'pointer';
+        outerBg.addEventListener('click', () => { dSelectedFace = 0; dFaceColors[0] = ((dFaceColors[0] || 0) + 1) % 5; renderDual(); });
+        svg.appendChild(outerBg);
+
+        const bounded = dFaces.filter(f => !f.isOuter).sort((a, b) => b.area - a.area);
+        bounded.forEach(f => {
+          const fc = dFaceColors[f.id] || 0, isSel = dSelectedFace === f.id;
+          const poly = document.createElementNS(SVG_NS, 'polygon');
+          poly.setAttribute('points', f.pts.map(p => `${p.x},${p.y}`).join(' '));
+          poly.setAttribute('fill', fc ? COLOR_PALETTE[fc - 1] : 'var(--surface)');
+          poly.setAttribute('fill-opacity', fc ? '0.32' : isSel ? '0.65' : '0.42');
+          poly.setAttribute('stroke', isSel ? 'var(--warn)' : 'none');
+          poly.setAttribute('stroke-width', isSel ? '3' : '0');
+          poly.style.cursor = 'pointer';
+          poly.addEventListener('click', (ev) => { ev.stopPropagation(); dSelectedFace = f.id; dFaceColors[f.id] = ((dFaceColors[f.id] || 0) + 1) % 5; renderDual(); });
+          svg.appendChild(poly);
+        });
+
+        if (dShowPrimal) {
+          dEdges.forEach(ed => {
+            const n1 = dNodes[ed.u], n2 = dNodes[ed.v];
+            const l = document.createElementNS(SVG_NS, 'line');
+            l.setAttribute('x1', n1.x); l.setAttribute('y1', n1.y); l.setAttribute('x2', n2.x); l.setAttribute('y2', n2.y);
+            l.setAttribute('stroke', 'var(--text)'); l.setAttribute('stroke-width', '2.5');
+            svg.appendChild(l);
+          });
+          dNodes.forEach(nd => {
+            const c = document.createElementNS(SVG_NS, 'circle');
+            c.setAttribute('cx', nd.x); c.setAttribute('cy', nd.y); c.setAttribute('r', '5.5'); c.setAttribute('fill', 'var(--text)');
+            svg.appendChild(c);
+          });
+        }
+
+        if (dShowDual) {
+          dDualEdges.forEach(de => {
+            const fA = dFaces.find(f => f.id === de.fA), fB = dFaces.find(f => f.id === de.fB);
+            if (!fA || !fB) return;
+            const p1 = fA.dualPos, p2 = fB.dualPos;
+            const isSel = dSelectedFace !== null && (de.fA === dSelectedFace || de.fB === dSelectedFace);
+            const isBad = dFaceColors[de.fA] && dFaceColors[de.fA] === dFaceColors[de.fB];
+            const ctrlX = 2 * de.mx - 0.5 * (p1.x + p2.x), ctrlY = 2 * de.my - 0.5 * (p1.y + p2.y);
+
+            const path = document.createElementNS(SVG_NS, 'path');
+            path.setAttribute('d', `M ${p1.x} ${p1.y} Q ${ctrlX} ${ctrlY} ${p2.x} ${p2.y}`);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', isBad ? 'var(--danger)' : isSel ? 'var(--warn)' : 'var(--accent)');
+            path.setAttribute('stroke-width', isSel || isBad ? '3' : '2');
+            path.setAttribute('stroke-dasharray', '5 4');
+            svg.appendChild(path);
+          });
+
+          dFaces.forEach(f => {
+            const fc = dFaceColors[f.id] || 0, isSel = dSelectedFace === f.id;
+            const g = document.createElementNS(SVG_NS, 'g');
+            g.style.cursor = 'pointer';
+            const c = document.createElementNS(SVG_NS, 'circle');
+            c.setAttribute('cx', f.dualPos.x); c.setAttribute('cy', f.dualPos.y);
+            c.setAttribute('r', isSel ? '17' : '14');
+            c.setAttribute('fill', fc ? COLOR_PALETTE[fc - 1] : 'var(--surface)');
+            c.setAttribute('stroke', isSel ? 'var(--warn)' : 'var(--accent)');
+            c.setAttribute('stroke-width', isSel ? '3.5' : '2.5');
+            g.appendChild(c);
+
+            const t = document.createElementNS(SVG_NS, 'text');
+            t.setAttribute('x', f.dualPos.x); t.setAttribute('y', f.dualPos.y + 4);
+            t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '10.5'); t.setAttribute('font-weight', '800');
+            t.setAttribute('fill', fc ? '#fff' : 'var(--text)');
+            t.textContent = f.deg;
+            g.appendChild(t);
+
+            g.addEventListener('click', (ev) => { ev.stopPropagation(); dSelectedFace = f.id; dFaceColors[f.id] = ((dFaceColors[f.id] || 0) + 1) % 5; renderDual(); });
+            svg.appendChild(g);
+          });
+        }
+
+        document.getElementById('dualStats').innerHTML = `
+          <div class="stat-box">
+            <strong>Paraméterek összevetése:</strong><br/>
+            • Prímgráf <span class="mono">G</span>: <span class="mono">n = ${dNodes.length}</span>, <span class="mono">e = ${dEdges.length}</span>, <span class="mono">t = ${dFaces.length}</span><br/>
+            • Duális <span class="mono">G*</span>: <span class="mono">n* = ${dFaces.length} (= t)</span>, <span class="mono">e* = ${dEdges.length} (= e)</span><br/>
+            • Duális fokszámsorozat: <strong class="mono">${degSeq.join(', ')}</strong>
+          </div>
+          ${dualPreset.startsWith('sec45') ? `
+          <div class="stat-box" style="border-left:4px solid var(--accent);">
+            <strong>45. szakasz — Nem izomorf duálisok!</strong><br/>
+            Ugyanaz a <span class="mono">G</span> gráf (két háromszög és egy négyszög egyetlen közös csúcsban):<br/>
+            • Egymás mellett rajzolva: <span class="mono">G₁*</span> fokszámai <strong>3, 3, 4, 10</strong>.<br/>
+            • Háromszöget a négyszögbe rajzolva: <span class="mono">G₂*</span> fokszámai <strong>3, 3, 7, 7</strong>.<br/>
+            A duális tehát a <strong>síkrajztól</strong> is függ!
+          </div>` : ''}
+          <div class="stat-box">
+            <strong>Tartományok (és duális csúcsaik):</strong>
+            <div class="face-chip-list">
+              ${dFaces.map(f => {
+                const fc = dFaceColors[f.id] || 0;
+                return `<span class="face-chip" style="background:${fc ? COLOR_PALETTE[fc - 1] : 'var(--surface)'};color:${fc ? '#fff' : 'var(--text)'};">${f.label} (deg*=${f.deg})</span>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      document.querySelectorAll('.dual-preset').forEach(b => b.addEventListener('click', () => loadDualPreset(b.getAttribute('data-preset'))));
+      document.getElementById('dualTogglePrimal').addEventListener('click', (ev) => { dShowPrimal = !dShowPrimal; ev.currentTarget.classList.toggle('btn-active', dShowPrimal); renderDual(); });
+      document.getElementById('dualToggleDual').addEventListener('click', (ev) => { dShowDual = !dShowDual; ev.currentTarget.classList.toggle('btn-active', dShowDual); renderDual(); });
+      document.getElementById('dualAutoColorBtn').addEventListener('click', autoColorDual);
+      document.getElementById('dualClearColorBtn').addEventListener('click', () => { dFaceColors = {}; renderDual(); });
+
+      loadDualPreset('sec45_1');
+    })();
+  </script>
+</body>
+</html>

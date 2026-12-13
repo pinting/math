@@ -138,6 +138,8 @@ Az $n \times n$-es determináns definíciója $n \ge 4$ esetén kissé bonyolult
 
 ## 8. Permutációk definíciója és szorzása
 
+> **Interaktív animáció:** [Permutációk: huzaldiagram, ciklusok & 2k+1 csere](../../../animations/permutaciok-huzal.html)
+
 > **Definíció.** Az $X = \{1, 2, \dots, n\}$ halmaz önmagára való kölcsönösen egyértelmű (bijektív) leképezéseit **permutációknak** nevezzük. Az $n$ elemű halmaz összes permutációjának halmazát $S_n$-nel jelöljük; elemszáma $|S_n| = n!$.
 
 **Jelölés.** A permutációkat leggyakrabban **kétsoros írásmóddal** adjuk meg: a felső sorba az elemek kerülnek $1$-től $n$-ig, az alsóba a hozzájuk rendelt képek. Például $S_4$-ben
@@ -213,6 +215,8 @@ A második tényezők szorzata pontosan $\operatorname{sgn}(\sigma)$. Az első t
 :::
 
 ## 9. A determinánsok alaptulajdonságai (II. rész)
+
+> **Interaktív animáció:** [Determinánsok: Geometria, Sarrus, Leibniz & Laplace](../../../animations/determinans-szamitas.html)
 
 A determináns fogalmát a $2 \times 2$-es és $3 \times 3$-as esetekből kiindulva szeretnénk kiterjeszteni tetszőleges $n \times n$-es mátrixokra úgy, hogy a korábban megismert alaptulajdonságok (a sorokban való linearitás és a sorcserénél bekövetkező előjelváltás) az általános esetben is érvényben maradjanak. Bebizonyítható, hogy a korábbi tulajdonságokat megőrző általánosítás pontosan egyféleképpen tehető meg. Ez az egyértelműség vezet a következő, Leibniztől származó, elsőre talán mesterkéltnek tűnő, de valójában nagyon mély szerkezetű definícióhoz.
 

@@ -1,5 +1,7 @@
 ## 48. A deficites Hall-tétel és a Kőnig-tétel
 
+> **Interaktív animáció:** [Magyar módszer, deficites Hall- és Kőnig-tétel (ν = τ)](../../animations/parositas-hall-konig.html)
+
 A Hall-tétel megmondja, mikor van $A$-t fedő párosítás. De mi a helyzet, ha a Hall-feltétel **nem** teljesül? Ekkor nincs $A$-t fedő párosítás — de mekkora a legnagyobb? A válasz meglepően pontos: a Hall-feltétel „hiánya” éppen a fedetlenül maradó csúcsok számát adja meg.
 
 > **Definíció.** A $G(A, B)$ páros gráfban egy $X \subseteq A$ halmaz **hiánya** (deficitje) $|X| - |N(X)|$. A gráf hiánya
@@ -110,6 +112,8 @@ A Gallai-tétel két egyenletét ($\alpha + \tau = n$ és $\rho + \nu = n$) öss
 **Mátrixos alak.** A 47. szakasz párosítási mátrixával (most tetszőleges $p \times q$ méretben) Kőnig tétele így szól: *egy $0$–$1$ mátrixban a független (semelyik kettő nem egy sorban vagy oszlopban álló) $1$-esek maximális száma egyenlő azon sorok és oszlopok minimális számával, amelyek együtt az összes $1$-est lefedik.* A sorok és oszlopok a csúcsok, az $1$-esek az élek, a független $1$-esek a párosítás, a lefedő sorok és oszlopok a lefogó csúcshalmaz.
 
 ## 49. Stabil párosítások
+
+> **Interaktív animáció:** [Stabil párosítások: Gale–Shapley (Leányvásár) & blokkoló párok](../../animations/stabil-parositas.html)
 
 Eddig a párosításnál csak az számított, hogy két csúcs **összeköthető**-e. A valóságban a résztvevőknek gyakran **preferenciáik** is vannak: nem mindegy, kivel kerülnek párba.
 

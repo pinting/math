@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horner-elrendezés &amp; Gyökök multiplicitása</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #2563eb;
+    --primary-soft: rgba(37, 99, 235, 0.12);
+    --accent: #7c3aed;
+    --accent-soft: rgba(124, 58, 237, 0.12);
+    --success: #16a34a;
+    --success-soft: rgba(22, 163, 74, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.12);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.14);
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-soft: rgba(96, 165, 250, 0.16);
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, 0.16);
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background 0.2s, color 0.2s;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-alt); color: var(--text); text-decoration: none;
+    font-size: 0.88rem; font-weight: 500;
+  }
+  .nav-link:hover { border-color: var(--primary); color: var(--primary); }
+  .subject-badge {
+    padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
+  }
+  .title-main { font-size: 1.05rem; font-weight: 700; margin: 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-accent:hover:not(:disabled) { filter: brightness(1.08); color: #fff; }
+  .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+  .btn-active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+  .container { max-width: 1320px; margin: 0 auto; padding: 18px 20px 36px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .card-title {
+    margin: 0 0 12px; font-size: 1rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  select, input[type="text"], input[type="number"] {
+    padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-alt); color: var(--text); font-family: inherit; font-size: 0.88rem;
+  }
+  .banner {
+    padding: 12px 14px; border-radius: 10px; border-left: 4px solid var(--primary);
+    background: var(--primary-soft); margin-bottom: 12px; font-size: 0.93rem;
+  }
+  .banner.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .banner.success { border-left-color: var(--success); background: var(--success-soft); }
+  .banner.accent { border-left-color: var(--accent); background: var(--accent-soft); }
+  .banner.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+
+  .playback-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 10px 12px; background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 12px;
+  }
+  .step-counter { margin-left: auto; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+  .muted { color: var(--muted); font-size: 0.86rem; }
+
+  .coeff-row {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 10px;
+  }
+  .coeff-box {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    background: var(--surface-alt); border: 1px solid var(--border);
+    padding: 6px 8px; border-radius: 8px;
+  }
+  .coeff-box label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .coeff-box input { width: 64px; text-align: center; font-weight: 700; }
+  .coeff-box.is-zero { border-color: var(--warn); background: var(--warn-soft); }
+
+  .svg-box {
+    width: 100%; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface-alt); overflow: hidden;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; }
+  .math-box {
+    padding: 10px 12px; border-radius: 8px; background: var(--surface-alt);
+    border: 1px solid var(--border); font-family: "Cambria Math", Georgia, serif;
+    font-size: 1.02rem; overflow-x: auto; margin-bottom: 10px;
+  }
+  .op-compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;
+  }
+  .op-stat {
+    padding: 10px; border-radius: 8px; background: var(--surface-alt);
+    border: 1px solid var(--border); text-align: center;
+  }
+  .op-stat strong { font-size: 1.25rem; display: block; }
+
+  .horner-multi-table {
+    width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums;
+    margin-top: 8px;
+  }
+  .horner-multi-table th, .horner-multi-table td {
+    border: 1px solid var(--border); padding: 7px 10px; text-align: center; font-weight: 600;
+  }
+  .horner-multi-table th { background: var(--surface-alt); color: var(--muted); font-size: 0.84rem; }
+  .rem-zero { background: var(--success-soft); color: var(--success); font-weight: 800; }
+  .rem-nonzero { background: var(--warn-soft); color: var(--warn); font-weight: 800; }
+
+  .node-list {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+  }
+  .node-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    background: var(--surface-alt); border: 1px solid var(--border);
+  }
+  .node-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .node-del { cursor: pointer; color: var(--danger); font-weight: 800; border: none; background: none; padding: 0 2px; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 0.83rem; }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+  .legend-item.selected { background: var(--primary-soft); font-weight: 700; }
+
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+</style>
+</head>
+<body>
+<div class="plain-top">
+  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2002.%20II.%20R%C3%89SZ%20-%20POLINOMOK%20%C3%89S%20KOMPLEX%20SZ%C3%81MOK.md">Jegyzet: Horner-elrendezés &amp; Gyökök multiplicitása</a>
+  <h1>Horner-elrendezés &amp; Gyökök multiplicitása</h1>
+</div>
+<main class="container">
+    <div class="card">
+      <div class="controls-row">
+        <label><strong>Jegyzet minták:</strong>
+          <select id="hPreset">
+            <option value="jegyzet1">Jegyzet 3.8: 2x⁴ − 3x³ + x − 5, c = 2 (hiányzó x² tag!)</option>
+            <option value="doubleRoot">Jegyzet 3.8: x³ − 3x + 2, c = 1 (kétszeres gyök)</option>
+            <option value="tripleRoot">Jegyzet feladat: x⁴ − 5x³ + 6x² + 4x − 8, c = 2 (háromszoros gyök)</option>
+            <option value="jegyzetEx">Jegyzet feladat: x⁴ − 2x³ + 3x − 4, c = 3</option>
+          </select>
+        </label>
+        <label><strong>Fokszám (n):</strong>
+          <select id="hDeg">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label><strong>Kiértékelési pont (c):</strong>
+          <input type="number" id="hC" step="any" value="2" style="width:80px; font-weight:700;">
+        </label>
+        <button class="btn btn-primary btn-sm" id="hApplyBtn" type="button">Táblázat frissítése</button>
+        <button class="btn btn-accent btn-sm" id="hMultBtn" type="button">🔍 Multiplicitás vizsgálata</button>
+      </div>
+
+      <div id="hCoeffWrap" class="coeff-row"></div>
+      <div id="hZeroCheck" class="banner warn" style="display:none; margin-bottom:0;"></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>Animált Horner-táblázat</span>
+            <span class="muted" id="hPolyTitle"></span>
+          </div>
+          <div class="playback-bar">
+            <button class="btn btn-sm" id="hFirst">⏮ Első</button>
+            <button class="btn btn-sm" id="hPrev">◀ Előző</button>
+            <button class="btn btn-primary btn-sm" id="hPlay">▶ Lejátszás</button>
+            <button class="btn btn-sm" id="hNext">Következő ▶</button>
+            <button class="btn btn-sm" id="hLast">Vége ⏭</button>
+            <label class="muted" style="display:flex;align-items:center;gap:5px;">Sebesség:
+              <input type="range" id="hSpeed" min="350" max="2000" step="150" value="950" style="width:90px;">
+            </label>
+            <span class="step-counter" id="hStepCounter">1 / 1</span>
+          </div>
+
+          <div class="banner" id="hBanner"></div>
+
+          <div class="svg-box">
+            <svg id="hTableSvg" viewBox="0 0 640 225"></svg>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">Átzárójelezett (Horner-) alak:</div>
+            <div class="math-box" id="hNestedBox"></div>
+            <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">Osztási maradékos tétel: f(x) = (x − c) · q(x) + f(c)</div>
+            <div class="math-box" id="hQuotientBox"></div>
+          </div>
+
+          <div class="op-compare">
+            <div class="op-stat" style="border-color:var(--success);">
+              <span class="muted">Horner-elrendezés szorzásai</span>
+              <strong id="hOpsHorner" style="color:var(--success);">4</strong>
+              <span class="muted">pontosán n szorzás</span>
+            </div>
+            <div class="op-stat">
+              <span class="muted">Közvetlen hatványozás (c², …, cⁿ)</span>
+              <strong id="hOpsNaive" style="color:var(--warn);">7</strong>
+              <span class="muted">2n − 1 szorzás (naiv: n(n+1)/2)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" id="hMultCard">
+          <div class="card-title">Ismételt Horner &amp; Multiplicitás</div>
+          <div id="hMultBody" class="muted">Kattints a „Multiplicitás vizsgálata” gombra, vagy nézd meg a gyök többszörös érintését az alábbi grafikonon!</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>A polinom grafikonja y = f(x) az x = c körül</span>
+          </div>
+          <div class="svg-box">
+            <svg id="hPlotSvg" viewBox="0 0 460 300"></svg>
+          </div>
+          <p class="muted" id="hPlotNote" style="margin:8px 0 0;"></p>
+        </div>
+      </div>
+    </div>
+</main>
+<script>
+document.documentElement.setAttribute('data-theme', 'dark');
+(() => {
+  // ---- Theme ----
+  
+  const fmtNum = v => {
+    if (Math.abs(v) < 1e-9) return '0';
+    if (Math.abs(v - Math.round(v)) < 1e-7) return String(Math.round(v));
+    return Number(v.toFixed(4)).toString();
+  };
+
+  function polyToHTML(coeffs) {
+    // coeffs: [a_n, ..., a_0]
+    const n = coeffs.length - 1;
+    const parts = [];
+    for (let i = 0; i <= n; i++) {
+      const a = coeffs[i];
+      const deg = n - i;
+      if (Math.abs(a) < 1e-9) continue;
+      const absA = Math.abs(a);
+      const coefStr = (deg > 0 && Math.abs(absA - 1) < 1e-9) ? '' : fmtNum(absA);
+      const xStr = deg === 0 ? '' : deg === 1 ? 'x' : `x<sup>${deg}</sup>`;
+      if (parts.length === 0) {
+        parts.push((a < 0 ? '−' : '') + coefStr + xStr);
+      } else {
+        parts.push((a < 0 ? ' − ' : ' + ') + coefStr + xStr);
+      }
+    }
+    return parts.length ? parts.join('') : '0';
+  }
+
+  function evalPoly(coeffs, x) {
+    let s = 0;
+    for (const a of coeffs) s = s * x + a;
+    return s;
+  }
+
+  // ==================== TAB 1: HORNER ====================
+  const H_PRESETS = {
+    jegyzet1: { coeffs: [2, -3, 0, 1, -5], c: 2 },
+    doubleRoot: { coeffs: [1, 0, -3, 2], c: 1 },
+    tripleRoot: { coeffs: [1, -5, 6, 4, -8], c: 2 },
+    jegyzetEx: { coeffs: [1, -2, 0, 3, -4], c: 3 }
+  };
+
+  let hCoeffs = [2, -3, 0, 1, -5];
+  let hC = 2;
+  let hStep = 0; // 0..n (0 = empty 2nd row, 1 = b_{n-1} copied, 2..n+1 = each Horner step)
+  let hTimer = null;
+  let hShowMult = false;
+
+  function buildHCoeffInputs() {
+    const deg = hCoeffs.length - 1;
+    document.getElementById('hDeg').value = String(deg);
+    document.getElementById('hC').value = String(hC);
+    const wrap = document.getElementById('hCoeffWrap');
+    let html = '';
+    const zeroTerms = [];
+    for (let i = 0; i <= deg; i++) {
+      const p = deg - i;
+      const lbl = p === 0 ? 'a₀ (konst.)' : p === 1 ? 'a₁ (x)' : `a${p} (x<sup>${p}</sup>)`;
+      const isZ = Math.abs(hCoeffs[i]) < 1e-9;
+      if (isZ && i > 0) zeroTerms.push(p === 0 ? 'konstans' : p === 1 ? 'x' : `x<sup>${p}</sup>`);
+      html += `<div class="coeff-box ${isZ ? 'is-zero' : ''}">
+        <label>${lbl}</label>
+        <input type="number" step="any" class="h-coef-in" data-idx="${i}" value="${hCoeffs[i]}">
+      </div>`;
+    }
+    wrap.innerHTML = html;
+    const zBanner = document.getElementById('hZeroCheck');
+    if (zeroTerms.length > 0) {
+      zBanner.style.display = 'block';
+      zBanner.innerHTML = `<strong>⚠️ Hiányzó hatvány ellenőrzése:</strong> A(z) ${zeroTerms.join(', ')} tag együtthatója <strong>0</strong> — ezt kötelező beírni a Horner-táblázat megfelelő oszlopába!`;
+    } else {
+      zBanner.style.display = 'none';
+    }
+  }
+
+  function computeHornerRow(coeffs, c) {
+    const b = [coeffs[0]];
+    for (let i = 1; i < coeffs.length; i++) {
+      b.push(b[i - 1] * c + coeffs[i]);
+    }
+    return b;
+  }
+
+  function stopHPlay() {
+    if (hTimer) { clearInterval(hTimer); hTimer = null; }
+    document.getElementById('hPlay').textContent = '▶ Lejátszás';
+  }
+
+  function renderHorner() {
+    const n = hCoeffs.length - 1;
+    const maxStep = n + 1;
+    if (hStep > maxStep) hStep = maxStep;
+    const b = computeHornerRow(hCoeffs, hC);
+
+    document.getElementById('hPolyTitle').innerHTML = `f(x) = ${polyToHTML(hCoeffs)}`;
+    document.getElementById('hStepCounter').textContent = `${hStep + 1} / ${maxStep + 1}`;
+    document.getElementById('hFirst').disabled = hStep === 0;
+    document.getElementById('hPrev').disabled = hStep === 0;
+    document.getElementById('hNext').disabled = hStep === maxStep;
+    document.getElementById('hLast').disabled = hStep === maxStep;
+
+    // Explanation banner
+    const ban = document.getElementById('hBanner');
+    ban.className = 'banner';
+    if (hStep === 0) {
+      ban.innerHTML = `Kiindulás: az első sorba felírtuk az összes együtthatót csökkenő hatványsorrendben (a 0-kat is!). A kiértékelési pont: <strong>c = ${fmtNum(hC)}</strong>.`;
+    } else if (hStep === 1) {
+      ban.innerHTML = `<strong>1. lépés:</strong> A főegyütthatót (<strong>${fmtNum(hCoeffs[0])}</strong>) egyszerűen lehozzuk a második sor első helyére: b<sub>${n-1}</sub> = ${fmtNum(b[0])}.`;
+    } else if (hStep <= n) {
+      const k = hStep - 1;
+      ban.innerHTML = `<strong>${hStep}. lépés:</strong> Az előző eredményt (<strong>${fmtNum(b[k-1])}</strong>) megszorozzuk c = ${fmtNum(hC)}-vel, majd hozzáadjuk a fenti <strong>${fmtNum(hCoeffs[k])}</strong> együtthatót: ${fmtNum(b[k-1])} · ${fmtNum(hC)} + (${fmtNum(hCoeffs[k])}) = <strong>${fmtNum(b[k])}</strong>.`;
+    } else {
+      const rem = b[n];
+      ban.className = Math.abs(rem) < 1e-9 ? 'banner success' : 'banner accent';
+      ban.innerHTML = `<strong>Utolsó lépés (maradék = helyettesítési érték):</strong> ${fmtNum(b[n-1])} · ${fmtNum(hC)} + (${fmtNum(hCoeffs[n])}) = <strong>${fmtNum(rem)}</strong> = f(${fmtNum(hC)}). ` +
+        (Math.abs(rem) < 1e-9 ? 'Mivel f(c) = 0, a c szám GYÖKE a polinomnak!' : '');
+    }
+
+    // Table SVG with arrows
+    const cs = getComputedStyle(document.documentElement);
+    const cText = cs.getPropertyValue('--text').trim();
+    const cMuted = cs.getPropertyValue('--muted').trim();
+    const cBorder = cs.getPropertyValue('--border').trim();
+    const cPrimary = cs.getPropertyValue('--primary').trim();
+    const cAccent = cs.getPropertyValue('--accent').trim();
+    const cSuccess = cs.getPropertyValue('--success').trim();
+    const cWarn = cs.getPropertyValue('--warn').trim();
+
+    const svg = document.getElementById('hTableSvg');
+    const cols = n + 1;
+    const xLeft = 95, cw = Math.min(92, (620 - xLeft) / cols);
+    const y1 = 44, y2 = 132, ch = 50;
+    let out = `<defs><marker id="arrP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${cPrimary}"/></marker>
+      <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${cAccent}"/></marker></defs>`;
+
+    // Header powers
+    for (let i = 0; i < cols; i++) {
+      const p = n - i;
+      const lbl = p === 0 ? 'x⁰' : p === 1 ? 'x¹' : `x^${p}`;
+      out += `<text x="${xLeft + i*cw + cw/2}" y="${y1 - 12}" text-anchor="middle" fill="${cMuted}" font-size="12" font-weight="700">${lbl}</text>`;
+      // Top row cell
+      const isCurTop = hStep > 1 && i === hStep - 1;
+      out += `<rect x="${xLeft + i*cw + 3}" y="${y1}" width="${cw - 6}" height="${ch}" rx="8" fill="${isCurTop ? cAccent : 'transparent'}" fill-opacity="${isCurTop ? '0.16' : '0'}" stroke="${isCurTop ? cAccent : cBorder}" stroke-width="${isCurTop ? 2 : 1.2}"/>`;
+      out += `<text x="${xLeft + i*cw + cw/2}" y="${y1 + ch/2 + 5}" text-anchor="middle" fill="${cText}" font-size="15" font-weight="700">${fmtNum(hCoeffs[i])}</text>`;
+    }
+
+    // c box
+    out += `<rect x="12" y="${y2}" width="70" height="${ch}" rx="8" fill="${cPrimary}" fill-opacity="0.14" stroke="${cPrimary}" stroke-width="1.8"/>`;
+    out += `<text x="47" y="${y2 + ch/2 + 5}" text-anchor="middle" fill="${cPrimary}" font-size="14" font-weight="800">c = ${fmtNum(hC)}</text>`;
+
+    // Bottom row cells
+    for (let i = 0; i < cols; i++) {
+      const filled = i < hStep;
+      const isNew = i === hStep - 1;
+      const isRem = i === n;
+      let stroke = cBorder, fill = 'transparent', op = '0';
+      if (filled && isRem) { stroke = Math.abs(b[n]) < 1e-9 ? cSuccess : cWarn; fill = stroke; op = '0.18'; }
+      else if (isNew) { stroke = cPrimary; fill = cPrimary; op = '0.18'; }
+      out += `<rect x="${xLeft + i*cw + 3}" y="${y2}" width="${cw - 6}" height="${ch}" rx="8" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${isNew || (filled && isRem) ? 2.2 : 1.2}"/>`;
+      if (filled) {
+        out += `<text x="${xLeft + i*cw + cw/2}" y="${y2 + ch/2 + 5}" text-anchor="middle" fill="${isRem ? stroke : (isNew ? cPrimary : cText)}" font-size="15" font-weight="800">${fmtNum(b[i])}</text>`;
+      } else {
+        out += `<text x="${xLeft + i*cw + cw/2}" y="${y2 + ch/2 + 5}" text-anchor="middle" fill="${cMuted}" font-size="14">?</text>`;
+      }
+    }
+
+    // Active arrow for current step
+    if (hStep === 1) {
+      const cx = xLeft + cw / 2;
+      out += `<line x1="${cx}" y1="${y1 + ch + 2}" x2="${cx}" y2="${y2 - 5}" stroke="${cPrimary}" stroke-width="2.2" marker-end="url(#arrP)"/>`;
+      out += `<text x="${cx + 8}" y="${(y1 + ch + y2)/2 + 4}" fill="${cPrimary}" font-size="12" font-weight="700">lehoz</text>`;
+    } else if (hStep >= 2) {
+      const k = hStep - 1;
+      const px = xLeft + (k - 1) * cw + cw / 2;
+      const nx = xLeft + k * cw + cw / 2;
+      // Diagonal arrow: previous b_{...} * c -> above target
+      out += `<path d="M ${px + 12} ${y2 - 2} Q ${(px+nx)/2} ${y1 + ch + 14} ${nx - 14} ${y2 + 6}" fill="none" stroke="${cPrimary}" stroke-width="2.2" marker-end="url(#arrP)"/>`;
+      out += `<text x="${(px+nx)/2 - 6}" y="${y1 + ch + 18}" text-anchor="middle" fill="${cPrimary}" font-size="12" font-weight="800">× ${fmtNum(hC)}</text>`;
+      // Vertical arrow: + a_k
+      out += `<line x1="${nx}" y1="${y1 + ch + 2}" x2="${nx}" y2="${y2 - 5}" stroke="${cAccent}" stroke-width="2.2" marker-end="url(#arrA)"/>`;
+      out += `<text x="${nx + 8}" y="${y1 + ch + 20}" fill="${cAccent}" font-size="12" font-weight="800">+ (${fmtNum(hCoeffs[k])})</text>`;
+    }
+
+    // Labels for q(x) and remainder
+    out += `<text x="${xLeft + (n*cw)/2}" y="${y2 + ch + 24}" text-anchor="middle" fill="${cMuted}" font-size="12" font-weight="700">← Hányados q(x) együtthatói →</text>`;
+    out += `<text x="${xLeft + n*cw + cw/2}" y="${y2 + ch + 24}" text-anchor="middle" fill="${cWarn}" font-size="12" font-weight="700">Maradék f(c)</text>`;
+    svg.innerHTML = out;
+
+    // Nested parenthesized form
+    let nested = String(fmtNum(hCoeffs[0]));
+    for (let i = 1; i <= n; i++) {
+      const a = hCoeffs[i];
+      const sign = a < 0 ? ` − ${fmtNum(Math.abs(a))}` : ` + ${fmtNum(a)}`;
+      nested = `(${nested})·x${sign}`;
+      if (i === n) nested = nested.slice(0);
+    }
+    document.getElementById('hNestedBox').innerHTML = `f(x) = ${nested} &nbsp;⟹&nbsp; f(${fmtNum(hC)}) = <strong>${fmtNum(b[n])}</strong>`;
+
+    // Quotient + remainder
+    const qCoeffs = b.slice(0, n);
+    const cTerm = hC >= 0 ? `(x − ${fmtNum(hC)})` : `(x + ${fmtNum(Math.abs(hC))})`;
+    const remSign = b[n] >= 0 ? ` + ${fmtNum(b[n])}` : ` − ${fmtNum(Math.abs(b[n]))}`;
+    document.getElementById('hQuotientBox').innerHTML = `f(x) = ${cTerm}(${polyToHTML(qCoeffs)})${Math.abs(b[n]) < 1e-9 ? '' : remSign}`;
+
+    // Operation counts
+    document.getElementById('hOpsHorner').textContent = String(n);
+    document.getElementById('hOpsNaive').textContent = String(Math.max(0, 2 * n - 1));
+
+    renderMultiplicityPanel();
+    renderHornerPlot();
+  }
+
+  function renderMultiplicityPanel() {
+    const body = document.getElementById('hMultBody');
+    if (!hShowMult) {
+      body.innerHTML = '<span class="muted">Kattints a „🔍 Multiplicitás vizsgálata” gombra, hogy megvizsgáljuk, hányszoros gyöke (vagy gyöke-e) a c = ' + fmtNum(hC) + ' érték az f(x) polinomnak!</span>';
+      return;
+    }
+    const rows = [];
+    let cur = hCoeffs.slice();
+    let mult = 0;
+    while (cur.length >= 1) {
+      const b = computeHornerRow(cur, hC);
+      const rem = b[b.length - 1];
+      rows.push({ inCoeffs: cur, outRow: b, rem });
+      if (Math.abs(rem) < 1e-8 && cur.length > 1) {
+        mult++;
+        cur = b.slice(0, b.length - 1);
+      } else {
+        break;
+      }
+    }
+
+    const cols = hCoeffs.length;
+    let html = `<div class="banner ${mult > 0 ? 'success' : 'warn'}" style="margin-bottom:8px;">`;
+    if (mult === 0) html += `A(z) <strong>c = ${fmtNum(hC)}</strong> NEM gyöke f(x)-nek, mert az első maradék ${fmtNum(rows[0].rem)} ≠ 0.`;
+    else if (mult === 1) html += `A(z) <strong>c = ${fmtNum(hC)} egyszeres gyök</strong> (multiplicitás: 1): az első maradék 0, a második már nem nulla.`;
+    else html += `A(z) <strong>c = ${fmtNum(hC)} pontosan ${mult}-szoros gyök</strong>! A grafikonon a görbe itt ${mult % 2 === 0 ? 'érinti a tengelyt (nem metszi át)' : 'inflexiós ponttal érinti és átmetszi a tengelyt'}.`;
+    html += '</div><table class="horner-multi-table"><thead><tr><th>c = ' + fmtNum(hC) + '</th>';
+    for (let i = 0; i < cols; i++) html += `<th>${fmtNum(hCoeffs[i])}</th>`;
+    html += '</tr></thead><tbody>';
+    rows.forEach((r, idx) => {
+      html += `<tr><th>${idx + 1}. osztás</th>`;
+      for (let i = 0; i < cols; i++) {
+        if (i < r.outRow.length) {
+          const isLast = i === r.outRow.length - 1;
+          const cls = isLast ? (Math.abs(r.rem) < 1e-8 ? 'rem-zero' : 'rem-nonzero') : '';
+          html += `<td class="${cls}">${fmtNum(r.outRow[i])}</td>`;
+        } else {
+          html += '<td style="background:var(--surface-alt);"></td>';
+        }
+      }
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    body.innerHTML = html;
+  }
+
+  function renderHornerPlot() {
+    const svg = document.getElementById('hPlotSvg');
+    const note = document.getElementById('hPlotNote');
+    const cs = getComputedStyle(document.documentElement);
+    const cMuted = cs.getPropertyValue('--muted').trim();
+    const cBorder = cs.getPropertyValue('--border').trim();
+    const cPrimary = cs.getPropertyValue('--primary').trim();
+    const cAccent = cs.getPropertyValue('--accent').trim();
+    const cSuccess = cs.getPropertyValue('--success').trim();
+
+    const W = 460, H = 300;
+    const xMin = hC - 3.2, xMax = hC + 3.2;
+    const samples = [];
+    let yMin = -2, yMax = 2;
+    for (let i = 0; i <= 180; i++) {
+      const x = xMin + (xMax - xMin) * i / 180;
+      const y = evalPoly(hCoeffs, x);
+      samples.push({ x, y });
+      if (Math.abs(y) < 40) {
+        if (y < yMin) yMin = y;
+        if (y > yMax) yMax = y;
+      }
+    }
+    const yPad = (yMax - yMin) * 0.14 || 1;
+    yMin -= yPad; yMax += yPad;
+    const toX = x => 36 + (x - xMin) / (xMax - xMin) * (W - 56);
+    const toY = y => H - 28 - (y - yMin) / (yMax - yMin) * (H - 52);
+
+    let out = '';
+    // Axes
+    if (yMin <= 0 && yMax >= 0) {
+      const y0 = toY(0);
+      out += `<line x1="20" y1="${y0}" x2="${W-15}" y2="${y0}" stroke="${cMuted}" stroke-width="1.5"/>`;
+    }
+    if (xMin <= 0 && xMax >= 0) {
+      const x0 = toX(0);
+      out += `<line x1="${x0}" y1="15" x2="${x0}" y2="${H-15}" stroke="${cMuted}" stroke-width="1.5"/>`;
+    }
+    // Grid ticks near integer x
+    for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+      const px = toX(gx);
+      out += `<line x1="${px}" y1="15" x2="${px}" y2="${H-18}" stroke="${cBorder}" stroke-width="1"/>`;
+      out += `<text x="${px}" y="${H-6}" text-anchor="middle" fill="${cMuted}" font-size="11">${gx}</text>`;
+    }
+
+    // Curve
+    let d = '';
+    samples.forEach((p, i) => {
+      const py = Math.max(-40, Math.min(H + 40, toY(p.y)));
+      d += (i === 0 ? 'M' : 'L') + ` ${toX(p.x).toFixed(1)} ${py.toFixed(1)} `;
+    });
+    out += `<path d="${d}" fill="none" stroke="${cPrimary}" stroke-width="2.8"/>`;
+
+    // Point (c, f(c)) and tangent line at c
+    const fc = evalPoly(hCoeffs, hC);
+    const b1 = computeHornerRow(hCoeffs, hC);
+    const q1 = b1.slice(0, b1.length - 1);
+    const fprime = q1.length ? evalPoly(q1, hC) : 0; // f'(c) = q(c)!
+    const cx = toX(hC), cy = toY(fc);
+    // Draw tangent segment
+    const tx1 = hC - 1.1, tx2 = hC + 1.1;
+    const ty1 = fc + fprime * (tx1 - hC), ty2 = fc + fprime * (tx2 - hC);
+    out += `<line x1="${toX(tx1)}" y1="${toY(ty1)}" x2="${toX(tx2)}" y2="${toY(ty2)}" stroke="${cAccent}" stroke-width="2" stroke-dasharray="5 4"/>`;
+    const isRoot = Math.abs(fc) < 1e-8;
+    out += `<circle cx="${cx}" cy="${cy}" r="6" fill="${isRoot ? cSuccess : cAccent}" stroke="#fff" stroke-width="2"/>`;
+    out += `<text x="${Math.min(W-110, cx + 10)}" y="${Math.max(24, cy - 10)}" fill="${isRoot ? cSuccess : cAccent}" font-size="12" font-weight="700">(${fmtNum(hC)}, ${fmtNum(fc)})</text>`;
+    svg.innerHTML = out;
+    note.textContent = `A szaggatott lila egyenes az érintő x = ${fmtNum(hC)}-ben (meredeksége f'(c) = q(c) = ${fmtNum(fprime)}). Többszörös gyöknél f(c) = 0 és f'(c) = 0 is teljesül, ezért a tengelyt érinti!`;
+  }
+
+  // Tab 1 events
+  document.getElementById('hPreset').addEventListener('change', e => {
+    const p = H_PRESETS[e.target.value];
+    hCoeffs = p.coeffs.slice();
+    hC = p.c;
+    hStep = hCoeffs.length;
+    hShowMult = e.target.value === 'doubleRoot' || e.target.value === 'tripleRoot';
+    buildHCoeffInputs();
+    renderHorner();
+  });
+  document.getElementById('hDeg').addEventListener('change', e => {
+    const newDeg = Number(e.target.value);
+    const old = hCoeffs.slice();
+    hCoeffs = Array.from({ length: newDeg + 1 }, (_, i) => i < old.length ? old[i] : (i === 0 ? 1 : 0));
+    if (hCoeffs[0] === 0) hCoeffs[0] = 1;
+    hStep = 0;
+    buildHCoeffInputs();
+    renderHorner();
+  });
+  document.getElementById('hApplyBtn').addEventListener('click', () => {
+    const ins = Array.from(document.querySelectorAll('.h-coef-in'));
+    hCoeffs = ins.map(el => Number(el.value) || 0);
+    hC = Number(document.getElementById('hC').value) || 0;
+    stopHPlay();
+    buildHCoeffInputs();
+    renderHorner();
+  });
+  document.getElementById('hMultBtn').addEventListener('click', () => {
+    const ins = Array.from(document.querySelectorAll('.h-coef-in'));
+    hCoeffs = ins.map(el => Number(el.value) || 0);
+    hC = Number(document.getElementById('hC').value) || 0;
+    hShowMult = true;
+    hStep = hCoeffs.length;
+    buildHCoeffInputs();
+    renderHorner();
+  });
+  document.getElementById('hFirst').addEventListener('click', () => { stopHPlay(); hStep = 0; renderHorner(); });
+  document.getElementById('hPrev').addEventListener('click', () => { stopHPlay(); if (hStep > 0) hStep--; renderHorner(); });
+  document.getElementById('hNext').addEventListener('click', () => { stopHPlay(); if (hStep < hCoeffs.length) hStep++; renderHorner(); });
+  document.getElementById('hLast').addEventListener('click', () => { stopHPlay(); hStep = hCoeffs.length; renderHorner(); });
+  document.getElementById('hPlay').addEventListener('click', () => {
+    if (hTimer) { stopHPlay(); return; }
+    if (hStep >= hCoeffs.length) hStep = 0;
+    document.getElementById('hPlay').textContent = '⏸ Szünet';
+    hTimer = setInterval(() => {
+      if (hStep < hCoeffs.length) { hStep++; renderHorner(); }
+      else stopHPlay();
+    }, Number(document.getElementById('hSpeed').value));
+  });
+
+  buildHCoeffInputs();
+  hStep = hCoeffs.length;
+  renderHorner();
+})();
+</script>
+</body>
+</html>

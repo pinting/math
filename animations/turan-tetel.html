@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turán tétele és a Turán-gráf T(n, r)</title>
+<script>
+document.documentElement.setAttribute('data-theme', 'dark');
+(function(){
+  try {
+    } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --accent: #7c3aed;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warn: #d97706;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #60a5fa;
+  --accent: #a78bfa;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow);
+}
+.topbar-left, .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.back-link {
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.back-link:hover { text-decoration: none; border-color: var(--primary); }
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.note-link {
+  font-size: 0.84rem;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.note-link:hover { border-color: var(--primary); text-decoration: none; }
+.theme-btn {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.theme-btn:hover { border-color: var(--primary); }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 18px; }
+h1 { margin: 0 0 6px 0; font-size: 1.55rem; }
+.subtitle { margin: 0 0 14px 0; color: var(--muted); font-size: 0.95rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.card h2, .card h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+
+.controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+button.btn {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+button.btn:hover:not(:disabled) { border-color: var(--primary); }
+button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+button.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+input[type="range"] {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.banner {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+.banner.success { border-left-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--surface)); }
+.banner.warn { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+}
+@media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.svg-wrap {
+  width: 100%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+svg { display: block; width: 100%; height: auto; user-select: none; }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+.metric-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.metric-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.metric-val { font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.turan-classes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.turan-class-box {
+  flex: 1 1 130px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+</style>
+</head>
+<body>
+
+<div class="plain-top">
+  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2004.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md">Jegyzet: Turán tétele és a Turán-gráf T(n, r)</a>
+  <h1>Turán tétele és a Turán-gráf T(n, r)</h1>
+</div>
+
+<main class="container">
+
+  <div class="card">
+    <div class="controls-row">
+      <label style="font-weight:600;font-size:0.86rem;">Csúcsok (n):
+        <input id="turanN" type="range" min="4" max="12" value="11" style="vertical-align:middle;">
+        <span id="turanNVal" class="mono" style="font-weight:700;">11</span>
+      </label>
+      <label style="font-weight:600;font-size:0.86rem;">Osztályok (r):
+        <input id="turanR" type="range" min="2" max="4" value="4" style="vertical-align:middle;">
+        <span id="turanRVal" class="mono" style="font-weight:700;">4</span>
+      </label>
+      <button class="btn primary" id="btnTuranStep" type="button">⚖️ Mohó kiegyensúlyozó lépés (Δe ≥ 1)</button>
+      <button class="btn" id="btnTuranUnbal" type="button">Kiegyensúlyozatlan kezdőállapot</button>
+      <button class="btn" id="btnTuranNote" type="button">Jegyzetbeli példa T(11, 4)</button>
+    </div>
+  </div>
+
+  <div id="banner" class="banner"></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Teljes r-osztályú gráf (K<sub>r+1</sub>-mentes)</h3>
+      <div class="svg-wrap">
+        <svg id="turanSvg" viewBox="0 0 600 440"></svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Osztályméretek és élszám-növekedés</h3>
+      <div class="metrics-grid" id="metrics"></div>
+      <div id="turanFormula" style="margin-top:12px;font-size:0.88rem;"></div>
+      <div class="turan-classes" id="turanClasses"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function() {
+  
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) Object.keys(attrs).forEach(function(k) { el.setAttribute(k, attrs[k]); });
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function binom(n, k) {
+    if (k < 0 || k > n) return 0;
+    if (k === 0 || k === n) return 1;
+    k = Math.min(k, n - k);
+    var res = 1;
+    for (var i = 1; i <= k; i++) res = (res * (n - k + i)) / i;
+    return Math.round(res);
+  }
+
+  var state = { n: 11, r: 4, sizes: [3, 3, 3, 2], lastJumpMsg: '' };
+
+  function setBalanced(n, r) {
+    state.n = n; state.r = r;
+    var q = Math.floor(n / r), rem = n % r;
+    state.sizes = [];
+    for (var i = 0; i < r; i++) state.sizes.push(q + (i < rem ? 1 : 0));
+    state.lastJumpMsg = '';
+    render();
+  }
+
+  function setUnbalanced(n, r) {
+    state.n = n; state.r = r;
+    var rem = n - (r - 1);
+    if (rem < 1) { setBalanced(n, r); return; }
+    state.sizes = [rem];
+    for (var i = 1; i < r; i++) state.sizes.push(1);
+    state.lastJumpMsg = '';
+    render();
+  }
+
+  function edgeCountFromSizes(sizes, n) {
+    var within = 0;
+    sizes.forEach(function(s) { within += binom(s, 2); });
+    return binom(n, 2) - within;
+  }
+
+  function isBalanced(sizes) {
+    return (Math.max.apply(null, sizes) - Math.min.apply(null, sizes)) <= 1;
+  }
+
+  function stepBalance() {
+    var sizes = state.sizes, minIdx = 0, maxIdx = 0;
+    for (var i = 1; i < sizes.length; i++) {
+      if (sizes[i] < sizes[minIdx]) minIdx = i;
+      if (sizes[i] > sizes[maxIdx]) maxIdx = i;
+    }
+    var n1 = sizes[minIdx], n2 = sizes[maxIdx];
+    if (n2 - n1 < 2) {
+      state.lastJumpMsg = 'Az osztályok már kiegyensúlyozottak (|nᵢ − nⱼ| ≤ 1) — ez a T(' + state.n + ', ' + state.r + ') Turán-gráf!';
+      render(); return;
+    }
+    var delta = (n2 - n1) - 1;
+    sizes[maxIdx]--; sizes[minIdx]++;
+    state.lastJumpMsg = 'Áthelyeztünk 1 csúcsot a V' + (maxIdx + 1) + ' (n₂=' + n2 + ') osztályból a V' + (minIdx + 1) + ' (n₁=' + n1 + ') osztályba: Δe = (' + n2 + ' − ' + n1 + ') − 1 = +' + delta + ' új él!';
+    render();
+  }
+
+  function render() {
+    var n = state.n, r = state.r, sizes = state.sizes;
+    document.getElementById('turanN').value = n;
+    document.getElementById('turanR').value = r;
+    document.getElementById('turanNVal').textContent = n;
+    document.getElementById('turanRVal').textContent = r;
+
+    var curE = edgeCountFromSizes(sizes, n);
+    var q = Math.floor(n / r), rem = n % r, optSizes = [];
+    for (var i = 0; i < r; i++) optSizes.push(q + (i < rem ? 1 : 0));
+    var optE = edgeCountFromSizes(optSizes, n);
+    var turanRealBound = ((1 - 1 / r) * n * n / 2);
+    var bal = isBalanced(sizes);
+
+    var banner = document.getElementById('banner');
+    if (bal) {
+      banner.className = 'banner success';
+      banner.textContent = (state.lastJumpMsg ? state.lastJumpMsg + ' ' : '') + 'Elértük a kiegyensúlyozott T(' + n + ', ' + r + ') Turán-gráfot: e = ' + curE + ' (maximális K_' + (r + 1) + '-mentes élszám)!';
+    } else {
+      banner.className = 'banner warn';
+      banner.textContent = (state.lastJumpMsg ? state.lastJumpMsg + ' ' : '') + 'Még nem kiegyensúlyozott! Használd a kiegyensúlyozó gombot vagy mozgasd a csúcsokat az osztályok között!';
+    }
+
+    document.getElementById('metrics').innerHTML =
+      '<div class="metric-box"><div class="metric-label">Aktuális élszám e(G)</div><div class="metric-val mono" style="color:var(--primary);">' + curE + '</div></div>' +
+      '<div class="metric-box"><div class="metric-label">Maximum e(T(n,r))</div><div class="metric-val mono" style="color:var(--success);">' + optE + '</div></div>' +
+      '<div class="metric-box"><div class="metric-label">(1 − 1/r)·n²/2</div><div class="metric-val mono">' + turanRealBound.toFixed(2) + '</div></div>' +
+      '<div class="metric-box"><div class="metric-label">K<sub>' + (r + 1) + '</sub>-mentes?</div><div class="metric-val" style="color:var(--success);">Igen ✓</div></div>';
+
+    var withinStr = sizes.map(function(s) { return 'C(' + s + ',2)'; }).join(' + ');
+    document.getElementById('turanFormula').innerHTML =
+      '<div class="metric-box mono" style="font-size:0.84rem;">e(G) = C(' + n + ',2) − (' + withinStr + ') = ' + binom(n, 2) + ' − ' + (binom(n, 2) - curE) + ' = <strong>' + curE + '</strong></div>';
+
+    var clsWrap = document.getElementById('turanClasses');
+    clsWrap.innerHTML = '';
+    var classCols = ['#dc2626', '#2563eb', '#16a34a', '#d97706'];
+    sizes.forEach(function(sz, idx) {
+      var box = document.createElement('div');
+      box.className = 'turan-class-box';
+      box.style.borderTop = '4px solid ' + classCols[idx % classCols.length];
+      var nextIdx = (idx + 1) % r, prevIdx = (idx - 1 + r) % r;
+      box.innerHTML = '<div style="font-weight:700;">V' + (idx + 1) + ' osztály: <span class="mono">' + sz + '</span> csúcs</div>' +
+        '<div style="display:flex;gap:6px;margin-top:6px;">' +
+        '<button class="btn" data-from="' + idx + '" data-to="' + prevIdx + '" ' + (sz === 0 ? 'disabled' : '') + '>← V' + (prevIdx + 1) + '</button>' +
+        '<button class="btn" data-from="' + idx + '" data-to="' + nextIdx + '" ' + (sz === 0 ? 'disabled' : '') + '>V' + (nextIdx + 1) + ' →</button>' +
+        '</div>';
+      clsWrap.appendChild(box);
+    });
+    clsWrap.querySelectorAll('button[data-from]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var fr = parseInt(b.getAttribute('data-from'), 10), to = parseInt(b.getAttribute('data-to'), 10);
+        if (state.sizes[fr] > 0) {
+          var n2 = state.sizes[fr], n1 = state.sizes[to], delta = (n2 - n1) - 1;
+          state.sizes[fr]--; state.sizes[to]++;
+          state.lastJumpMsg = 'V' + (fr + 1) + ' (' + n2 + ') → V' + (to + 1) + ' (' + n1 + '): Δe = ' + (delta >= 0 ? '+' + delta : delta) + ' él.';
+          render();
+        }
+      });
+    });
+
+    var svg = document.getElementById('turanSvg');
+    svg.innerHTML = '';
+    var W = 600, H = 440, cx = W / 2, cy = H / 2, classVertices = [];
+
+    for (var c = 0; c < r; c++) {
+      var ang = -Math.PI / 2 + c * (2 * Math.PI / r);
+      var bx = cx + 150 * Math.cos(ang), by = cy + 150 * Math.sin(ang), perp = ang + Math.PI / 2;
+      var cnt = sizes[c], span = Math.max(30, (cnt - 1) * 30);
+      var boxW = Math.abs(Math.cos(perp)) * (span + 44) + Math.abs(Math.sin(perp)) * 46;
+      var boxH = Math.abs(Math.sin(perp)) * (span + 44) + Math.abs(Math.cos(perp)) * 46;
+
+      svg.appendChild(svgEl('rect', { x: bx - boxW / 2, y: by - boxH / 2, width: boxW, height: boxH, rx: 14, fill: 'none', stroke: classCols[c % classCols.length], 'stroke-width': 2.2 }));
+      svg.appendChild(svgEl('text', { x: cx + 205 * Math.cos(ang), y: cy + 205 * Math.sin(ang) + 4, 'text-anchor': 'middle', fill: classCols[c % classCols.length], 'font-size': 13, 'font-weight': 700 }, 'V' + (c + 1) + ' (' + cnt + ')'));
+
+      var verts = [];
+      for (var vi = 0; vi < cnt; vi++) {
+        var offset = cnt === 1 ? 0 : -span / 2 + vi * (span / (cnt - 1));
+        verts.push({ x: bx + offset * Math.cos(perp), y: by + offset * Math.sin(perp), cls: c });
+      }
+      classVertices.push(verts);
+    }
+
+    for (var c1 = 0; c1 < r; c1++) for (var c2 = c1 + 1; c2 < r; c2++) {
+      classVertices[c1].forEach(function(p1) {
+        classVertices[c2].forEach(function(p2) {
+          svg.appendChild(svgEl('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: '#64748b', 'stroke-width': 1.25, 'stroke-opacity': 0.38 }));
+        });
+      });
+    }
+
+    classVertices.forEach(function(verts, c) {
+      verts.forEach(function(pt) {
+        svg.appendChild(svgEl('circle', { cx: pt.x, cy: pt.y, r: 10.5, fill: classCols[c % classCols.length], stroke: '#ffffff', 'stroke-width': 2 }));
+      });
+    });
+  }
+
+  document.getElementById('turanN').addEventListener('input', function(e) { setUnbalanced(parseInt(e.target.value, 10), state.r); });
+  document.getElementById('turanR').addEventListener('input', function(e) { setUnbalanced(state.n, parseInt(e.target.value, 10)); });
+  document.getElementById('btnTuranStep').addEventListener('click', stepBalance);
+  document.getElementById('btnTuranUnbal').addEventListener('click', function() { setUnbalanced(state.n, state.r); });
+  document.getElementById('btnTuranNote').addEventListener('click', function() { setBalanced(11, 4); });
+
+  setBalanced(11, 4);
+})();
+</script>
+</body>
+</html>

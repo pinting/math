@@ -180,6 +180,8 @@ A felcserélhetőség feltétele nem formalitás: mátrixokra, ahol $AB \ne BA$ 
 
 ### 3.8. Polinomok hatékony kiértékelése: a Horner-elrendezés
 
+> **Interaktív animáció:** [Horner-elrendezés & gyökmultiplicitás](../../../animations/horner-elrendezes.html)
+
 A gyakorlati számítások során rendkívül fontos, hogy egy polinom helyettesítési értékét a lehető legkevesebb művelettel számoljuk ki. Tekintsük az
 $$f(x) = a_nx^n + a_{n-1}x^{n-1} + \dots + a_1x + a_0$$
 polinomot. Ha a helyettesítési értéket közvetlenül a definíció alapján számoljuk ki egy $x = c$ helyen, akkor először elő kell állítanunk a $c^2, c^3, \dots, c^n$ hatványokat — ez önmagában $n - 1$ szorzás —, majd minden $a_ic^i$ taghoz még egy szorzás kell (újabb $n$ szorzás): összesen $2n - 1$ szorzás. (Ha a hatványokat naivan, egyenként számolnánk, az nagyságrendileg $n^2$ szorzás volna.) A szorzások száma azonban pontosan $n$-re csökkenthető a polinom ötletes átzárójelezésével:
@@ -212,6 +214,8 @@ Ha a módszert ismételten alkalmazzuk a kapott hányadosokra, könnyen meghatá
 Az első sor szerint $f(1) = 0$ és $f(x) = (x - 1)(x^2 + x - 2)$; a második szerint a hányadosnak is gyöke az $1$: $x^2 + x - 2 = (x - 1)(x + 2)$; a harmadik sorban a maradék $3 \ne 0$, így $x + 2$-nek már nem gyöke. Tehát az $1$ pontosan kétszeres gyök, és $f(x) = (x - 1)^2(x + 2)$.
 
 ## 4. Komplex számok
+
+> **Interaktív animáció:** [Komplex sík: forgatva nyújtás, Moivre & n-edik gyökök](../../../animations/komplex-muveletek-gyokok.html)
 
 Feljegyzéseink szerint az alexandriai Hérón (Kr. u. 1. század), görög matematikus és mérnök volt az első, akinek egy számításában (egy csonka gúla térfogatának meghatározásakor) felbukkant egy negatív szám négyzetgyöke — ő azonban továbblépett rajta. Jóval később Rafael Bombelli volt az, aki először fogalmazta meg a komplex számokkal való számolás (például a szorzás) szabályait, 1572-ben megjelent *L'Algebra* című könyvében — éppen a harmadfokú egyenletek megoldóképlete kényszerítette erre (lásd a 17. fejezetet).
 
@@ -404,6 +408,8 @@ hiszen $\varepsilon_1^n = 1$ és $\varepsilon_1 \ne 1$ (mértani sor összegkép
 :::
 
 ### Geometria a komplex számsíkon
+
+> **Interaktív animáció:** [Forgatás tetszőleges pont körül & Van Aubel tétele](../../../animations/komplex-forgatas-van-aubel.html)
 
 Ahhoz, hogy igazi geometriai feladatokat megoldjunk, két eszközt kell nagyon biztosan használnunk: a távolságot és a forgatást.
 

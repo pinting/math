@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gauss-egészek (ℤ[i]) maradékos osztása &amp; Euklideszi algoritmus</title>
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9; --border: #e2e8f0;
+    --text: #0f172a; --muted: #475569; --primary: #2563eb; --accent: #7c3aed;
+    --success: #16a34a; --danger: #dc2626; --warn: #d97706;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08); --radius: 10px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --surface-alt: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa; --accent: #a78bfa;
+    --success: #4ade80; --danger: #f87171; --warn: #fbbf24;
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow);
+  }
+  .topbar-left, .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .home-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 7px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: 0.88rem; }
+  .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); }
+  .title-main { font-size: 1.05rem; font-weight: 700; margin: 0; }
+  .note-link { font-size: 0.84rem; font-weight: 600; padding: 5px 10px; border-radius: 7px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+  .btn-icon { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 6px 11px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .card h2, .card h3 { margin-top: 0; font-size: 1.05rem; margin-bottom: 10px; }
+  .muted { color: var(--muted); font-size: 0.88rem; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .btn { padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-weight: 600; font-size: 0.86rem; cursor: pointer; }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-sm { padding: 4px 9px; font-size: 0.8rem; }
+  input[type="number"], select { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 6px 9px; font-size: 0.88rem; }
+  label { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+  .banner { padding: 10px 13px; border-radius: 8px; margin-bottom: 12px; border-left: 4px solid var(--primary); background: color-mix(in srgb, var(--primary) 9%, var(--surface)); font-size: 0.9rem; }
+  .banner.success { border-left-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--surface)); }
+  .banner.danger { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+  canvas.lattice-canvas { width: 100%; max-width: 560px; height: auto; aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); cursor: crosshair; display: block; margin: 0 auto; }
+  table.euclid-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  table.euclid-tbl th, table.euclid-tbl td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+  table.euclid-tbl th { background: var(--surface-alt); }
+  table.euclid-tbl tr.active-row { background: color-mix(in srgb, var(--primary) 15%, transparent); font-weight: 700; }
+  table.euclid-tbl tr { cursor: pointer; }
+
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+</style>
+</head>
+<body>
+
+<div class="plain-top">
+  <a href="../index.html?file=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2004.%20IV.%20R%C3%89SZ%20-%20ALGEBRAI%20STRUKT%C3%9AR%C3%81K.md">Jegyzet: Gauss-egészek (ℤ[i]) maradékos osztása &amp; Euklideszi algoritmus</a>
+  <h1>Gauss-egészek (ℤ[i]) maradékos osztása &amp; Euklideszi algoritmus</h1>
+</div>
+
+<main class="container">
+  <div class="card" style="margin-bottom:16px;">
+    <h2>Maradékos osztás a ℤ[i] euklideszi gyűrűben</h2>
+    <div class="controls-row">
+      <label>Előre megadott példák:</label>
+      <button class="btn btn-sm" onclick="loadGaussPreset(7, 2, 2, -1)">7 + 2i és 2 − i (jegyzet példa)</button>
+      <button class="btn btn-sm" onclick="loadGaussPreset(11, 7, 3, 2)">11 + 7i és 3 + 2i</button>
+      <button class="btn btn-sm" onclick="loadGaussPreset(8, 3, 3, -2)">8 + 3i és 3 − 2i</button>
+      <button class="btn btn-sm" onclick="loadGaussPreset(13, 1, 3, 4)">13 + i és 3 + 4i</button>
+    </div>
+    <div class="controls-row">
+      <label>a =</label>
+      <input type="number" id="gaRe" value="7" style="width:62px;"> +
+      <input type="number" id="gaIm" value="2" style="width:62px;"> i
+      <label style="margin-left:10px;">b =</label>
+      <input type="number" id="gbRe" value="2" style="width:62px;"> +
+      <input type="number" id="gbIm" value="-1" style="width:62px;"> i
+      <button class="btn btn-primary" onclick="updateGauss()">Számítás</button>
+      <label style="margin-left:8px;">Kattintás módosítja:</label>
+      <select id="gaussClickMode">
+        <option value="a">a-t (osztandó)</option>
+        <option value="b">b-t (osztó)</option>
+      </select>
+      <button class="btn btn-accent" id="gaussViewBtn" onclick="toggleGaussView()">Nézet: bℤ[i] rács (eredeti sík)</button>
+    </div>
+    <div id="gaussSummary" class="banner"></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 id="gaussCanvasTitle">Komplex sík: a és az elforgatott-skálázott bℤ[i] négyzetháló</h3>
+      <canvas id="gaussCanvas" class="lattice-canvas" width="560" height="560"></canvas>
+      <div class="muted" style="margin-top:8px; font-size:0.83rem;">
+        Tipp: kattints a rácsra <b>a</b> vagy <b>b</b> áthelyezéséhez! A szaggatott kör sugara <b>(√2/2)|b|</b>: a négyzetháló legközelebbi rácspontja (<b>qb</b>) mindig e körön belül vagy határán van.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Euklideszi algoritmus a ℤ[i] gyűrűben</h3>
+      <div id="gaussStepExplain" class="banner"></div>
+      <div style="overflow-x:auto;">
+        <table class="euclid-tbl" id="gaussEuclidTable"></table>
+      </div>
+      <div id="gaussGcdResult" style="margin-top:12px; font-weight:700;"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.documentElement.setAttribute('data-theme', 'dark');
+let gA = { re: 7, im: 2 }, gB = { re: 2, im: -1 }, gSteps = [], gActiveStep = 0, gViewNormalized = false;
+
+function cNorm(z) { return z.re * z.re + z.im * z.im; }
+function cMul(u, v) { return { re: u.re * v.re - u.im * v.im, im: u.re * v.im + u.im * v.re }; }
+function cSub(u, v) { return { re: u.re - v.re, im: u.im - v.im }; }
+function cStr(z) {
+  if (z.im === 0) return `${z.re}`;
+  if (z.re === 0) return z.im === 1 ? 'i' : (z.im === -1 ? '−i' : `${z.im}i`);
+  const sign = z.im > 0 ? ' + ' : ' − ';
+  const absIm = Math.abs(z.im);
+  return `${z.re}${sign}${absIm === 1 ? '' : absIm}i`;
+}
+
+function gaussDivStep(a, b) {
+  const nb = cNorm(b);
+  const exactRe = (a.re * b.re + a.im * b.im) / nb;
+  const exactIm = (a.im * b.re - a.re * b.im) / nb;
+  const q = { re: Math.round(exactRe), im: Math.round(exactIm) };
+  const qb = cMul(q, b);
+  const r = cSub(a, qb);
+  return { a, b, exactRe, exactIm, q, qb, r, na: cNorm(a), nb, nr: cNorm(r) };
+}
+
+function computeGaussEuclid() {
+  gSteps = [];
+  let curA = { ...gA }, curB = { ...gB }, guard = 0;
+  while (curB.re !== 0 || curB.im !== 0) {
+    const st = gaussDivStep(curA, curB);
+    gSteps.push(st);
+    curA = curB; curB = st.r;
+    if (++guard > 30) break;
+  }
+  gActiveStep = 0;
+}
+
+function loadGaussPreset(ar, ai, br, bi) {
+  document.getElementById('gaRe').value = ar;
+  document.getElementById('gaIm').value = ai;
+  document.getElementById('gbRe').value = br;
+  document.getElementById('gbIm').value = bi;
+  updateGauss();
+}
+function toggleGaussView() {
+  gViewNormalized = !gViewNormalized;
+  document.getElementById('gaussViewBtn').textContent = gViewNormalized ? 'Nézet: a/b normált egységrács' : 'Nézet: bℤ[i] rács (eredeti sík)';
+  document.getElementById('gaussCanvasTitle').textContent = gViewNormalized
+    ? 'Normált komplex sík: a/b elhelyezkedése a ℤ[i] egységnégyzetben'
+    : 'Komplex sík: a és az elforgatott-skálázott bℤ[i] négyzetháló';
+  drawGauss();
+}
+
+function updateGauss() {
+  const ar = parseInt(document.getElementById('gaRe').value, 10) || 0;
+  const ai = parseInt(document.getElementById('gaIm').value, 10) || 0;
+  const br = parseInt(document.getElementById('gbRe').value, 10) || 0;
+  const bi = parseInt(document.getElementById('gbIm').value, 10) || 0;
+  if (br === 0 && bi === 0) {
+    document.getElementById('gaussSummary').className = 'banner danger';
+    document.getElementById('gaussSummary').textContent = 'b ≠ 0 szükséges a maradékos osztáshoz!';
+    return;
+  }
+  gA = { re: ar, im: ai }; gB = { re: br, im: bi };
+  computeGaussEuclid();
+  renderGaussUI();
+}
+function selectGaussStep(idx) { gActiveStep = idx; renderGaussUI(); }
+
+function renderGaussUI() {
+  const st = gSteps[gActiveStep];
+  const gcdVal = gSteps.length ? gSteps[gSteps.length - 1].b : gA;
+  document.getElementById('gaussSummary').className = 'banner success';
+  document.getElementById('gaussSummary').innerHTML = `<b>Első lépés:</b> (${cStr(gA)}) = (${cStr(gSteps[0].q)}) ⋅ (${cStr(gB)}) + (${cStr(gSteps[0].r)}), ahol <b>ν(r) = ${gSteps[0].nr} ≤ ½ ν(b) = ${(gSteps[0].nb / 2).toFixed(1)} &lt; ${gSteps[0].nb}</b>.`;
+
+  document.getElementById('gaussStepExplain').className = 'banner';
+  document.getElementById('gaussStepExplain').innerHTML =
+    `<b>${gActiveStep + 1}. osztás:</b> a/b = ${st.exactRe.toFixed(2)} + (${st.exactIm.toFixed(2)})i &nbsp;⇒&nbsp; legközelebbi rácspont: <b>q = ${cStr(st.q)}</b>, maradék: <b>r = ${cStr(st.r)}</b> (ν(r)=${st.nr} &lt; ν(b)=${st.nb}).`;
+
+  let html = '<tr><th>Lépés</th><th>Osztandó (aₖ)</th><th>Osztó (bₖ)</th><th>Hányados (q)</th><th>Maradék (r)</th><th>ν(r) / ν(bₖ)</th></tr>';
+  gSteps.forEach((s, idx) => {
+    html += `<tr class="${idx === gActiveStep ? 'active-row' : ''}" onclick="selectGaussStep(${idx})">
+      <td>${idx + 1}</td><td class="mono">${cStr(s.a)}</td><td class="mono">${cStr(s.b)}</td>
+      <td class="mono">${cStr(s.q)}</td><td class="mono">${cStr(s.r)}</td><td class="mono">${s.nr} / ${s.nb}</td>
+    </tr>`;
+  });
+  document.getElementById('gaussEuclidTable').innerHTML = html;
+  document.getElementById('gaussGcdResult').innerHTML =
+    `Legnagyobb közös osztó (asszociált erejéig): <span class="mono" style="color:var(--success)">(${cStr(gA)}, ${cStr(gB)}) = ${cStr(gcdVal)}</span> &nbsp;(norma: ν = ${cNorm(gcdVal)}).`;
+
+  drawGauss();
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, width) {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  if (Math.hypot(x2 - x1, y2 - y1) < 2) return;
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  const head = 8;
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+  ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+  ctx.closePath(); ctx.fill();
+}
+
+function drawGauss() {
+  const canvas = document.getElementById('gaussCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const colBg = isDark ? '#1e293b' : '#f1f5f9';
+  const colGrid = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(71,85,105,0.14)';
+  const colAxis = isDark ? '#94a3b8' : '#475569';
+  const colLat = isDark ? 'rgba(96,165,250,0.35)' : 'rgba(37,99,235,0.28)';
+  const colText = isDark ? '#f1f5f9' : '#0f172a';
+  const colPri = isDark ? '#60a5fa' : '#2563eb';
+  const colAcc = isDark ? '#a78bfa' : '#7c3aed';
+  const colOk = isDark ? '#4ade80' : '#16a34a';
+  const colWarn = isDark ? '#fbbf24' : '#d97706';
+  const colDanger = isDark ? '#f87171' : '#dc2626';
+
+  ctx.fillStyle = colBg; ctx.fillRect(0, 0, W, H);
+  if (!gSteps.length) return;
+  const st = gSteps[gActiveStep];
+
+  if (gViewNormalized) {
+    const maxC = Math.max(3, Math.ceil(Math.abs(st.exactRe)) + 1.5, Math.ceil(Math.abs(st.exactIm)) + 1.5);
+    const scale = (W * 0.42) / maxC;
+    const toX = x => W / 2 + x * scale, toY = y => H / 2 - y * scale;
+    ctx.strokeStyle = colGrid; ctx.lineWidth = 1;
+    for (let u = -10; u <= 10; u++) {
+      ctx.beginPath(); ctx.moveTo(toX(u), 0); ctx.lineTo(toX(u), H); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, toY(u)); ctx.lineTo(W, toY(u)); ctx.stroke();
+    }
+    ctx.strokeStyle = colAxis; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke();
+
+    const fx = Math.floor(st.exactRe), fy = Math.floor(st.exactIm);
+    ctx.fillStyle = isDark ? 'rgba(167,139,250,0.16)' : 'rgba(124,58,237,0.12)';
+    ctx.fillRect(toX(fx), toY(fy + 1), scale, scale);
+    ctx.strokeStyle = colAcc; ctx.lineWidth = 2; ctx.strokeRect(toX(fx), toY(fy + 1), scale, scale);
+
+    [[fx, fy], [fx + 1, fy], [fx, fy + 1], [fx + 1, fy + 1]].forEach(([cx, cy]) => {
+      const isQ = cx === st.q.re && cy === st.q.im;
+      ctx.beginPath(); ctx.arc(toX(cx), toY(cy), isQ ? 7 : 5, 0, Math.PI * 2);
+      ctx.fillStyle = isQ ? colOk : colPri; ctx.fill();
+    });
+    ctx.beginPath(); ctx.arc(toX(st.exactRe), toY(st.exactIm), (Math.SQRT2 / 2) * scale, 0, Math.PI * 2);
+    ctx.strokeStyle = colWarn; ctx.setLineDash([5, 4]); ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(toX(st.q.re), toY(st.q.im)); ctx.lineTo(toX(st.exactRe), toY(st.exactIm));
+    ctx.strokeStyle = colDanger; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(toX(st.exactRe), toY(st.exactIm), 6, 0, Math.PI * 2);
+    ctx.fillStyle = colDanger; ctx.fill();
+    ctx.fillStyle = colText; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`a/b ≈ (${st.exactRe.toFixed(2)}, ${st.exactIm.toFixed(2)})`, toX(st.exactRe) + 8, toY(st.exactIm) - 8);
+    ctx.fillStyle = colOk; ctx.fillText(`q = ${cStr(st.q)}`, toX(st.q.re) + 8, toY(st.q.im) + 14);
+    return;
+  }
+
+  const magB = Math.hypot(st.b.re, st.b.im), magA = Math.hypot(st.a.re, st.a.im);
+  const extent = Math.max(6, Math.ceil(magA) + 2, Math.ceil(magB * 2.5) + 2);
+  const scale = (W * 0.44) / extent;
+  const toX = x => W / 2 + x * scale, toY = y => H / 2 - y * scale;
+  canvas._scaleInfo = { scale, W, H };
+
+  ctx.strokeStyle = colGrid; ctx.lineWidth = 1;
+  const maxInt = Math.ceil(extent) + 1;
+  for (let u = -maxInt; u <= maxInt; u++) {
+    ctx.beginPath(); ctx.moveTo(toX(u), 0); ctx.lineTo(toX(u), H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, toY(u)); ctx.lineTo(W, toY(u)); ctx.stroke();
+  }
+  ctx.strokeStyle = colAxis; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke();
+
+  const ib = { re: -st.b.im, im: st.b.re };
+  const rangeK = Math.ceil((extent * 1.8) / Math.max(1, magB)) + 2;
+  ctx.strokeStyle = colLat; ctx.lineWidth = 1.5;
+  for (let m = -rangeK; m <= rangeK; m++) {
+    ctx.beginPath(); ctx.moveTo(toX(m * ib.re - rangeK * st.b.re), toY(m * ib.im - rangeK * st.b.im));
+    ctx.lineTo(toX(m * ib.re + rangeK * st.b.re), toY(m * ib.im + rangeK * st.b.im)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(toX(m * st.b.re - rangeK * ib.re), toY(m * st.b.im - rangeK * ib.im));
+    ctx.lineTo(toX(m * st.b.re + rangeK * ib.re), toY(m * st.b.im + rangeK * ib.im)); ctx.stroke();
+  }
+
+  const fx = Math.floor(st.exactRe), fy = Math.floor(st.exactIm);
+  const corners = [
+    cMul({ re: fx, im: fy }, st.b), cMul({ re: fx + 1, im: fy }, st.b),
+    cMul({ re: fx + 1, im: fy + 1 }, st.b), cMul({ re: fx, im: fy + 1 }, st.b)
+  ];
+  ctx.beginPath(); ctx.moveTo(toX(corners[0].re), toY(corners[0].im));
+  corners.slice(1).forEach(pt => ctx.lineTo(toX(pt.re), toY(pt.im)));
+  ctx.closePath();
+  ctx.fillStyle = isDark ? 'rgba(167,139,250,0.18)' : 'rgba(124,58,237,0.12)'; ctx.fill();
+  ctx.strokeStyle = colAcc; ctx.lineWidth = 2; ctx.stroke();
+
+  ctx.beginPath(); ctx.arc(toX(st.a.re), toY(st.a.im), (Math.SQRT2 / 2) * magB * scale, 0, Math.PI * 2);
+  ctx.strokeStyle = colWarn; ctx.setLineDash([5, 4]); ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+
+  drawArrow(ctx, toX(0), toY(0), toX(st.b.re), toY(st.b.im), colPri, 2.2);
+  drawArrow(ctx, toX(0), toY(0), toX(ib.re), toY(ib.im), colAcc, 1.8);
+  corners.forEach(pt => {
+    const isChosen = pt.re === st.qb.re && pt.im === st.qb.im;
+    ctx.beginPath(); ctx.arc(toX(pt.re), toY(pt.im), isChosen ? 7 : 5, 0, Math.PI * 2);
+    ctx.fillStyle = isChosen ? colOk : colPri; ctx.fill();
+  });
+  drawArrow(ctx, toX(st.qb.re), toY(st.qb.im), toX(st.a.re), toY(st.a.im), colDanger, 2.6);
+  ctx.beginPath(); ctx.arc(toX(st.a.re), toY(st.a.im), 6.5, 0, Math.PI * 2); ctx.fillStyle = colDanger; ctx.fill();
+
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillStyle = colPri; ctx.fillText(`b = ${cStr(st.b)}`, toX(st.b.re) + 7, toY(st.b.im) - 6);
+  ctx.fillStyle = colAcc; ctx.fillText(`ib = ${cStr(ib)}`, toX(ib.re) + 7, toY(ib.im) - 6);
+  ctx.fillStyle = colOk; ctx.fillText(`qb = ${cStr(st.qb)}`, toX(st.qb.re) + 8, toY(st.qb.im) + 15);
+  ctx.fillStyle = colDanger; ctx.fillText(`a = ${cStr(st.a)}`, toX(st.a.re) + 8, toY(st.a.im) - 8);
+}
+
+document.getElementById('gaussCanvas').addEventListener('click', e => {
+  if (gViewNormalized) return;
+  const canvas = e.currentTarget, info = canvas._scaleInfo;
+  if (!info) return;
+  const rect = canvas.getBoundingClientRect();
+  const px = ((e.clientX - rect.left) / rect.width) * info.W;
+  const py = ((e.clientY - rect.top) / rect.height) * info.H;
+  const re = Math.round((px - info.W / 2) / info.scale);
+  const im = Math.round((info.H / 2 - py) / info.scale);
+  if (document.getElementById('gaussClickMode').value === 'b') {
+    if (re === 0 && im === 0) return;
+    document.getElementById('gbRe').value = re; document.getElementById('gbIm').value = im;
+  } else {
+    document.getElementById('gaRe').value = re; document.getElementById('gaIm').value = im;
+  }
+  updateGauss();
+});
+
+updateGauss();
+</script>
+</body>
+</html>

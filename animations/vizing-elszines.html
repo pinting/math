@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Élszínezés: Vizing tétele és a Misra–Gries-legyező</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --accent: #7c3aed;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --accent: #a78bfa;
+      --success: #4ade80;
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40; background: var(--surface);
+      border-bottom: 1px solid var(--border); padding: 0.7rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.75rem;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    }
+    .nav-btn:hover { border-color: var(--primary); text-decoration: none; }
+    .badge-subject {
+      display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; background: rgba(37, 99, 235, 0.12);
+      color: var(--primary); border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+    [data-theme="dark"] .badge-subject { background: rgba(96, 165, 250, 0.15); border-color: rgba(96, 165, 250, 0.3); }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+    .page-header h1 { margin: 0 0 0.25rem; font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 800; }
+    .page-header p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.15rem; box-shadow: var(--shadow); }
+    .card-title { font-size: 0.98rem; font-weight: 700; margin: 0 0 0.7rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.44rem 0.8rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-size: 0.84rem; font-weight: 600; cursor: pointer; user-select: none;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; color: #ffffff; }
+    .btn-active { background: rgba(37, 99, 235, 0.14); border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 0.32rem 0.62rem; font-size: 0.79rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.1rem; align-items: start; }
+    @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.7rem; }
+    .controls-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.7rem;
+      padding: 0.55rem 0.7rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .speed-wrap { margin-left: auto; display: flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; color: var(--muted); }
+    .step-banner {
+      padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--surface-alt);
+      border: 1px solid var(--border); border-left: 4px solid var(--primary); font-size: 0.9rem; margin-bottom: 0.75rem;
+    }
+    .step-banner.ok { border-left-color: var(--success); }
+
+    .svg-wrap { width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); overflow: hidden; }
+    svg.graph-svg { width: 100%; height: 420px; display: block; user-select: none; }
+    .mono { font-family: var(--mono); }
+    .pill { display: inline-flex; align-items: center; padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .pill-info { background: rgba(37,99,235,0.14); color: var(--primary); }
+    .stat-box { padding: 0.68rem 0.85rem; border-radius: 9px; background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.87rem; margin-bottom: 0.65rem; }
+    .color-dot {
+      display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+      border-radius: 50%; color: #fff; font-weight: 800; font-size: 0.72rem; font-family: var(--mono);
+    }
+  
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+</style>
+</head>
+<body>
+  <div class="plain-top">
+  <a href="../index.html?file=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.05.%20III.%20R%C3%89SZ%20-%20P%C3%A1ros%20gr%C3%A1fok%2C%20bonyolults%C3%A1g%20%C3%A9s%20%C3%A9lsz%C3%ADnez%C3%A9s.md">Jegyzet: Élszínezés: Vizing tétele és a Misra–Gries-legyező</a>
+  <h1>Élszínezés: Vizing tétele és a Misra–Gries-legyező</h1>
+</div>
+
+  <main class="container">
+
+    <div class="card">
+      <div class="card-title">
+        <span>Élszínezés Δ + 1 színnel (Misra–Gries-algoritmus, 36. szakasz)</span>
+        <span id="vizHeaderPill" class="pill pill-info">k = Δ + 1</span>
+      </div>
+      <div class="toolbar" style="margin-bottom:0;">
+        <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">Példák:</span>
+        <button class="btn btn-sm viz-preset" data-preset="jegyzet4" type="button">Jegyzet Δ=4 példagráfja</button>
+        <button class="btn btn-sm viz-preset" data-preset="k5" type="button">Teljes K₅ (Δ=4, χ′=5)</button>
+        <button class="btn btn-sm viz-preset" data-preset="k33" type="button">Páros K₃,₃ (Δ=3, χ′=3)</button>
+        <button class="btn btn-sm viz-preset" data-preset="wheel5" type="button">Kerék W₅ + fül (Δ=4)</button>
+        <button id="vizModeDemo" class="btn btn-sm btn-active" type="button">🎯 Fókuszált legyező (utolsó uv él)</button>
+        <button id="vizModeFull" class="btn btn-sm" type="button">🔄 Teljes gráf élszínezése</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>Legyező, c–d Kempe-út és forgatás</span>
+          <span id="vizStepCounter" class="mono" style="font-size:0.82rem;color:var(--muted);">1 / 1</span>
+        </div>
+        <div class="controls-bar">
+          <button id="vFirst" class="btn btn-sm" type="button">⏮ Első</button>
+          <button id="vPrev" class="btn btn-sm" type="button">◀ Előző</button>
+          <button id="vPlay" class="btn btn-sm btn-primary" type="button">▶ Lejátszás</button>
+          <button id="vNext" class="btn btn-sm" type="button">Következő ▶</button>
+          <button id="vLast" class="btn btn-sm" type="button">Vége ⏭</button>
+          <div class="speed-wrap">
+            <label for="vSpeed">Sebesség:</label>
+            <input id="vSpeed" type="range" min="350" max="1900" step="50" value="1050" />
+          </div>
+        </div>
+        <div id="vizBanner" class="step-banner"></div>
+        <div class="svg-wrap">
+          <svg id="vizSvg" class="graph-svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Hiányzó színek csúcsonként &amp; legyező-állapot</div>
+        <div id="vizSidebar"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+document.documentElement.setAttribute('data-theme', 'dark');
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#d97706', '#7c3aed', '#0891b2', '#db2777'];
+      
+      let vNodes = [];
+      let vEdges = [];
+      let vMode = 'demo';
+      let vFrames = [];
+      let vFrameIdx = 0;
+      let vTimer = null;
+
+      function loadVizingPreset(name) {
+        stopVizPlay();
+        vNodes = [];
+        vEdges = [];
+        const add = (u, v) => vEdges.push({ id: vEdges.length, u, v });
+        if (name === 'jegyzet4') {
+          const coords = [
+            [95, 210], [185, 95], [185, 325], [320, 75],
+            [320, 305], [435, 195], [470, 80], [555, 200]
+          ];
+          coords.forEach(([x, y], i) => vNodes.push({ id: i, label: `v${i + 1}`, x, y }));
+          [[0,1],[0,2],[1,3],[1,4],[2,4],[4,5],[3,6],[5,6],[5,7],[3,5]].forEach(([a,b]) => add(a,b));
+        } else if (name === 'k5') {
+          for (let k = 0; k < 5; k++) {
+            const ang = -Math.PI / 2 + (2 * Math.PI * k) / 5;
+            vNodes.push({ id: k, label: `v${k + 1}`, x: 320 + 150 * Math.cos(ang), y: 210 + 150 * Math.sin(ang) });
+          }
+          [[2,3],[2,4],[0,4],[0,1],[0,3],[3,4],[0,2],[1,2],[1,3],[1,4]].forEach(([a,b]) => add(a,b));
+        } else if (name === 'k33') {
+          for (let i = 0; i < 3; i++) vNodes.push({ id: i, label: 'a' + (i + 1), x: 150 + i * 170, y: 105 });
+          for (let j = 0; j < 3; j++) vNodes.push({ id: 3 + j, label: 'b' + (j + 1), x: 150 + j * 170, y: 315 });
+          for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) add(i, 3 + j);
+        } else {
+          vNodes.push({ id: 0, label: 'u', x: 320, y: 210 });
+          for (let k = 0; k < 4; k++) {
+            const ang = -Math.PI / 2 + (2 * Math.PI * k) / 4;
+            vNodes.push({ id: 1 + k, label: `y${k}`, x: 320 + 145 * Math.cos(ang), y: 210 + 145 * Math.sin(ang) });
+          }
+          vNodes.push({ id: 5, label: 'w', x: 525, y: 210 });
+          [[1,2],[2,3],[3,4],[4,1],[2,5],[3,5],[0,2],[0,3],[0,4],[0,1]].forEach(([a,b]) => add(a,b));
+        }
+        rebuildVizing();
+      }
+
+      function computeVizingFrames() {
+        const n = vNodes.length;
+        const deg = new Array(n).fill(0);
+        vEdges.forEach(e => { deg[e.u]++; deg[e.v]++; });
+        const delta = Math.max(0, ...deg);
+        const k = delta + 1;
+        const edgeCol = new Array(vEdges.length).fill(0);
+        const frames = [];
+
+        const missingSet = (vid) => {
+          const used = new Set();
+          vEdges.forEach((e, idx) => { if (edgeCol[idx] > 0 && (e.u === vid || e.v === vid)) used.add(edgeCol[idx]); });
+          const m = [];
+          for (let c = 1; c <= k; c++) if (!used.has(c)) m.push(c);
+          return m;
+        };
+        const findEdgeIdx = (a, b) => vEdges.findIndex(e => (e.u === a && e.v === b) || (e.u === b && e.v === a));
+        const lbl = (vid) => vNodes[vid].label;
+
+        const snap = (extra) => ({
+          edgeCol: [...edgeCol], delta, k, u: null, v: null, fan: [],
+          kempePath: [], kempeColors: null, highlightEdge: null, status: 'running', ...extra
+        });
+
+        const processEdge = (eid, record) => {
+          const e = vEdges[eid];
+          let u = deg[e.u] >= deg[e.v] ? e.u : e.v;
+          let v = u === e.u ? e.v : e.u;
+
+          if (record) {
+            frames.push(snap({
+              u, v, fan: [v], highlightEdge: eid,
+              msg: `Kiválasztott színezetlen él: ${lbl(u)}–${lbl(v)}. A legyező alapja y₀ = ${lbl(v)} az u = ${lbl(u)} csúcs körül.`
+            }));
+          }
+
+          const fan = [v];
+          const inFan = new Set([v]);
+          while (true) {
+            const yLast = fan[fan.length - 1];
+            const mLast = missingSet(yLast);
+            let extended = false;
+            for (const otherE of vEdges) {
+              if (edgeCol[otherE.id] === 0) continue;
+              if (otherE.u !== u && otherE.v !== u) continue;
+              const z = otherE.u === u ? otherE.v : otherE.u;
+              if (inFan.has(z)) continue;
+              const col = edgeCol[otherE.id];
+              if (mLast.includes(col)) {
+                fan.push(z);
+                inFan.add(z);
+                extended = true;
+                if (record) {
+                  frames.push(snap({
+                    u, v, fan: [...fan], highlightEdge: eid,
+                    msg: `Legyező bővítése: a(z) ${lbl(u)}–${lbl(z)} él színe (${col}) hiányzik ${lbl(yLast)}-nél ⇒ y${fan.length - 1} = ${lbl(z)} bekerül a legyezőbe!`
+                  }));
+                }
+                break;
+              }
+            }
+            if (!extended) break;
+          }
+
+          const mU = missingSet(u);
+          const yL = fan[fan.length - 1];
+          const mYL = missingSet(yL);
+          const c = mU[0];
+          const nonCommonD = mYL.find(col => !mU.includes(col));
+          const d = (record && nonCommonD !== undefined) ? nonCommonD : mYL[0];
+
+          if (mU.includes(d)) {
+            if (record) {
+              frames.push(snap({
+                u, v, fan: [...fan], highlightEdge: eid,
+                msg: `Szerencsés eset: a(z) ${d} szín hiányzik ${lbl(yL)}-nél ÉS ${lbl(u)}-nál is! Nincs szükség Kempe-cserére — közvetlenül elforgatjuk a legyezőt.`
+              }));
+            }
+            for (let i = 0; i < fan.length - 1; i++) {
+              edgeCol[findEdgeIdx(u, fan[i])] = edgeCol[findEdgeIdx(u, fan[i + 1])];
+            }
+            edgeCol[findEdgeIdx(u, yL)] = d;
+            if (record) {
+              frames.push(snap({
+                u, v, fan: [...fan], highlightEdge: eid,
+                msg: `Legyező elforgatva! Minden u yᵢ₋₁ él megkapta u yᵢ színét, u y${fan.length - 1} pedig a(z) ${d} színt — az él kiszínezve!`
+              }));
+            }
+            return;
+          }
+
+          let jIdx = -1;
+          for (let i = 1; i < fan.length - 1; i++) {
+            if (edgeCol[findEdgeIdx(u, fan[i])] === d) { jIdx = i; break; }
+          }
+          if (jIdx === -1) {
+            for (let i = 1; i < fan.length; i++) {
+              if (edgeCol[findEdgeIdx(u, fan[i])] === d) { jIdx = i; break; }
+            }
+          }
+
+          const kempeEdges = [];
+          const kempeVerts = [u];
+          let curV = u;
+          let wantCol = d;
+          const seenEdge = new Set();
+          while (true) {
+            const nxtE = vEdges.find(ed => !seenEdge.has(ed.id) && edgeCol[ed.id] === wantCol && (ed.u === curV || ed.v === curV));
+            if (!nxtE) break;
+            seenEdge.add(nxtE.id);
+            kempeEdges.push(nxtE.id);
+            curV = nxtE.u === curV ? nxtE.v : nxtE.u;
+            kempeVerts.push(curV);
+            wantCol = wantCol === d ? c : d;
+          }
+
+          if (record) {
+            frames.push(snap({
+              u, v, fan: [...fan], highlightEdge: eid,
+              kempePath: [...kempeEdges], kempeColors: [c, d],
+              msg: `Kempe-út keresése: ${lbl(u)}-nál hiányzik c=${c}, ${lbl(yL)}-nél hiányzik d=${d} (ami u–${lbl(fan[jIdx])} színe). A ${c}–${d} váltakozó út: ${kempeVerts.map(lbl).join(' → ')}.`
+            }));
+          }
+
+          kempeEdges.forEach(keid => { edgeCol[keid] = edgeCol[keid] === c ? d : c; });
+
+          const yJMinus1 = fan[jIdx - 1];
+          const rotEnd = kempeVerts.includes(yJMinus1) ? fan.length - 1 : jIdx - 1;
+
+          if (record) {
+            frames.push(snap({
+              u, v, fan: fan.slice(0, rotEnd + 1), highlightEdge: eid,
+              kempePath: [...kempeEdges], kempeColors: [c, d],
+              msg: `Kempe-út átfordítva (${c} ↔ ${d})! Most már d=${d} hiányzik ${lbl(u)}-nál, és ${kempeVerts.includes(yJMinus1) ? `${lbl(yJMinus1)} rajta volt P-n, így a teljes legyező (y₀…${lbl(fan[rotEnd])}) forgatható d-vel.` : `${lbl(yJMinus1)} nem volt P-n, így a legyező y₀…${lbl(fan[rotEnd])} része érintetlen és forgatható d-vel.`}`
+            }));
+          }
+
+          for (let i = 0; i < rotEnd; i++) {
+            edgeCol[findEdgeIdx(u, fan[i])] = edgeCol[findEdgeIdx(u, fan[i + 1])];
+          }
+          edgeCol[findEdgeIdx(u, fan[rotEnd])] = d;
+
+          if (record) {
+            frames.push(snap({
+              u, v, fan: fan.slice(0, rotEnd + 1), highlightEdge: eid,
+              msg: `Legyező elforgatva (y₀…${lbl(fan[rotEnd])})! Az új él (${lbl(u)}–${lbl(v)}) színt kapott, és minden csúcsnál érvényes a színezés.`
+            }));
+          }
+        };
+
+        if (vMode === 'demo') {
+          for (let i = 0; i < vEdges.length - 1; i++) processEdge(i, false);
+          frames.push(snap({
+            u: vEdges[vEdges.length - 1].u, v: vEdges[vEdges.length - 1].v, highlightEdge: vEdges.length - 1,
+            msg: `Minden él ki van színezve legfeljebb Δ + 1 = ${k} színnel, egyetlen szürke szaggatott él (${lbl(vEdges[vEdges.length - 1].u)}–${lbl(vEdges[vEdges.length - 1].v)}) kivételével.`
+          }));
+          processEdge(vEdges.length - 1, true);
+        } else {
+          frames.push(snap({ msg: `Teljes Misra–Gries élszínezés indul (k = Δ + 1 = ${k} színnel).` }));
+          for (let i = 0; i < vEdges.length; i++) processEdge(i, true);
+        }
+
+        let valid = true;
+        for (let i = 0; i < vEdges.length; i++) {
+          if (edgeCol[i] < 1 || edgeCol[i] > k) valid = false;
+          for (let j = i + 1; j < vEdges.length; j++) {
+            const a = vEdges[i], b = vEdges[j];
+            if ((a.u === b.u || a.u === b.v || a.v === b.u || a.v === b.v) && edgeCol[i] === edgeCol[j]) valid = false;
+          }
+        }
+        const usedCols = new Set(edgeCol).size;
+        frames.push(snap({
+          status: valid ? 'ok' : 'fail',
+          msg: valid
+            ? `Kész! Érvényes élszínezés előállítva ${usedCols} színnel (Δ = ${delta}, Vizing-korlát Δ+1 = ${k}).`
+            : 'Hiba a színezés ellenőrzésekor!'
+        }));
+        return frames;
+      }
+
+      function renderVizing() {
+        const frame = vFrames[vFrameIdx];
+        document.getElementById('vizStepCounter').textContent = `${vFrameIdx + 1} / ${vFrames.length}`;
+        document.getElementById('vizHeaderPill').textContent = `Δ = ${frame.delta} | k = Δ + 1 = ${frame.k}`;
+
+        const banner = document.getElementById('vizBanner');
+        banner.className = 'step-banner' + (frame.status === 'ok' ? ' ok' : '');
+        banner.textContent = frame.msg;
+
+        const svg = document.getElementById('vizSvg');
+        svg.innerHTML = '';
+
+        const fanEdges = new Set();
+        if (frame.u !== null) {
+          frame.fan.forEach(y => {
+            const eid = vEdges.findIndex(e => (e.u === frame.u && e.v === y) || (e.u === y && e.v === frame.u));
+            if (eid >= 0) fanEdges.add(eid);
+          });
+        }
+        const kempeSet = new Set(frame.kempePath || []);
+
+        vEdges.forEach(e => {
+          const n1 = vNodes[e.u], n2 = vNodes[e.v];
+          const col = frame.edgeCol[e.id];
+          const isTarget = frame.highlightEdge === e.id;
+          const isFan = fanEdges.has(e.id);
+          const isKempe = kempeSet.has(e.id);
+
+          if (isFan || isKempe) {
+            const halo = document.createElementNS(SVG_NS, 'line');
+            halo.setAttribute('x1', n1.x); halo.setAttribute('y1', n1.y);
+            halo.setAttribute('x2', n2.x); halo.setAttribute('y2', n2.y);
+            halo.setAttribute('stroke', isKempe ? 'var(--warn)' : 'var(--primary)');
+            halo.setAttribute('stroke-width', '10'); halo.setAttribute('stroke-opacity', '0.25'); halo.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(halo);
+          }
+
+          const l = document.createElementNS(SVG_NS, 'line');
+          l.setAttribute('x1', n1.x); l.setAttribute('y1', n1.y);
+          l.setAttribute('x2', n2.x); l.setAttribute('y2', n2.y);
+          l.setAttribute('stroke', col > 0 ? PALETTE[(col - 1) % PALETTE.length] : 'var(--muted)');
+          l.setAttribute('stroke-width', isTarget || isFan || isKempe ? '4.5' : '3');
+          if (col === 0) l.setAttribute('stroke-dasharray', '6 5');
+          svg.appendChild(l);
+
+          if (col > 0) {
+            const mx = (n1.x + n2.x) / 2, my = (n1.y + n2.y) / 2;
+            const bg = document.createElementNS(SVG_NS, 'circle');
+            bg.setAttribute('cx', mx); bg.setAttribute('cy', my); bg.setAttribute('r', '9.5');
+            bg.setAttribute('fill', PALETTE[(col - 1) % PALETTE.length]);
+            svg.appendChild(bg);
+            const tx = document.createElementNS(SVG_NS, 'text');
+            tx.setAttribute('x', mx); tx.setAttribute('y', my + 3.5);
+            tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('font-size', '10'); tx.setAttribute('font-weight', '800');
+            tx.setAttribute('fill', '#fff');
+            tx.textContent = col;
+            svg.appendChild(tx);
+          }
+        });
+
+        const missingByV = vNodes.map(n => {
+          const used = new Set();
+          vEdges.forEach(e => {
+            const col = frame.edgeCol[e.id];
+            if (col > 0 && (e.u === n.id || e.v === n.id)) used.add(col);
+          });
+          const miss = [];
+          for (let c = 1; c <= frame.k; c++) if (!used.has(c)) miss.push(c);
+          return miss;
+        });
+
+        vNodes.forEach(n => {
+          const isU = frame.u === n.id;
+          const fanPos = frame.fan.indexOf(n.id);
+          const c = document.createElementNS(SVG_NS, 'circle');
+          c.setAttribute('cx', n.x); c.setAttribute('cy', n.y);
+          c.setAttribute('r', isU ? '21' : '18');
+          c.setAttribute('fill', isU ? 'rgba(37,99,235,0.18)' : fanPos >= 0 ? 'rgba(124,58,237,0.16)' : 'var(--surface)');
+          c.setAttribute('stroke', isU ? 'var(--primary)' : fanPos >= 0 ? 'var(--accent)' : 'var(--border)');
+          c.setAttribute('stroke-width', isU || fanPos >= 0 ? '3.2' : '2');
+          svg.appendChild(c);
+
+          const t = document.createElementNS(SVG_NS, 'text');
+          t.setAttribute('x', n.x); t.setAttribute('y', n.y + 4);
+          t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '11'); t.setAttribute('font-weight', '700');
+          t.setAttribute('fill', 'var(--text)');
+          t.textContent = isU ? `u (${n.label})` : fanPos >= 0 ? `y${fanPos}` : n.label;
+          svg.appendChild(t);
+        });
+
+        document.getElementById('vizSidebar').innerHTML = `
+          <div class="stat-box">
+            <strong>Aktuális legyező u körül:</strong><br/>
+            <span class="mono">${frame.fan.length ? frame.fan.map((vid, i) => `y${i}=${vNodes[vid].label}`).join(', ') : '—'}</span>
+            ${frame.kempeColors ? `<br/><strong>Kempe-út színei:</strong> <span class="mono">c=${frame.kempeColors[0]}, d=${frame.kempeColors[1]}</span>` : ''}
+          </div>
+          <div class="stat-box">
+            <strong>Hiányzó színek csúcsonként (k = ${frame.k}-ból):</strong>
+            <div style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.45rem;">
+              ${vNodes.map(n => {
+                const miss = missingByV[n.id];
+                const fanIdx = frame.fan.indexOf(n.id);
+                const tag = frame.u === n.id ? ' [u]' : fanIdx >= 0 ? ` [y${fanIdx}]` : '';
+                return `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
+                    <span class="mono"><strong>${n.label}${tag}</strong></span>
+                    <span style="display:flex;gap:0.25rem;flex-wrap:wrap;">
+                      ${miss.map(c => `<span class="color-dot" style="background:${PALETTE[(c-1)%PALETTE.length]}">${c}</span>`).join('')}
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('vFirst').disabled = vFrameIdx === 0;
+        document.getElementById('vPrev').disabled = vFrameIdx === 0;
+        document.getElementById('vNext').disabled = vFrameIdx >= vFrames.length - 1;
+        document.getElementById('vLast').disabled = vFrameIdx >= vFrames.length - 1;
+      }
+
+      function rebuildVizing() { stopVizPlay(); vFrames = computeVizingFrames(); vFrameIdx = 0; renderVizing(); }
+      function stopVizPlay() { if (vTimer) { clearInterval(vTimer); vTimer = null; } document.getElementById('vPlay').textContent = '▶ Lejátszás'; }
+
+      document.querySelectorAll('.viz-preset').forEach(b => b.addEventListener('click', () => loadVizingPreset(b.getAttribute('data-preset'))));
+      document.getElementById('vizModeDemo').addEventListener('click', () => {
+        vMode = 'demo';
+        document.getElementById('vizModeDemo').classList.add('btn-active');
+        document.getElementById('vizModeFull').classList.remove('btn-active');
+        rebuildVizing();
+      });
+      document.getElementById('vizModeFull').addEventListener('click', () => {
+        vMode = 'full';
+        document.getElementById('vizModeFull').classList.add('btn-active');
+        document.getElementById('vizModeDemo').classList.remove('btn-active');
+        rebuildVizing();
+      });
+      document.getElementById('vFirst').addEventListener('click', () => { stopVizPlay(); vFrameIdx = 0; renderVizing(); });
+      document.getElementById('vPrev').addEventListener('click', () => { stopVizPlay(); if (vFrameIdx > 0) { vFrameIdx--; renderVizing(); } });
+      document.getElementById('vNext').addEventListener('click', () => { stopVizPlay(); if (vFrameIdx < vFrames.length - 1) { vFrameIdx++; renderVizing(); } });
+      document.getElementById('vLast').addEventListener('click', () => { stopVizPlay(); vFrameIdx = vFrames.length - 1; renderVizing(); });
+      document.getElementById('vPlay').addEventListener('click', () => {
+        if (vTimer) { stopVizPlay(); return; }
+        if (vFrameIdx >= vFrames.length - 1) vFrameIdx = 0;
+        document.getElementById('vPlay').textContent = '⏸ Szünet';
+        const delay = 2050 - parseInt(document.getElementById('vSpeed').value, 10);
+        vTimer = setInterval(() => {
+          if (vFrameIdx < vFrames.length - 1) { vFrameIdx++; renderVizing(); } else stopVizPlay();
+        }, delay);
+      });
+
+      loadVizingPreset('jegyzet4');
+    })();
+  </script>
+</body>
+</html>

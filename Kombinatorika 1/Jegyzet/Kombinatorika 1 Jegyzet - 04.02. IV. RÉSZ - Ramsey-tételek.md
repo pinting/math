@@ -1,5 +1,7 @@
 ## 52. Ramsey tétele
 
+> **Interaktív animáció:** [Ramsey-számok (K₅, K₈, Paley(17)) & Schur-tétel](../../animations/ramsey-schur.html)
+
 > **Feladat (Fazekas Tünde *Ramsey tételéről* című anyagának bevezető példája nyomán).** Igaz-e, hogy egy $6$ fős társaságban biztosan van $3$ ember, akik mind jóban vannak egymással ($3$ fős **klikk**), vagy $3$, akik páronként nem kedvelik egymást ($3$-as **antiklikk**)? (Feltesszük, hogy a kedvelés – nem kedvelés kölcsönös.)
 
 Fogalmazzuk át gráfokra: a csúcsok a társaság $6$ tagja, az élek a kedvelési viszonyok. Egy $3$ fős klikk egy háromszög ($\triangle$) a $G$ gráfban, egy $3$-as antiklikk pedig három független csúcs — vagyis egy háromszög a $\overline{G}$ komplementer gráfban. Így szimmetrikusabb a megfogalmazás, ha a $K_6$ teljes gráf összes élét **két színnel színezzük**: **pirosra** az eredeti éleket (kedvelés), **kékre** a nem-éleket (nem kedvelés). A kérdés ekkor: **lesz-e biztosan piros vagy kék háromszög?**

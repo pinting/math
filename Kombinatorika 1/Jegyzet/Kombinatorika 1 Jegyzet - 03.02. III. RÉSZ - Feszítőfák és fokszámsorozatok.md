@@ -1,5 +1,7 @@
 ## 25. Minimális összsúlyú feszítőfa
 
+> **Interaktív animáció:** [Minimális feszítőfa: Kruskal vs. Pesszimista algoritmus](../../animations/feszitofa-kruskal.html)
+
 > **Feladat.** Adott egy összefüggő $G$ gráf, és minden $e \in E(G)$ élén egy $w(e) \ge 0$ **súly** (például az adott útszakasz megépítésének költsége). Keressünk **minimális összsúlyú feszítőfát**, vagyis olyan $T$ feszítőfát, amelyre a $w(T) = \sum_{e \in E(T)} w(e)$ összsúly a lehető legkisebb!
 
 Gyakorlati példa: néhány várost úgy szeretnénk úthálózattal összekötni, hogy bármelyikből bármelyikbe el lehessen jutni, és az építés a lehető legolcsóbb legyen. A felesleges utak (amelyek kört zárnak be) kidobhatók, tehát az optimális hálózat egy feszítőfa.
@@ -53,6 +55,8 @@ Az invariáns tehát megmarad. Az algoritmus végén $H$ maga is feszítőfa, é
 :::
 
 ## 26. Címkézett fák: a Cayley-tétel és a Prüfer-kód
+
+> **Interaktív animáció:** [Prüfer-kód oda-vissza animátor & Cayley-tétel](../../animations/prufer-kod.html)
 
 Eddig a fákat izomorfia erejéig számoltuk: a 21. szakasz táblázata szerint például $3$ különböző $5$ csúcsú fa van. Most **címkézett** fákat számolunk.
 
@@ -250,6 +254,8 @@ Töröljük az $xy$ élt, és vegyük hozzá a $v_tx$ és $v_ny$ éleket (ezek e
 :::
 
 ### A Havel–Hakimi-algoritmus
+
+> **Interaktív animáció:** [Fokszámsorozatok & Havel–Hakimi-algoritmus](../../animations/havel-hakimi.html)
 
 Az Erdős–Gallai-feltétel ellenőrzéséhez $n$ egyenlőtlenséget kell megvizsgálni, és ha teljesülnek, a gráfot még meg is kell találni. Az előadáson egy egyszerű, mohó algoritmust is láttunk, amely mindkét kérdést egyszerre megoldja.
 
