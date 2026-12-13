@@ -3443,7 +3443,7 @@ Most visszatérünk a könyv legelső kérdéseinek egyikéhez: mekkora egy mozg
 
 ## 66. A derivált fogalma
 
-> **Algoritmikus példa:** [A derivált: húrtól az érintőig](../animations/derivalt-hur-erinto.html)
+> **Algoritmikus példa:** [A derivált: húrtól az érintőig](../../animations/derivalt-hur-erinto.html)
 
 ### Két kérdés, egy válasz
 
@@ -3614,7 +3614,7 @@ Nyilvánvalóan (a 47. szakasz szerint): **$f'(a)$ pontosan akkor létezik, ha m
 
 ## 67. Differenciálási szabályok
 
-> **Algoritmikus példa:** [Deriváló gép: lépésenként, ellenőrzéssel](../animations/derivalo-gep.html)
+> **Algoritmikus példa:** [Deriváló gép: lépésenként, ellenőrzéssel](../../animations/derivalo-gep.html)
 
 A deriváltat ritkán számoljuk a definícióból. Ehelyett — ahogy a határértékeknél — szabályokat bizonyítunk, amelyekkel bonyolult függvények deriváltja egyszerűbbekéből összerakható.
 
@@ -3968,7 +3968,7 @@ az előjeltartás (53. szakasz) szerint $a$ egy $\dot{B}(a, \delta)$ pontozott k
 
 ## 74. Középértéktételek
 
-> **Algoritmikus példa:** [Középértéktételek: Rolle, Lagrange, Cauchy](../animations/kozepertektetelek.html)
+> **Algoritmikus példa:** [Középértéktételek: Rolle, Lagrange, Cauchy](../../animations/kozepertektetelek.html)
 
 Ez a három tétel a differenciálszámítás gerince. Mindhárom azt mondja ki, hogy ha egy függvény egy intervallumon „összességében” valahogyan változik, akkor van olyan pont, ahol a **pillanatnyi** változás pontosan ilyen.
 
@@ -4130,7 +4130,7 @@ A monotonitási tételek hatékony módszert adnak egyenlőtlenségek bizonyít�
 
 ## 77. Szélsőérték-feladatok
 
-> **Algoritmikus példa:** [Szélsőérték-feladatok (optimalizálás)](../animations/szelsoertek-feladatok.html)
+> **Algoritmikus példa:** [Szélsőérték-feladatok (optimalizálás)](../../animations/szelsoertek-feladatok.html)
 
 A gyakorlati alkalmazások jelentős része optimalizálás: valamit maximalizálni (hasznot, térfogatot, hatásfokot) vagy minimalizálni (költséget, időt, anyagfelhasználást) kell. A differenciálszámítás erre szisztematikus módszert ad.
 
@@ -4371,7 +4371,7 @@ Vagyis: **az első el nem tűnő (legalább másodrendű) derivált rendjének p
 
 ## 82. Teljes függvényvizsgálat
 
-> **Algoritmikus példa:** [Teljes függvényvizsgálat](../animations/fuggvenyvizsgalat.html)
+> **Algoritmikus példa:** [Teljes függvényvizsgálat](../../animations/fuggvenyvizsgalat.html)
 
 Az eddigi eszközök segítségével egy függvény grafikonját „biztos kézzel” fel tudjuk rajzolni: nemcsak néhány pontot számolunk ki, hanem tudjuk, hol nő, hol csökken, hol görbül felfelé vagy lefelé, és mi történik a „végeken”. A vizsgálat szokásos menete:
 
@@ -4443,7 +4443,7 @@ Stacionárius pontok: $x = 0$ és $x = 2$. Az $f'$ előjele: $x < 0$-ra $+$, $(0
 
 ## 83. A L'Hospital-szabály
 
-> **Algoritmikus példa:** [L'Hospital-léptető](../animations/lhospital-lepteto.html)
+> **Algoritmikus példa:** [L'Hospital-léptető](../../animations/lhospital-lepteto.html)
 
 A 26. szakaszban láttuk, hogy a $\frac{0}{0}$ és $\frac{\infty}{\infty}$ alakú határértékek **kritikusak**: a számláló és a nevező határértékéből semmi sem következik. Eddig ilyenkor ügyes átalakításokkal (egyszerűsítés, gyöktelenítés, nevezetes határértékek) boldogultunk. A L'Hospital-szabály általános módszert ad: **a hányados helyett a deriváltak hányadosának határértékét számoljuk.**
 
@@ -4508,7 +4508,7 @@ mert $\lim_{x \to 0}\frac{\ln(1 + \sin x)}{x} \overset{\text{L'H}}{=} \lim_{x \t
 
 ## 84. Taylor-polinomok és a Taylor-formula
 
-> **Algoritmikus példa:** [Taylor-polinomok és hibabecslés](../animations/taylor-polinomok.html)
+> **Algoritmikus példa:** [Taylor-polinomok és hibabecslés](../../animations/taylor-polinomok.html)
 
 Ha $f$ differenciálható $a$-ban, akkor $a$ közelében jól közelíthető az érintőjével:
 $$f(x) \approx T_1(x) = f(a) + f'(a)(x - a).$$
@@ -4641,7 +4641,7 @@ Az utóbbi a mértani sor (37. szakasz) — most azonban **függvényként** olv
 
 ## 86. Differenciálegyenletek
 
-> **Algoritmikus példa:** [Differenciálegyenletek: iránymező](../animations/differencialegyenletek-iranymezo.html)
+> **Algoritmikus példa:** [Differenciálegyenletek: iránymező](../../animations/differencialegyenletek-iranymezo.html)
 
 A differenciálszámítás legfontosabb alkalmazása talán az, hogy a természet törvényeit **differenciálegyenletek** formájában írhatjuk fel: a fizika, a kémia, a biológia és a közgazdaságtan számos törvénye azt mondja meg, hogyan **változik** egy mennyiség, nem azt, hogy mennyi. A feladat ilyenkor a változás törvényéből magát a mennyiséget meghatározni.
 

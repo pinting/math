@@ -610,7 +610,7 @@ Ebben a részben két új gondolat jelenik meg. Az egyik a **keresés**: hány k
 
 ## 9. Keresési feladatok: a barkochba
 
-> **Algoritmikus példa:** [Barkochba és bináris keresés (ellenfél-stratégia)](../animations/barkochba-ordog.html)
+> **Algoritmikus példa:** [Barkochba és bináris keresés (ellenfél-stratégia)](../../animations/barkochba-ordog.html)
 
 A **barkochba** ismert társasjáték: az egyik játékos gondol valamire, a másik eldöntendő (igen/nem) kérdésekkel próbálja kitalálni. (A játék nevét Bar Kochbáról, a Római Birodalom elleni 132–135-ös zsidó felkelés vezetőjéről kapta.) A matematikai változat a **keresési elmélet** egyik alapfeladata.
 
@@ -976,7 +976,7 @@ Az előadáson látott lépéseket kiegészítve a rekurzió felállításának 
 
 ## 14. Rácsutak és a tükrözési elv
 
-> **Algoritmikus példa:** [Rácsutak, Tükrözési elv & Folyó-probléma](../animations/racsutak-tukrozes.html)
+> **Algoritmikus példa:** [Rácsutak, Tükrözési elv & Folyó-probléma](../../animations/racsutak-tukrozes.html)
 
 A Catalan-számok előkészítéseként két, első ránézésre egymástól távoli feladatot vizsgálunk.
 
@@ -1309,7 +1309,7 @@ A hasonló feladatok megoldásának **általános háromlépéses receptje** min
 
 ## 16. A Catalan-számok rekurziója és alkalmazásai
 
-> **Algoritmikus példa:** [Catalan-rekurzió & bijekciók (háromszögelés, zárójelezés, bináris fa)](../animations/catalan-bijekciok.html)
+> **Algoritmikus példa:** [Catalan-rekurzió & bijekciók (háromszögelés, zárójelezés, bináris fa)](../../animations/catalan-bijekciok.html)
 
 ### Rekurzió
 
@@ -1651,7 +1651,7 @@ A gráfelmélet a XX. században fejlődött igazán önálló tudományterület
 
 ## 17. Gráfok, egyszerű gráfok, izomorfia
 
-> **Algoritmikus példa:** [Gráf-labor: interaktív szerkesztő és tételellenőrző](../animations/graf-labor.html)
+> **Algoritmikus példa:** [Gráf-labor: interaktív szerkesztő és tételellenőrző](../../animations/graf-labor.html)
 
 Egy gráf pontokból és az őket összekötő vonalakból áll. Rajzoljunk le néhányat:
 
@@ -1978,7 +1978,7 @@ Az utolsó bizonyítás egy önmagában is fontos képletet adott. A körmentes 
 
 ## 25. Minimális összsúlyú feszítőfa
 
-> **Algoritmikus példa:** [Minimális feszítőfa: Kruskal vs. Pesszimista algoritmus](../animations/feszitofa-kruskal.html)
+> **Algoritmikus példa:** [Minimális feszítőfa: Kruskal vs. Pesszimista algoritmus](../../animations/feszitofa-kruskal.html)
 
 > **Feladat.** Adott egy összefüggő $G$ gráf, és minden $e \in E(G)$ élén egy $w(e) \ge 0$ **súly** (például az adott útszakasz megépítésének költsége). Keressünk **minimális összsúlyú feszítőfát**, vagyis olyan $T$ feszítőfát, amelyre a $w(T) = \sum_{e \in E(T)} w(e)$ összsúly a lehető legkisebb!
 
@@ -2034,7 +2034,7 @@ Az invariáns tehát megmarad. Az algoritmus végén $H$ maga is feszítőfa, é
 
 ## 26. Címkézett fák: a Cayley-tétel és a Prüfer-kód
 
-> **Algoritmikus példa:** [Prüfer-kód oda-vissza animátor & Cayley-tétel](../animations/prufer-kod.html)
+> **Algoritmikus példa:** [Prüfer-kód oda-vissza animátor & Cayley-tétel](../../animations/prufer-kod.html)
 
 Eddig a fákat izomorfia erejéig számoltuk: a 21. szakasz táblázata szerint például $3$ különböző $5$ csúcsú fa van. Most **címkézett** fákat számolunk.
 
@@ -2233,7 +2233,7 @@ Töröljük az $xy$ élt, és vegyük hozzá a $v_tx$ és $v_ny$ éleket (ezek e
 
 ### A Havel–Hakimi-algoritmus
 
-> **Algoritmikus példa:** [Fokszámsorozatok & Havel–Hakimi-algoritmus](../animations/havel-hakimi.html)
+> **Algoritmikus példa:** [Fokszámsorozatok & Havel–Hakimi-algoritmus](../../animations/havel-hakimi.html)
 
 Az Erdős–Gallai-feltétel ellenőrzéséhez $n$ egyenlőtlenséget kell megvizsgálni, és ha teljesülnek, a gráfot még meg is kell találni. Az előadáson egy egyszerű, mohó algoritmust is láttunk, amely mindkét kérdést egyszerre megoldja.
 
@@ -2327,7 +2327,7 @@ Nézzük az egyszerű reguláris gráfokat kis $r$-ekre!
 
 ## 30. Euler-séták és Euler-körséták
 
-> **Algoritmikus példa:** [Euler-körséta & Hierholzer-befűzés](../animations/euler-korseta.html)
+> **Algoritmikus példa:** [Euler-körséta & Hierholzer-befűzés](../../animations/euler-korseta.html)
 
 A gráfelmélet születését egy **Leonhard Euler** által 1736-ban megoldott feladathoz kötik, a **königsbergi hidak problémájához**. Königsberg városát a Pregel folyó négy részre (két partra és két szigetre) osztotta, és a részeket hét híd kötötte össze. A kérdés: be lehet-e járni a várost úgy, hogy **minden hídon pontosan egyszer** menjünk át?
 
@@ -2438,7 +2438,7 @@ A Hamilton-út egy (nem zárt) **lánc**: ha $k$ szemet kiszedünk belőle, legf
 
 ## 32. Elégséges feltétel: a Dirac- és az Ore-tétel
 
-> **Algoritmikus példa:** [Hamilton-kör: Dirac/Ore keresztéles körzárás & Petersen-gráf](../animations/hamilton-dirac-ore.html)
+> **Algoritmikus példa:** [Hamilton-kör: Dirac/Ore keresztéles körzárás & Petersen-gráf](../../animations/hamilton-dirac-ore.html)
 
 Az elégséges feltételek azt mondják ki, hogy ha egy gráfnak „elég sok” éle van, akkor van Hamilton-köre.
 
@@ -2624,7 +2624,7 @@ Ebben a gráfban a csúcsokat sikerült $3$ színnel ($1, 2, 3$) jól kiszínezn
 
 ## 34. A kromatikus szám becslései: klikkszám és mohó színezés
 
-> **Algoritmikus példa:** [Mohó csúcsszínezés & Brooks-tétel (Lovász-sorrend)](../animations/moho-szines-brooks.html)
+> **Algoritmikus példa:** [Mohó csúcsszínezés & Brooks-tétel (Lovász-sorrend)](../../animations/moho-szines-brooks.html)
 
 Egy tetszőleges gráf kromatikus számának közvetlen kiszámítása nehéz feladat. Szükségünk van olyan könnyen számolható gráftulajdonságokra, amelyek alsó és felső korlátot adnak $\chi(G)$-re.
 
@@ -2827,7 +2827,7 @@ A gráf $k$ színnel való jó színezése tehát **teljesen ekvivalens azzal**,
 
 ## 35. Páros gráfok és a 2-színezhetőség
 
-> **Algoritmikus példa:** [Páros gráfok BFS-rétegezése & páratlan kör](../animations/paros-graf-bfs.html)
+> **Algoritmikus példa:** [Páros gráfok BFS-rétegezése & páratlan kör](../../animations/paros-graf-bfs.html)
 
 A színezések legegyszerűbb nemtriviális esete a $2$ színnel való színezhetőség: mikor elég $2$ szín egy gráf kiszínezéséhez?
 
@@ -3070,7 +3070,7 @@ Ez azonnal ad egy triviális alsó korlátot:
 
 ### Vizing tétele: az élkromatikus szám csodája
 
-> **Algoritmikus példa:** [Élszínezés: Vizing-tétel (Misra–Gries-legyező)](../animations/vizing-elszines.html)
+> **Algoritmikus példa:** [Élszínezés: Vizing-tétel (Misra–Gries-legyező)](../../animations/vizing-elszines.html)
 
 Vajon milyen messze eshet $\chi'(G)$ a maximális fokszámtól?
 A válasz a gráfelmélet egyik legszebb és legmeglepőbb tétele:
@@ -3254,7 +3254,7 @@ A külső tartomány ugyanolyan teljes jogú tartománya a síkrajznak, mint a b
 
 ## 38. Az Euler-formula síkgráfokra
 
-> **Algoritmikus példa:** [Síkgráfok: Euler-formula invariánsa (n − e + t = c + 1)](../animations/sikgraf-euler-formula.html)
+> **Algoritmikus példa:** [Síkgráfok: Euler-formula invariánsa (n − e + t = c + 1)](../../animations/sikgraf-euler-formula.html)
 
 Ha adott egy összefüggő síkbarajzolt gráf, amelynek $n$ csúcsa, $e$ éle és $t$ tartománya van, mi az összefüggés e három mennyiség között?
 Leonhard Euler 1752-ben fedezte fel ezt a csodálatos kapcsolatot a konvex poliéderek csúcsaira, éleire és lapjaira, amely síkgráfokra a következőképpen szól:
@@ -3728,7 +3728,7 @@ A $K_7$-nek $n = 7$ csúcsa és $e = 21 = 3 \cdot 7$ éle van: éppen a korláto
 
 ## 42. Az Euler-féle poliédertétel és a szabályos testek
 
-> **Algoritmikus példa:** [Platóni testek, élszám-korlátok és lap-egyenletrendszer](../animations/poliederek-elszam-korlatok.html)
+> **Algoritmikus példa:** [Platóni testek, élszám-korlátok és lap-egyenletrendszer](../../animations/poliederek-elszam-korlatok.html)
 
 Euler eredetileg nem síkgráfokra, hanem **testekre** fogalmazta meg a formuláját.
 
@@ -3834,7 +3834,7 @@ $$f_0 - f_1 + f_2 - \dots + (-1)^{n-1}f_{n-1} = 1 - (-1)^n.$$
 
 ## 43. Tartományok színezése és a duális gráf
 
-> **Algoritmikus példa:** [Duális gráf (G*) & tartományszínezés](../animations/dualis-graf.html)
+> **Algoritmikus példa:** [Duális gráf (G*) & tartományszínezés](../../animations/dualis-graf.html)
 
 Most visszatérünk a 36. szakasz végén elhalasztott kérdéshez. Egy síkba rajzolt gráf a síkot tartományokra bontja — gondoljunk egy térképre, ahol a tartományok az országok. Szeretnénk az országokat úgy kiszínezni, hogy a szomszédos országok különböző színűek legyenek.
 
@@ -3893,7 +3893,7 @@ A tartományok kiszínezéséhez szükséges színek minimális száma tehát $\
 
 ## 44. Az öt- és a hatszíntétel, a Fáry-tétel
 
-> **Algoritmikus példa:** [Ötszíntétel, Kempe-lánc & Fáry egyenesvonalú rajza](../animations/otszintetel-fary.html)
+> **Algoritmikus példa:** [Ötszíntétel, Kempe-lánc & Fáry egyenesvonalú rajza](../../animations/otszintetel-fary.html)
 
 Emlékeztető: $G$ síkbarajzolható gráf tartományainak színezése a $G^*$ duális gráf csúcsszínezésével egyenértékű, és $G^*$ is síkgráf. A kérdés tehát: **ha $G$ síkbarajzolható, mekkora lehet $\chi(G)$?**
 $$G \text{ síkbarajzolható} \implies \chi(G) \le 4 \quad (\text{Négyszín-tétel}), \qquad \text{illetve} \qquad \chi(G) \le 5, \quad \chi(G) \le 6.$$
@@ -4052,7 +4052,7 @@ A duális csúcsainak fokszáma a tartományok határoló éleinek száma, így 
 
 ## 46. Gráfparaméterek: független és lefogó halmazok
 
-> **Algoritmikus példa:** [Gráfparaméterek (α, τ, ν, ρ) és a Gallai-tételek](../animations/grafparameterek-gallai.html)
+> **Algoritmikus példa:** [Gráfparaméterek (α, τ, ν, ρ) és a Gallai-tételek](../../animations/grafparameterek-gallai.html)
 
 Egy **gráfparaméter** egy gráfhoz rendelt szám, amely nem függ a gráf lerajzolásától (izomorf gráfokra ugyanaz). Eddig ezekkel találkoztunk:
 
@@ -4114,7 +4114,7 @@ A két egyenlőtlenségből $\nu + \rho = n$. $\blacksquare$
 
 ## 47. Párosítások: a Hall-, a Frobenius- és a Tutte-tétel
 
-> **Algoritmikus példa:** [Párosítások: Magyar módszer, Hall- és Kőnig-tétel](../animations/parositas-hall-konig.html)
+> **Algoritmikus példa:** [Párosítások: Magyar módszer, Hall- és Kőnig-tétel](../../animations/parositas-hall-konig.html)
 
 Az előző szakasz négy paramétere közül most a $\nu(G)$-vel foglalkozunk. Emlékeztetőül: egy $M \subseteq E(G)$ élhalmaz **párosítás**, ha semelyik két élének nincs közös csúcsa, és $\nu(G)$ a legnagyobb párosítás élszáma. A **cél: minél több élt** szeretnénk kiválasztani úgy, hogy az élek páronként diszjunktak legyenek.
 
@@ -4258,7 +4258,7 @@ Egy teljes párosítás minden sorból és minden oszlopból pontosan egy $1$-es
 
 ### Általános gráfok teljes párosításai: a Tutte-tétel
 
-> **Algoritmikus példa:** [Tutte-tétel: páratlan komponensek és teljes párosítás](../animations/tutte-tetel.html)
+> **Algoritmikus példa:** [Tutte-tétel: páratlan komponensek és teljes párosítás](../../animations/tutte-tetel.html)
 
 Nem páros gráfokban az „$A$” és „$B$” oldal nem értelmes, mégis meg lehet fogalmazni egy hasonló szükséges és elégséges feltételt. Ha $X \subseteq V(G)$, jelölje
 $$c_{\mathrm{ptl}}(X)$$
@@ -4344,7 +4344,7 @@ Ez Kőnig élszínezési tételének (36. szakasz: páros gráfra $\chi'(G) = \D
 
 ## 48. A deficites Hall-tétel és a Kőnig-tétel
 
-> **Algoritmikus példa:** [Magyar módszer, deficites Hall- és Kőnig-tétel (ν = τ)](../animations/parositas-hall-konig.html)
+> **Algoritmikus példa:** [Magyar módszer, deficites Hall- és Kőnig-tétel (ν = τ)](../../animations/parositas-hall-konig.html)
 
 A Hall-tétel megmondja, mikor van $A$-t fedő párosítás. De mi a helyzet, ha a Hall-feltétel **nem** teljesül? Ekkor nincs $A$-t fedő párosítás — de mekkora a legnagyobb? A válasz meglepően pontos: a Hall-feltétel „hiánya” éppen a fedetlenül maradó csúcsok számát adja meg.
 
@@ -4457,7 +4457,7 @@ A Gallai-tétel két egyenletét ($\alpha + \tau = n$ és $\rho + \nu = n$) öss
 
 ## 49. Stabil párosítások
 
-> **Algoritmikus példa:** [Stabil párosítások: Gale–Shapley (Leányvásár) & blokkoló párok](../animations/stabil-parositas.html)
+> **Algoritmikus példa:** [Stabil párosítások: Gale–Shapley (Leányvásár) & blokkoló párok](../../animations/stabil-parositas.html)
 
 Eddig a párosításnál csak az számított, hogy két csúcs **összeköthető**-e. A valóságban a résztvevőknek gyakran **preferenciáik** is vannak: nem mindegy, kivel kerülnek párba.
 
@@ -5258,7 +5258,7 @@ Hasonlóan: egy összefüggő gráf pontosan akkor $2$-szeresen **élösszefügg
 
 ## 52. Ramsey tétele
 
-> **Algoritmikus példa:** [Ramsey-számok (K₅, K₈, Paley(17)) & Schur-tétel](../animations/ramsey-schur.html)
+> **Algoritmikus példa:** [Ramsey-számok (K₅, K₈, Paley(17)) & Schur-tétel](../../animations/ramsey-schur.html)
 
 > **Feladat (Fazekas Tünde *Ramsey tételéről* című anyagának bevezető példája nyomán).** Igaz-e, hogy egy $6$ fős társaságban biztosan van $3$ ember, akik mind jóban vannak egymással ($3$ fős **klikk**), vagy $3$, akik páronként nem kedvelik egymást ($3$-as **antiklikk**)? (Feltesszük, hogy a kedvelés – nem kedvelés kölcsönös.)
 
@@ -5614,7 +5614,7 @@ $$e \le \frac{2n + \sqrt{4n^2 + 16n^2(n - 1)}}{8} = \frac{n}{4}\left(1 + \sqrt{4
 
 ## 55. Turán tétele
 
-> **Algoritmikus példa:** [Turán tétele és a Turán-gráf T(n, r)](../animations/turan-tetel.html)
+> **Algoritmikus példa:** [Turán tétele és a Turán-gráf T(n, r)](../../animations/turan-tetel.html)
 
 Most térjünk át a másik általánosításra: a $K_3$ helyett a $K_{r+1}$ teljes részgráfot tiltjuk meg. Turán Pál 1941-ben válaszolta meg a kérdést: hány éle lehet egy $n$ csúcsú gráfnak, ha nem tartalmaz $K_{r+1}$-et? Ehhez a páros gráfok általánosítására van szükség.
 
@@ -5700,7 +5700,7 @@ A tétel ellenőrzéseképpen: $n = 11$, $r = 4$ esetén $\left(1 - \frac14\righ
 
 ## 56. Halmazrendszerek: a Sperner-tétel és az LYM-egyenlőtlenség
 
-> **Algoritmikus példa:** [Boole-háló, Sperner-tétel & LYM-egyenlőtlenség](../animations/sperner-boole-halo.html)
+> **Algoritmikus példa:** [Boole-háló, Sperner-tétel & LYM-egyenlőtlenség](../../animations/sperner-boole-halo.html)
 
 Az utolsó szakaszokban a gráfok helyett **halmazrendszerekkel** (**hipergráfokkal**) foglalkozunk — ez a gráfok természetes általánosítása. Legyen $V = \{1, 2, \dots, n\} = [n]$ az alaphalmaz (képzeljük el egy város $n$ lakosának), és legyen $\mathcal{F} = \{C_1, C_2, \dots, C_m\}$ ($C_i \subseteq V$) egy részhalmazokból álló család (**halmazrendszer**; a $C_i$ halmazokat tekinthetjük **kluboknak** vagy **hiperéleknek**). Ha minden $C_i$ kételemű, éppen egy gráf élhalmazát kapjuk.
 
@@ -5843,7 +5843,7 @@ Következésképpen a középső szint mérete felső korlát a láncok számár
 
 ## 58. Metsző halmazrendszerek: az Erdős–Ko–Rado-tétel
 
-> **Algoritmikus példa:** [Erdős–Ko–Rado-tétel: Katona ciklikus módszere](../animations/katona-ekr.html)
+> **Algoritmikus példa:** [Erdős–Ko–Rado-tétel: Katona ciklikus módszere](../../animations/katona-ekr.html)
 
 A Sperner-rendszereknél a tiltott viszony a tartalmazás volt. Most egy másik természetes megszorítást vizsgálunk: egy $n$ lakosú városban ($V = \{1, 2, \dots, n\}$) szeretnénk $m$ darab klubot ($\mathcal{F} = \{C_1, \dots, C_m\}$) alakítani úgy, hogy **bármely két klubnak kell legyen közös tagja**!
 

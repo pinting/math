@@ -228,7 +228,7 @@ Most mindkét oldalt elosztva $p_1^{\alpha_1}$-gyel, az $n / p_1^{\alpha_1}$ sz�
 
 ### 2.1. Eratoszthenész szitája
 
-> **Algoritmikus példa:** [Eratoszthenész szitája](../animations/eratoszthenesz-szitaja.html)
+> **Algoritmikus példa:** [Eratoszthenész szitája](../../../animations/eratoszthenesz-szitaja.html)
 
 Eratoszthenész (i. e. 276 körül – i. e. 194 körül) az észak-afrikai Kürénében született, és az alexandriai könyvtár vezetőjeként működött. Matematikus, földrajztudós, csillagász, filozófus, költő és zenész volt egy személyben; nevéhez fűződik a Föld kerületének első tudományos meghatározása is. Fiatal korában „Bétának” becézték, arra utalva, hogy sok mindennel foglalkozik, de mindenben csak a második legjobb (a béta a görög ábécé második betűje); később sokoldalúságáért inkább „Pentatlosznak”, öttusázónak nevezték.
 
@@ -650,7 +650,7 @@ A fő nehézség tehát annak bizonyítása, hogy $\mathbb{Z}$-ben a kitüntetet
 
 ### 3.3. Az euklideszi algoritmus
 
-> **Algoritmikus példa:** [Euklideszi & Kiterjesztett euklideszi algoritmus (Bézout)](../animations/euklideszi-algoritmus.html)
+> **Algoritmikus példa:** [Euklideszi & Kiterjesztett euklideszi algoritmus (Bézout)](../../../animations/euklideszi-algoritmus.html)
 
 Az euklideszi algoritmus nevét az ókori görög matematikusról, Eukleidészről kapta, aki az *Elemek* című művében írta le (i. e. 300 körül). Ez az egyik legrégebbi, ma is gyakran használt algoritmus.
 
@@ -1050,7 +1050,7 @@ $$\varphi(30) = 30 \cdot \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right
 
 ### Az Euler–Fermat-tétel
 
-> **Algoritmikus példa:** [Maradékrendszerek & Euler–Fermat „keveredés”](../animations/euler-fermat-maradek.html)
+> **Algoritmikus példa:** [Maradékrendszerek & Euler–Fermat „keveredés”](../../../animations/euler-fermat-maradek.html)
 
 Elérkeztünk a számelmélet egyik legnevezetesebb tételéhez.
 
@@ -1106,7 +1106,7 @@ Vagyis $p \mid f(m)$. Mivel $m > N_0$, $f(m)$ prím, és osztja a $p$ prím, ez�
 
 ## 7. Moduláris hatványozás
 
-> **Algoritmikus példa:** [Moduláris hatványozás (ismételt négyzetre emelés)](../animations/modularis-hatvanyozas.html)
+> **Algoritmikus példa:** [Moduláris hatványozás (ismételt négyzetre emelés)](../../../animations/modularis-hatvanyozas.html)
 
 Számítsuk ki $2^{331}$ maradékát $17$-tel osztva! Ilyen feladat a titkosítási eljárásokban (24. fejezet) óriási, több száz jegyű számokkal fordul elő, ezért fontos, hogy *gyorsan* el tudjuk végezni.
 
@@ -1144,7 +1144,7 @@ Tehát $3^{2026} \equiv 30 \pmod{101}$. (Figyeljük meg, mennyit segít, hogy ne
 
 ## 8. Lineáris kongruencia
 
-> **Algoritmikus példa:** [Lineáris kongruencia & Diofantikus egyenletek](../animations/linearis-kongruencia-diofantikus.html)
+> **Algoritmikus példa:** [Lineáris kongruencia & Diofantikus egyenletek](../../../animations/linearis-kongruencia-diofantikus.html)
 
 Lineáris kongruenciákkal sokoldalú alkalmazhatóságuk miatt már az ókori Indiában is foglalkoztak, például a csillagászatban, az égitestek mozgásának kiszámításakor. A fejezet első részében megnézzük, hogyan oldható meg egy lineáris kongruencia a $\varphi$ függvény segítségével, majd rátérünk Brahmagupta (598–668) indiai matematikus módszerére, amely lényegesen gyorsabb. Brahmaguptáról érdemes megjegyezni, hogy a nullát önálló számként kezelte, és ismertette a negatív számokkal végzett műveletek szabályait is.
 
@@ -1627,7 +1627,7 @@ Eddig egyetlen, lineáris kongruenciával foglalkoztunk. A negyedik részben el�
 
 ## 13. Kínai maradéktétel
 
-> **Algoritmikus példa:** [Kínai maradéktétel (CRT) & Tóruszrács](../animations/kinai-maradektetel.html)
+> **Algoritmikus példa:** [Kínai maradéktétel (CRT) & Tóruszrács](../../../animations/kinai-maradektetel.html)
 
 A számelmélet egyik legrégebbi tétele a **kínai maradéktétel**. Első ismert megfogalmazása a *Szun Cu* (Sunzi) nevéhez kötött kínai matematikai kézikönyvben, a *Sunzi Suanjing*-ben található, amely a Kr. u. 3–5. századból származik. A tétel több kongruenciából álló, úgynevezett **szimultán kongruenciarendszerek** megoldhatóságára ad választ, sőt van olyan változata is, amelynek bizonyítása meg is konstruálja a megoldást — mi is ilyet mutatunk. A kézikönyv híres feladata így szól:
 
@@ -1713,7 +1713,7 @@ típusú kongruenciák vizsgálatára, ahol $p$ prím és $\alpha \ge 1$.
 
 ### 14.1. Prímhatvány modulusú kongruenciák
 
-> **Algoritmikus példa:** [Prímhatvány modulus & Hensel-felemelés](../animations/hensel-felemeles.html)
+> **Algoritmikus példa:** [Prímhatvány modulus & Hensel-felemelés](../../../animations/hensel-felemeles.html)
 
 A prímhatvány modulusú kongruencia egyszerűen visszavezethető prím modulusúra. Ezt egy példán mutatjuk be.
 
@@ -1799,7 +1799,7 @@ Az indukciós feltevés szerint a $g(x) \equiv 0 \pmod p$ kongruenciának legfel
 
 ## 15. Wilson tétele
 
-> **Algoritmikus példa:** [Wilson tétele: (p−1)! ≡ −1 (mod p) párosítás](../animations/wilson-tetele.html)
+> **Algoritmikus példa:** [Wilson tétele: (p−1)! ≡ −1 (mod p) párosítás](../../../animations/wilson-tetele.html)
 
 A Wilson-tétel első írásos formája Ibn al-Hajszamtól (latinosan Alhazen, kb. 965–1040), arab matematikustól, fizikustól és csillagásztól származik. A történet szerint az egyiptomi kalifa megbízta, hogy a Nílus — a terméshez szükséges — évenkénti áradását folyamszabályozással biztosítsa. Amikor a munka nem járt sikerrel, Ibn al-Hajszam a kalifa haragjától tartva őrültséget színlelt; a kalifa halála után elkobzott vagyonát visszakapta, és haláláig Egyiptomban élt.
 
@@ -1939,7 +1939,7 @@ Az ötödik rész olyan függvényekkel foglalkozik, amelyek minden pozitív eg�
 
 ## 17. Számelméleti függvények
 
-> **Algoritmikus példa:** [φ(ab)=φ(a)φ(b) táblázat & ∑φ(d)=n törtek](../animations/phi-multiplikativitas.html)
+> **Algoritmikus példa:** [φ(ab)=φ(a)φ(b) táblázat & ∑φ(d)=n törtek](../../../animations/phi-multiplikativitas.html)
 
 Számelméleti függvényekkel már sokszor találkoztunk, csak nem neveztük őket így.
 
@@ -2119,7 +2119,7 @@ törteket, és hozzuk mindegyiket legegyszerűbb alakra. Mindegyik $\frac{a}{d}$
 
 ### A Möbius-féle megfordítási formula
 
-> **Algoritmikus példa:** [Möbius-inverzió és Dirichlet-szorzás osztópárokon](../animations/mobius-inverzio.html)
+> **Algoritmikus példa:** [Möbius-inverzió és Dirichlet-szorzás osztópárokon](../../../animations/mobius-inverzio.html)
 
 Fontos ismerni a **Möbius-féle megfordítási formulát** is: ha ismerjük egy függvény összegzési függvényét, abból visszakaphatjuk magát a függvényt.
 
@@ -2262,7 +2262,7 @@ A hatodik részben a hatványok maradékait vizsgáljuk közelebbről. Az Euler�
 
 ## 19. Rend
 
-> **Algoritmikus példa:** [Rend (oₘ(a)) & Primitív gyökök (h(d)=φ(d))](../animations/rend-primitiv-gyok.html)
+> **Algoritmikus példa:** [Rend (oₘ(a)) & Primitív gyökök (h(d)=φ(d))](../../../animations/rend-primitiv-gyok.html)
 
 Az Euler–Fermat-tételből következik, hogy ha $(a, m) = 1$, akkor van olyan $t$ pozitív egész, amelyre
 $$a^t \equiv 1 \pmod m, \qquad (19.1)$$
@@ -2431,7 +2431,7 @@ Valóban, a kis Fermat-tétel szerint $p \mid g^{p-1} - 1 = \left(g^{\frac{p-1}{
 
 ## 21. Diszkrét logaritmus (index)
 
-> **Algoritmikus példa:** [Diszkrét logaritmus (index) & Binom kongruencia](../animations/diszkret-logaritmus.html)
+> **Algoritmikus példa:** [Diszkrét logaritmus (index) & Binom kongruencia](../../../animations/diszkret-logaritmus.html)
 
 Gauss a logaritmusfüggvény moduláris megfelelőjét is megalkotta.
 
@@ -2507,7 +2507,7 @@ $$p - 1 \ \Big|\ \operatorname{ind} a \cdot \frac{p-1}{e} \iff \frac{p-1}{e} \cd
 
 ## 22. Diffie–Hellman-kulcscsere
 
-> **Algoritmikus példa:** [Diffie–Hellman-kulcscsere (Aliz, Bob, Éva)](../animations/diffie-hellman.html)
+> **Algoritmikus példa:** [Diffie–Hellman-kulcscsere (Aliz, Bob, Éva)](../../../animations/diffie-hellman.html)
 
 Ha a modulus nagyon nagy, a diszkrét logaritmus kiszámítása — a moduláris hatványozással ellentétben — nagyon lassú. Erre a különbségre épül a kriptográfia egyik leghíresebb eljárása, a **Diffie–Hellman-kulcscsere** (Whitfield Diffie és Martin Hellman, 1976), amely Ralph Merkle egy ötletén alapul. Ez a nyilvános kulcsú kriptográfia egyik legfontosabb fejezete: a felek úgy állapodnak meg egy közös titkos kulcsban, hogy *teljes kommunikációjuk nyilvános*, mégsem tudja más kitalálni a kulcsot.
 
@@ -2723,7 +2723,7 @@ A fenti algoritmusnak van egy lassú lépése: a faktorizálás, ugyanis a fakto
 
 ### A Gauss-lemma
 
-> **Algoritmikus példa:** [Gauss-lemma & Kvadratikus reciprocitás rácsa](../animations/kvadratikus-reciprocitas.html)
+> **Algoritmikus példa:** [Gauss-lemma & Kvadratikus reciprocitás rácsa](../../../animations/kvadratikus-reciprocitas.html)
 
 A 23.6. és a 23.7. Tétel bizonyítása Gauss következő lemmáján alapul.
 
@@ -2783,7 +2783,7 @@ ami (mivel $\left(\frac{q}{p}\right)^2 = 1$) a bizonyítandó állítás. $\blac
 
 ### 23.1. A Jacobi-szimbólum
 
-> **Algoritmikus példa:** [Jacobi-szimbólum számítási algoritmusa](../animations/jacobi-szimbolum.html)
+> **Algoritmikus példa:** [Jacobi-szimbólum számítási algoritmusa](../../../animations/jacobi-szimbolum.html)
 
 A Legendre-szimbólum kiszámításának leglassabb lépése az, amikor a „számlálót” prímtényezőkre bontjuk. Ez megkerülhető az úgynevezett Jacobi-szimbólummal.
 
@@ -2891,7 +2891,7 @@ Ha a Vernam-féle eljárás kulcsaként a fenti, Legendre-szimbólummal megadott
 
 ### 24.3. Az RSA
 
-> **Algoritmikus példa:** [RSA titkosítási eljárás](../animations/rsa-titkositas.html)
+> **Algoritmikus példa:** [RSA titkosítási eljárás](../../../animations/rsa-titkositas.html)
 
 Ron Rivest, Adi Shamir és Leonard Adleman 1977-ben alkotta meg az egyik legismertebb titkosítási eljárást, az RSA-t (a név a szerzők nevének kezdőbetűiből ered; a cikk 1978-ban jelent meg). Az RSA évtizedek óta számtalan informatikai és kommunikációs rendszerben játszik jelentős szerepet. Az alkalmazás során nagyon fontos a körültekintő megvalósítás, és hogy az alapvető biztonsági szempontok mellett az apróságoknak tűnő dolgokra is ügyeljünk: ilyen például, hogy az algoritmusban szereplő $p$ és $q$ prímek ne legyenek túl közel egymáshoz; de más fontos feltételek is vannak, amelyek részletezésére nem térünk ki.
 
