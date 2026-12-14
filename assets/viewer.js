@@ -37,7 +37,7 @@
     [/✗/g, '<span class="sym-bad">✗</span>'],
     [/★/g, '<span class="sym-star">★</span>'],
     [/⟺/g, '&#x27FA;'],
-    [/ₙ/g, '<sub>n</sub>'],
+    [/ₙ/g, '<sub data-md-atomic="true" data-md-source="ₙ">n</sub>'],
   ];
 
   const MATH_PATTERN = /(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$|(?<!\\)\$([^$\n]+?)(?<!\\)\$/g;
@@ -79,6 +79,25 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
+  }
+
+  function escapeHtmlAttr(text) {
+    return escapeHtml(text)
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/\r/g, '&#13;')
+      .replace(/\n/g, '&#10;');
+  }
+
+  function annotateRootHtmlTag(html, attributes) {
+    const attrPairs = [];
+    for (const [name, value] of Object.entries(attributes)) {
+      if (value === undefined || value === null) continue;
+      attrPairs.push(`${name}="${escapeHtmlAttr(value)}"`);
+    }
+    if (attrPairs.length === 0) return html;
+    const attrString = ` ${attrPairs.join(' ')}`;
+    return html.replace(/^(\s*<[a-zA-Z][a-zA-Z0-9-]*)\b/, (match) => `${match}${attrString}`);
   }
 
   function decodeHtmlEntities(text) {
@@ -142,21 +161,29 @@
     return result;
   }
 
-  function renderKatex(tex, displayMode) {
+  function renderKatex(tex, displayMode, rawSource) {
+    let html;
     if (!window.katex) {
-      return `<code>${escapeHtml(tex)}</code>`;
+      html = `<code>${escapeHtml(tex)}</code>`;
+    } else {
+      try {
+        html = window.katex.renderToString(normalizeTex(tex), {
+          displayMode: Boolean(displayMode),
+          throwOnError: false,
+          strict: false,
+          macros: KATEX_MACROS,
+        });
+      } catch {
+        html = `<code>${escapeHtml(tex)}</code>`;
+      }
     }
 
-    try {
-      return window.katex.renderToString(normalizeTex(tex), {
-        displayMode: Boolean(displayMode),
-        throwOnError: false,
-        strict: false,
-        macros: KATEX_MACROS,
-      });
-    } catch {
-      return `<code>${escapeHtml(tex)}</code>`;
-    }
+    if (rawSource === undefined) return html;
+    return annotateRootHtmlTag(html, {
+      'data-md-atomic': 'true',
+      'data-md-display': displayMode ? 'true' : undefined,
+      'data-md-source': rawSource,
+    });
   }
 
   function renderInlineMathInElement(element) {
@@ -182,12 +209,26 @@
     return { text, items };
   }
 
+  function renderCodeBlock(block) {
+    const fenceMatch = block.match(/^(`{3,})([^\n]*)/);
+    const fence = fenceMatch ? fenceMatch[1] : '```';
+    const lang = fenceMatch ? fenceMatch[2].trim() : '';
+    const rendered = window.marked
+      ? window.marked.parse(block, { gfm: true })
+      : `<pre><code>${escapeHtml(block)}</code></pre>`;
+    return annotateRootHtmlTag(rendered, {
+      'data-md-fence': fence,
+      'data-md-lang': lang || undefined,
+    });
+  }
+
   function parseMarkdownFragment(source, codeBlocks) {
     const mathExpressions = [];
-    const protectedSource = source.replace(MATH_PATTERN, (_, displayTex, inlineTex) => {
+    const protectedSource = source.replace(MATH_PATTERN, (match, displayTex, inlineTex) => {
       const index = mathExpressions.length;
       const isDisplay = displayTex !== undefined;
       mathExpressions.push({
+        raw: match,
         tex: isDisplay ? displayTex : inlineTex,
         display: isDisplay,
       });
@@ -198,26 +239,24 @@
       ? window.marked.parse(protectedSource, { gfm: true, breaks: false })
       : `<pre>${escapeHtml(protectedSource)}</pre>`;
 
-    html = html.replace(/@@MATH_(\d+)@@/g, (_, index) => {
-      const item = mathExpressions[Number(index)];
-      return renderKatex(item.tex, item.display);
-    });
-
-    html = html.replace(/(?:<p>)?@@CODEBLOCK_(\d+)@@(?:<\/p>)?/g, (_, index) => {
-      const block = codeBlocks[Number(index)];
-      return window.marked
-        ? window.marked.parse(block, { gfm: true })
-        : `<pre><code>${escapeHtml(block)}</code></pre>`;
-    });
-
     for (const [pattern, replacement] of HTML_SYMBOL_REPLACEMENTS) {
       html = html.replace(pattern, replacement);
     }
 
     html = html.replace(
       /(?<![a-zA-Z0-9])([ℕℤℚℝℂ])(?![a-zA-Z0-9])/g,
-      (symbol) => renderKatex(symbol, false)
+      (symbol) => renderKatex(symbol, false, symbol)
     );
+
+    html = html.replace(/@@MATH_(\d+)@@/g, (_, index) => {
+      const item = mathExpressions[Number(index)];
+      return renderKatex(item.tex, item.display, item.raw);
+    });
+
+    html = html.replace(/(?:<p>)?@@CODEBLOCK_(\d+)@@(?:<\/p>)?/g, (_, index) => {
+      const block = codeBlocks[Number(index)];
+      return renderCodeBlock(block);
+    });
 
     return html;
   }
@@ -226,7 +265,12 @@
     const normalized = rawText.replace(/\r\n/g, '\n');
 
     const codeStage = extractBlocks(normalized, FENCED_CODE_PATTERN, 'CODEBLOCK', (match) => match);
-    const tikzStage = extractBlocks(codeStage.text, TIKZ_BLOCK_PATTERN, 'TIKZBLOCK', (_, core) => core);
+    const tikzStage = extractBlocks(
+      codeStage.text,
+      TIKZ_BLOCK_PATTERN,
+      'TIKZBLOCK',
+      (match, core) => ({ core, raw: match })
+    );
     const shadedStage = extractBlocks(
       tikzStage.text,
       SHADED_BLOCK_PATTERN,
@@ -237,7 +281,7 @@
     let html = parseMarkdownFragment(shadedStage.text, codeStage.items);
     html = html.replace(/(?:<p>)?@@SHADEDDIV_(\d+)@@(?:<\/p>)?/g, (_, index) => {
       const box = shadedStage.items[Number(index)];
-      return `<div class="shaded-box ${box.variant}">${parseMarkdownFragment(box.inner, codeStage.items)}</div>`;
+      return `<div class="shaded-box ${box.variant}" data-md-box="${escapeHtmlAttr(box.variant)}">${parseMarkdownFragment(box.inner, codeStage.items)}</div>`;
     });
 
     return { html, tikzBlocks: tikzStage.items };
@@ -270,19 +314,23 @@
       const match = textNode.nodeValue.match(/@@TIKZBLOCK_(\d+)@@/);
       if (!match) continue;
 
-      const tikzSource = tikzBlocks[Number(match[1])];
+      const tikzBlock = tikzBlocks[Number(match[1])];
       let figure = null;
       try {
         if (window.Tikz2Svg) {
-          figure = window.Tikz2Svg.render(tikzSource, renderInlineMathInElement);
+          figure = window.Tikz2Svg.render(tikzBlock.core, renderInlineMathInElement);
         }
       } catch (error) {
         console.warn('TikZ render error:', error);
       }
 
       if (!figure) {
-        figure = createTikzFallback(tikzSource);
+        figure = createTikzFallback(tikzBlock.core);
       }
+
+      figure.dataset.mdAtomic = 'true';
+      figure.dataset.mdBlock = 'true';
+      figure.dataset.mdSource = tikzBlock.raw;
 
       const parent = textNode.parentNode;
       if (parent && parent.tagName === 'P' && parent.childNodes.length === 1) {
@@ -321,6 +369,7 @@
       anchor.href = `#${id}`;
       anchor.textContent = '#';
       anchor.setAttribute('aria-label', 'Hivatkozás erre a szakaszra');
+      anchor.dataset.mdIgnore = 'true';
       heading.appendChild(anchor);
       return;
     }
@@ -329,6 +378,7 @@
     link.className = 'heading-link';
     link.href = `#${id}`;
     link.title = 'Kattints a hivatkozáshoz / könyvjelzőzéshez';
+    link.dataset.mdUnwrap = 'true';
     while (heading.firstChild) {
       link.appendChild(heading.firstChild);
     }
@@ -361,12 +411,16 @@
   // Link rewriting & algorithm callouts
   // ---------------------------------------------------------------------------
 
-  function createComputerIcon() {
+  function createComputerIcon(originalMarkdown) {
     const span = document.createElement('span');
     span.className = 'anim-icon-wrap';
     span.title = 'Algoritmikus példa';
     span.setAttribute('role', 'img');
     span.setAttribute('aria-label', 'Algoritmikus példa');
+    if (originalMarkdown !== undefined) {
+      span.dataset.mdAtomic = 'true';
+      span.dataset.mdSource = originalMarkdown;
+    }
     span.innerHTML = COMPUTER_ICON_SVG;
     return span;
   }
@@ -375,15 +429,19 @@
     const prev = linkEl.previousSibling;
     if (!prev) return;
 
-    if (prev.nodeType === Node.TEXT_NODE && ALGORITHM_LABEL_SUFFIX.test(prev.nodeValue)) {
-      const remainder = prev.nodeValue.replace(ALGORITHM_LABEL_SUFFIX, '');
-      if (remainder) {
-        prev.nodeValue = remainder;
-        linkEl.parentNode.insertBefore(createComputerIcon(), linkEl);
-      } else {
-        prev.replaceWith(createComputerIcon());
+    if (prev.nodeType === Node.TEXT_NODE) {
+      const suffixMatch = prev.nodeValue.match(ALGORITHM_LABEL_SUFFIX);
+      if (suffixMatch) {
+        const remainder = prev.nodeValue.slice(0, suffixMatch.index);
+        const icon = createComputerIcon(suffixMatch[0]);
+        if (remainder) {
+          prev.nodeValue = remainder;
+          linkEl.parentNode.insertBefore(icon, linkEl);
+        } else {
+          prev.replaceWith(icon);
+        }
+        return;
       }
-      return;
     }
 
     if (
@@ -393,13 +451,14 @@
       prev.previousSibling.nodeName === 'STRONG' &&
       prev.previousSibling.textContent.trim() === ALGORITHM_LABEL_EXACT
     ) {
-      prev.previousSibling.replaceWith(createComputerIcon());
+      const strongText = prev.previousSibling.textContent;
+      prev.previousSibling.replaceWith(createComputerIcon(`**${strongText}**${prev.nodeValue}`));
       prev.remove();
       return;
     }
 
     if (prev.nodeName === 'STRONG' && prev.textContent.trim() === ALGORITHM_LABEL_EXACT) {
-      prev.replaceWith(createComputerIcon());
+      prev.replaceWith(createComputerIcon(`**${prev.textContent}**`));
     }
   }
 
@@ -410,6 +469,7 @@
 
       const algorithmMatch = href.match(ALGORITHM_LINK_PATTERN);
       if (algorithmMatch) {
+        link.dataset.mdHref = href;
         link.setAttribute('href', algorithmMatch[1]);
         const blockquote = link.closest('blockquote');
         if (blockquote) blockquote.classList.add('anim-callout');
@@ -421,6 +481,7 @@
       if (pathPart.toLowerCase().endsWith('.md')) {
         const resolved = resolveRelativePath(currentFile, pathPart);
         const hashSuffix = hashPart ? `#${hashPart}` : '';
+        link.dataset.mdHref = href;
         link.setAttribute('href', `index.html?uri=${encodeURIComponent(resolved)}${hashSuffix}`);
       }
     });
@@ -670,6 +731,9 @@
     }
 
     const anchorNavigator = createAnchorNavigator(outputEl);
+    if (window.MarkdownCopy && typeof window.MarkdownCopy.attach === 'function') {
+      window.MarkdownCopy.attach(outputEl);
+    }
 
     function renderDocument(markdownText, filePath) {
       const { html, tikzBlocks } = compileMarkdown(markdownText);
