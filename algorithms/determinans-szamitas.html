@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="hu"data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
+<title>Determinánsok: 2×2 Geometria, Sarrus, Leibniz, Laplace &amp; Gauss</title>
+<style> :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #2563eb;
+    --primary-soft: rgba(37, 99, 235, 0.12);
+    --accent: #7c3aed;
+    --accent-soft: rgba(124, 58, 237, 0.12);
+    --success: #16a34a;
+    --success-soft: rgba(22, 163, 74, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.12);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.14);
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-soft: rgba(96, 165, 250, 0.16);
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, 0.16);
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; transition: background 0.2s, color 0.2s;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 10px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+    text-decoration: none; font-size: 0.88rem; font-weight: 500;
+  }
+  .nav-link:hover { border-color: var(--primary); color: var(--primary); }
+  .subject-badge {
+    padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
+  }
+  .title-main { font-size: 1.05rem; font-weight: 700; margin: 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+  .btn-active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+  .container { max-width: 1320px; margin: 0 auto; padding: 18px 20px 36px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .grid-2 {
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 18px; align-items: start;
+  }
+  .grid-equal {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start;
+  }
+  @media (max-width: 980px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .card-title {
+    margin: 0 0 12px; font-size: 1rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  select, input[type="text"], input[type="number"] {
+    padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-alt); color: var(--text); font-family: inherit; font-size: 0.88rem;
+  }
+  .banner {
+    padding: 12px 14px; border-radius: 10px; border-left: 4px solid var(--primary);
+    background: var(--primary-soft); margin-bottom: 12px; font-size: 0.93rem;
+  }
+  .banner.success { border-left-color: var(--success); background: var(--success-soft); }
+  .banner.accent { border-left-color: var(--accent); background: var(--accent-soft); }
+  .banner.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .banner.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+
+  .playback-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 10px 12px; background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 12px;
+  }
+  .step-counter { margin-left: auto; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+  .muted { color: var(--muted); font-size: 0.86rem; }
+
+  .svg-box {
+    width: 100%; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface-alt); overflow: hidden; user-select: none; touch-action: none;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; }
+
+  .perm-table {
+    border-collapse: collapse; margin: 6px 0;
+  }
+  .perm-table th, .perm-table td {
+    border: 1px solid var(--border); padding: 6px 11px; text-align: center; font-weight: 700;
+    min-width: 40px;
+  }
+  .perm-table th { background: var(--surface-alt); color: var(--muted); font-size: 0.82rem; }
+  .perm-btn {
+    cursor: pointer; transition: background 0.15s;
+  }
+  .perm-btn:hover { background: var(--primary-soft); }
+  .perm-btn.picked { background: var(--accent-soft); color: var(--accent); outline: 2px solid var(--accent); }
+
+  .stat-box {
+    padding: 9px 12px; border-radius: 8px; background: var(--surface-alt);
+    border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.92rem;
+  }
+  .pill {
+    display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 700; border: 1px solid transparent;
+  }
+  .pill-even { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+  .pill-odd { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+
+  .mat-grid {
+    display: inline-grid; gap: 6px; padding: 10px 14px;
+    border-left: 3px solid var(--text); border-right: 3px solid var(--text);
+    border-radius: 8px; background: var(--surface-alt);
+  }
+  .mat-input { width: 54px; text-align: center; font-weight: 700; padding: 5px 4px; }
+  .det-table {
+    border-collapse: separate; border-spacing: 5px;
+    margin: 0 auto;
+  }
+  .det-table td, .det-table th {
+    min-width: 48px; height: 42px; text-align: center; border-radius: 8px;
+    font-weight: 700; padding: 4px 8px; position: relative;
+  }
+  .det-table th.rc-hdr {
+    cursor: pointer; background: var(--surface-alt); border: 1px solid var(--border);
+    font-size: 0.78rem; color: var(--muted);
+  }
+  .det-table th.rc-hdr:hover, .det-table th.rc-hdr.active {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+  }
+  .det-cell { background: var(--surface-alt); border: 1px solid var(--border); }
+  .det-cell.rook { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .det-cell.rook-neg { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+  .det-cell.rook-pos { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+  .det-cell.lap-line { background: var(--primary-soft); border-color: var(--primary); }
+  .det-cell.lap-focus { background: var(--warn-soft); border: 2px solid var(--warn); }
+  .det-cell.gauss-piv { outline: 2.5px solid var(--accent); background: var(--accent-soft); }
+  .det-cell.gauss-diag { background: var(--success-soft); border-color: var(--success); }
+  .sign-badge {
+    position: absolute; top: 2px; right: 4px; font-size: 0.68rem; font-weight: 800; opacity: 0.8;
+  }
+  .term-list {
+    max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
+    font-size: 0.85rem; font-variant-numeric: tabular-nums;
+  }
+  .term-row {
+    padding: 5px 9px; border-radius: 6px; background: var(--surface-alt);
+    border: 1px solid var(--border); cursor: pointer; display: flex; justify-content: space-between;
+  }
+  .term-row.active { border-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+    line-height: 1.05; font-size: 0.85em;
+  }
+  .frac-num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+  .frac-den { padding: 1px 3px 0; }
+
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+
+[data-theme="dark"] {
+  --bg: #08090c;
+  --surface: #0e1014;
+  --surface-alt: #14171d;
+  --border: #3e4756;
+  --text: #e2e8f0;
+  --muted: #8b949e;
+}
+body { background: #08090c; color: #d4d8df; }
+.card, .panel, .box {
+  background: #0e1014;
+  border-color: #232730;
+  box-shadow: none;
+}
+button, .btn, .btn-primary, .btn-accent, .btn-success, .btn-danger, .btn-warn,
+.tab-btn, .preset-chip, .pill, .chip {
+  background: #14171d !important;
+  color: #d4d8df !important;
+  border: 1px solid #2a2f3a !important;
+  box-shadow: none !important;
+}
+button:hover, .btn:hover, .tab-btn:hover, .preset-chip:hover {
+  background: #1c2029 !important;
+  border-color: #4b5563 !important;
+  color: #ffffff !important;
+}
+button.active, .btn.active, .tab-btn.active, .preset-chip.active {
+  background: #1f2430 !important;
+  border-color: #6b7280 !important;
+  color: #ffffff !important;
+}
+.banner, .info-box, .status-bar {
+  background: #0e1014 !important;
+  border-color: #2a2f3a !important;
+  color: #d4d8df !important;
+}
+.plain-top a { color: #8b949e; }
+.plain-top a:hover { color: #d4d8df; }
+</style>
+</head>
+<body>
+<div class="plain-top"> <a href="../index.html?uri=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FAlgebra%2FAlgebra%20Jegyzet%20-%2003.%20III.%20R%C3%89SZ%20-%20DETERMIN%C3%81NSOK%20%C3%89S%20LINE%C3%81RIS%20ALGEBRA.md">Jegyzet: Determinánsok: 2×2 Geometria, Sarrus, Leibniz, Laplace &amp; Gauss</a> <h1>Determinánsok: 2×2 Geometria, Sarrus, Leibniz, Laplace &amp; Gauss</h1>
+</div>
+<main class="container"> <div class="tabs"> <button class="tab-btn active"data-tab="tab2">1. 2×2 Geometria &amp; Sarrus-szabály</button> <button class="tab-btn"data-tab="tab3">2. Leibniz-bástyák, Laplace-kifejtés &amp; Gauss-det</button> </div> <section id="tab2"class="tab-panel active"> <div class="grid-equal"> <!-- Left: 2x2 Geometry --> <div class="card"> <div class="card-title"> <span>2×2 determináns = előjeles paralelogramma-terület</span> <button class="btn btn-sm"id="g2ResetBtn"type="button">↺ Alap vektorok</button> </div> <div class="svg-box"> <svg id="g2Svg"viewBox="0 0 520 380"></svg> </div> <div class="controls-row"style="margin-top:12px;"> <label style="flex:1; display:flex; align-items:center; gap:8px;"> <strong>Nyírás (b → b + λ·a): λ = <span id="g2LamVal">0</span></strong> <input type="range"id="g2Lam"min="-2.5"max="2.5"step="0.25"value="0"style="flex:1;"> </label> </div> <div class="banner"id="g2Banner"></div> <div class="stat-box"id="g2Stats"></div> </div> <!-- Right: Sarrus --> <div class="card"> <div class="card-title"> <span>3×3 Sarrus-szabály animátor (csak 3×3-ra!)</span> <button class="btn btn-sm"id="sarPresetBtn"type="button">Jegyzet példa</button> </div> <div id="sarInputs"style="display:flex; justify-content:center; margin-bottom:12px;"></div> <div class="playback-bar"> <button class="btn btn-sm"id="sarFirst">Mind</button> <button class="btn btn-sm"id="sarPrev">Előző</button> <button class="btn btn-primary btn-sm"id="sarPlay">Lejátszás</button> <button class="btn btn-sm"id="sarNext">Következő </button> <span class="step-counter"id="sarCounter">Összeg</span> </div> <div class="svg-box"> <svg id="sarSvg"viewBox="0 0 500 250"></svg> </div> <div class="banner"id="sarBanner"style="margin-top:10px;"></div> <div class="stat-box"id="sarSumBox"></div> </div> </div> </section> <section id="tab3"class="tab-panel"> <div class="card"> <div class="controls-row"> <label><strong>Méret:</strong> <select id="dSize"> <option value="3"selected>3 × 3 (6 tag)</option> <option value="4">4 × 4 (24 tag)</option> </select> </label> <button class="btn btn-sm"id="dPresetLap"type="button">Jegyzet: sok 0-s mátrix (Laplace-barát)</button> <button class="btn btn-sm"id="dPresetSarrus"type="button">3×3 általános mátrix</button> <button class="btn btn-sm"id="dRandBtn"type="button">Véletlen egész mátrix</button> <div style="margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;"> <button class="btn btn-sm btn-active"data-dmode="leibniz">a) Leibniz-bástyák</button> <button class="btn btn-sm"data-dmode="laplace">b) Laplace-kifejtés</button> <button class="btn btn-sm"data-dmode="gauss">c) Gauss-elimináció</button> </div> </div> <details> <summary style="cursor:pointer; font-weight:700;">Mátrix elemeinek szerkesztése (törtek is beírhatók)</summary> <div id="dInputWrap"style="margin-top:10px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;"></div> </details> </div> <div class="grid-2"> <div> <div class="card"> <div class="card-title"> <span id="dMainTitle">Leibniz-definíció: bástyaelhelyezések a sakktáblán</span> <span class="muted"id="dDetBadge"></span> </div> <div class="playback-bar"id="dPlaybackBar"> <button class="btn btn-sm"id="dFirst">Első</button> <button class="btn btn-sm"id="dPrev">Előző</button> <button class="btn btn-primary btn-sm"id="dPlay">Lejátszás</button> <button class="btn btn-sm"id="dNext">Következő </button> <button class="btn btn-sm"id="dLast">Vége </button> <label class="muted"style="display:flex;align-items:center;gap:5px;">Sebesség:
+              <input type="range"id="dSpeed"min="300"max="1800"step="150"value="800"style="width:90px;"> </label> <span class="step-counter"id="dCounter">1 / 6</span> </div> <div class="banner"id="dBanner"></div> <div id="dBoardWrap"style="overflow-x:auto; padding:6px 0;"></div> </div> </div> <div> <div class="card"> <div class="card-title"id="dSideTitle">Tagok és részszámítás</div> <div id="dSideBody"></div> </div> </div> </div> </section>
+</main>
+<script>document.documentElement.setAttribute('data-theme', 'dark');
+(() => {
+  // ---- Theme ----
+  
+  // ---- Tabs ----
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b =>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p =>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      stopSarPlay(); stopDPlay();
+    });
+  });
+
+  function colors() {
+    const cs = getComputedStyle(document.documentElement);
+    return {
+      text: cs.getPropertyValue('--text').trim(),
+      muted: cs.getPropertyValue('--muted').trim(),
+      border: cs.getPropertyValue('--border').trim(),
+      primary: cs.getPropertyValue('--primary').trim(),
+      accent: cs.getPropertyValue('--accent').trim(),
+      success: cs.getPropertyValue('--success').trim(),
+      danger: cs.getPropertyValue('--danger').trim(),
+      warn: cs.getPropertyValue('--warn').trim()
+    };
+  }
+
+  // ---- Exact BigInt Frac ----
+  function bigAbs(x) { return x < 0n ? -x : x; }
+  function bigGcd(a, b) { a = bigAbs(a); b = bigAbs(b); while (b !== 0n) { const t = a % b; a = b; b = t; } return a === 0n ? 1n : a; }
+  class Frac {
+    constructor(n, d = 1n) {
+      n = BigInt(n); d = BigInt(d);
+      if (d === 0n) throw new Error('Nullával való osztás');
+      if (d < 0n) { n = -n; d = -d; }
+      const g = bigGcd(n, d);
+      this.n = n / g; this.d = d / g;
+    }
+    static parse(s) {
+      s = String(s).trim().replace(',', '.');
+      if (!s) throw new Error('Üres');
+      if (s.includes('/')) {
+        const [a, b] = s.split('/');
+        return new Frac(BigInt(a.trim()), BigInt(b.trim()));
+      }
+      if (s.includes('.')) {
+        const m = /^([+-]?)(\d+)\.(\d+)$/.exec(s);
+        if (!m) throw new Error('Hibás szám');
+        const sgn = m[1] === '-' ? -1n : 1n;
+        const den = 10n ** BigInt(m[3].length);
+        return new Frac(sgn * (BigInt(m[2]) * den + BigInt(m[3])), den);
+      }
+      return new Frac(BigInt(s), 1n);
+    }
+    isZero() { return this.n === 0n; }
+    isOne() { return this.n === 1n && this.d === 1n; }
+    isNeg() { return this.n < 0n; }
+    neg() { return new Frac(-this.n, this.d); }
+    add(o) { return new Frac(this.n * o.d + o.n * this.d, this.d * o.d); }
+    sub(o) { return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); }
+    mul(o) { return new Frac(this.n * o.n, this.d * o.d); }
+    div(o) { if (o.isZero()) throw new Error('Nullával való osztás'); return new Frac(this.n * o.d, this.d * o.n); }
+    toText() { return this.d === 1n ? this.n.toString() : `${this.n}/${this.d}`; }
+    toHTML() {
+      if (this.d === 1n) return `${this.n}`;
+      const sgn = this.n < 0n ? '−' : '';
+      return `${sgn}<span class="frac"><span class="frac-num">${bigAbs(this.n)}</span><span class="frac-den">${this.d}</span></span>`;
+    }
+  }
+  const ZERO = new Frac(0), ONE = new Frac(1);
+
+  // ==================== TAB 1: PERMUTATIONS ====================
+  let pN = 4;
+  let pi = [3, 1, 4, 2]; // 1-based values: pi[0] = pi(1)
+  let sigma = [2, 3, 1, 4];
+  let pickPi = -1, pickSig = -1;
+  let swI = 1, swJ = 4, swStep = 3, swTimer = null;
+
+  function inversions(arr) {
+    const res = [];
+    for (let i = 0; i < arr.length; i++) {
+      for (let j = i + 1; j < arr.length; j++) {
+        if (arr[i] >arr[j]) res.push([i, j, arr[i], arr[j]]);
+      }
+    }
+    return res;
+  }
+
+  // ==================== TAB 2A: 2x2 GEOMETRY ====================
+  let va = { x: 3, y: 1 }, vb = { x: 1, y: 2.5 }, g2Drag = null;
+
+  function renderG2() {
+    const col = colors();
+    const svg = document.getElementById('g2Svg');
+    const lam = Number(document.getElementById('g2Lam').value);
+    document.getElementById('g2LamVal').textContent = String(lam);
+    const vbShear = { x: vb.x + lam * va.x, y: vb.y + lam * va.y };
+
+    const W = 520, H = 380, cx = W / 2, cy = H / 2, sc = 34;
+    const toX = p =>cx + p.x * sc;
+    const toY = p =>cy - p.y * sc;
+
+    let out = `<defs> <marker id="g2A"markerWidth="8"markerHeight="8"refX="6"refY="3"orient="auto"><path d="M0,0 L6,3 L0,6 Z"fill="${col.primary}"/></marker> <marker id="g2B"markerWidth="8"markerHeight="8"refX="6"refY="3"orient="auto"><path d="M0,0 L6,3 L0,6 Z"fill="${col.accent}"/></marker> </defs>`;
+    for (let x = -7; x <= 7; x++) out += `<line x1="${cx+x*sc}"y1="0"x2="${cx+x*sc}"y2="${H}"stroke="${col.border}"/>`;
+    for (let y = -5; y <= 5; y++) out += `<line x1="0"y1="${cy-y*sc}"x2="${W}"y2="${cy-y*sc}"stroke="${col.border}"/>`;
+    out += `<line x1="0"y1="${cy}"x2="${W}"y2="${cy}"stroke="${col.muted}"stroke-width="1.5"/>`;
+    out += `<line x1="${cx}"y1="0"x2="${cx}"y2="${H}"stroke="${col.muted}"stroke-width="1.5"/>`;
+
+    const detOrig = va.x * vb.y - va.y * vb.x;
+    const detShear = va.x * vbShear.y - va.y * vbShear.x;
+    const pCol = Math.abs(detOrig) < 1e-6 ? col.muted : detOrig >0 ? col.success : col.danger;
+
+    // Original parallelogram (dashed if sheared)
+    if (Math.abs(lam) >1e-6) {
+      out += `<polygon points="${cx},${cy} ${toX(va)},${toY(va)} ${toX({x:va.x+vb.x,y:va.y+vb.y})},${toY({x:va.x+vb.x,y:va.y+vb.y})} ${toX(vb)},${toY(vb)}"fill="none"stroke="${col.muted}"stroke-dasharray="5 4"stroke-width="1.6"/>`;
+      // Shear line along direction a through b
+      out += `<line x1="${toX({x:vb.x-3*va.x,y:vb.y-3*va.y})}"y1="${toY({x:vb.x-3*va.x,y:vb.y-3*va.y})}"x2="${toX({x:vb.x+3*va.x,y:vb.y+3*va.y})}"y2="${toY({x:vb.x+3*va.x,y:vb.y+3*va.y})}"stroke="${col.warn}"stroke-dasharray="3 3"/>`;
+    }
+    // Sheared parallelogram
+    out += `<polygon points="${cx},${cy} ${toX(va)},${toY(va)} ${toX({x:va.x+vbShear.x,y:va.y+vbShear.y})},${toY({x:va.x+vbShear.x,y:va.y+vbShear.y})} ${toX(vbShear)},${toY(vbShear)}"fill="${pCol}"fill-opacity="0.22"stroke="${pCol}"stroke-width="2.2"/>`;
+
+    // Vectors
+    out += `<line x1="${cx}"y1="${cy}"x2="${toX(va)}"y2="${toY(va)}"stroke="${col.primary}"stroke-width="3"marker-end="url(#g2A)"/>`;
+    out += `<circle cx="${toX(va)}"cy="${toY(va)}"r="7"fill="${col.primary}"stroke="#fff"stroke-width="2"style="cursor:grab;"/>`;
+    out += `<text x="${toX(va)+9}"y="${toY(va)-7}"fill="${col.primary}"font-size="13"font-weight="800">a</text>`;
+
+    out += `<line x1="${cx}"y1="${cy}"x2="${toX(vbShear)}"y2="${toY(vbShear)}"stroke="${col.accent}"stroke-width="3"marker-end="url(#g2B)"/>`;
+    if (Math.abs(lam) < 1e-6) {
+      out += `<circle cx="${toX(vb)}"cy="${toY(vb)}"r="7"fill="${col.accent}"stroke="#fff"stroke-width="2"style="cursor:grab;"/>`;
+    } else {
+      out += `<circle cx="${toX(vb)}"cy="${toY(vb)}"r="6"fill="none"stroke="${col.accent}"stroke-width="2"style="cursor:grab;"/>`;
+      out += `<circle cx="${toX(vbShear)}"cy="${toY(vbShear)}"r="5"fill="${col.accent}"/>`;
+    }
+    out += `<text x="${toX(vbShear)+9}"y="${toY(vbShear)-7}"fill="${col.accent}"font-size="13"font-weight="800">${Math.abs(lam)<1e-6?'b':'b + λa'}</text>`;
+
+    svg.innerHTML = out;
+
+    const orient = Math.abs(detOrig) < 1e-6 ? 'Elfajult (kollineáris, terület = 0)' : detOrig >0 ? 'Pozitív körüljárás (a → b óramutatóval ellentétes)' : 'Negatív körüljárás (a → b óramutatóval egyező)';
+    document.getElementById('g2Banner').className = `banner ${Math.abs(detOrig)<1e-6?'warn':detOrig>0?'success':'danger'}`;
+    document.getElementById('g2Banner').innerHTML = `<strong>${orient}</strong><br>Nyíráskor a paralelogramma alapja (|a|) és magassága is változatlan, ezért <strong>det(a, b + λa) = det(a, b)</strong>!`;
+    document.getElementById('g2Stats').innerHTML = `det = (${va.x.toFixed(1)})·(${vbShear.y.toFixed(2)}) − (${va.y.toFixed(1)})·(${vbShear.x.toFixed(2)}) = <strong>${detShear.toFixed(2)}</strong> &nbsp; (terület = ${Math.abs(detShear).toFixed(2)})`;
+  }
+
+  const g2Svg = document.getElementById('g2Svg');
+  g2Svg.addEventListener('pointerdown', evt => {
+    const rect = g2Svg.getBoundingClientRect();
+    const sx = (evt.clientX - rect.left) / rect.width * 520;
+    const sy = (evt.clientY - rect.top) / rect.height * 380;
+    const da = Math.hypot(260 + va.x * 34 - sx, 190 - va.y * 34 - sy);
+    const db = Math.hypot(260 + vb.x * 34 - sx, 190 - vb.y * 34 - sy);
+    if (da < 22 && da <= db) { g2Drag = 'a'; g2Svg.setPointerCapture(evt.pointerId); }
+    else if (db < 22) { g2Drag = 'b'; g2Svg.setPointerCapture(evt.pointerId); }
+  });
+  g2Svg.addEventListener('pointermove', evt => {
+    if (!g2Drag) return;
+    const rect = g2Svg.getBoundingClientRect();
+    const sx = (evt.clientX - rect.left) / rect.width * 520;
+    const sy = (evt.clientY - rect.top) / rect.height * 380;
+    const pt = {
+      x: Math.max(-6, Math.min(6, Math.round(((sx - 260) / 34) * 2) / 2)),
+      y: Math.max(-4.5, Math.min(4.5, Math.round(((190 - sy) / 34) * 2) / 2))
+    };
+    if (g2Drag === 'a') va = pt; else vb = pt;
+    renderG2();
+  });
+  g2Svg.addEventListener('pointerup', () => { g2Drag = null; });
+  document.getElementById('g2Lam').addEventListener('input', renderG2);
+  document.getElementById('g2ResetBtn').addEventListener('click', () => {
+    va = { x: 3, y: 1 }; vb = { x: 1, y: 2.5 };
+    document.getElementById('g2Lam').value = '0';
+    renderG2();
+  });
+
+  // ==================== TAB 2B: SARRUS ====================
+  let sarM = [[2, 1, 3], [4, 5, 6], [7, 8, 9]];
+  // Let's default to a non-zero det example like Jegyzet 3x3: [[1,2,3],[0,4,5],[1,0,6]] or [[2,3,1],[4,5,6],[7,8,9]]
+  sarM = [[1, 2, 3], [4, 5, 6], [7, 8, 10]];
+  let sarStep = 0; // 0 = all, 1..3 = pos, 4..6 = neg
+  let sarTimer = null;
+
+  function stopSarPlay() {
+    if (sarTimer) { clearInterval(sarTimer); sarTimer = null; }
+    document.getElementById('sarPlay').textContent = ' Lejátszás';
+  }
+
+  function buildSarInputs() {
+    let h = '<div class="mat-grid"style="grid-template-columns:repeat(3,auto);">';
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        h += `<input type="number"class="mat-input sar-in"data-r="${r}"data-c="${c}"value="${sarM[r][c]}">`;
+      }
+    }
+    h += '</div>';
+    document.getElementById('sarInputs').innerHTML = h;
+    document.querySelectorAll('.sar-in').forEach(inp => {
+      inp.addEventListener('input', () => {
+        sarM[Number(inp.dataset.r)][Number(inp.dataset.c)] = Number(inp.value) || 0;
+        renderSarrus();
+      });
+    });
+  }
+
+  function renderSarrus() {
+    const col = colors();
+    const svg = document.getElementById('sarSvg');
+    const W = 500, H = 250, x0 = 55, y0 = 42, cw = 78, ch = 56;
+
+    const terms = [
+      { sign: 1, cells: [[0,0],[1,1],[2,2]] },
+      { sign: 1, cells: [[0,1],[1,2],[2,3]] },
+      { sign: 1, cells: [[0,2],[1,3],[2,4]] },
+      { sign: -1, cells: [[0,2],[1,1],[2,0]] },
+      { sign: -1, cells: [[0,3],[1,2],[2,1]] },
+      { sign: -1, cells: [[0,4],[1,3],[2,2]] }
+    ];
+
+    let out = '';
+    // Extended grid 3x5
+    // Divider between col 2 and col 3
+    out += `<line x1="${x0 + 3*cw}"y1="${y0 - 8}"x2="${x0 + 3*cw}"y2="${y0 + 3*ch + 8}"stroke="${col.muted}"stroke-dasharray="4 3"stroke-width="1.5"/>`;
+
+    // Diagonal highlight lines
+    terms.forEach((t, idx) => {
+      const show = sarStep === 0 || sarStep === idx + 1;
+      if (!show) return;
+      const p0 = t.cells[0], p2 = t.cells[2];
+      const cCol = t.sign === 1 ? col.success : col.danger;
+      const op = sarStep === 0 ? 0.35 : 0.85;
+      const sw = sarStep === 0 ? 6 : 12;
+      out += `<line x1="${x0+p0[1]*cw+cw/2}"y1="${y0+p0[0]*ch+ch/2}"x2="${x0+p2[1]*cw+cw/2}"y2="${y0+p2[0]*ch+ch/2}"stroke="${cCol}"stroke-opacity="${op}"stroke-width="${sw}"stroke-linecap="round"/>`;
+    });
+
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 5; c++) {
+        const val = sarM[r][c % 3];
+        const isCopy = c >= 3;
+        out += `<text x="${x0 + c*cw + cw/2}"y="${y0 + r*ch + ch/2 + 6}"text-anchor="middle"fill="${isCopy ? col.muted : col.text}"font-size="18"font-weight="${isCopy ? '600' : '800'}">${val}</text>`;
+      }
+    }
+    svg.innerHTML = out;
+
+    const vals = terms.map(t =>t.cells.map(([r, c]) =>sarM[r][c % 3]).reduce((a, b) =>a * b, 1));
+    const posSum = vals[0] + vals[1] + vals[2];
+    const negSum = vals[3] + vals[4] + vals[5];
+    const det = posSum - negSum;
+
+    document.getElementById('sarCounter').textContent = sarStep === 0 ? 'Összes átló' : `${sarStep} / 6`;
+    const ban = document.getElementById('sarBanner');
+    if (sarStep === 0) {
+      ban.className = 'banner';
+      ban.innerHTML = '<strong>Sarrus-szabály:</strong> A zöld főátlókkal párhuzamos szorzatokat összeadjuk (+), a piros mellékátlókkal párhuzamosakat kivonjuk (−). (Csak 3×3-ra működik!)';
+    } else {
+      const t = terms[sarStep - 1];
+      const fStr = t.cells.map(([r, c]) => `(${sarM[r][c % 3]})`).join('·');
+      ban.className = `banner ${t.sign === 1 ? 'success' : 'danger'}`;
+      ban.innerHTML = `<strong>${sarStep}. átló (${t.sign === 1 ? '+ pozitív ↘' : '− negatív ↙'}):</strong> ${t.sign === 1 ? '+' : '−'} ${fStr} = <strong>${t.sign * vals[sarStep - 1]}</strong>`;
+    }
+    document.getElementById('sarSumBox').innerHTML = `(${vals[0]} + ${vals[1]} + ${vals[2]}) − (${vals[3]} + ${vals[4]} + ${vals[5]}) = ${posSum} − ${negSum} = <strong>${det}</strong>`;
+  }
+
+  document.getElementById('sarPresetBtn').addEventListener('click', () => {
+    sarM = [[5, 3, 2], [4, 6, 7], [8, 2, 1]];
+    sarStep = 0; buildSarInputs(); renderSarrus();
+  });
+  document.getElementById('sarFirst').addEventListener('click', () => { stopSarPlay(); sarStep = 0; renderSarrus(); });
+  document.getElementById('sarPrev').addEventListener('click', () => { stopSarPlay(); sarStep = (sarStep + 6) % 7; renderSarrus(); });
+  document.getElementById('sarNext').addEventListener('click', () => { stopSarPlay(); sarStep = (sarStep + 1) % 7; renderSarrus(); });
+  document.getElementById('sarPlay').addEventListener('click', () => {
+    if (sarTimer) { stopSarPlay(); return; }
+    sarStep = 1; renderSarrus();
+    document.getElementById('sarPlay').textContent = ' Szünet';
+    sarTimer = setInterval(() => {
+      if (sarStep < 6) { sarStep++; renderSarrus(); }
+      else { sarStep = 0; renderSarrus(); stopSarPlay(); }
+    }, 950);
+  });
+
+  // ==================== TAB 3: LEIBNIZ, LAPLACE, GAUSS ====================
+  let dN = 3;
+  let dM = [[2, 0, 1], [3, 1, 2], [0, 4, 5]].map(r =>r.map(v =>new Frac(v)));
+  let dMode = 'leibniz'; // 'leibniz' | 'laplace' | 'gauss'
+  let dIdx = 0;
+  let dTimer = null;
+  let lapType = 'row'; // 'row' | 'col'
+  let lapLine = 0; // 0..dN-1
+
+  function stopDPlay() {
+    if (dTimer) { clearInterval(dTimer); dTimer = null; }
+    document.getElementById('dPlay').textContent = ' Lejátszás';
+  }
+
+  function allPerms(n) {
+    const res = [];
+    const arr = Array.from({ length: n }, (_, i) =>i);
+    function gen(k) {
+      if (k === n) { res.push(arr.slice()); return; }
+      for (let i = k; i < n; i++) {
+        [arr[k], arr[i]] = [arr[i], arr[k]];
+        gen(k + 1);
+        [arr[k], arr[i]] = [arr[i], arr[k]];
+      }
+    }
+    gen(0);
+    return res;
+  }
+
+  function exactDet(M) {
+    const n = M.length;
+    if (n === 1) return M[0][0];
+    if (n === 2) return M[0][0].mul(M[1][1]).sub(M[0][1].mul(M[1][0]));
+    let sum = ZERO;
+    for (let c = 0; c < n; c++) {
+      if (M[0][c].isZero()) continue;
+      const sub = M.slice(1).map(row =>row.filter((_, j) =>j !== c));
+      const term = M[0][c].mul(exactDet(sub));
+      sum = c % 2 === 0 ? sum.add(term) : sum.sub(term);
+    }
+    return sum;
+  }
+
+  function buildGaussDetSteps(M0) {
+    const n = M0.length;
+    let M = M0.map(r =>r.slice());
+    let multFactor = ONE; // det(M) = multFactor * det(M0) =>det(M0) = det(M) / multFactor
+    const steps = [{
+      M: M.map(r =>r.slice()),
+      factor: multFactor,
+      piv: null,
+      desc: 'Kiinduló mátrix. Sorműveletekkel felső háromszög alakra hozzuk, miközben követjük a determináns szorzóját!',
+      op: 'Kezdet'
+    }];
+
+    for (let c = 0; c < n; c++) {
+      let piv = -1;
+      for (let r = c; r < n; r++) {
+        if (!M[r][c].isZero()) { piv = r; break; }
+      }
+      if (piv === -1) {
+        steps.push({
+          M: M.map(r =>r.slice()),
+          factor: multFactor,
+          piv: null,
+          desc: `A(z) ${c + 1}. oszlopban a főátlón és alatta csupa 0 van → a háromszög alak főátlójában 0 lesz, így <strong>det A = 0</strong>!`,
+          op: 'Nulla főátló → det = 0'
+        });
+        return steps;
+      }
+      if (piv !== c) {
+        [M[c], M[piv]] = [M[piv], M[c]];
+        multFactor = multFactor.neg();
+        steps.push({
+          M: M.map(r =>r.slice()),
+          factor: multFactor,
+          piv: { r: c, c },
+          desc: `Sorcsere S${c+1} ↔ S${piv+1}: két sor felcserélésekor a determináns <strong>előjelet vált (× −1)</strong>!`,
+          op: `S${c+1} ↔ S${piv+1} (× −1)`
+        });
+      }
+      for (let r = c + 1; r < n; r++) {
+        if (!M[r][c].isZero()) {
+          const lam = M[r][c].div(M[c][c]).neg();
+          M[r] = M[r].map((v, j) =>v.add(lam.mul(M[c][j])));
+          const sgn = lam.isNeg() ? `− ${lam.neg().toText()}` : `+ ${lam.toText()}`;
+          steps.push({
+            M: M.map(row =>row.slice()),
+            factor: multFactor,
+            piv: { r: c, c },
+            desc: `S${r+1} ← S${r+1} ${sgn}·S${c+1}: egy sorhoz másik sor többszörösét adva a determináns <strong>változatlan marad (× 1)</strong>!`,
+            op: `S${r+1} ${sgn}·S${c+1} (× 1)`
+          });
+        }
+      }
+    }
+    let diagProd = ONE;
+    for (let i = 0; i < n; i++) diagProd = diagProd.mul(M[i][i]);
+    const finalDet = diagProd.div(multFactor);
+    steps.push({
+      M: M.map(r =>r.slice()),
+      factor: multFactor,
+      piv: null,
+      isFinal: true,
+      diagProd,
+      finalDet,
+      desc: `Elértük a felső háromszög alakot! Főátló szorzata = ${diagProd.toText()}, előjel-szorzó = ${multFactor.toText()} ⇒ <strong>det A = ${finalDet.toText()}</strong>.`,
+      op: `Kész: det = ${finalDet.toText()}`
+    });
+    return steps;
+  }
+
+  function buildDInputs() {
+    let h = `<div class="mat-grid"style="grid-template-columns:repeat(${dN}, auto);">`;
+    for (let r = 0; r < dN; r++) {
+      for (let c = 0; c < dN; c++) {
+        h += `<input type="text"class="mat-input d-in"data-r="${r}"data-c="${c}"value="${dM[r][c].toText()}">`;
+      }
+    }
+    h += '</div><button class="btn btn-primary btn-sm"id="dApplyBtn"type="button">Alkalmaz</button>';
+    document.getElementById('dInputWrap').innerHTML = h;
+    document.getElementById('dApplyBtn').addEventListener('click', () => {
+      try {
+        const M = Array.from({ length: dN }, () =>new Array(dN));
+        document.querySelectorAll('.d-in').forEach(inp => {
+          M[Number(inp.dataset.r)][Number(inp.dataset.c)] = Frac.parse(inp.value);
+        });
+        dM = M;
+        dIdx = 0;
+        renderDet();
+      } catch (e) { alert('Hibás adat: ' + e.message); }
+    });
+  }
+
+  function renderDet() {
+    const detVal = exactDet(dM);
+    document.getElementById('dDetBadge').innerHTML = `<strong>det A = ${detVal.toHTML()}</strong>`;
+
+    const pb = document.getElementById('dPlaybackBar');
+    const ban = document.getElementById('dBanner');
+    const boardWrap = document.getElementById('dBoardWrap');
+    const sideTitle = document.getElementById('dSideTitle');
+    const sideBody = document.getElementById('dSideBody');
+
+    if (dMode === 'leibniz') {
+      document.getElementById('dMainTitle').textContent = 'Leibniz-definíció: bástyaelhelyezések a sakktáblán';
+      pb.style.display = 'flex';
+      const perms = allPerms(dN);
+      if (dIdx >= perms.length) dIdx = perms.length - 1;
+      document.getElementById('dCounter').textContent = `${dIdx + 1} / ${perms.length}`;
+      document.getElementById('dFirst').disabled = dIdx === 0;
+      document.getElementById('dPrev').disabled = dIdx === 0;
+      document.getElementById('dNext').disabled = dIdx === perms.length - 1;
+      document.getElementById('dLast').disabled = dIdx === perms.length - 1;
+
+      const curP = perms[dIdx];
+      const invCnt = inversions(curP.map(x =>x + 1)).length;
+      const sgn = invCnt % 2 === 0 ? 1 : -1;
+      let prod = ONE;
+      for (let i = 0; i < dN; i++) prod = prod.mul(dM[i][curP[i]]);
+      const signedTerm = sgn === 1 ? prod : prod.neg();
+
+      ban.className = `banner ${sgn === 1 ? 'success' : 'danger'}`;
+      ban.innerHTML = `<strong>${dIdx + 1}. bástyaelhelyezés:</strong> π = (${curP.map(x=>x+1).join(', ')}), inverziók I(π) = ${invCnt} ⇒ <strong>sgn(π) = ${sgn === 1 ? '+1' : '−1'}</strong>. Tag = ${sgn===1?'+':'−'}(${curP.map((c,r)=>dM[r][c].toText()).join(' · ')}) = <strong>${signedTerm.toHTML()}</strong>.`;
+
+      let th = '<table class="det-table">';
+      for (let r = 0; r < dN; r++) {
+        th += '<tr>';
+        for (let c = 0; c < dN; c++) {
+          const isRook = curP[r] === c;
+          const cls = isRook ? (sgn === 1 ? 'rook-pos' : 'rook-neg') : 'det-cell';
+          th += `<td class="det-cell ${cls}">${isRook ? ' ' : ''}${dM[r][c].toHTML()}</td>`;
+        }
+        th += '</tr>';
+      }
+      th += '</table>';
+      boardWrap.innerHTML = th;
+
+      sideTitle.textContent = `Az összes ${perms.length} tag (Leibniz-összeg)`;
+      let runSum = ZERO;
+      let listHtml = '<div class="term-list">';
+      perms.forEach((p, idx) => {
+        const ic = inversions(p.map(x =>x + 1)).length;
+        const sg = ic % 2 === 0 ? 1 : -1;
+        let pr = ONE;
+        for (let i = 0; i < dN; i++) pr = pr.mul(dM[i][p[i]]);
+        const tm = sg === 1 ? pr : pr.neg();
+        if (idx <= dIdx) runSum = runSum.add(tm);
+        listHtml += `<div class="term-row ${idx === dIdx ? 'active' : ''}"data-idx="${idx}"> <span>#${idx+1}: (${p.map(x=>x+1).join(',')}) [${sg===1?'+':'−'}]</span> <strong>${tm.toText()}</strong> </div>`;
+      });
+      listHtml += `</div><div class="stat-box"style="margin-top:10px;">Részösszeg az első ${dIdx + 1} tagból: <strong>${runSum.toHTML()}</strong> &nbsp;|&nbsp; Teljes det A = <strong>${detVal.toHTML()}</strong></div>`;
+      sideBody.innerHTML = listHtml;
+      sideBody.querySelectorAll('.term-row').forEach(el => {
+        el.addEventListener('click', () => { stopDPlay(); dIdx = Number(el.dataset.idx); renderDet(); });
+      });
+    } else if (dMode === 'laplace') {
+      document.getElementById('dMainTitle').textContent = 'Laplace-féle kifejtés (kattints bármely sor- vagy oszlopfejlécre!)';
+      pb.style.display = 'none';
+      if (lapLine >= dN) lapLine = 0;
+
+      ban.className = 'banner accent';
+      ban.innerHTML = `Kifejtés a(z) <strong>${lapLine + 1}. ${lapType === 'row' ? 'sor' : 'oszlop'}</strong> szerint. Tipp: válassz olyan sort vagy oszlopot, amelyben sok <strong>0</strong> van — azok tagjai kiesnek!`;
+
+      let th = '<table class="det-table"><tr><th></th>';
+      for (let c = 0; c < dN; c++) {
+        const act = lapType === 'col' && lapLine === c;
+        th += `<th class="rc-hdr ${act ? 'active' : ''}"data-ltype="col"data-lidx="${c}">${c+1}. oszl.</th>`;
+      }
+      th += '</tr>';
+      for (let r = 0; r < dN; r++) {
+        const actR = lapType === 'row' && lapLine === r;
+        th += `<tr><th class="rc-hdr ${actR ? 'active' : ''}"data-ltype="row"data-lidx="${r}">${r+1}. sor</th>`;
+        for (let c = 0; c < dN; c++) {
+          const onLine = (lapType === 'row' && lapLine === r) || (lapType === 'col' && lapLine === c);
+          const sign = (r + c) % 2 === 0 ? '+' : '−';
+          th += `<td class="det-cell ${onLine ? 'lap-line' : ''}"><span class="sign-badge">${sign}</span>${dM[r][c].toHTML()}</td>`;
+        }
+        th += '</tr>';
+      }
+      th += '</table>';
+      boardWrap.innerHTML = th;
+      boardWrap.querySelectorAll('.rc-hdr').forEach(el => {
+        el.addEventListener('click', () => {
+          lapType = el.dataset.ltype;
+          lapLine = Number(el.dataset.lidx);
+          renderDet();
+        });
+      });
+
+      sideTitle.textContent = `${lapLine + 1}. ${lapType === 'row' ? 'sor' : 'oszlop'} szerinti aldeterminánsok`;
+      let html = '';
+      for (let k = 0; k < dN; k++) {
+        const r = lapType === 'row' ? lapLine : k;
+        const c = lapType === 'col' ? lapLine : k;
+        const aij = dM[r][c];
+        const sign = (r + c) % 2 === 0 ? 1 : -1;
+        const sub = dM.filter((_, rr) =>rr !== r).map(row =>row.filter((_, cc) =>cc !== c));
+        const subDet = exactDet(sub);
+        const term = aij.mul(subDet).mul(new Frac(sign));
+        const subStr = sub.map(row =>row.map(v =>v.toText()).join(' ')).join(' | ');
+        html += `<div class="stat-box"style="opacity:${aij.isZero()?0.55:1}; border-color:${aij.isZero()?'var(--border)':'var(--primary)'};"> <div><strong>${sign === 1 ? '+' : '−'} (${aij.toHTML()}) · det[${subStr}]</strong> = ${sign===1?'':'−'}(${aij.toHTML()}) · (${subDet.toHTML()}) = <strong>${term.toHTML()}</strong> ${aij.isZero() ? '<span class="muted">(kiesik!)</span>' : ''}</div> </div>`;
+      }
+      html += `<div class="banner success"style="margin-bottom:0;">Összesítve: <strong>det A = ${detVal.toHTML()}</strong></div>`;
+      sideBody.innerHTML = html;
+    } else {
+      // Gauss-det
+      document.getElementById('dMainTitle').textContent = 'Determináns számítása Gauss-eliminációval';
+      pb.style.display = 'flex';
+      const steps = buildGaussDetSteps(dM);
+      if (dIdx >= steps.length) dIdx = steps.length - 1;
+      const cur = steps[dIdx];
+      document.getElementById('dCounter').textContent = `${dIdx + 1} / ${steps.length}`;
+      document.getElementById('dFirst').disabled = dIdx === 0;
+      document.getElementById('dPrev').disabled = dIdx === 0;
+      document.getElementById('dNext').disabled = dIdx === steps.length - 1;
+      document.getElementById('dLast').disabled = dIdx === steps.length - 1;
+
+      ban.className = cur.isFinal ? 'banner success' : 'banner';
+      ban.innerHTML = cur.desc;
+
+      let th = '<table class="det-table">';
+      for (let r = 0; r < dN; r++) {
+        th += '<tr>';
+        for (let c = 0; c < dN; c++) {
+          let cls = 'det-cell';
+          if (cur.piv && cur.piv.r === r && cur.piv.c === c) cls += ' gauss-piv';
+          else if (cur.isFinal && r === c) cls += ' gauss-diag';
+          th += `<td class="${cls}">${cur.M[r][c].toHTML()}</td>`;
+        }
+        th += '</tr>';
+      }
+      th += '</table>';
+      boardWrap.innerHTML = th;
+
+      sideTitle.textContent = 'Műveletek és szorzó követése';
+      let sh = `<div class="stat-box">Eddigi szorzófaktor a mátrixon: <strong>${cur.factor.toHTML()}</strong><br><span class="muted">(det A = det(aktuális) / faktor)</span></div>`;
+      sh += '<div class="term-list">';
+      steps.forEach((s, idx) => {
+        sh += `<div class="term-row ${idx === dIdx ? 'active' : ''}"data-idx="${idx}"><span>#${idx}: ${s.op}</span></div>`;
+      });
+      sh += '</div>';
+      sideBody.innerHTML = sh;
+      sideBody.querySelectorAll('.term-row').forEach(el => {
+        el.addEventListener('click', () => { stopDPlay(); dIdx = Number(el.dataset.idx); renderDet(); });
+      });
+    }
+  }
+
+  document.getElementById('dSize').addEventListener('change', e => {
+    stopDPlay();
+    dN = Number(e.target.value);
+    if (dN === 3) dM = [[2, 0, 1], [3, 1, 2], [0, 4, 5]].map(r =>r.map(v =>new Frac(v)));
+    else dM = [[1, 0, 2, 1], [3, 1, 0, 2], [0, 2, 1, 0], [1, 0, 0, 3]].map(r =>r.map(v =>new Frac(v)));
+    dIdx = 0; lapLine = 0;
+    buildDInputs(); renderDet();
+  });
+  document.getElementById('dPresetLap').addEventListener('click', () => {
+    stopDPlay(); dN = 4; document.getElementById('dSize').value = '4';
+    dM = [[1, 0, 2, 0], [3, 1, 0, 2], [0, 2, 1, 0], [0, 0, 0, 3]].map(r =>r.map(v =>new Frac(v)));
+    dIdx = 0; lapType = 'row'; lapLine = 3;
+    buildDInputs(); renderDet();
+  });
+  document.getElementById('dPresetSarrus').addEventListener('click', () => {
+    stopDPlay(); dN = 3; document.getElementById('dSize').value = '3';
+    dM = [[2, 0, 1], [3, 1, 2], [0, 4, 5]].map(r =>r.map(v =>new Frac(v)));
+    dIdx = 0; lapLine = 0;
+    buildDInputs(); renderDet();
+  });
+  document.getElementById('dRandBtn').addEventListener('click', () => {
+    stopDPlay();
+    dM = Array.from({ length: dN }, () =>Array.from({ length: dN }, () =>new Frac(Math.floor(Math.random() * 7) - 2)));
+    dIdx = 0; buildDInputs(); renderDet();
+  });
+  document.querySelectorAll('[data-dmode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopDPlay();
+      document.querySelectorAll('[data-dmode]').forEach(b =>b.classList.remove('btn-active'));
+      btn.classList.add('btn-active');
+      dMode = btn.dataset.dmode;
+      dIdx = 0;
+      renderDet();
+    });
+  });
+
+  function getDMaxSteps() {
+    if (dMode === 'leibniz') {
+      let f = 1; for (let i = 2; i <= dN; i++) f *= i; return f;
+    }
+    if (dMode === 'gauss') return buildGaussDetSteps(dM).length;
+    return 1;
+  }
+  document.getElementById('dFirst').addEventListener('click', () => { stopDPlay(); dIdx = 0; renderDet(); });
+  document.getElementById('dPrev').addEventListener('click', () => { stopDPlay(); if (dIdx >0) dIdx--; renderDet(); });
+  document.getElementById('dNext').addEventListener('click', () => { stopDPlay(); if (dIdx < getDMaxSteps() - 1) dIdx++; renderDet(); });
+  document.getElementById('dLast').addEventListener('click', () => { stopDPlay(); dIdx = getDMaxSteps() - 1; renderDet(); });
+  document.getElementById('dPlay').addEventListener('click', () => {
+    if (dTimer) { stopDPlay(); return; }
+    const maxS = getDMaxSteps();
+    if (dIdx >= maxS - 1) dIdx = 0;
+    document.getElementById('dPlay').textContent = ' Szünet';
+    dTimer = setInterval(() => {
+      if (dIdx < maxS - 1) { dIdx++; renderDet(); }
+      else stopDPlay();
+    }, Number(document.getElementById('dSpeed').value));
+  });
+
+  renderG2();
+  buildSarInputs();
+  renderSarrus();
+  buildDInputs();
+  renderDet();
+})();
+</script>
+</body>
+</html>

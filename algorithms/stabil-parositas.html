@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="hu"data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
+<title>Stabil párosítások: Gale–Shapley-algoritmus (Leányvásár)</title>
+<script>document.documentElement.setAttribute('data-theme', 'dark');
+(function(){
+  try {
+    } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --accent: #7c3aed;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warn: #d97706;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #60a5fa;
+  --accent: #a78bfa;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow);
+}
+.topbar-left, .topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.back-link {
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.back-link:hover { text-decoration: none; border-color: var(--primary); }
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.note-link {
+  font-size: 0.84rem;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.note-link:hover { border-color: var(--primary); text-decoration: none; }
+.theme-btn {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.theme-btn:hover { border-color: var(--primary); }
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 18px;
+}
+h1 { margin: 0 0 6px 0; font-size: 1.55rem; }
+.subtitle { margin: 0 0 14px 0; color: var(--muted); font-size: 0.95rem; }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+.tab-btn {
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.card h2, .card h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+button.btn {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+button.btn:hover:not(:disabled) { border-color: var(--primary); }
+button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+button.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+button.btn.active-toggle {
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+select, input[type="range"] {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 0.85rem;
+}
+
+.banner {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+.banner.success { border-left-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--surface)); }
+.banner.danger { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+.banner.warn { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr);
+  gap: 14px;
+}
+@media (max-width: 980px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.svg-wrap {
+  width: 100%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+svg { display: block; width: 100%; height: auto; user-select: none; }
+
+table.pref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+table.pref-table th, table.pref-table td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: center;
+}
+table.pref-table th {
+  background: var(--surface-alt);
+  font-weight: 700;
+}
+.pref-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.84rem;
+  user-select: none;
+}
+.pref-chip:hover { border-color: var(--primary); }
+.pref-chip.picked {
+  outline: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+.pref-chip.rejected {
+  text-decoration: line-through;
+  opacity: 0.45;
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+}
+.pref-chip.floating {
+  background: color-mix(in srgb, var(--success) 20%, var(--surface));
+  border-color: var(--success);
+  color: var(--success);
+  font-weight: 700;
+}
+.pref-chip.proposing {
+  background: color-mix(in srgb, var(--primary) 20%, var(--surface));
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid var(--border); }
+
+.blocking-item {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--border));
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  margin-bottom: 6px;
+  font-size: 0.86rem;
+}
+
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+
+[data-theme="dark"] {
+  --bg: #08090c;
+  --surface: #0e1014;
+  --surface-alt: #14171d;
+  --border: #3e4756;
+  --text: #e2e8f0;
+  --muted: #8b949e;
+}
+body { background: #08090c; color: #d4d8df; }
+.card, .panel, .box {
+  background: #0e1014;
+  border-color: #232730;
+  box-shadow: none;
+}
+button, .btn, .btn-primary, .btn-accent, .btn-success, .btn-danger, .btn-warn,
+.tab-btn, .preset-chip, .pill, .chip {
+  background: #14171d !important;
+  color: #d4d8df !important;
+  border: 1px solid #2a2f3a !important;
+  box-shadow: none !important;
+}
+button:hover, .btn:hover, .tab-btn:hover, .preset-chip:hover {
+  background: #1c2029 !important;
+  border-color: #4b5563 !important;
+  color: #ffffff !important;
+}
+button.active, .btn.active, .tab-btn.active, .preset-chip.active {
+  background: #1f2430 !important;
+  border-color: #6b7280 !important;
+  color: #ffffff !important;
+}
+.banner, .info-box, .status-bar {
+  background: #0e1014 !important;
+  border-color: #2a2f3a !important;
+  color: #d4d8df !important;
+}
+.plain-top a { color: #8b949e; }
+.plain-top a:hover { color: #d4d8df; }
+</style>
+</head>
+<body> <div class="plain-top"> <a href="../index.html?uri=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.10.%20III.%20R%C3%89SZ%20-%20Deficites%20Hall-t%C3%A9tel%2C%20K%C5%91nig-t%C3%A9tel%20%C3%A9s%20stabil%20p%C3%A1ros%C3%ADt%C3%A1sok.md">Jegyzet: Stabil párosítások: Gale–Shapley-algoritmus (Leányvásár)</a> <h1>Stabil párosítások: Gale–Shapley-algoritmus (Leányvásár)</h1>
+</div> <main class="container"> <div class="card"> <div class="controls-row"style="margin-bottom:0;"> <label for="presetSel"style="font-weight:600;font-size:0.86rem;">Példa:</label> <select id="presetSel"> <option value="note_3">Jegyzetbeli 3×3 példa (49. szakasz)</option> <option value="conflict_4">Konfliktusos 4×4 példa (különböző Y- és X-optimális)</option> <option value="random">Véletlen preferenciák</option> </select> <label for="sizeSel"style="font-weight:600;font-size:0.86rem;margin-left:6px;">Méret (n×n):</label> <select id="sizeSel"> <option value="3">n = 3</option> <option value="4">n = 4</option> <option value="5">n = 5</option> </select> <button class="btn"id="btnRandomize"type="button">Új véletlen lista</button> <span style="font-size:0.82rem;color:var(--muted);margin-left:auto;">Tipp: A preferenciatáblázatban két elemre kattintva felcserélheted a sorrendjüket!</span> </div> </div> <div class="tabs"> <button class="tab-btn active"data-tab="tabGS"type="button">1. Gale–Shapley-animátor &amp; Optimalitás</button> <button class="tab-btn"data-tab="tabManual"type="button">2. Kézi párosítás &amp; Blokkoló pár detektor</button> </div> <!-- TAB 1: GALE-SHAPLEY --> <section id="tabGS"class="tab-panel active"> <div class="card"> <div class="controls-row"> <span style="font-weight:600;font-size:0.86rem;">Ki kérjen meg kit?</span> <button class="btn active-toggle"id="btnMenPropose"type="button">Férfiak kérnek (Y → X)</button> <button class="btn"id="btnWomenPropose"type="button">Nők kérnek (X → Y)</button> <span style="width:12px;"></span> <button class="btn"id="btnFirst"type="button">Első</button> <button class="btn"id="btnPrev"type="button">Előző</button> <button class="btn primary"id="btnPlay"type="button">Lejátszás</button> <button class="btn"id="btnNext"type="button">Következő </button> <button class="btn"id="btnLast"type="button">Vége </button> <span id="stepCounter"class="pill mono">0 / 0</span> <label style="font-size:0.83rem;margin-left:6px;">Sebesség:
+          <input id="speedRange"type="range"min="300"max="1800"step="50"value="950"style="vertical-align:middle;"> </label> </div> </div> <div id="gsBanner"class="banner"></div> <div class="grid-2"> <div class="card"> <h3>Kérések és lebegtetett párok</h3> <div class="svg-wrap"> <svg id="gsSvg"viewBox="0 0 600 410"></svg> </div> <div class="legend"> <span class="legend-item"><span class="swatch"style="background:#16a34a;"></span>Lebegtetett / végleges pár</span> <span class="legend-item"><span class="swatch"style="background:#2563eb;"></span>Aktuális kérés (nyíl)</span> <span class="legend-item"><span class="swatch"style="background:#dc2626;"></span>Elutasított kérés ()</span> </div> </div> <div class="card"> <h3>Preferencialisták (balról jobbra csökkenő)</h3> <div id="prefTablesWrap"></div> </div> </div> <div class="card"> <h3>Kétoldali összehasonlítás: Kérő-optimalitás vs. Fogadó-pesszimalitás</h3> <p style="margin:0 0 10px 0;font-size:0.85rem;color:var(--muted);">Gale–Shapley tétele szerint ha a <strong>férfiak (Y)</strong> kérnek, a kapott stabil párosítás <strong>Y-optimális</strong> és <strong>X-pesszimális</strong>; ha a <strong>nők (X)</strong> kérnek, akkor <strong>X-optimális</strong> és <strong>Y-pesszimális</strong>. (Ha a két oszlop megegyezik, az adott példának egyetlen stabil párosítása van!)
+      </p> <div id="compareWrap"style="overflow-x:auto;"></div> </div> </section> <!-- TAB 2: MANUAL / BLOCKING PAIR DETECTOR --> <section id="tabManual"class="tab-panel"> <div class="card"> <div class="controls-row"style="margin-bottom:0;"> <button class="btn primary"id="btnManRand"type="button">Véletlen teljes párosítás</button> <button class="btn"id="btnManMenGS"type="button">Y-optimális betöltése</button> <button class="btn"id="btnManClear"type="button">Ürítés</button> <span style="font-size:0.84rem;color:var(--muted);margin-left:8px;">Kattints egy <strong>X<sub>i</sub></strong> nőre, majd egy <strong>Y<sub>l</sub></strong> férfira pár létrehozásához (vagy már meglévő párra annak törléséhez).</span> </div> </div> <div id="manBanner"class="banner"></div> <div class="grid-2"> <div class="card"> <h3>Kézi párosítás és blokkoló élek</h3> <div class="svg-wrap"> <svg id="manSvg"viewBox="0 0 600 410"></svg> </div> <div class="legend"> <span class="legend-item"><span class="swatch"style="background:#0f172a;"></span>Választott párosítás (M)</span> <span class="legend-item"><span class="swatch"style="background:#dc2626;"></span>Blokkoló pár (szaggatott piros)</span> </div> </div> <div class="card"> <h3>Blokkoló párok elemzése</h3> <div id="blockingList"></div> </div> </div> </section>
+</main> <script>
+(function() {
+  
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      stopPlay();
+      tabBtns.forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) Object.keys(attrs).forEach(function(k) { el.setAttribute(k, attrs[k]); });
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  var state = {
+    n: 3,
+    prefY: [], // prefY[y] = array of X indices [0..n-1]
+    prefX: [], // prefX[x] = array of Y indices [0..n-1]
+    proposer: 'Y', // 'Y' (men propose) or 'X' (women propose)
+    steps: [],
+    stepIdx: 0,
+    timer: null,
+    swapPick: null, // { side: 'Y'|'X', owner: idx, pos: k }
+    manualMatchX: [], // manualMatchX[x] = y or -1
+    manualPickX: null
+  };
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i >0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function loadPreset(name, nOverride) {
+    stopPlay();
+    state.swapPick = null;
+    state.manualPickX = null;
+    if (name === 'note_3') {
+      state.n = 3;
+      state.prefY = [
+        [0, 1, 2], // Y1: X1, X2, X3
+        [0, 2, 1], // Y2: X1, X3, X2
+        [1, 0, 2]  // Y3: X2, X1, X3
+      ];
+      state.prefX = [
+        [2, 1, 0], // X1: Y3, Y2, Y1
+        [0, 2, 1], // X2: Y1, Y3, Y2
+        [0, 1, 2]  // X3: Y1, Y2, Y3
+      ];
+    } else if (name === 'conflict_4') {
+      state.n = 4;
+      state.prefY = [
+        [0, 1, 2, 3], // Y1: X1, X2, X3, X4
+        [0, 2, 1, 3], // Y2: X1, X3, X2, X4
+        [1, 3, 0, 2], // Y3: X2, X4, X1, X3
+        [2, 3, 0, 1]  // Y4: X3, X4, X1, X2
+      ];
+      state.prefX = [
+        [2, 3, 1, 0], // X1: Y3, Y4, Y2, Y1
+        [3, 0, 1, 2], // X2: Y4, Y1, Y2, Y3
+        [1, 0, 3, 2], // X3: Y2, Y1, Y4, Y3
+        [1, 0, 2, 3]  // X4: Y2, Y1, Y3, Y4
+      ];
+    } else {
+      state.n = nOverride || state.n;
+      var base = [];
+      for (var i = 0; i < state.n; i++) base.push(i);
+      state.prefY = [];
+      state.prefX = [];
+      for (var j = 0; j < state.n; j++) {
+        state.prefY.push(shuffle(base));
+        state.prefX.push(shuffle(base));
+      }
+    }
+    document.getElementById('sizeSel').value = String(state.n);
+    // Initialize manual match to a non-trivial permutation (identity or reversed)
+    state.manualMatchX = [];
+    for (var k = 0; k < state.n; k++) state.manualMatchX.push(k);
+    rebuildGS();
+    renderAll();
+  }
+
+  function rankOf(list, target) {
+    return list.indexOf(target);
+  }
+
+  // Run Gale-Shapley for a given proposer side ('Y' or 'X') and record step-by-step rounds
+  function runGaleShapley(proposerSide) {
+    var n = state.n;
+    var propPref = proposerSide === 'Y' ? state.prefY : state.prefX;
+    var recPref = proposerSide === 'Y' ? state.prefX : state.prefY;
+    var pName = proposerSide === 'Y' ? 'Y' : 'X';
+    var rName = proposerSide === 'Y' ? 'X' : 'Y';
+
+    var nextIdx = new Array(n).fill(0);
+    var propPartner = new Array(n).fill(-1); // proposer ->receiver
+    var recPartner = new Array(n).fill(-1);  // receiver ->proposer
+    // rejected[p][r] = true
+    var rejected = [];
+    for (var i = 0; i < n; i++) rejected.push(new Array(n).fill(false));
+
+    function snap(type, proposals, rejections, msg, kind) {
+      return {
+        type: type,
+        proposerSide: proposerSide,
+        propPartner: propPartner.slice(),
+        recPartner: recPartner.slice(),
+        rejected: rejected.map(function(r) { return r.slice(); }),
+        nextIdx: nextIdx.slice(),
+        proposals: proposals || [],   // [{p, r}]
+        rejections: rejections || [], // [{p, r}]
+        msg: msg,
+        kind: kind || ''
+      };
+    }
+
+    var steps = [];
+    steps.push(snap('init', [], [], '0. lépés: Mindenki szabad. A ' + (proposerSide === 'Y' ? 'férfiak (Y)' : 'nők (X)') + ' fognak kérni az 1. körben.', ''));
+
+    var round = 0;
+    while (true) {
+      var freeProps = [];
+      for (var p = 0; p < n; p++) {
+        if (propPartner[p] === -1) freeProps.push(p);
+      }
+      if (freeProps.length === 0) break;
+
+      round++;
+      // Step A: Show proposals of this round
+      var proposals = [];
+      var propText = [];
+      for (var fi = 0; fi < freeProps.length; fi++) {
+        var fp = freeProps[fi];
+        var targetR = propPref[fp][nextIdx[fp]];
+        proposals.push({ p: fp, r: targetR });
+        propText.push(pName + (fp + 1) + ' → ' + rName + (targetR + 1));
+      }
+      steps.push(snap(
+        'propose',
+        proposals,
+        [],
+        round + '. kör (Kérések): ' + propText.join(', ') + '.',
+        'warn'
+      ));
+
+      // Step B: Receivers decide (keep best, reject others)
+      var rejections = [];
+      var decText = [];
+      for (var pi = 0; pi < proposals.length; pi++) {
+        var pr = proposals[pi];
+        var pWho = pr.p, rWho = pr.r;
+        nextIdx[pWho]++;
+        var cur = recPartner[rWho];
+        if (cur === -1) {
+          recPartner[rWho] = pWho;
+          propPartner[pWho] = rWho;
+          decText.push(rName + (rWho + 1) + ' lebegteti ' + pName + (pWho + 1) + '-t');
+        } else {
+          if (rankOf(recPref[rWho], pWho) < rankOf(recPref[rWho], cur)) {
+            rejected[cur][rWho] = true;
+            rejections.push({ p: cur, r: rWho });
+            propPartner[cur] = -1;
+            recPartner[rWho] = pWho;
+            propPartner[pWho] = rWho;
+            decText.push(rName + (rWho + 1) + ' lecseréli ' + pName + (cur + 1) + '-t ' + pName + (pWho + 1) + '-re (' + pName + (pWho + 1) + ' > ' + pName + (cur + 1) + ')');
+          } else {
+            rejected[pWho][rWho] = true;
+            rejections.push({ p: pWho, r: rWho });
+            decText.push(rName + (rWho + 1) + ' elutasítja ' + pName + (pWho + 1) + '-t (' + pName + (cur + 1) + ' > ' + pName + (pWho + 1) + ')');
+          }
+        }
+      }
+
+      steps.push(snap(
+        'decide',
+        [],
+        rejections,
+        round + '. kör (Döntések): ' + decText.join('; ') + '.',
+        rejections.length ? '' : 'success'
+      ));
+    }
+
+    var pairs = [];
+    for (var k = 0; k < n; k++) {
+      if (proposerSide === 'Y') pairs.push('(X' + (propPartner[k] + 1) + ', Y' + (k + 1) + ')');
+      else pairs.push('(X' + (k + 1) + ', Y' + (propPartner[k] + 1) + ')');
+    }
+    steps.push(snap(
+      'done',
+      [],
+      [],
+      'Kész! Mindenkinek van lebegtetett párja — végleges stabil párosítás: ' + pairs.join(', ') + '.',
+      'success'
+    ));
+
+    return {
+      steps: steps,
+      finalPropPartner: propPartner,
+      finalRecPartner: recPartner
+    };
+  }
+
+  function rebuildGS() {
+    var res = runGaleShapley(state.proposer);
+    state.steps = res.steps;
+    state.stepIdx = 0;
+  }
+
+  function renderAll() {
+    renderGS();
+    renderManual();
+  }
+
+  function renderGS() {
+    var step = state.steps[state.stepIdx] || state.steps[0];
+    document.getElementById('stepCounter').textContent = (state.stepIdx + 1) + ' / ' + state.steps.length;
+    document.getElementById('btnFirst').disabled = state.stepIdx === 0;
+    document.getElementById('btnPrev').disabled = state.stepIdx === 0;
+    document.getElementById('btnNext').disabled = state.stepIdx >= state.steps.length - 1;
+    document.getElementById('btnLast').disabled = state.stepIdx >= state.steps.length - 1;
+
+    var banner = document.getElementById('gsBanner');
+    banner.className = 'banner' + (step.kind ? ' ' + step.kind : '');
+    banner.textContent = step.msg;
+
+    renderGSSvg(step);
+    renderPrefTables(step);
+    renderComparison();
+  }
+
+  function nodeCoords(n, W, H) {
+    var xLeft = 140, xRight = 460;
+    var span = Math.min(280, Math.max(160, (n - 1) * 72));
+    var y0 = (H - span) / 2 + 10;
+    var left = [], right = [];
+    for (var i = 0; i < n; i++) {
+      var y = n === 1 ? H / 2 : y0 + i * (span / (n - 1));
+      left.push({ x: xLeft, y: y });
+      right.push({ x: xRight, y: y });
+    }
+    return { left: left, right: right };
+  }
+
+  function renderGSSvg(step) {
+    var svg = document.getElementById('gsSvg');
+    svg.innerHTML = '';
+    var n = state.n, W = 600, H = 410;
+    var coords = nodeCoords(n, W, H);
+    // Left column = X (women), Right column = Y (men)
+    svg.appendChild(svgEl('text', { x: 140, y: 34, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 15, 'font-weight': 700 }, 'Nők (X)'));
+    svg.appendChild(svgEl('text', { x: 460, y: 34, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 15, 'font-weight': 700 }, 'Férfiak (Y)'));
+
+    var defs = svgEl('defs');
+    function makeMarker(id, color) {
+      var m = svgEl('marker', { id: id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
+      m.appendChild(svgEl('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: color }));
+      return m;
+    }
+    defs.appendChild(makeMarker('arrowBlue', '#2563eb'));
+    svg.appendChild(defs);
+
+    function getXPos(xi) { return coords.left[xi]; }
+    function getYPos(yi) { return coords.right[yi]; }
+
+    // Floating / matched pairs (green solid thick)
+    for (var p = 0; p < n; p++) {
+      var r = step.propPartner[p];
+      if (r === -1) continue;
+      var xi = step.proposerSide === 'Y' ? r : p;
+      var yi = step.proposerSide === 'Y' ? p : r;
+      var p1 = getXPos(xi), p2 = getYPos(yi);
+      svg.appendChild(svgEl('line', {
+        x1: p1.x + 22, y1: p1.y, x2: p2.x - 22, y2: p2.y,
+        stroke: '#16a34a', 'stroke-width': 4, 'stroke-linecap': 'round'
+      }));
+    }
+
+    // Active proposals (blue arrow from proposer to receiver)
+    step.proposals.forEach(function(pr) {
+      var xi = step.proposerSide === 'Y' ? pr.r : pr.p;
+      var yi = step.proposerSide === 'Y' ? pr.p : pr.r;
+      var pX = getXPos(xi), pY = getYPos(yi);
+      var from = step.proposerSide === 'Y' ? { x: pY.x - 24, y: pY.y } : { x: pX.x + 24, y: pX.y };
+      var to = step.proposerSide === 'Y' ? { x: pX.x + 26, y: pX.y } : { x: pY.x - 26, y: pY.y };
+      svg.appendChild(svgEl('line', {
+        x1: from.x, y1: from.y, x2: to.x, y2: to.y,
+        stroke: '#2563eb', 'stroke-width': 2.8, 'stroke-dasharray': '6 4',
+        'marker-end': 'url(#arrowBlue)'
+      }));
+    });
+
+    // Rejections in this step (red dashed with X)
+    step.rejections.forEach(function(rj) {
+      var xi = step.proposerSide === 'Y' ? rj.r : rj.p;
+      var yi = step.proposerSide === 'Y' ? rj.p : rj.r;
+      var p1 = getXPos(xi), p2 = getYPos(yi);
+      svg.appendChild(svgEl('line', {
+        x1: p1.x + 22, y1: p1.y, x2: p2.x - 22, y2: p2.y,
+        stroke: '#dc2626', 'stroke-width': 2.2, 'stroke-dasharray': '4 4'
+      }));
+      var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+      svg.appendChild(svgEl('circle', { cx: mx, cy: my, r: 10, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('text', { x: mx, y: my + 4, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 12, 'font-weight': 700 }, ''));
+    });
+
+    // Nodes X and Y
+    for (var i = 0; i < n; i++) {
+      var px = getXPos(i);
+      var hasX = step.proposerSide === 'Y' ? (step.recPartner[i] !== -1) : (step.propPartner[i] !== -1);
+      svg.appendChild(svgEl('circle', {
+        cx: px.x, cy: px.y, r: 22,
+        fill: hasX ? '#dcfce7' : '#ffffff',
+        stroke: hasX ? '#16a34a' : '#475569',
+        'stroke-width': 2.4
+      }));
+      svg.appendChild(svgEl('text', {
+        x: px.x, y: px.y + 5, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 14, 'font-weight': 700
+      }, 'X' + (i + 1)));
+
+      var py = getYPos(i);
+      var hasY = step.proposerSide === 'Y' ? (step.propPartner[i] !== -1) : (step.recPartner[i] !== -1);
+      svg.appendChild(svgEl('circle', {
+        cx: py.x, cy: py.y, r: 22,
+        fill: hasY ? '#dcfce7' : '#ffffff',
+        stroke: hasY ? '#16a34a' : '#475569',
+        'stroke-width': 2.4
+      }));
+      svg.appendChild(svgEl('text', {
+        x: py.x, y: py.y + 5, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 14, 'font-weight': 700
+      }, 'Y' + (i + 1)));
+    }
+  }
+
+  function renderPrefTables(step) {
+    var n = state.n;
+    var wrap = document.getElementById('prefTablesWrap');
+    var html = '<table class="pref-table"><thead><tr><th>Résztvevő</th>';
+    for (var k = 0; k < n; k++) html += '<th>' + (k + 1) + '.</th>';
+    html += '</tr></thead><tbody>';
+
+    function buildRows(side, prefs, targetLabel) {
+      var rows = '';
+      for (var i = 0; i < n; i++) {
+        rows += '<tr><th>' + side + (i + 1) + '</th>';
+        for (var pos = 0; pos < n; pos++) {
+          var target = prefs[i][pos];
+          var cls = ['pref-chip'];
+          var isPicked = state.swapPick && state.swapPick.side === side && state.swapPick.owner === i && state.swapPick.pos === pos;
+          if (isPicked) cls.push('picked');
+
+          // Status highlight from step
+          if (side === step.proposerSide) {
+            if (step.rejected[i][target]) cls.push('rejected');
+            if (step.propPartner[i] === target) cls.push('floating');
+            if (step.proposals.some(function(pr) { return pr.p === i && pr.r === target; })) cls.push('proposing');
+          } else {
+            if (step.rejected[target][i]) cls.push('rejected');
+            if (step.recPartner[i] === target) cls.push('floating');
+            if (step.proposals.some(function(pr) { return pr.r === i && pr.p === target; })) cls.push('proposing');
+          }
+
+          rows += '<td><span class="' + cls.join(' ') + '"data-side="' + side + '"data-owner="' + i + '"data-pos="' + pos + '">' +
+            targetLabel + (target + 1) + '</span></td>';
+        }
+        rows += '</tr>';
+      }
+      return rows;
+    }
+
+    html += buildRows('Y', state.prefY, 'X');
+    html += buildRows('X', state.prefX, 'Y');
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+
+    wrap.querySelectorAll('.pref-chip').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var side = el.getAttribute('data-side');
+        var owner = parseInt(el.getAttribute('data-owner'), 10);
+        var pos = parseInt(el.getAttribute('data-pos'), 10);
+        if (!state.swapPick) {
+          state.swapPick = { side: side, owner: owner, pos: pos };
+          renderPrefTables(step);
+        } else if (state.swapPick.side === side && state.swapPick.owner === owner && state.swapPick.pos !== pos) {
+          stopPlay();
+          var arr = side === 'Y' ? state.prefY[owner] : state.prefX[owner];
+          var tmp = arr[state.swapPick.pos];
+          arr[state.swapPick.pos] = arr[pos];
+          arr[pos] = tmp;
+          state.swapPick = null;
+          rebuildGS();
+          renderAll();
+        } else {
+          state.swapPick = null;
+          renderPrefTables(step);
+        }
+      });
+    });
+  }
+
+  function renderComparison() {
+    var n = state.n;
+    var resY = runGaleShapley('Y'); // Y-optimal, X-pessimal
+    var resX = runGaleShapley('X'); // X-optimal, Y-pessimal
+
+    var html = '<table class="pref-table"><thead><tr>' +
+      '<th>Résztvevő</th>' +
+      '<th>Férfiak kérnek (Y-opt / X-pessz)</th>' +
+      '<th>Nők kérnek (X-opt / Y-pessz)</th>' +
+      '<th>Eltérés?</th></tr></thead><tbody>';
+
+    var sumRankYY = 0, sumRankYX = 0, sumRankXY = 0, sumRankXX = 0;
+
+    for (var i = 0; i < n; i++) {
+      var pYY = resY.finalPropPartner[i]; // X index
+      var pYX = resX.finalRecPartner[i];  // X index
+      var rYY = rankOf(state.prefY[i], pYY) + 1;
+      var rYX = rankOf(state.prefY[i], pYX) + 1;
+      sumRankYY += rYY; sumRankYX += rYX;
+      var diffY = pYY !== pYX;
+      html += '<tr><th>Y' + (i + 1) + '</th>' +
+        '<td><strong>X' + (pYY + 1) + '</strong> <span class="pill">' + rYY + '. hely</span></td>' +
+        '<td><strong>X' + (pYX + 1) + '</strong> <span class="pill">' + rYX + '. hely</span></td>' +
+        '<td>' + (diffY ? '<span style="color:var(--warn);font-weight:700;">Igen (' + rYY + '. → ' + rYX + '.)</span>' : 'Azonos') + '</td></tr>';
+    }
+    for (var j = 0; j < n; j++) {
+      var pXY = resY.finalRecPartner[j];  // Y index
+      var pXX = resX.finalPropPartner[j]; // Y index
+      var rXY = rankOf(state.prefX[j], pXY) + 1;
+      var rXX = rankOf(state.prefX[j], pXX) + 1;
+      sumRankXY += rXY; sumRankXX += rXX;
+      var diffX = pXY !== pXX;
+      html += '<tr><th>X' + (j + 1) + '</th>' +
+        '<td><strong>Y' + (pXY + 1) + '</strong> <span class="pill">' + rXY + '. hely</span></td>' +
+        '<td><strong>Y' + (pXX + 1) + '</strong> <span class="pill">' + rXX + '. hely</span></td>' +
+        '<td>' + (diffX ? '<span style="color:var(--warn);font-weight:700;">Igen (' + rXY + '. ← ' + rXX + '.)</span>' : 'Azonos') + '</td></tr>';
+    }
+    html += '<tr><th>Átlag rang</th>' +
+      '<td class="mono">Y: ' + (sumRankYY / n).toFixed(2) + ' | X: ' + (sumRankXY / n).toFixed(2) + '</td>' +
+      '<td class="mono">Y: ' + (sumRankYX / n).toFixed(2) + ' | X: ' + (sumRankXX / n).toFixed(2) + '</td>' +
+      '<td class="mono">(1.00 = legjobb)</td></tr>';
+    html += '</tbody></table>';
+    document.getElementById('compareWrap').innerHTML = html;
+  }
+
+  // ==================== TAB 2: MANUAL & BLOCKING PAIRS ====================
+  function detectBlockingPairs() {
+    var n = state.n;
+    var matchX = state.manualMatchX;
+    var matchY = new Array(n).fill(-1);
+    for (var x = 0; x < n; x++) {
+      if (matchX[x] !== -1) matchY[matchX[x]] = x;
+    }
+
+    var blocking = [];
+    for (var xi = 0; xi < n; xi++) {
+      for (var yl = 0; yl < n; yl++) {
+        if (matchX[xi] === yl) continue;
+        var curYofX = matchX[xi];
+        var curXofY = matchY[yl];
+        var xPrefers = (curYofX === -1) || (rankOf(state.prefX[xi], yl) < rankOf(state.prefX[xi], curYofX));
+        var yPrefers = (curXofY === -1) || (rankOf(state.prefY[yl], xi) < rankOf(state.prefY[yl], curXofY));
+        if (xPrefers && yPrefers) {
+          blocking.push({
+            x: xi,
+            y: yl,
+            curYofX: curYofX,
+            curXofY: curXofY
+          });
+        }
+      }
+    }
+    return { matchY: matchY, blocking: blocking };
+  }
+
+  function renderManual() {
+    var n = state.n;
+    var res = detectBlockingPairs();
+    var matchedCount = state.manualMatchX.filter(function(y) { return y !== -1; }).length;
+    var isFull = matchedCount === n;
+
+    var banner = document.getElementById('manBanner');
+    if (res.blocking.length === 0 && isFull) {
+      banner.className = 'banner success';
+      banner.textContent = 'Stabil teljes párosítás! Nincs egyetlen blokkoló pár sem.';
+    } else if (res.blocking.length === 0 && !isFull) {
+      banner.className = 'banner warn';
+      banner.textContent = 'Jelenleg részleges párosítás (' + matchedCount + ' / ' + n + ' pár). Egészítsd ki teljes párosításra!';
+    } else {
+      banner.className = 'banner danger';
+      banner.textContent = 'Instabil párosítás! ' + res.blocking.length + ' db blokkoló pár található (piros szaggatott élek).';
+    }
+
+    renderManSvg(res);
+    renderBlockingList(res);
+  }
+
+  function renderManSvg(res) {
+    var svg = document.getElementById('manSvg');
+    svg.innerHTML = '';
+    var n = state.n, W = 600, H = 410;
+    var coords = nodeCoords(n, W, H);
+
+    svg.appendChild(svgEl('text', { x: 140, y: 34, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 15, 'font-weight': 700 }, 'Nők (X)'));
+    svg.appendChild(svgEl('text', { x: 460, y: 34, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 15, 'font-weight': 700 }, 'Férfiak (Y)'));
+
+    // Blocking edges (red dashed)
+    res.blocking.forEach(function(bp) {
+      var p1 = coords.left[bp.x], p2 = coords.right[bp.y];
+      svg.appendChild(svgEl('line', {
+        x1: p1.x + 22, y1: p1.y, x2: p2.x - 22, y2: p2.y,
+        stroke: '#dc2626', 'stroke-width': 2.3, 'stroke-dasharray': '6 4', 'stroke-opacity': 0.85
+      }));
+    });
+
+    // Current matching edges
+    for (var xi = 0; xi < n; xi++) {
+      var yi = state.manualMatchX[xi];
+      if (yi === -1) continue;
+      var p1 = coords.left[xi], p2 = coords.right[yi];
+      var line = svgEl('line', {
+        x1: p1.x + 22, y1: p1.y, x2: p2.x - 22, y2: p2.y,
+        stroke: '#16a34a', 'stroke-width': 4, style: 'cursor:pointer;'
+      });
+      (function(xIdx) {
+        line.addEventListener('click', function() {
+          state.manualMatchX[xIdx] = -1;
+          state.manualPickX = null;
+          renderManual();
+        });
+      })(xi);
+      svg.appendChild(line);
+    }
+
+    // Nodes X and Y
+    for (var i = 0; i < n; i++) {
+      var px = coords.left[i];
+      var sel = state.manualPickX === i;
+      var hasX = state.manualMatchX[i] !== -1;
+      var gX = svgEl('g', { style: 'cursor:pointer;' });
+      gX.appendChild(svgEl('circle', {
+        cx: px.x, cy: px.y, r: 22,
+        fill: sel ? '#dbeafe' : (hasX ? '#dcfce7' : '#ffffff'),
+        stroke: sel ? '#2563eb' : (hasX ? '#16a34a' : '#475569'),
+        'stroke-width': sel ? 3.5 : 2.4
+      }));
+      gX.appendChild(svgEl('text', {
+        x: px.x, y: px.y + 5, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 14, 'font-weight': 700
+      }, 'X' + (i + 1)));
+      (function(idx) {
+        gX.addEventListener('click', function() {
+          state.manualPickX = (state.manualPickX === idx) ? null : idx;
+          renderManual();
+        });
+      })(i);
+      svg.appendChild(gX);
+
+      var py = coords.right[i];
+      var hasY = res.matchY[i] !== -1;
+      var gY = svgEl('g', { style: 'cursor:pointer;' });
+      gY.appendChild(svgEl('circle', {
+        cx: py.x, cy: py.y, r: 22,
+        fill: hasY ? '#dcfce7' : '#ffffff',
+        stroke: hasY ? '#16a34a' : '#475569',
+        'stroke-width': 2.4
+      }));
+      gY.appendChild(svgEl('text', {
+        x: py.x, y: py.y + 5, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 14, 'font-weight': 700
+      }, 'Y' + (i + 1)));
+      (function(yIdx) {
+        gY.addEventListener('click', function() {
+          if (state.manualPickX === null) return;
+          // Disconnect previous partner of yIdx if any
+          for (var k = 0; k < n; k++) {
+            if (state.manualMatchX[k] === yIdx) state.manualMatchX[k] = -1;
+          }
+          state.manualMatchX[state.manualPickX] = yIdx;
+          state.manualPickX = null;
+          renderManual();
+        });
+      })(i);
+      svg.appendChild(gY);
+    }
+
+    if (state.manualPickX !== null) {
+      svg.appendChild(svgEl('text', {
+        x: W / 2, y: H - 14, 'text-anchor': 'middle', fill: '#2563eb', 'font-size': 13, 'font-weight': 700
+      }, 'Kiválasztva: X' + (state.manualPickX + 1) + ' — kattints egy Y férfira a párosításhoz!'));
+    }
+  }
+
+  function renderBlockingList(res) {
+    var el = document.getElementById('blockingList');
+    if (res.blocking.length === 0) {
+      el.innerHTML = '<div style="color:var(--success);font-weight:700;">Nincs blokkoló pár!</div>' +
+        '<p style="font-size:0.86rem;color:var(--muted);">Egyetlen (Xᵢ, Yₗ) pár sem részesíti előnyben kölcsönösen egymást a jelenlegi párjával szemben.</p>';
+      return;
+    }
+    var html = '';
+    res.blocking.forEach(function(bp) {
+      var xStr = 'X' + (bp.x + 1), yStr = 'Y' + (bp.y + 1);
+      var cond1 = bp.curYofX === -1 ? (xStr + ' szabad') : (yStr + ' >_' + xStr + ' Y' + (bp.curYofX + 1));
+      var cond2 = bp.curXofY === -1 ? (yStr + ' szabad') : (xStr + ' >_' + yStr + ' X' + (bp.curXofY + 1));
+      html += '<div class="blocking-item">' +
+        '<strong>(' + xStr + ', ' + yStr + ')</strong> blokkoló pár:<br>' +
+        '<span class="mono">' + cond1 + '</span> és <span class="mono">' + cond2 + '</span> — kölcsönösen jobban járnának egymással!</div>';
+    });
+    el.innerHTML = html;
+  }
+
+  function stopPlay() {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    document.getElementById('btnPlay').textContent = ' Lejátszás';
+  }
+
+  document.getElementById('presetSel').addEventListener('change', function(e) { loadPreset(e.target.value); });
+  document.getElementById('sizeSel').addEventListener('change', function(e) {
+    document.getElementById('presetSel').value = 'random';
+    loadPreset('random', parseInt(e.target.value, 10));
+  });
+  document.getElementById('btnRandomize').addEventListener('click', function() {
+    document.getElementById('presetSel').value = 'random';
+    loadPreset('random', state.n);
+  });
+
+  document.getElementById('btnMenPropose').addEventListener('click', function() {
+    stopPlay(); state.proposer = 'Y';
+    document.getElementById('btnMenPropose').classList.add('active-toggle');
+    document.getElementById('btnWomenPropose').classList.remove('active-toggle');
+    rebuildGS(); renderGS();
+  });
+  document.getElementById('btnWomenPropose').addEventListener('click', function() {
+    stopPlay(); state.proposer = 'X';
+    document.getElementById('btnWomenPropose').classList.add('active-toggle');
+    document.getElementById('btnMenPropose').classList.remove('active-toggle');
+    rebuildGS(); renderGS();
+  });
+
+  document.getElementById('btnFirst').addEventListener('click', function() { stopPlay(); state.stepIdx = 0; renderGS(); });
+  document.getElementById('btnPrev').addEventListener('click', function() { stopPlay(); if (state.stepIdx >0) { state.stepIdx--; renderGS(); } });
+  document.getElementById('btnNext').addEventListener('click', function() { stopPlay(); if (state.stepIdx < state.steps.length - 1) { state.stepIdx++; renderGS(); } });
+  document.getElementById('btnLast').addEventListener('click', function() { stopPlay(); state.stepIdx = state.steps.length - 1; renderGS(); });
+  document.getElementById('btnPlay').addEventListener('click', function() {
+    if (state.timer) { stopPlay(); return; }
+    if (state.stepIdx >= state.steps.length - 1) state.stepIdx = 0;
+    document.getElementById('btnPlay').textContent = ' Szünet';
+    var spd = parseInt(document.getElementById('speedRange').value, 10);
+    state.timer = setInterval(function() {
+      if (state.stepIdx < state.steps.length - 1) {
+        state.stepIdx++;
+        renderGS();
+      } else {
+        stopPlay();
+      }
+    }, spd);
+  });
+
+  document.getElementById('btnManRand').addEventListener('click', function() {
+    var base = [];
+    for (var i = 0; i < state.n; i++) base.push(i);
+    state.manualMatchX = shuffle(base);
+    state.manualPickX = null;
+    renderManual();
+  });
+  document.getElementById('btnManMenGS').addEventListener('click', function() {
+    var res = runGaleShapley('Y');
+    state.manualMatchX = res.finalRecPartner.slice();
+    state.manualPickX = null;
+    renderManual();
+  });
+  document.getElementById('btnManClear').addEventListener('click', function() {
+    state.manualMatchX = new Array(state.n).fill(-1);
+    state.manualPickX = null;
+    renderManual();
+  });
+
+  loadPreset('note_3');
+})();
+</script>
+</body>
+</html>

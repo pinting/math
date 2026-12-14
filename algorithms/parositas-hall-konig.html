@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="hu"data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
+<title>Párosítások: Magyar módszer, Hall-hiány és Kőnig-tétel</title>
+<script>document.documentElement.setAttribute('data-theme', 'dark');
+(function(){
+  try {
+    } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --accent: #7c3aed;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warn: #d97706;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #60a5fa;
+  --accent: #a78bfa;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow);
+}
+.topbar-left, .topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.back-link {
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.back-link:hover { text-decoration: none; border-color: var(--primary); }
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.note-link {
+  font-size: 0.84rem;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.note-link:hover { border-color: var(--primary); text-decoration: none; }
+.theme-btn {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.theme-btn:hover { border-color: var(--primary); }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px;
+}
+h1 { margin: 0 0 6px 0; font-size: 1.55rem; }
+.subtitle { margin: 0 0 14px 0; color: var(--muted); font-size: 0.95rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.card h2, .card h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+button.btn {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+button.btn:hover:not(:disabled) { border-color: var(--primary); }
+button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+button.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+select, input[type="range"] {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 0.85rem;
+}
+
+.banner {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+.banner.success { border-left-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--surface)); }
+.banner.danger { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+.banner.warn { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+}
+@media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.svg-wrap {
+  width: 100%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+svg { display: block; width: 100%; height: auto; user-select: none; }
+
+.matrix-wrap { overflow-x: auto; }
+table.rook-matrix {
+  border-collapse: collapse;
+  margin: 0 auto;
+  font-size: 0.9rem;
+}
+table.rook-matrix th, table.rook-matrix td {
+  border: 1px solid var(--border);
+  width: 42px;
+  height: 42px;
+  text-align: center;
+  vertical-align: middle;
+}
+table.rook-matrix th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  padding: 4px 6px;
+}
+table.rook-matrix td.cell-btn {
+  cursor: pointer;
+  background: var(--surface);
+  font-weight: 700;
+  transition: background 0.12s;
+}
+table.rook-matrix td.cell-btn:hover { outline: 2px solid var(--primary); outline-offset: -2px; }
+table.rook-matrix td.has-edge { background: color-mix(in srgb, var(--primary) 10%, var(--surface)); }
+table.rook-matrix td.in-matching {
+  background: color-mix(in srgb, var(--danger) 18%, var(--surface));
+  color: var(--danger);
+  font-size: 1.15rem;
+}
+table.rook-matrix td.cover-rc, table.rook-matrix th.cover-rc {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+table.rook-matrix th.hall-row {
+  background: color-mix(in srgb, var(--warn) 22%, var(--surface));
+  color: var(--warn);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.metric-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.metric-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.metric-val { font-size: 1.12rem; font-weight: 700; margin-top: 2px; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid var(--border); }
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+
+[data-theme="dark"] {
+  --bg: #08090c;
+  --surface: #0e1014;
+  --surface-alt: #14171d;
+  --border: #3e4756;
+  --text: #e2e8f0;
+  --muted: #8b949e;
+}
+body { background: #08090c; color: #d4d8df; }
+.card, .panel, .box {
+  background: #0e1014;
+  border-color: #232730;
+  box-shadow: none;
+}
+button, .btn, .btn-primary, .btn-accent, .btn-success, .btn-danger, .btn-warn,
+.tab-btn, .preset-chip, .pill, .chip {
+  background: #14171d !important;
+  color: #d4d8df !important;
+  border: 1px solid #2a2f3a !important;
+  box-shadow: none !important;
+}
+button:hover, .btn:hover, .tab-btn:hover, .preset-chip:hover {
+  background: #1c2029 !important;
+  border-color: #4b5563 !important;
+  color: #ffffff !important;
+}
+button.active, .btn.active, .tab-btn.active, .preset-chip.active {
+  background: #1f2430 !important;
+  border-color: #6b7280 !important;
+  color: #ffffff !important;
+}
+.banner, .info-box, .status-bar {
+  background: #0e1014 !important;
+  border-color: #2a2f3a !important;
+  color: #d4d8df !important;
+}
+.plain-top a { color: #8b949e; }
+.plain-top a:hover { color: #d4d8df; }
+</style>
+</head>
+<body> <div class="plain-top"> <a href="../index.html?uri=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.09.%20III.%20R%C3%89SZ%20-%20Gr%C3%A1fparam%C3%A9terek%20%C3%A9s%20p%C3%A1ros%C3%ADt%C3%A1sok.md">Jegyzet: Párosítások: Magyar módszer, Hall-hiány és Kőnig-tétel</a> · <a href="../index.html?uri=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.10.%20III.%20R%C3%89SZ%20-%20Deficites%20Hall-t%C3%A9tel%2C%20K%C5%91nig-t%C3%A9tel%20%C3%A9s%20stabil%20p%C3%A1ros%C3%ADt%C3%A1sok.md">Jegyzet (2)</a> <h1>Párosítások: Magyar módszer, Hall-hiány és Kőnig-tétel</h1>
+</div> <main class="container"> <div class="card"> <div class="controls-row"> <label for="presetSelect1"style="font-weight:600;font-size:0.86rem;">Példa:</label> <select id="presetSelect1"> <option value="hall_ok">Hall-feltétel teljesül (javító úttal 4×4)</option> <option value="hall_deficit">Hall-feltétel sérül / deficites (5×4, d = 1)</option> <option value="note_48">Jegyzetbeli példa (48. szakasz: 4×3, d = 2)</option> <option value="random">Véletlen páros gráf</option> <option value="empty">Üres gráf</option> </select> <span style="margin-left:8px;font-size:0.85rem;font-weight:600;">|A|:</span> <button class="btn"id="decA"type="button">−</button> <span id="sizeALabel"class="mono"style="font-weight:700;">4</span> <button class="btn"id="incA"type="button">+</button> <span style="margin-left:6px;font-size:0.85rem;font-weight:600;">|B|:</span> <button class="btn"id="decB"type="button">−</button> <span id="sizeBLabel"class="mono"style="font-weight:700;">4</span> <button class="btn"id="incB"type="button">+</button> <span style="color:var(--muted);font-size:0.82rem;margin-left:auto;">Kattints egy A-beli majd egy B-beli csúcsra, vagy a mátrix celláira él ki/bekapcsolásához!</span> </div> <div class="controls-row"style="margin-bottom:0;"> <button class="btn"id="btnFirst1"type="button">Első</button> <button class="btn"id="btnPrev1"type="button">Előző</button> <button class="btn primary"id="btnPlay1"type="button">Lejátszás</button> <button class="btn"id="btnNext1"type="button">Következő </button> <button class="btn"id="btnLast1"type="button">Vége </button> <span id="stepCounter1"class="pill mono">0 / 0</span> <label style="font-size:0.83rem;margin-left:8px;">Sebesség:
+        <input id="speed1"type="range"min="250"max="1800"step="50"value="900"style="vertical-align:middle;"> </label> </div> </div> <div id="banner1"class="banner"></div> <div class="grid-2"> <div class="card"> <h3>Páros gráf G = (A, B, E) és alternáló BFS-erdő</h3> <div class="svg-wrap"> <svg id="bipartiteSvg"viewBox="0 0 680 420"></svg> </div> <div class="legend"> <span class="legend-item"><span class="swatch"style="background:#dc2626;"></span>Párosításél (M)</span> <span class="legend-item"><span class="swatch"style="background:#334155;"></span>Nem párosításél</span> <span class="legend-item"><span class="swatch"style="background:#2563eb;"></span>Alternáló erdő / javító út</span> <span class="legend-item"><span class="swatch"style="background:#7c3aed;"></span>Kőnig lefogó halmaz L = A₂ ∪ B₁</span> <span class="legend-item"><span class="swatch"style="background:#d97706;"></span>Hall-hiány halmaz X = U ∪ A₁</span> </div> </div> <div class="card"> <h3>Szinkronizált 0–1 bástya-mátrix (Kőnig mátrixos alakja)</h3> <p style="margin:0 0 10px 0;font-size:0.84rem;color:var(--muted);">A sorok az <span class="mono">A</span>, az oszlopok a <span class="mono">B</span>csúcsai. A piros <span class="mono"></span>bástyák az egymást nem ütő <span class="mono">1</span>-esek (párosítás). Leálláskor a lila keretes sorok (<span class="mono">A₂</span>) és oszlopok (<span class="mono">B₁</span>) lefedik az összes <span class="mono">1</span>-est!
+      </p> <div class="matrix-wrap"id="matrixContainer"></div> <div class="metrics-grid"id="metrics1"></div> </div> </div> <div class="card"> <h3>Leállási tanúsítvány (Kőnig ν = τ és Deficites Hall)</h3> <div id="certBody1"style="font-size:0.9rem;color:var(--muted);"></div> </div>
+</main> <script>
+(function() {
+  
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) Object.keys(attrs).forEach(function(k) { el.setAttribute(k, attrs[k]); });
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  var state = {
+    nA: 4,
+    nB: 4,
+    adj: [],
+    selectedA: null,
+    steps: [],
+    stepIdx: 0,
+    timer: null
+  };
+
+  function makeEmptyAdj(nA, nB) {
+    var m = [];
+    for (var i = 0; i < nA; i++) m.push(new Array(nB).fill(false));
+    return m;
+  }
+
+  function loadPreset(name) {
+    stopPlay();
+    state.selectedA = null;
+    if (name === 'hall_ok') {
+      state.nA = 4; state.nB = 4;
+      state.adj = makeEmptyAdj(4, 4);
+      [[0,0],[0,1],[1,0],[2,1],[2,2],[3,2],[3,3]].forEach(function(e){ state.adj[e[0]][e[1]] = true; });
+    } else if (name === 'hall_deficit') {
+      state.nA = 5; state.nB = 4;
+      state.adj = makeEmptyAdj(5, 4);
+      [[0,0],[0,1],[1,0],[2,0],[3,1],[3,2],[4,2],[4,3]].forEach(function(e){ state.adj[e[0]][e[1]] = true; });
+    } else if (name === 'note_48') {
+      state.nA = 4; state.nB = 3;
+      state.adj = makeEmptyAdj(4, 3);
+      [[0,0],[1,0],[2,0],[3,1],[3,2]].forEach(function(e){ state.adj[e[0]][e[1]] = true; });
+    } else if (name === 'random') {
+      state.adj = makeEmptyAdj(state.nA, state.nB);
+      for (var i = 0; i < state.nA; i++) {
+        for (var j = 0; j < state.nB; j++) {
+          if (Math.random() < 0.42) state.adj[i][j] = true;
+        }
+      }
+    } else {
+      state.adj = makeEmptyAdj(state.nA, state.nB);
+    }
+    rebuildSteps();
+    render();
+  }
+
+  function cloneMatch(m) {
+    return { aToB: m.aToB.slice(), bToA: m.bToA.slice() };
+  }
+
+  function matchCount(m) {
+    var c = 0;
+    for (var i = 0; i < m.aToB.length; i++) if (m.aToB[i] !== -1) c++;
+    return c;
+  }
+
+  function rebuildSteps() {
+    var nA = state.nA, nB = state.nB, adj = state.adj;
+    var steps = [];
+    var m = { aToB: new Array(nA).fill(-1), bToA: new Array(nB).fill(-1) };
+
+    steps.push({
+      type: 'init', match: cloneMatch(m), forestEdges: [], augPath: [], visitedA: [], visitedB: [], cert: null, bannerKind: '',
+      msg: '0. lépés (Kezdeti páros gráf): Üres párosítás (|M| = 0). Minden él fekete. Indítsd el a lépéseket a mohó kezdéshez!'
+    });
+
+    var greedyAdded = [];
+    for (var i = 0; i < nA; i++) {
+      for (var j = 0; j < nB; j++) {
+        if (adj[i][j] && m.aToB[i] === -1 && m.bToA[j] === -1) {
+          m.aToB[i] = j; m.bToA[j] = i;
+          greedyAdded.push('a' + (i + 1) + 'b' + (j + 1));
+          break;
+        }
+      }
+    }
+    steps.push({
+      type: 'greedy', match: cloneMatch(m), forestEdges: [], augPath: [], visitedA: [], visitedB: [], cert: null, bannerKind: '',
+      msg: '1. lépés (Mohó kezdés): Mohón kiválasztottunk ' + greedyAdded.length + ' független élt (' + (greedyAdded.length ? greedyAdded.join(', ') : 'nincs') + '). Ez bővíthetetlen, de nem feltétlenül maximális!'
+    });
+
+    var round = 0;
+    while (true) {
+      var U = [];
+      for (var a = 0; a < nA; a++) if (m.aToB[a] === -1) U.push(a);
+      if (U.length === 0) {
+        var A2full = [];
+        for (var k = 0; k < nA; k++) A2full.push(k);
+        steps.push({
+          type: 'done_full', match: cloneMatch(m), forestEdges: [], augPath: [], visitedA: [], visitedB: [],
+          cert: { U: [], A1: [], A2: A2full, B1: [], L_A: A2full, L_B: [], X: [], NX: [], deficit: 0 },
+          bannerKind: 'success',
+          msg: 'Kész! Minden A-beli csúcs fedett (|M| = ' + nA + ' = |A|). Teljesül a Hall-feltétel (d = 0), és Kőnig tétele szerint L = A minimális lefogó halmaz (ν = τ = ' + nA + ').'
+        });
+        break;
+      }
+
+      round++;
+      var visA = new Array(nA).fill(false);
+      var visB = new Array(nB).fill(false);
+      var parentB = new Array(nB).fill(-1);
+      var parentA = new Array(nA).fill(-1);
+      var queueA = [];
+      var forestEdges = [];
+      for (var ui = 0; ui < U.length; ui++) { visA[U[ui]] = true; queueA.push(U[ui]); }
+
+      var targetB = -1, qHead = 0;
+      while (qHead < queueA.length && targetB === -1) {
+        var curA = queueA[qHead++];
+        for (var b = 0; b < nB; b++) {
+          if (adj[curA][b] && m.aToB[curA] !== b && !visB[b]) {
+            visB[b] = true; parentB[b] = curA;
+            forestEdges.push({ a: curA, b: b, inM: false });
+            if (m.bToA[b] === -1) {
+              targetB = b; break;
+            } else {
+              var nextA = m.bToA[b];
+              if (!visA[nextA]) {
+                visA[nextA] = true; parentA[nextA] = b;
+                forestEdges.push({ a: nextA, b: b, inM: true });
+                queueA.push(nextA);
+              }
+            }
+          }
+        }
+      }
+
+      var visAList = [], visBList = [];
+      for (var ia = 0; ia < nA; ia++) if (visA[ia]) visAList.push(ia);
+      for (var ib = 0; ib < nB; ib++) if (visB[ib]) visBList.push(ib);
+
+      if (targetB !== -1) {
+        var pathEdges = [], curB = targetB, pathText = [];
+        while (curB !== -1) {
+          var prevA = parentB[curB];
+          pathEdges.push({ a: prevA, b: curB, inM: false });
+          pathText.unshift('b' + (curB + 1));
+          pathText.unshift('a' + (prevA + 1));
+          var prevB = parentA[prevA];
+          if (prevB !== -1) pathEdges.push({ a: prevA, b: prevB, inM: true });
+          curB = prevB;
+        }
+        pathEdges.reverse();
+
+        steps.push({
+          type: 'bfs_found', match: cloneMatch(m), forestEdges: forestEdges, augPath: pathEdges, visitedA: visAList, visitedB: visBList, cert: null, bannerKind: 'warn',
+          msg: round + '. javítás — 2. lépés (Alternáló BFS-erdő): A fedetlen U = {' + U.map(function(x){return 'a'+(x+1);}).join(', ') + '} halmazból elértük a fedetlen b' + (targetB+1) + ' csúcsot! Javító út: ' + pathText.join(' – ') + '.'
+        });
+
+        for (var pe = 0; pe < pathEdges.length; pe++) {
+          var edge = pathEdges[pe];
+          if (!edge.inM) { m.aToB[edge.a] = edge.b; m.bToA[edge.b] = edge.a; }
+        }
+
+        steps.push({
+          type: 'augment', match: cloneMatch(m), forestEdges: [], augPath: pathEdges, visitedA: [], visitedB: [], cert: null, bannerKind: 'success',
+          msg: round + '. javítás — 3. lépés (Színfordítás): A javító út mentén a fekete és piros éleket megcseréltük. A párosítás mérete nőtt: |M| = ' + matchCount(m) + '.'
+        });
+      } else {
+        var A1 = [], A2 = [];
+        for (var ka = 0; ka < nA; ka++) {
+          if (m.aToB[ka] !== -1) {
+            if (visA[ka]) A1.push(ka); else A2.push(ka);
+          }
+        }
+        var B1 = visBList.slice(), X = U.concat(A1), deficit = X.length - B1.length;
+
+        steps.push({
+          type: 'done_deficit', match: cloneMatch(m), forestEdges: forestEdges, augPath: [], visitedA: visAList, visitedB: visBList,
+          cert: { U: U, A1: A1, A2: A2, B1: B1, L_A: A2, L_B: B1, X: X, NX: B1, deficit: deficit },
+          bannerKind: 'danger',
+          msg: '4. lépés (Leállás — Nincs több javító út): Az U = {' + U.map(function(x){return 'a'+(x+1);}).join(', ') + '} csúcsokból elérhető B₁ = {' + (B1.length ? B1.map(function(x){return 'b'+(x+1);}).join(', ') : '∅') + '} minden tagja fedett. Kőnig: L = A₂ ∪ B₁ lefogó halmaz (|L| = ' + (A2.length + B1.length) + ' = |M|). Hall-hiány tanúja: X = U ∪ A₁, |X| − |N(X)| = ' + deficit + '.'
+        });
+        break;
+      }
+    }
+
+    state.steps = steps;
+    state.stepIdx = 0;
+  }
+
+  function render() {
+    document.getElementById('sizeALabel').textContent = state.nA;
+    document.getElementById('sizeBLabel').textContent = state.nB;
+    var step = state.steps[state.stepIdx] || state.steps[0];
+    document.getElementById('stepCounter1').textContent = (state.stepIdx + 1) + ' / ' + state.steps.length;
+
+    document.getElementById('btnFirst1').disabled = state.stepIdx === 0;
+    document.getElementById('btnPrev1').disabled = state.stepIdx === 0;
+    document.getElementById('btnNext1').disabled = state.stepIdx >= state.steps.length - 1;
+    document.getElementById('btnLast1').disabled = state.stepIdx >= state.steps.length - 1;
+
+    var banner = document.getElementById('banner1');
+    banner.className = 'banner' + (step.bannerKind ? ' ' + step.bannerKind : '');
+    banner.textContent = step.msg;
+
+    renderBipartiteSvg(step);
+    renderRookMatrix(step);
+    renderMetricsAndCert(step);
+  }
+
+  function renderBipartiteSvg(step) {
+    var svg = document.getElementById('bipartiteSvg');
+    svg.innerHTML = '';
+    var W = 680, nA = state.nA, nB = state.nB, yA = 320, yB = 100;
+
+    function posA(i) {
+      var span = Math.min(500, Math.max(180, (nA - 1) * 105));
+      var x0 = (W - span) / 2;
+      return { x: nA === 1 ? W / 2 : x0 + i * (span / (nA - 1)), y: yA };
+    }
+    function posB(j) {
+      var span = Math.min(500, Math.max(180, (nB - 1) * 105));
+      var x0 = (W - span) / 2;
+      return { x: nB === 1 ? W / 2 : x0 + j * (span / (nB - 1)), y: yB };
+    }
+
+    svg.appendChild(svgEl('rect', { x: 45, y: 60, width: 590, height: 80, rx: 14, fill: 'none', stroke: '#94a3b8', 'stroke-dasharray': '5 4', 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('text', { x: 24, y: 105, fill: 'currentColor', 'font-size': 16, 'font-weight': 700 }, 'B'));
+    svg.appendChild(svgEl('rect', { x: 45, y: 280, width: 590, height: 80, rx: 14, fill: 'none', stroke: '#94a3b8', 'stroke-dasharray': '5 4', 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('text', { x: 24, y: 325, fill: 'currentColor', 'font-size': 16, 'font-weight': 700 }, 'A'));
+
+    if (step.cert) {
+      var c = step.cert;
+      c.L_A.forEach(function(ia) {
+        var p = posA(ia);
+        svg.appendChild(svgEl('circle', { cx: p.x, cy: p.y, r: 28, fill: 'rgba(124,58,237,0.14)', stroke: '#7c3aed', 'stroke-width': 2.5 }));
+      });
+      c.L_B.forEach(function(ib) {
+        var p = posB(ib);
+        svg.appendChild(svgEl('circle', { cx: p.x, cy: p.y, r: 28, fill: 'rgba(124,58,237,0.14)', stroke: '#7c3aed', 'stroke-width': 2.5 }));
+      });
+      c.X.forEach(function(ia) {
+        var p = posA(ia);
+        svg.appendChild(svgEl('circle', { cx: p.x, cy: p.y, r: 32, fill: 'none', stroke: '#d97706', 'stroke-width': 2.5, 'stroke-dasharray': '5 3' }));
+      });
+    }
+
+    var isForestEdge = {};
+    step.forestEdges.forEach(function(e) { isForestEdge[e.a + '-' + e.b] = true; });
+    var isAugEdge = {};
+    step.augPath.forEach(function(e) { isAugEdge[e.a + '-' + e.b] = true; });
+
+    for (var i = 0; i < nA; i++) {
+      for (var j = 0; j < nB; j++) {
+        if (!state.adj[i][j]) continue;
+        var p1 = posA(i), p2 = posB(j), inM = step.match.aToB[i] === j, key = i + '-' + j;
+        var aug = !!isAugEdge[key], forest = !!isForestEdge[key];
+
+        if (aug) svg.appendChild(svgEl('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: '#2563eb', 'stroke-width': 9, 'stroke-opacity': 0.25, 'stroke-linecap': 'round' }));
+        else if (forest) svg.appendChild(svgEl('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: '#2563eb', 'stroke-width': 6, 'stroke-opacity': 0.18, 'stroke-linecap': 'round' }));
+
+        var line = svgEl('line', {
+          x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+          stroke: inM ? '#dc2626' : (aug || forest ? '#2563eb' : '#64748b'),
+          'stroke-width': inM ? 4 : (aug ? 3 : 1.7),
+          'stroke-dasharray': (!inM && aug) ? '7 4' : 'none',
+          style: 'cursor:pointer;'
+        });
+        (function(ii, jj) { line.addEventListener('click', function() { toggleEdge(ii, jj); }); })(i, j);
+        svg.appendChild(line);
+      }
+    }
+
+    for (var jb = 0; jb < nB; jb++) {
+      var pb = posB(jb), covB = step.match.bToA[jb] !== -1, inVisB = step.visitedB.indexOf(jb) !== -1;
+      var gB = svgEl('g', { style: 'cursor:pointer;' });
+      gB.appendChild(svgEl('circle', {
+        cx: pb.x, cy: pb.y, r: 20, fill: covB ? '#fef2f2' : '#ffffff',
+        stroke: inVisB ? '#2563eb' : (covB ? '#dc2626' : '#475569'), 'stroke-width': inVisB ? 3.2 : 2.2
+      }));
+      gB.appendChild(svgEl('text', { x: pb.x, y: pb.y + 5, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 14, 'font-weight': 700 }, 'b' + (jb + 1)));
+      if (step.cert && step.cert.B1.indexOf(jb) !== -1) {
+        gB.appendChild(svgEl('text', { x: pb.x, y: pb.y - 34, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 11, 'font-weight': 700 }, 'B₁ (∈L)'));
+      }
+      (function(jj) {
+        gB.addEventListener('click', function() {
+          if (state.selectedA !== null) { toggleEdge(state.selectedA, jj); state.selectedA = null; }
+        });
+      })(jb);
+      svg.appendChild(gB);
+    }
+
+    for (var ia = 0; ia < nA; ia++) {
+      var pa = posA(ia), covA = step.match.aToB[ia] !== -1, inVisA = step.visitedA.indexOf(ia) !== -1, selA = state.selectedA === ia;
+      var gA = svgEl('g', { style: 'cursor:pointer;' });
+      gA.appendChild(svgEl('circle', {
+        cx: pa.x, cy: pa.y, r: 20, fill: selA ? '#dbeafe' : (covA ? '#fef2f2' : '#ffffff'),
+        stroke: selA ? '#2563eb' : (inVisA ? '#2563eb' : (covA ? '#dc2626' : '#475569')),
+        'stroke-width': (selA || inVisA) ? 3.2 : 2.2
+      }));
+      gA.appendChild(svgEl('text', { x: pa.x, y: pa.y + 5, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 14, 'font-weight': 700 }, 'a' + (ia + 1)));
+      if (step.cert) {
+        var tag = '', tagCol = '#475569';
+        if (step.cert.U.indexOf(ia) !== -1) { tag = 'U (∈X)'; tagCol = '#d97706'; }
+        else if (step.cert.A1.indexOf(ia) !== -1) { tag = 'A₁ (∈X)'; tagCol = '#d97706'; }
+        else if (step.cert.A2.indexOf(ia) !== -1) { tag = 'A₂ (∈L)'; tagCol = '#7c3aed'; }
+        if (tag) gA.appendChild(svgEl('text', { x: pa.x, y: pa.y + 45, 'text-anchor': 'middle', fill: tagCol, 'font-size': 11, 'font-weight': 700 }, tag));
+      }
+      (function(ii) {
+        gA.addEventListener('click', function() {
+          state.selectedA = (state.selectedA === ii) ? null : ii;
+          renderBipartiteSvg(step);
+        });
+      })(ia);
+      svg.appendChild(gA);
+    }
+
+    if (state.selectedA !== null) {
+      svg.appendChild(svgEl('text', { x: W / 2, y: 28, 'text-anchor': 'middle', fill: '#2563eb', 'font-size': 13, 'font-weight': 700 },
+        'Kiválasztva: a' + (state.selectedA + 1) + ' — kattints egy B-beli csúcsra az él váltásához!'));
+    }
+  }
+
+  function toggleEdge(i, j) {
+    stopPlay();
+    state.adj[i][j] = !state.adj[i][j];
+    rebuildSteps();
+    render();
+  }
+
+  function renderRookMatrix(step) {
+    var wrap = document.getElementById('matrixContainer');
+    var nA = state.nA, nB = state.nB, cert = step.cert;
+    var html = '<table class="rook-matrix"><thead><tr><th></th>';
+    for (var j = 0; j < nB; j++) {
+      var colCover = cert && cert.L_B.indexOf(j) !== -1;
+      html += '<th class="' + (colCover ? 'cover-rc' : '') + '">b' + (j + 1) + (colCover ? '<br><span style="font-size:0.65rem;color:var(--accent);">∈B₁</span>' : '') + '</th>';
+    }
+    html += '</tr></thead><tbody>';
+
+    for (var i = 0; i < nA; i++) {
+      var rowCover = cert && cert.L_A.indexOf(i) !== -1;
+      var rowHall = cert && cert.X.indexOf(i) !== -1;
+      html += '<tr><th class="' + (rowCover ? 'cover-rc' : (rowHall ? 'hall-row' : '')) + '">a' + (i + 1) +
+        (rowCover ? '<br><span style="font-size:0.65rem;color:var(--accent);">∈A₂</span>' : (rowHall ? '<br><span style="font-size:0.65rem;">∈X</span>' : '')) + '</th>';
+      for (var jj = 0; jj < nB; jj++) {
+        var hasE = state.adj[i][jj], inM = step.match.aToB[i] === jj;
+        var cls = ['cell-btn'];
+        if (hasE) cls.push('has-edge');
+        if (inM) cls.push('in-matching');
+        if (cert && (cert.L_A.indexOf(i) !== -1 || cert.L_B.indexOf(jj) !== -1)) cls.push('cover-rc');
+        html += '<td class="' + cls.join(' ') + '"data-i="' + i + '"data-j="' + jj + '">' + (inM ? '' : (hasE ? '1' : '0')) + '</td>';
+      }
+      html += '</tr>';
+    }
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+
+    wrap.querySelectorAll('td.cell-btn').forEach(function(td) {
+      td.addEventListener('click', function() {
+        toggleEdge(parseInt(td.getAttribute('data-i'), 10), parseInt(td.getAttribute('data-j'), 10));
+      });
+    });
+  }
+
+  function renderMetricsAndCert(step) {
+    var mSize = matchCount(step.match), cert = step.cert;
+    var items = [
+      { label: 'Aktuális párosítás |M|', val: mSize },
+      { label: '|A| / |B|', val: state.nA + ' / ' + state.nB }
+    ];
+    if (cert) {
+      items.push({ label: 'Kőnig: ν = τ = |L|', val: (cert.L_A.length + cert.L_B.length) });
+      items.push({ label: 'Hall-hiány d = |X| − |N(X)|', val: cert.deficit });
+    } else {
+      items.push({ label: 'Állapot', val: 'Folyamatban...' });
+    }
+    document.getElementById('metrics1').innerHTML = items.map(function(it) {
+      return '<div class="metric-box"><div class="metric-label">' + it.label + '</div><div class="metric-val mono">' + it.val + '</div></div>';
+    }).join('');
+
+    var certBody = document.getElementById('certBody1');
+    if (!cert) {
+      certBody.innerHTML = 'Lépj tovább a végállapotig (<span class="mono">Vége </span>), hogy megjelenjen a <strong>Kőnig-féle minimális lefogó halmaz (L = A₂ ∪ B₁)</strong> és (ha van fedetlen csúcs) a <strong>maximális Hall-hiányú halmaz (X = U ∪ A₁)</strong>!';
+    } else {
+      var fmtA = function(arr) { return arr.length ? '{' + arr.map(function(i){return 'a'+(i+1);}).join(', ') + '}' : '∅'; };
+      var fmtB = function(arr) { return arr.length ? '{' + arr.map(function(j){return 'b'+(j+1);}).join(', ') + '}' : '∅'; };
+      var Lstr = cert.L_A.map(function(i){return 'a'+(i+1);}).concat(cert.L_B.map(function(j){return 'b'+(j+1);}));
+      var html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">';
+      html += '<div class="metric-box"><strong>Kőnig-tétel (ν = τ):</strong><br>' +
+        'A₂ = <span class="mono">' + fmtA(cert.A2) + '</span>, B₁ = <span class="mono">' + fmtB(cert.B1) + '</span><br>' +
+        'Minimális lefogó halmaz: <span class="mono"style="color:var(--accent);font-weight:700;">L = A₂ ∪ B₁ = {' + (Lstr.length ? Lstr.join(', ') : '∅') + '}</span><br>' +
+        'Méret: <span class="mono">|L| = ' + Lstr.length + ' = |M| = ν = τ</span>. Minden élnek legalább egy vége L-ben van!</div>';
+      if (cert.U.length >0) {
+        html += '<div class="metric-box"><strong>Deficites Hall-tétel (Hall sérül):</strong><br>' +
+          'Fedetlenek: <span class="mono">U = ' + fmtA(cert.U) + '</span>, elérhető párok: <span class="mono">A₁ = ' + fmtA(cert.A1) + '</span><br>' +
+          'Tanúhalmaz: <span class="mono"style="color:var(--warn);font-weight:700;">X = U ∪ A₁ = ' + fmtA(cert.X) + '</span>, ' +
+          '<span class="mono">N(X) = B₁ = ' + fmtB(cert.NX) + '</span><br>' +
+          'Hiány: <span class="mono">d = |X| − |N(X)| = ' + cert.X.length + ' − ' + cert.NX.length + ' = ' + cert.deficit + '</span>, így <span class="mono">ν = |A| − d = ' + state.nA + ' − ' + cert.deficit + ' = ' + mSize + '</span>.</div>';
+      } else {
+        html += '<div class="metric-box"><strong>Hall-tétel (Hall teljesül):</strong><br>' +
+          '<span class="mono">U = ∅</span>, tehát minden A-beli csúcs kapott párt.<br>' +
+          'A maximális hiány <span class="mono">d = 0</span>, ezért <span class="mono">ν = |A| − 0 = ' + state.nA + '</span>.</div>';
+      }
+      html += '</div>';
+      certBody.innerHTML = html;
+    }
+  }
+
+  function stopPlay() {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    document.getElementById('btnPlay1').textContent = ' Lejátszás';
+  }
+
+  document.getElementById('presetSelect1').addEventListener('change', function(e) { loadPreset(e.target.value); });
+  document.getElementById('decA').addEventListener('click', function() {
+    if (state.nA >2) { stopPlay(); state.nA--; state.adj = state.adj.slice(0, state.nA); rebuildSteps(); render(); }
+  });
+  document.getElementById('incA').addEventListener('click', function() {
+    if (state.nA < 6) { stopPlay(); state.nA++; state.adj.push(new Array(state.nB).fill(false)); rebuildSteps(); render(); }
+  });
+  document.getElementById('decB').addEventListener('click', function() {
+    if (state.nB >2) { stopPlay(); state.nB--; state.adj = state.adj.map(function(r) { return r.slice(0, state.nB); }); rebuildSteps(); render(); }
+  });
+  document.getElementById('incB').addEventListener('click', function() {
+    if (state.nB < 6) { stopPlay(); state.nB++; state.adj.forEach(function(r) { r.push(false); }); rebuildSteps(); render(); }
+  });
+  document.getElementById('btnFirst1').addEventListener('click', function() { stopPlay(); state.stepIdx = 0; render(); });
+  document.getElementById('btnPrev1').addEventListener('click', function() { stopPlay(); if (state.stepIdx >0) { state.stepIdx--; render(); } });
+  document.getElementById('btnNext1').addEventListener('click', function() { stopPlay(); if (state.stepIdx < state.steps.length - 1) { state.stepIdx++; render(); } });
+  document.getElementById('btnLast1').addEventListener('click', function() { stopPlay(); state.stepIdx = state.steps.length - 1; render(); });
+  document.getElementById('btnPlay1').addEventListener('click', function() {
+    if (state.timer) { stopPlay(); return; }
+    if (state.stepIdx >= state.steps.length - 1) state.stepIdx = 0;
+    document.getElementById('btnPlay1').textContent = ' Szünet';
+    var spd = parseInt(document.getElementById('speed1').value, 10);
+    state.timer = setInterval(function() {
+      if (state.stepIdx < state.steps.length - 1) { state.stepIdx++; render(); }
+      else stopPlay();
+    }, spd);
+  });
+
+  loadPreset('hall_ok');
+})();
+</script>
+</body>
+</html>

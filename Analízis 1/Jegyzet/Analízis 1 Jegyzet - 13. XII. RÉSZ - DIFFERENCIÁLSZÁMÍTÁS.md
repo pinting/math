@@ -4,7 +4,7 @@ Most visszatérünk a könyv legelső kérdéseinek egyikéhez: mekkora egy mozg
 
 ## 66. A derivált fogalma
 
-> **Algoritmikus példa:** [A derivált: húrtól az érintőig](../../animations/derivalt-hur-erinto.html)
+> **Algoritmikus példa:** [A derivált: húrtól az érintőig](../../algorithms/derivalt-hur-erinto.html)
 
 ### Két kérdés, egy válasz
 
@@ -175,7 +175,7 @@ Nyilvánvalóan (a 47. szakasz szerint): **$f'(a)$ pontosan akkor létezik, ha m
 
 ## 67. Differenciálási szabályok
 
-> **Algoritmikus példa:** [Deriváló gép: lépésenként, ellenőrzéssel](../../animations/derivalo-gep.html)
+> **Algoritmikus példa:** [Deriváló gép: lépésenként, ellenőrzéssel](../../algorithms/derivalo-gep.html)
 
 A deriváltat ritkán számoljuk a definícióból. Ehelyett — ahogy a határértékeknél — szabályokat bizonyítunk, amelyekkel bonyolult függvények deriváltja egyszerűbbekéből összerakható.
 

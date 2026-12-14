@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gráf-labor: interaktív szerkesztő és tételellenőrző</title>
+<style>
+  :root {
+    --bg: #08090c;
+    --surface: #0e1014;
+    --surface-alt: #14171d;
+    --border: #232730;
+    --border-strong: #2a2f3a;
+    --text: #d4d8df;
+    --fg: #e2e8f0;
+    --muted: #8b949e;
+    --ok: #4ade80;
+    --bad: #f87171;
+    --hl: #fbbf24;
+    --c0: #f87171; --c1: #60a5fa; --c2: #4ade80; --c3: #a78bfa; --c4: #fb923c;
+    --c5: #2dd4bf; --c6: #facc15; --c7: #f472b6; --c8: #c084fc; --c9: #94a3b8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+  .plain-top { max-width: 1180px; margin: 16px auto 4px; padding: 0 20px; }
+  .plain-top a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .plain-top a:hover { color: var(--text); text-decoration: underline; }
+  .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--fg); }
+  main { max-width: 1180px; margin: 0 auto; padding: 14px 20px 48px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .hint { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .lab { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  button {
+    font-family: inherit; font-size: 0.82rem; font-weight: 600; color: var(--text);
+    background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: 6px;
+    padding: 5px 10px; cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+  }
+  button:hover { background: #1c2029; border-color: #4b5563; color: #fff; }
+  .chip.on { background: #1f2430; border-color: #6b7280; color: #fff; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+  .fig {
+    display: block; width: 100%; height: auto; aspect-ratio: 600 / 440;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  svg text { font-family: var(--mono); user-select: none; }
+  .note { font-size: 0.88rem; margin: 8px 0 0; min-height: 22px; }
+  .note p { margin: 0 0 6px; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .mut { color: var(--muted); font-size: 0.84rem; }
+  h3 { font-size: 0.92rem; font-weight: 700; color: var(--fg); margin: 0 0 10px; }
+  .anal { display: grid; grid-template-columns: minmax(0, 8.8em) minmax(0, 1fr); gap: 7px 12px; font-size: 0.85rem; }
+  .anal .k { color: var(--muted); font-weight: 600; }
+  .anal .v { font-family: var(--mono); font-size: 0.82rem; line-height: 1.5; }
+  .anal .v b { color: var(--fg); }
+  @media (max-width: 560px) { .anal { grid-template-columns: 1fr; gap: 2px; } .anal .k { margin-top: 8px; } }
+  a.inline { color: var(--c1); text-decoration: none; }
+  a.inline:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="plain-top">
+  <a href="../index.html?uri=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md">Jegyzet: Gráfelmélet – alapfogalmak</a>
+  <h1>Gráf-labor: interaktív szerkesztő és tételellenőrző</h1>
+</div>
+
+<main>
+  <section class="panel">
+    <p class="hint">Üres helyre kattintás: új csúcs · két csúcsra kattintás: él be/ki · húzás: mozgatás (max. 14 csúcs). A jobb oldalon minden tétel élőben lefut.</p>
+    <div class="row" id="labPresets"></div>
+    <div class="row">
+      <span class="lab">Mód:</span>
+      <button class="chip on" data-mode="edit">Szerkeszt</button>
+      <button class="chip" data-mode="del">Töröl</button>
+      <span class="lab" style="margin-left:8px">Gráf:</span>
+      <button class="chip" id="labCompl">Komplementer</button>
+      <button class="chip" id="labRand">Véletlen</button>
+      <button class="chip" id="labClear">Üres</button>
+    </div>
+    <div class="row" id="labViews"></div>
+
+    <div class="split">
+      <div>
+        <svg id="labsvg" class="fig" viewBox="0 0 600 440" aria-label="Szerkeszthető gráf"></svg>
+        <div class="row" id="labSub" style="margin-top:8px"></div>
+        <div class="note" id="labNote"></div>
+      </div>
+      <div>
+        <h3>Mit mondanak a tételek erről a gráfról?</h3>
+        <div class="anal" id="labAnal"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const pc = x => { let c = 0; while (x) { x &= x - 1; c++; } return c; };
+  const ctz = x => 31 - Math.clz32(x & -x);
+  const binom = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); };
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const col = k => `var(--c${k % 10})`;
+  const SUBD = '₀₁₂₃₄₅₆₇₈₉';
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const setStr = a => '{' + a.join(', ') + '}';
+  const f2 = x => { const r = Math.round(x * 100) / 100; return Number.isInteger(r) ? String(r) : String(r).replace('.', ','); };
+
+  function mkG(n, E) {
+    const adj = Array.from({ length: n }, () => []);
+    const M = Array.from({ length: n }, () => new Array(n).fill(0));
+    const mask = new Array(n).fill(0);
+    E.forEach(([u, v]) => { adj[u].push(v); adj[v].push(u); M[u][v] = M[v][u] = 1; mask[u] |= 1 << v; mask[v] |= 1 << u; });
+    return { n, E, adj, M, mask, deg: adj.map(a => a.length) };
+  }
+  function complementE(n, E) {
+    const g = mkG(n, E), out = [];
+    for (let u = 0; u < n; u++) for (let v = u + 1; v < n; v++) if (!g.M[u][v]) out.push([u, v]);
+    return out;
+  }
+  function components(g, removed = 0) {
+    const comp = new Array(g.n).fill(-1); let c = 0;
+    for (let s = 0; s < g.n; s++) {
+      if (comp[s] >= 0 || (removed >> s) & 1) continue;
+      const st = [s]; comp[s] = c;
+      while (st.length) {
+        const u = st.pop();
+        for (const v of g.adj[u]) if (comp[v] < 0 && !((removed >> v) & 1)) { comp[v] = c; st.push(v); }
+      }
+      c++;
+    }
+    return { c, comp };
+  }
+  function bfs(g, s) {
+    const d = new Array(g.n).fill(-1), par = new Array(g.n).fill(-1); d[s] = 0; const q = [s];
+    for (let i = 0; i < q.length; i++) {
+      const u = q[i];
+      for (const v of g.adj[u]) if (d[v] < 0) { d[v] = d[u] + 1; par[v] = u; q.push(v); }
+    }
+    return { d, par };
+  }
+  function diameter(g) {
+    let m = 0;
+    for (let s = 0; s < g.n; s++) {
+      const { d } = bfs(g, s);
+      for (const x of d) { if (x < 0) return Infinity; m = Math.max(m, x); }
+    }
+    return m;
+  }
+  function girth(g) {
+    let best = Infinity;
+    for (let s = 0; s < g.n; s++) {
+      const d = new Array(g.n).fill(-1), par = new Array(g.n).fill(-1); d[s] = 0; const q = [s];
+      for (let i = 0; i < q.length; i++) {
+        const u = q[i];
+        for (const v of g.adj[u]) {
+          if (d[v] < 0) { d[v] = d[u] + 1; par[v] = u; q.push(v); }
+          else if (par[u] !== v) best = Math.min(best, d[u] + d[v] + 1);
+        }
+      }
+    }
+    return best;
+  }
+  function bipartite(g) {
+    const side = new Array(g.n).fill(-1), par = new Array(g.n).fill(-1), dep = new Array(g.n).fill(0);
+    for (let s = 0; s < g.n; s++) {
+      if (side[s] >= 0) continue;
+      side[s] = 0; const q = [s];
+      for (let i = 0; i < q.length; i++) {
+        const u = q[i];
+        for (const v of g.adj[u]) {
+          if (side[v] < 0) { side[v] = 1 - side[u]; par[v] = u; dep[v] = dep[u] + 1; q.push(v); }
+          else if (side[v] === side[u]) {
+            let a = u, b = v; const pa = [a], pb = [b];
+            while (a !== b) { if (dep[a] >= dep[b]) { a = par[a]; pa.push(a); } else { b = par[b]; pb.push(b); } }
+            pb.pop();
+            return { ok: false, side, odd: pa.concat(pb.reverse()) };
+          }
+        }
+      }
+    }
+    return { ok: true, side };
+  }
+  function maxCliqueM(n, masks) {
+    let best = 0, bestSet = 0;
+    (function rec(R, P, size) {
+      if (!P) { if (size > best) { best = size; bestSet = R; } return; }
+      while (P) {
+        if (size + pc(P) <= best) return;
+        const v = ctz(P);
+        rec(R | (1 << v), P & masks[v], size + 1);
+        P &= ~(1 << v);
+      }
+    })(0, n ? (1 << n) - 1 : 0, 0);
+    return { size: best, set: bestSet };
+  }
+  const maxClique = g => maxCliqueM(g.n, g.mask);
+  const maxIndep = g => { const all = (1 << g.n) - 1; return maxCliqueM(g.n, g.mask.map((m, v) => all & ~m & ~(1 << v))); };
+  const bits = m => { const r = []; for (let i = 0; m; i++, m >>= 1) if (m & 1) r.push(i); return r; };
+
+  function greedyColor(g, order) {
+    const c = new Array(g.n).fill(-1);
+    for (const v of order) {
+      const used = new Set(g.adj[v].map(u => c[u]));
+      let k = 0; while (used.has(k)) k++;
+      c[v] = k;
+    }
+    return c;
+  }
+  function chromatic(g) {
+    if (!g.n) return { k: 0, col: [] };
+    const order = [...Array(g.n).keys()].sort((a, b) => g.deg[b] - g.deg[a]);
+    const lo = Math.max(1, maxClique(g).size);
+    for (let k = lo; k <= g.n; k++) {
+      const c = new Array(g.n).fill(-1);
+      const bt = (i, used) => {
+        if (i === g.n) return true;
+        const v = order[i];
+        for (let ci = 0; ci < Math.min(k, used + 1); ci++) {
+          if (g.adj[v].some(u => c[u] === ci)) continue;
+          c[v] = ci; if (bt(i + 1, Math.max(used, ci + 1))) return true; c[v] = -1;
+        }
+        return false;
+      };
+      if (bt(0, 0)) return { k, col: c };
+    }
+  }
+  function hamilton(g, cycle) {
+    const n = g.n;
+    if (n === 0) return null;
+    if (cycle && n < 3) return null;
+    if (!cycle && n === 1) return [0];
+    const N = 1 << n, dp = new Int8Array(N * n).fill(-2);
+    const starts = cycle ? [0] : [...Array(n).keys()];
+    for (const s of starts) dp[(1 << s) * n + s] = -1;
+    for (let m = 1; m < N; m++) for (let v = 0; v < n; v++) {
+      if (dp[m * n + v] === -2) continue;
+      let nb = g.mask[v] & ~m;
+      while (nb) { const w = ctz(nb); nb &= nb - 1; const k = (m | (1 << w)) * n + w; if (dp[k] === -2) dp[k] = v; }
+    }
+    const full = N - 1;
+    for (let v = 0; v < n; v++) {
+      if (dp[full * n + v] === -2) continue;
+      if (cycle && !g.M[v][0]) continue;
+      const path = []; let m = full, x = v;
+      while (x >= 0) { path.push(x); const p = dp[m * n + x]; m &= ~(1 << x); x = p; }
+      return path.reverse();
+    }
+    return null;
+  }
+  function cutWitness(g, path) {
+    const n = g.n, N = 1 << n, byPc = [];
+    for (let m = 1; m < N - 1; m++) (byPc[pc(m)] = byPc[pc(m)] || []).push(m);
+    if (path) { const c0 = components(g).c; if (c0 > 1) return { S: 0, c: c0 }; }
+    for (let k = 1; k < n; k++) for (const m of byPc[k] || []) {
+      const c = components(g, m).c;
+      if (c > k + (path ? 1 : 0)) return { S: m, c };
+    }
+    return null;
+  }
+  function maxMatching(g) {
+    const memo = new Map();
+    const f = m => {
+      if (!m) return 0;
+      if (memo.has(m)) return memo.get(m);
+      const v = ctz(m), r = m & ~(1 << v);
+      let best = f(r), nb = g.mask[v] & r;
+      while (nb) { const u = ctz(nb); nb &= nb - 1; best = Math.max(best, 1 + f(r & ~(1 << u))); }
+      memo.set(m, best); return best;
+    };
+    const all = g.n ? (1 << g.n) - 1 : 0, size = f(all), M = [];
+    let m = all;
+    while (m) {
+      const v = ctz(m), r = m & ~(1 << v), cur = f(m);
+      if (f(r) === cur) { m = r; continue; }
+      let nb = g.mask[v] & r;
+      while (nb) { const u = ctz(nb); nb &= nb - 1; if (1 + f(r & ~(1 << u)) === cur) { M.push([v, u]); m = r & ~(1 << u); break; } }
+    }
+    return { size, M };
+  }
+  function euler(g) {
+    const odd = [...Array(g.n).keys()].filter(v => g.deg[v] % 2);
+    const withE = [...Array(g.n).keys()].filter(v => g.deg[v] > 0);
+    if (!withE.length) return { kind: 'ures', odd };
+    const cc = components(g), c0 = cc.comp[withE[0]];
+    if (withE.some(v => cc.comp[v] !== c0)) return { kind: 'szet', odd };
+    if (odd.length !== 0 && odd.length !== 2) return { kind: 'nincs', odd };
+    const used = new Array(g.E.length).fill(false), adjE = Array.from({ length: g.n }, () => []);
+    g.E.forEach(([u, v], i) => { adjE[u].push([v, i]); adjE[v].push([u, i]); });
+    const ptr = new Array(g.n).fill(0), start = odd.length ? odd[0] : withE[0];
+    const st = [[start, -1]], vs = [], es = [];
+    while (st.length) {
+      const [v, ei] = st[st.length - 1];
+      while (ptr[v] < adjE[v].length && used[adjE[v][ptr[v]][1]]) ptr[v]++;
+      if (ptr[v] === adjE[v].length) { st.pop(); vs.push(v); if (ei >= 0) es.push(ei); }
+      else { const [w, j] = adjE[v][ptr[v]]; used[j] = true; st.push([w, j]); }
+    }
+    return { kind: odd.length ? 'ut' : 'kor', odd, verts: vs.reverse(), edges: es.reverse() };
+  }
+  function edgeColor(g, limit = 400000) {
+    const E = g.E, m = E.length, D = Math.max(0, ...g.deg);
+    if (!m) return { k: 0, col: [], how: 'üres' };
+    const tryK = k => {
+      const c = new Array(m).fill(-1), used = new Array(g.n).fill(0); let nodes = 0;
+      const order = [...Array(m).keys()].sort((a, b) => (g.deg[E[b][0]] + g.deg[E[b][1]]) - (g.deg[E[a][0]] + g.deg[E[a][1]]));
+      const bt = (i, mx) => {
+        if (++nodes > limit) throw 'limit';
+        if (i === m) return true;
+        const e = order[i], [u, v] = E[e];
+        for (let ci = 0; ci < Math.min(k, mx + 1); ci++) {
+          if ((used[u] | used[v]) >> ci & 1) continue;
+          c[e] = ci; used[u] |= 1 << ci; used[v] |= 1 << ci;
+          if (bt(i + 1, Math.max(mx, ci + 1))) return true;
+          used[u] &= ~(1 << ci); used[v] &= ~(1 << ci); c[e] = -1;
+        }
+        return false;
+      };
+      return bt(0, 0) ? c : null;
+    };
+    const bip = bipartite(g).ok;
+    const over = g.n % 2 === 1 && m > D * (g.n - 1) / 2;
+    if (!over) {
+      try { const c = tryK(D); if (c) return { k: D, col: c, how: bip ? 'Kőnig' : 'keresés' }; }
+      catch (e) { return { k: null, D, how: 'limit' }; }
+    }
+    let c = null; try { c = tryK(D + 1); } catch (e) {}
+    return { k: D + 1, col: c, how: over ? 'túlzsúfolt' : 'keresés' };
+  }
+
+  function segX(p1, p2, p3, p4) {
+    const d = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    const d1 = d(p3, p4, p1), d2 = d(p3, p4, p2), d3 = d(p1, p2, p3), d4 = d(p1, p2, p4);
+    if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) {
+      const t = d1 / (d1 - d2); return { x: p1.x + t * (p2.x - p1.x), y: p1.y + t * (p2.y - p1.y) };
+    }
+    return null;
+  }
+  function crossings(V, E) {
+    const pts = [];
+    for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) {
+      const [a, b] = E[i], [c, d] = E[j];
+      if (a === c || a === d || b === c || b === d) continue;
+      const p = segX(V[a], V[b], V[c], V[d]); if (p) pts.push(p);
+    }
+    return pts;
+  }
+  function distSeg(p, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy;
+    let t = L ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / L : 0; t = Math.max(0, Math.min(1, t));
+    return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+  }
+  function planarFaces(V, E, W, H) {
+    const n = V.length, rot = Array.from({ length: n }, () => []);
+    E.forEach(([u, v]) => { rot[u].push(v); rot[v].push(u); });
+    for (let v = 0; v < n; v++) rot[v].sort((a, b) => Math.atan2(V[a].y - V[v].y, V[a].x - V[v].x) - Math.atan2(V[b].y - V[v].y, V[b].x - V[v].x));
+    const key = (u, v) => u * 64 + v, faceOf = new Map(), faces = [];
+    for (const [a, b] of E) for (const [u0, v0] of [[a, b], [b, a]]) {
+      if (faceOf.has(key(u0, v0))) continue;
+      const fi = faces.length, darts = []; let u = u0, v = v0, guard = 0;
+      while (!faceOf.has(key(u, v)) && guard++ < 4 * E.length + 4) {
+        faceOf.set(key(u, v), fi); darts.push([u, v]);
+        const r = rot[v], i = r.indexOf(u), w = r[(i + 1) % r.length];
+        u = v; v = w;
+      }
+      let area = 0; for (const [p, q] of darts) area += V[p].x * V[q].y - V[q].x * V[p].y;
+      faces.push({ darts, deg: darts.length, area: area / 2, pts: [] });
+    }
+    const outer = faces.length ? faces.reduce((bi, F, i) => F.area > faces[bi].area ? i : bi, 0) : -1;
+    const step = 10;
+    for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) {
+      const p = { x, y }; let best = Infinity, bd = null;
+      for (const [a, b] of E) {
+        const A = V[a], B = V[b];
+        if ((A.y > y) === (B.y > y)) continue;
+        const xi = A.x + (y - A.y) * (B.x - A.x) / (B.y - A.y);
+        if (xi > x && xi < best) { best = xi; bd = (B.y > A.y) ? [b, a] : [a, b]; }
+      }
+      const f = bd ? faceOf.get(key(bd[0], bd[1])) : outer;
+      if (f == null || f < 0) continue;
+      let md = Infinity; for (const [a, b] of E) md = Math.min(md, distSeg(p, V[a], V[b]));
+      for (const q of V) md = Math.min(md, Math.hypot(q.x - x, q.y - y) - 6);
+      faces[f].pts.push({ x, y, md });
+    }
+    faces.forEach(F => {
+      let b = null; for (const q of F.pts) if (!b || q.md > b.md) b = q;
+      if (b) F.label = { x: b.x, y: b.y };
+      else { let sx = 0, sy = 0; F.darts.forEach(([u]) => { sx += V[u].x; sy += V[u].y; }); F.label = { x: sx / F.deg, y: sy / F.deg }; }
+      delete F.pts;
+    });
+    return { faces, faceOf: (u, v) => faceOf.get(key(u, v)), outer };
+  }
+
+  const CX = 300, CY = 220;
+  const ring = (k, r, off = -90, cx = CX, cy = CY) => Array.from({ length: k }, (_, i) => {
+    const a = (off + 360 * i / k) * Math.PI / 180;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+  });
+  const cyc = (k, s = 0) => Array.from({ length: k }, (_, i) => [s + i, s + (i + 1) % k]);
+  const allPairs = (k, s = 0) => { const E = []; for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) E.push([s + i, s + j]); return E; };
+  const PRESETS = {
+    Petersen: () => ({ V: ring(5, 168).concat(ring(5, 78)), E: cyc(5).concat([[5, 7], [7, 9], [9, 6], [6, 8], [8, 5]], [0, 1, 2, 3, 4].map(i => [i, i + 5])) }),
+    K4: () => ({ V: ring(3, 175, -90).concat([{ x: CX, y: CY + 30 }]), E: allPairs(4) }),
+    K5: () => ({ V: ring(5, 175), E: allPairs(5) }),
+    'K3,3': () => ({ V: [0, 1, 2].map(i => ({ x: 150 + 150 * i, y: 90 })).concat([0, 1, 2].map(i => ({ x: 150 + 150 * i, y: 350 }))), E: [0, 1, 2].flatMap(i => [3, 4, 5].map(j => [i, j])) }),
+    C5: () => ({ V: ring(5, 170), E: cyc(5) }),
+    C6: () => ({ V: ring(6, 170), E: cyc(6) }),
+    P4: () => ({ V: [0, 1, 2, 3].map(i => ({ x: 120 + 120 * i, y: i % 2 ? 260 : 180 })), E: [[0, 1], [1, 2], [2, 3]] }),
+    'Kocka Q3': () => ({ V: ring(4, 168, -135).concat(ring(4, 76, -135)), E: cyc(4).concat(cyc(4, 4), [0, 1, 2, 3].map(i => [i, i + 4])) }),
+    'Kerék W6': () => ({ V: ring(6, 166).concat([{ x: CX, y: CY }]), E: cyc(6).concat([0, 1, 2, 3, 4, 5].map(i => [i, 6])) }),
+    'Csillag K1,5': () => ({ V: [{ x: CX, y: CY }].concat(ring(5, 170)), E: [1, 2, 3, 4, 5].map(i => [0, i]) }),
+    'K2,3': () => ({ V: [0, 1].map(i => ({ x: 200 + 200 * i, y: 100 })).concat([0, 1, 2].map(i => ({ x: 120 + 180 * i, y: 340 }))), E: [0, 1].flatMap(i => [2, 3, 4].map(j => [i, j])) }),
+    'Két háromszög': () => ({ V: ring(3, 110, -90, 160, 220).concat(ring(3, 110, -90, 440, 220)), E: cyc(3).concat(cyc(3, 3)) })
+  };
+
+  function svgPt(svg, ev) {
+    const p = svg.createSVGPoint();
+    p.x = ev.clientX; p.y = ev.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  function chipRow(el, items, cur, cb) {
+    el.innerHTML = items.map(([k, t]) => `<button class="chip${k === cur ? ' on' : ''}" data-k="${k}">${t}</button>`).join('');
+    el.onclick = e => {
+      const b = e.target.closest('button[data-k]'); if (!b) return;
+      el.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+      cb(b.dataset.k);
+    };
+  }
+  function gsvg(V, E, o = {}) {
+    const R = o.R || 18; let h = '';
+    E.forEach(([u, v], i) => {
+      const s = (o.es && o.es(i)) || {};
+      h += `<line x1="${V[u].x}" y1="${V[u].y}" x2="${V[v].x}" y2="${V[v].y}" stroke-linecap="round" style="stroke:${s.c || '#64748b'};stroke-width:${s.w || 2.3};${s.dash ? 'stroke-dasharray:' + s.dash + ';' : ''}opacity:${s.o == null ? 1 : s.o}"/>`;
+    });
+    h += o.mid || '';
+    V.forEach((p, i) => {
+      const s = (o.vs && o.vs(i)) || {};
+      if (s.ring) h += `<circle cx="${p.x}" cy="${p.y}" r="${R + 6}" style="fill:none;stroke:${s.ring};stroke-width:2.5;${s.rd ? 'stroke-dasharray:5 4' : ''}"/>`;
+      h += `<circle cx="${p.x}" cy="${p.y}" r="${R}" style="fill:${s.f || '#14171d'};stroke:${s.s || '#e2e8f0'};stroke-width:${s.sw || 1.8}"/>`;
+      h += `<text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-size="${o.fs || 15}" font-weight="700" style="fill:${s.f ? '#08090c' : '#e2e8f0'}">${o.label ? o.label(i) : i + 1}</text>`;
+    });
+    return h + (o.top || '');
+  }
+  const tag = (x, y, t, c = 'var(--fg)', bg = 'var(--surface)') => {
+    const hw = t.length * 4.5 + 5;
+    x = clamp(x, hw + 3, 597 - hw);
+    return `<g><rect x="${x - hw}" y="${y - 11}" width="${hw * 2}" height="20" rx="4" style="fill:${bg};stroke:var(--border-strong)"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="13" style="fill:${c}">${t}</text></g>`;
+  };
+  function dualSvg(V, E, pf, lp, sw = 2) {
+    const { faces, outer, faceOf } = pf, st = `style="fill:none;stroke:var(--hl);stroke-width:${sw};stroke-dasharray:5 4"`;
+    let h = '';
+    E.forEach(([u, v]) => {
+      const f1 = faceOf(u, v), f2 = faceOf(v, u), m = { x: (V[u].x + V[v].x) / 2, y: (V[u].y + V[v].y) / 2 };
+      const end = (x, y) => `<circle cx="${x}" cy="${y}" r="4" style="fill:var(--bg);stroke:var(--hl);stroke-width:1.5"/>`;
+      if (f1 !== outer && f2 !== outer) {
+        const a = lp(faces[f1]), b = lp(faces[f2]);
+        if (f1 === f2) { const dx = V[v].y - V[u].y, dy = V[u].x - V[v].x, d = Math.hypot(dx, dy) || 1; h += `<path d="M${a.x} ${a.y}Q${m.x + dx / d * 30} ${m.y + dy / d * 30} ${m.x} ${m.y}T${a.x} ${a.y}" ${st}/>`; }
+        else h += `<path d="M${a.x} ${a.y}Q${2 * m.x - (a.x + b.x) / 2} ${2 * m.y - (a.y + b.y) / 2} ${b.x} ${b.y}" ${st}/>`;
+      } else if (f1 === outer && f2 === outer) {
+        const dx = V[v].y - V[u].y, dy = V[u].x - V[v].x, d = Math.hypot(dx, dy) || 1;
+        const p = { x: m.x + dx / d * 26, y: m.y + dy / d * 26 }, q = { x: m.x - dx / d * 26, y: m.y - dy / d * 26 };
+        h += `<path d="M${p.x} ${p.y}L${q.x} ${q.y}" ${st}/>` + end(p.x, p.y) + end(q.x, q.y);
+      } else {
+        const a = lp(faces[f1 === outer ? f2 : f1]), dx = m.x - a.x, dy = m.y - a.y, d = Math.hypot(dx, dy) || 1;
+        const e = { x: m.x + dx / d * 34, y: m.y + dy / d * 34 };
+        h += `<path d="M${a.x} ${a.y}L${m.x} ${m.y}L${e.x} ${e.y}" ${st}/>` + end(e.x, e.y);
+      }
+    });
+    return h;
+  }
+
+  const W = 600, H = 440;
+  const L = { V: [], E: [], mode: 'edit', view: 'alap', sel: -1, alg: 'opt', ek: 0, dual: false, msg: '' };
+  let A = null, G2 = null;
+  const svg = $('#labsvg');
+  const nm = i => i + 1;
+  const vl = arr => arr.map(nm).join('–');
+
+  function structural() {
+    const n = L.V.length, g = mkG(n, L.E), a = { g, n, e: L.E.length };
+    a.deg = g.deg; a.D = n ? Math.max(...g.deg) : 0; a.d = n ? Math.min(...g.deg) : 0;
+    const cc = components(g); a.c = cc.c;
+    a.bip = bipartite(g); a.girth = girth(g);
+    a.clq = maxClique(g); a.ind = maxIndep(g); a.chi = chromatic(g); a.mm = maxMatching(g);
+    a.hc = hamilton(g, true); a.hp = a.hc ? null : hamilton(g, false);
+    a.cw = (!a.hc && n >= 3) ? cutWitness(g, false) : null;
+    a.cwp = (!a.hc && !a.hp && n >= 2) ? cutWitness(g, true) : null;
+    a.eu = euler(g); a.ec = edgeColor(g);
+    a.diam = (a.c === 1 && n) ? diameter(g) : null;
+    return a;
+  }
+  function geom() {
+    G2 = { cross: crossings(L.V, L.E) };
+    G2.faces = (!G2.cross.length && A.c === 1 && A.e > 0) ? planarFaces(L.V, L.E, W, H) : null;
+  }
+  function update() { A = structural(); geom(); if (A.eu.edges) L.ek = Math.min(L.ek, A.eu.edges.length); else L.ek = 0; render(); anal(); }
+  function load(G) { L.V = G.V.map(p => ({ x: p.x, y: p.y })); L.E = G.E.map(([a, b]) => [Math.min(a, b), Math.max(a, b)]); L.sel = -1; L.ek = 0; L.msg = ''; update(); }
+
+  const hitV = p => { let b = -1, bd = 26; L.V.forEach((q, i) => { const d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; b = i; } }); return b; };
+  const hitE = p => { let b = -1, bd = 14; L.E.forEach(([u, v], i) => { const d = distSeg(p, L.V[u], L.V[v]); if (d < bd) { bd = d; b = i; } }); return b; };
+  let drag = null, raf = 0;
+  svg.addEventListener('pointerdown', ev => { const p = svgPt(svg, ev); drag = { v: hitV(p), p0: p, moved: false }; try { svg.setPointerCapture(ev.pointerId); } catch (e) {} });
+  svg.addEventListener('pointermove', ev => {
+    if (!drag || drag.v < 0) return;
+    const p = svgPt(svg, ev);
+    if (!drag.moved && Math.hypot(p.x - drag.p0.x, p.y - drag.p0.y) < 7) return;
+    drag.moved = true; L.V[drag.v] = { x: clamp(p.x, 20, W - 20), y: clamp(p.y, 20, H - 20) };
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; geom(); render(); anal(); });
+  });
+  svg.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (!d.moved) tap(d.p0, d.v); });
+  svg.addEventListener('pointercancel', () => { drag = null; });
+  function tap(p, v) {
+    L.msg = '';
+    if (L.mode === 'del') {
+      if (v >= 0) { L.E = L.E.filter(e => !e.includes(v)).map(([a, b]) => [a - (a > v), b - (b > v)]); L.V.splice(v, 1); }
+      else { const e = hitE(p); if (e >= 0) L.E.splice(e, 1); }
+      L.sel = -1; update(); return;
+    }
+    if (v >= 0) {
+      if (L.sel < 0) L.sel = v;
+      else if (L.sel === v) L.sel = -1;
+      else {
+        const u = L.sel, i = L.E.findIndex(([a, b]) => (a === u && b === v) || (a === v && b === u));
+        if (i >= 0) L.E.splice(i, 1); else L.E.push([Math.min(u, v), Math.max(u, v)]);
+        L.sel = -1; update(); return;
+      }
+      render(); return;
+    }
+    if (L.sel >= 0) { L.sel = -1; render(); return; }
+    if (L.V.length >= 14) { L.msg = 'Legfeljebb 14 csúcs adható hozzá (a pontos algoritmusok miatt).'; render(); return; }
+    L.V.push({ x: clamp(p.x, 20, W - 20), y: clamp(p.y, 20, H - 20) }); update();
+  }
+
+  chipRow($('#labPresets'), Object.keys(PRESETS).map(k => [k, k.replace(/K(\d),(\d)/, (_, a, b) => 'K' + SUBD[a] + ',' + SUBD[b]).replace(/K(\d)\b/, (_, a) => 'K' + SUBD[a]).replace(/C(\d)/, (_, a) => 'C' + SUBD[a]).replace(/P(\d)/, (_, a) => 'P' + SUBD[a]).replace(/W(\d)/, (_, a) => 'W' + SUBD[a]).replace(/Q(\d)/, (_, a) => 'Q' + SUBD[a])]), 'Petersen', k => load(PRESETS[k]()));
+  $$('[data-mode]').forEach(b => b.onclick = () => { L.mode = b.dataset.mode; L.sel = -1; $$('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); render(); });
+  $('#labCompl').onclick = () => { L.E = complementE(L.V.length, L.E); update(); };
+  $('#labRand').onclick = () => {
+    const n = 6 + Math.floor(Math.random() * 3);
+    const V = ring(n, 175).map(p => ({ x: p.x + (Math.random() - 0.5) * 30, y: p.y + (Math.random() - 0.5) * 30 })), E = [];
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (Math.random() < 0.42) E.push([i, j]);
+    load({ V, E });
+  };
+  $('#labClear').onclick = () => load({ V: [], E: [] });
+
+  const VIEWS = [['alap', 'Alap'], ['szin', 'Színezés'], ['paros', 'Páros?'], ['euler', 'Euler'], ['ham', 'Hamilton'], ['par', 'α τ ν ρ'], ['tart', 'Tartományok']];
+  function setView(k) { L.view = k; L.sel = -1; chipRow($('#labViews'), VIEWS, k, setView); render(); }
+  $('#labSub').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const a = b.dataset.act;
+    const m = A.eu.edges ? A.eu.edges.length : 0;
+    if (a === 'alg') L.alg = b.dataset.v;
+    if (a === 'eprev') L.ek = Math.max(0, L.ek - 1);
+    if (a === 'enext') L.ek = Math.min(m, L.ek + 1);
+    if (a === 'eall') L.ek = m;
+    if (a === 'e0') L.ek = 0;
+    if (a === 'dual') L.dual = !L.dual;
+    if (a === 'cols') {
+      const sd = A.bip.side, cnt = [0, 0], tot = [sd.filter(x => !x).length, sd.filter(x => x).length];
+      L.V = L.V.map((p, i) => { const s = sd[i], k = cnt[s]++; return { x: s ? 450 : 150, y: tot[s] > 1 ? 50 + k * 340 / (tot[s] - 1) : 220 }; });
+      geom();
+    }
+    if (a === 'circ') { L.V = ring(L.V.length, 175); geom(); }
+    render(); if (a === 'cols' || a === 'circ') anal();
+  };
+
+  function render() {
+    const g = A.g, n = A.n; let es = null, vs = null, mid = '', top = '', note = '', sub = '';
+    const baseVs = i => i === L.sel ? { s: 'var(--ok)', sw: 3.5 } : {};
+    vs = baseVs;
+    const edgeIdx = (u, v) => L.E.findIndex(([a, b]) => (a === u && b === v) || (a === v && b === u));
+    const pathEdges = (p, closed) => { const s = new Set(); for (let i = 0; i + 1 < p.length; i++) s.add(edgeIdx(p[i], p[i + 1])); if (closed && p.length > 2) s.add(edgeIdx(p[p.length - 1], p[0])); return s; };
+    const ctr = n ? { x: L.V.reduce((s, p) => s + p.x, 0) / n, y: L.V.reduce((s, p) => s + p.y, 0) / n } : { x: 300, y: 220 };
+
+    if (L.view === 'alap') {
+      top = L.V.map((p, i) => {
+        let dx = p.x - ctr.x, dy = p.y - ctr.y;
+        const d = Math.hypot(dx, dy) || 1;
+        if (Math.hypot(dx, dy) < 1) { dx = 0; dy = -1; }
+        return `<text x="${p.x + dx / d * 33}" y="${p.y + dy / d * 33 + 5}" text-anchor="middle" font-size="13" style="fill:var(--muted)">${A.deg[i]}</text>`;
+      }).join('');
+      note = n ? `A külső számok a fokszámok. Σdeg = ${A.deg.reduce((s, x) => s + x, 0)} = 2·${A.e}, a páratlan fokú csúcsok száma ${A.deg.filter(x => x % 2).length} (mindig páros).` : 'Üres vászon: kattints bárhová új csúcs elhelyezéséhez.';
+    }
+    if (L.view === 'szin') {
+      sub = [['opt', 'Optimális (χ)'], ['g1', 'Mohó: 1, 2, 3, …'], ['gd', 'Mohó: csökkenő fok']].map(([k, t]) => `<button class="chip${L.alg === k ? ' on' : ''}" data-act="alg" data-v="${k}">${t}</button>`).join('');
+      let c;
+      if (L.alg === 'opt') c = A.chi.col;
+      else { const ord = [...Array(n).keys()]; if (L.alg === 'gd') ord.sort((a, b) => A.deg[b] - A.deg[a] || a - b); c = greedyColor(g, ord); }
+      const k = n ? Math.max(...c) + 1 : 0, clq = new Set(bits(A.clq.set));
+      vs = i => ({ ...baseVs(i), f: col(c[i]), ring: clq.has(i) ? 'var(--fg)' : null, rd: true });
+      const classes = Array.from({ length: k }, (_, j) => setStr(c.map((x, i) => x === j ? nm(i) : 0).filter(Boolean))).join(' ');
+      note = n ? (L.alg === 'opt'
+        ? `<p>χ = ${A.chi.k}. Alsó korlát: a szaggatott karikás klikk (ω = ${A.clq.size}${A.chi.k > A.clq.size ? (A.chi.k === 3 && !A.bip.ok ? `, itt ω &lt; χ, a 3-at a ${A.bip.odd.length} hosszú páratlan kör kényszeríti ki` : ', itt ω &lt; χ') : ''}).</p><p class="mut">Színosztályok (független halmazok): ${classes}</p>`
+        : `<p>A mohó színezés ${k} színt használt (≤ Δ + 1 = ${A.D + 1}), az optimum χ = ${A.chi.k}.</p><p class="mut">Színosztályok: ${classes}</p>`) : '';
+    }
+    if (L.view === 'paros') {
+      if (A.bip.ok) {
+        vs = i => ({ ...baseVs(i), f: A.bip.side[i] ? col(0) : col(1) });
+        const As = [], Bs = []; A.bip.side.forEach((s, i) => (s ? Bs : As).push(nm(i)));
+        note = n ? `Páros gráf: A = ${setStr(As)}, B = ${setStr(Bs)}. Nincs páratlan kör, χ ≤ 2.` : '';
+        if (n) sub = `<button class="chip" data-act="cols">Két oszlopba rendez</button>`;
+      } else {
+        const oc = A.bip.odd, ce = pathEdges(oc, true), cs = new Set(oc);
+        es = i => ce.has(i) ? { c: 'var(--bad)', w: 4.5 } : {};
+        vs = i => ({ ...baseVs(i), ring: cs.has(i) ? 'var(--bad)' : null });
+        note = `Páratlan kör: ${vl(oc.concat([oc[0]]))} (hossza ${oc.length}) ⇒ nem páros, χ ≥ 3.`;
+      }
+    }
+    if (L.view === 'euler') {
+      const eu = A.eu, odd = new Set(eu.odd);
+      if (eu.kind === 'kor' || eu.kind === 'ut') {
+        const m = eu.edges.length, pos = new Map(eu.edges.map((e, i) => [e, i]));
+        sub = `<button data-act="e0">Elölről</button><button data-act="eprev">Előző</button><button data-act="enext">Következő</button><button data-act="eall">Mind</button><span class="lab">${L.ek} / ${m} él</span>`;
+        es = i => { const k = pos.get(i); return k < L.ek ? (k === L.ek - 1 ? { c: 'var(--ok)', w: 4.5 } : { c: 'var(--fg)', w: 3 }) : { dash: '6 6', o: 0.45 }; };
+        mid = eu.edges.slice(0, L.ek).map((e, k) => {
+          const [u, v] = L.E[e], x = (L.V[u].x + L.V[v].x) / 2, y = (L.V[u].y + L.V[v].y) / 2;
+          return `<circle cx="${x}" cy="${y}" r="11" style="fill:var(--surface);stroke:var(--border-strong)"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" style="fill:var(--fg)">${k + 1}</text>`;
+        }).join('');
+        const cur = eu.verts[L.ek];
+        vs = i => ({ ...baseVs(i), ring: i === cur ? 'var(--ok)' : (odd.has(i) ? 'var(--bad)' : null), rd: i !== cur });
+        note = (eu.kind === 'kor' ? 'Összefüggő és minden fok páros ⇒ van Euler-körséta.' : `Összefüggő és pontosan 2 páratlan fokú csúcs (${nm(eu.odd[0])}, ${nm(eu.odd[1])}) ⇒ nyílt Euler-séta.`)
+          + `<p class="mut">Bejárás: ${eu.verts.slice(0, L.ek + 1).map(nm).join(' → ')}${L.ek < m ? ' …' : ''}</p>`;
+      } else {
+        vs = i => ({ ...baseVs(i), ring: odd.has(i) ? 'var(--bad)' : null });
+        note = eu.kind === 'ures' ? 'Nincs él.' : eu.kind === 'szet' ? 'Az élek több komponensben vannak ⇒ nincs Euler-séta.'
+          : `${eu.odd.length} páratlan fokú csúcs (${setStr(eu.odd.map(nm))}) ⇒ nincs Euler-séta; ${eu.odd.length / 2} élidegen vonallal fedhető le.`;
+      }
+    }
+    if (L.view === 'ham') {
+      const w = A.hc ? null : (A.hp ? A.cw : A.cwp);
+      if (n < 3) note = 'Hamilton-kör legalább 3 csúcson értelmezett.';
+      else if (A.hc) {
+        const he = pathEdges(A.hc, true);
+        es = i => he.has(i) ? { c: 'var(--ok)', w: 4.5 } : { o: 0.4 };
+        note = `Hamilton-kör: ${vl(A.hc.concat([A.hc[0]]))}.`;
+      } else {
+        if (A.hp) {
+          const he = pathEdges(A.hp, false);
+          es = i => he.has(i) ? { c: 'var(--hl)', w: 4.5 } : { o: 0.4 };
+          note = `<p>Nincs Hamilton-kör, de van Hamilton-út: ${vl(A.hp)}.</p>`;
+        } else note = '<p>Se Hamilton-kör, se Hamilton-út nincs.</p>';
+        if (w) {
+          const S = bits(w.S), sS = new Set(S);
+          vs = i => ({ ...baseVs(i), ring: sS.has(i) ? 'var(--bad)' : null, rd: true });
+          note += S.length
+            ? `<p>Vágási bizonyíték: S = ${setStr(S.map(nm))}. G − S-nek ${w.c} komponense van &gt; |S|${A.hp ? '' : ' + 1'} = ${S.length + (A.hp ? 0 : 1)}.</p>`
+            : `<p>A gráf nem összefüggő (${w.c} komponens).</p>`;
+        } else {
+          note += '<p class="mut">A vágási feltétel nem sértett (pl. Petersen-gráf), de teljes kereséssel sincs Hamilton-kör.</p>';
+        }
+      }
+    }
+    if (L.view === 'par') {
+      const me = new Set(A.mm.M.map(([u, v]) => edgeIdx(u, v))), ind = new Set(bits(A.ind.set));
+      es = i => me.has(i) ? { c: 'var(--ok)', w: 5.5 } : { o: 0.55 };
+      vs = i => ({ ...baseVs(i), f: ind.has(i) ? col(1) : null, ring: ind.has(i) ? null : 'var(--bad)', rd: true });
+      const iso = A.deg.some(d => d === 0);
+      note = n
+        ? `<p>Zöld élek: maximális párosítás (ν = ${A.mm.size}${A.mm.size * 2 === n ? ', teljes' : ''}). Kék csúcsok: max. független halmaz (α = ${A.ind.size}). Karikás csúcsok: min. lefogó halmaz (τ = n − α = ${n - A.ind.size}).</p>`
+          + `<p class="mut">ρ = ${iso ? 'nem létezik (izolált csúcs)' : 'n − ν = ' + (n - A.mm.size)} (Gallai). Részletesebben: <a class="inline" href="grafparameterek-gallai.html">Gráfparaméterek (α, τ, ν, ρ)</a>.</p>`
+        : '';
+    }
+    if (L.view === 'tart') {
+      if (G2.cross.length) {
+        top = G2.cross.map(p => `<path d="M${p.x - 6} ${p.y - 6}L${p.x + 6} ${p.y + 6}M${p.x + 6} ${p.y - 6}L${p.x - 6} ${p.y + 6}" style="stroke:var(--bad);stroke-width:2.8"/>`).join('');
+        note = `A rajzban ${G2.cross.length} élmetszés van (×). Húzd arrébb a csúcsokat, vagy vizsgáld az élszám-korlátokat.`;
+      } else if (!G2.faces) {
+        note = 'Tartományokat összefüggő, legalább 1 élű metszésmentes rajzra számolunk.';
+      } else {
+        const { faces, outer } = G2.faces, t = faces.length;
+        const lp = F => ({ x: clamp(F.label.x, 26, W - 26), y: clamp(F.label.y, 16, H - 10) });
+        mid = faces.map((F, i) => i === outer ? '' : `<polygon points="${F.darts.map(([u]) => L.V[u].x + ',' + L.V[u].y).join(' ')}" style="fill:${col(i)};opacity:.14"/>`).join('');
+        if (L.dual) mid += dualSvg(L.V, L.E, G2.faces, lp);
+        top = faces.map((F, i) => {
+          const p = lp(F);
+          return L.dual
+            ? (i === outer ? tag(p.x, p.y, '∞ külső: ' + F.deg, 'var(--hl)') : `<rect x="${p.x - 9}" y="${p.y - 9}" width="18" height="18" rx="3" style="fill:var(--hl)"/><text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-size="11" font-weight="700" style="fill:#08090c">${F.deg}</text>`)
+            : tag(p.x, p.y, (i === outer ? 'külső: ' : '') + F.deg);
+        }).join('');
+        sub = `<button class="chip${L.dual ? ' on' : ''}" data-act="dual">Duális gráf</button>`;
+        note = `<p>t = ${t} tartomány. Euler-formula: n − e + t = ${n} − ${A.e} + ${t} = ${n - A.e + t} ✓ · Σ deg(T) = ${faces.reduce((s, F) => s + F.deg, 0)} = 2e ✓.</p>`
+          + (L.dual ? `<p class="mut">Duális: n* = t = ${t}, e* = e = ${A.e}, t* = n = ${n}. A külső tartomány csúcsa (∞) a rajzon kívül van.</p>` : '');
+      }
+    }
+    if (L.view !== 'paros' && n > 2 && ['alap', 'szin', 'tart'].includes(L.view)) {
+      sub += `<button class="chip" data-act="circ">Körre rendez</button>`;
+    }
+    svg.innerHTML = gsvg(L.V, L.E, { es, vs, mid, top });
+    $('#labSub').innerHTML = sub;
+    $('#labNote').innerHTML = (L.msg ? `<p class="bad">${L.msg}</p>` : '') + (L.mode === 'del' ? '<p class="bad">Törlés mód: kattints csúcsra vagy élre.</p>' : '') + note;
+  }
+
+  function anal() {
+    const n = A.n, e = A.e, g = A.g, rows = [];
+    const R = (k, v) => rows.push(`<div class="k">${k}</div><div class="v">${v}</div>`);
+    if (!n) { $('#labAnal').innerHTML = '<div class="v mut">Nincs csúcs.</div>'; return; }
+    const ok = b => b ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>';
+    const sorted = [...A.deg].sort((a, b) => b - a), sum = A.deg.reduce((s, x) => s + x, 0), nodd = A.deg.filter(x => x % 2).length;
+    R('Csúcs, él', `n = ${n}, e = ${e} (e ≤ C(${n},2) = ${binom(n, 2)}); komplementer: ${binom(n, 2) - e} él`);
+    R('Kézfogás', `Σdeg = ${sum} = 2·${e} ✓ · páratlan fokú: ${nodd} db`);
+    R('Fokszámok', `(${sorted.join(', ')}) · δ = ${A.d} ≤ 2e/n = ${f2(2 * e / n)} ≤ Δ = ${A.D}${A.d === A.D ? ` · ${A.D}-reguláris` : ''}`);
+    R('Összefüggőség', A.c === 1 ? `összefüggő${A.diam != null && n > 1 ? `, átmérő ${A.diam}` : ''}` : `${A.c} komponens (komplementere összefüggő, átmérő ≤ 2)`);
+    const cyc = e - n + A.c;
+    R('Fa / kör', A.c === 1 && e === n - 1 ? `fa ✓ (e = n − 1)${n > 1 ? `, ${A.deg.filter(d => d === 1).length} levél` : ''}` : cyc === 0 ? `erdő (e = n − c = ${n - A.c})` : `van kör (bőség ${A.girth}), ${cyc} körél törlendő feszítő erdőhöz`);
+    R('Páros?', A.bip.ok ? 'igen ⇒ χ ≤ 2, χ′ = Δ (Kőnig)' : `nem (${A.bip.odd.length} hosszú páratlan kör)`);
+    const eu = A.eu;
+    R('Euler', eu.kind === 'kor' ? 'Euler-körséta van' : eu.kind === 'ut' ? `nyílt Euler-séta (${nm(eu.odd[0])}–${nm(eu.odd[1])})` : eu.kind === 'ures' ? 'nincs él' : eu.kind === 'szet' ? 'nincs (széteső élek)' : `nincs (${eu.odd.length} páratlan fok ⇒ ${eu.odd.length / 2} vonal)`);
+    if (n >= 3) {
+      const dirac = A.d >= n / 2; let ore = true, bad = null;
+      for (let u = 0; u < n && ore; u++) for (let v = u + 1; v < n; v++) if (!g.M[u][v] && A.deg[u] + A.deg[v] < n) { ore = false; bad = [u, v]; break; }
+      const eb = e > binom(n - 1, 2) + 1;
+      R('Hamilton', `Dirac ${ok(dirac)} · Ore ${ore ? ok(true) : `${ok(false)} (${nm(bad[0])},${nm(bad[1])})`} · élszám ${ok(eb)}<br>${A.hc ? '<span class="ok">van Hamilton-kör</span>' : `<span class="bad">nincs Hamilton-kör</span>${A.hp ? ', van Hamilton-út' : ', út sincs'}`}`);
+    }
+    const brooks = A.c === 1 && e !== n * (n - 1) / 2 && !(A.d === 2 && A.D === 2 && n % 2 === 1);
+    R('χ (csúcs)', `ω = ${A.clq.size} ≤ χ = <b>${A.chi.k}</b> ≤ Δ + 1 = ${A.D + 1} · ⌈n/α⌉ = ${Math.ceil(n / A.ind.size)}${brooks && A.D >= 3 ? ` · Brooks ≤ ${A.D}` : ''}`);
+    if (e) R('χ′ (él)', A.ec.k == null ? `Δ = ${A.D} ≤ χ′ ≤ Δ + 1` : `Δ = ${A.D} ≤ χ′ = <b>${A.ec.k}</b> ≤ Δ + 1 (${A.ec.how === 'Kőnig' ? 'páros ⇒ Δ' : A.ec.how === 'túlzsúfolt' ? 'túlzsúfolt ⇒ Δ+1' : A.ec.k === A.D ? '1. osztály' : '2. osztály'})`);
+    if (n >= 3) {
+      const b1 = e <= 3 * n - 6, tf = A.clq.size <= 2, b2 = e <= 2 * n - 4, gb = A.girth < Infinity && A.girth > 4 ? e <= A.girth * (n - 2) / (A.girth - 2) : true;
+      let s = `e ≤ 3n − 6: ${e} ≤ ${3 * n - 6} ${ok(b1)}`;
+      if (tf) s += ` · e ≤ 2n − 4: ${e} ≤ ${2 * n - 4} ${ok(b2)}`;
+      if (A.girth > 4 && A.girth < Infinity) s += ` · bőség ${A.girth}: ≤ ${f2(A.girth * (n - 2) / (A.girth - 2))} ${ok(gb)}`;
+      const notP = !b1 || (tf && !b2) || !gb;
+      s += '<br>' + (notP ? '<span class="bad">⇒ nem síkbarajzolható</span>' : !G2.cross.length ? `<span class="ok">síkbarajzolható</span> (t = ${e - n + A.c + 1})` : `<span class="mut">${G2.cross.length} metszés a jelenlegi rajzban</span>`);
+      R('Síkbeliség', s);
+    }
+    const iso = A.deg.some(d => d === 0);
+    R('α, τ, ν, ρ', `α = ${A.ind.size}, τ = ${n - A.ind.size} · ν = ${A.mm.size}${iso ? ', ρ nem létezik' : `, ρ = ${n - A.mm.size}`}`);
+    $('#labAnal').innerHTML = rows.join('');
+  }
+
+  load(PRESETS.Petersen());
+  setView('alap');
+})();
+</script>
+</body>
+</html>

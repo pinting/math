@@ -144,7 +144,7 @@ Az inverz, ha létezik, egyértelmű: ha $N$ és $N'$ is inverz, akkor $N = NE =
 
 ### 2.1. A Gauss-elimináció egy példán
 
-> **Algoritmikus példa:** [Gauss-elimináció kibővített mátrixon](../../../animations/gauss-eliminacio.html)
+> **Algoritmikus példa:** [Gauss-elimináció kibővített mátrixon](../../../algorithms/gauss-eliminacio.html)
 
 Oldjuk meg az
 $$\begin{aligned} x + 2y - z &= 4 \\ 2x - y + 3z &= 3 \\ 3x + y + 2z &= 7 \end{aligned}$$
@@ -229,7 +229,7 @@ Például az $x + y + z = 0$, $x - y + 2z = 0$ rendszer ($2$ egyenlet, $3$ ismer
 
 ### 2.6. Inverz mátrix számítása Gauss-eliminációval
 
-> **Algoritmikus példa:** [Inverz mátrix & az L·A⁻¹ = R invariáns](../../../animations/inverz-matrix.html)
+> **Algoritmikus példa:** [Inverz mátrix & az L·A⁻¹ = R invariáns](../../../algorithms/inverz-matrix.html)
 
 Legyen
 $$A = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2 \end{pmatrix}.$$

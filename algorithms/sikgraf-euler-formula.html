@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="hu"data-theme="dark">
+<head> <meta charset="UTF-8" /> <meta name="viewport"content="width=device-width, initial-scale=1.0" /> <title>Síkgráfok és az Euler-formula invariánsa</title> <style> :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --accent: #7c3aed;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --accent: #a78bfa;
+      --success: #4ade80;
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40; background: var(--surface);
+      border-bottom: 1px solid var(--border); padding: 0.7rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.75rem;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    }
+    .nav-btn:hover { border-color: var(--primary); text-decoration: none; }
+    .badge-subject {
+      display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; background: rgba(37, 99, 235, 0.12);
+      color: var(--primary); border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+    [data-theme="dark"] .badge-subject { background: rgba(96, 165, 250, 0.15); border-color: rgba(96, 165, 250, 0.3); }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+    .page-header h1 { margin: 0 0 0.25rem; font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 800; }
+    .page-header p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.15rem; box-shadow: var(--shadow); }
+    .card-title { font-size: 0.98rem; font-weight: 700; margin: 0 0 0.7rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.44rem 0.8rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-size: 0.84rem; font-weight: 600; cursor: pointer; user-select: none;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; color: #ffffff; }
+    .btn-sm { padding: 0.32rem 0.62rem; font-size: 0.79rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1.1rem; align-items: start; }
+    @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.7rem; }
+    .step-banner {
+      padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--surface-alt);
+      border: 1px solid var(--border); border-left: 4px solid var(--primary); font-size: 0.9rem; margin-bottom: 0.75rem;
+    }
+    .step-banner.ok { border-left-color: var(--success); }
+    .step-banner.warn { border-left-color: var(--warn); }
+
+    .svg-wrap { width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); overflow: hidden; }
+    svg.graph-svg { width: 100%; height: 420px; display: block; user-select: none; }
+    .mono { font-family: var(--mono); }
+    .pill { display: inline-flex; align-items: center; padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .pill-ok { background: rgba(22,163,74,0.15); color: var(--success); }
+
+    .formula-box {
+      display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 0.65rem;
+      padding: 0.85rem; border-radius: 10px; background: var(--surface-alt); border: 2px solid var(--primary);
+      font-family: var(--mono); font-size: 1.15rem; font-weight: 800; margin-bottom: 0.75rem;
+    }
+    .f-term { display: flex; flex-direction: column; align-items: center; }
+    .f-lbl { font-size: 0.7rem; font-weight: 600; color: var(--muted); font-family: var(--sans); }
+    .stat-box { padding: 0.68rem 0.85rem; border-radius: 9px; background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.87rem; margin-bottom: 0.65rem; }
+    .face-chip-list { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-top: 0.45rem; }
+    .face-chip { padding: 0.2rem 0.52rem; border-radius: 7px; font-family: var(--mono); font-size: 0.78rem; font-weight: 700; border: 1px solid var(--border); }
+  
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+
+[data-theme="dark"] {
+  --bg: #08090c;
+  --surface: #0e1014;
+  --surface-alt: #14171d;
+  --border: #3e4756;
+  --text: #e2e8f0;
+  --muted: #8b949e;
+}
+body { background: #08090c; color: #d4d8df; }
+.card, .panel, .box {
+  background: #0e1014;
+  border-color: #232730;
+  box-shadow: none;
+}
+button, .btn, .btn-primary, .btn-accent, .btn-success, .btn-danger, .btn-warn,
+.tab-btn, .preset-chip, .pill, .chip {
+  background: #14171d !important;
+  color: #d4d8df !important;
+  border: 1px solid #2a2f3a !important;
+  box-shadow: none !important;
+}
+button:hover, .btn:hover, .tab-btn:hover, .preset-chip:hover {
+  background: #1c2029 !important;
+  border-color: #4b5563 !important;
+  color: #ffffff !important;
+}
+button.active, .btn.active, .tab-btn.active, .preset-chip.active {
+  background: #1f2430 !important;
+  border-color: #6b7280 !important;
+  color: #ffffff !important;
+}
+.banner, .info-box, .status-bar {
+  background: #0e1014 !important;
+  border-color: #2a2f3a !important;
+  color: #d4d8df !important;
+}
+.plain-top a { color: #8b949e; }
+.plain-top a:hover { color: #d4d8df; }
+</style>
+</head>
+<body> <div class="plain-top"> <a href="../index.html?uri=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.06.%20III.%20R%C3%89SZ%20-%20S%C3%ADkbarajzolhat%C3%B3%20gr%C3%A1fok%20%C3%A9s%20az%20Euler-formula.md">Jegyzet: Síkgráfok és az Euler-formula invariánsa</a> <h1>Síkgráfok és az Euler-formula invariánsa</h1>
+</div> <main class="container"> <div class="card"> <div class="card-title"> <span>Síkgráf kiválasztása és interaktív körél-törlés</span> <span id="eulStatusPill"class="pill pill-ok">n − e + t = 2</span> </div> <div class="toolbar"style="margin-bottom:0;"> <button class="btn btn-sm eul-preset"data-preset="k4"type="button">Tetraéder (K₄)</button> <button class="btn btn-sm eul-preset"data-preset="cube"type="button">Kocka (Q₃)</button> <button class="btn btn-sm eul-preset"data-preset="oct"type="button">Oktaéder</button> <button class="btn btn-sm eul-preset"data-preset="twoComp"type="button">Kétkomponensű (c = 2, 38. szakasz)</button> <button id="eulAutoStepBtn"class="btn btn-sm btn-primary"type="button">Egy körél törlése</button> <button id="eulAutoAllBtn"class="btn btn-sm"type="button">Feszítőfáig törlés</button> <button id="eulResetBtn"class="btn btn-sm"type="button">↺ Visszaállítás</button> </div> </div> <div class="grid-2"> <div class="card"> <div class="card-title"> <span>Kattints egy kék körélre a törléshez és tartomány-egyesítéshez!</span> </div> <div id="eulBanner"class="step-banner"></div> <div class="svg-wrap"> <svg id="eulSvg"class="graph-svg"viewBox="0 0 640 420"preserveAspectRatio="xMidYMid meet"></svg> </div> </div> <div class="card"> <div class="card-title">Élő Euler-invariáns &amp; tartományok</div> <div id="eulFormulaBox"class="formula-box"></div> <div id="eulInfoBox"class="stat-box"></div> <div class="stat-box"> <strong>Tartományok (lapok):</strong> <div id="eulFaceList"class="face-chip-list"></div> </div> <div class="stat-box"style="font-size:0.83rem;color:var(--muted);"> <strong>Invariáns bizonyítás (38. szakasz):</strong><br/> • Egy <strong>körél</strong> két különböző tartományt választ el; törlésével <span class="mono">e' = e − 1</span>és <span class="mono">t' = t − 1</span>, így <span class="mono">n − e + t</span>változatlan.<br/> • A <strong>híd</strong> mindkét oldalán ugyanaz a tartomány fekszik, ezért nem törölhető (szétszakítaná a komponenst).<br/> • Ha már nincs kör, marad egy <span class="mono">c</span>komponensű feszítőerdő (<span class="mono">e = n − c, t = 1</span>), tehát <span class="mono">n − (n − c) + 1 = c + 1</span>.
+        </div> </div> </div> </main> <script>document.documentElement.setAttribute('data-theme', 'dark');
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const FACE_FILLS = [
+        'rgba(37, 99, 235, 0.16)', 'rgba(22, 163, 74, 0.16)', 'rgba(217, 119, 6, 0.18)',
+        'rgba(124, 58, 237, 0.16)', 'rgba(219, 39, 119, 0.15)', 'rgba(8, 145, 178, 0.16)',
+        'rgba(101, 163, 13, 0.16)', 'rgba(234, 88, 12, 0.16)'
+      ];
+      
+      function signedPolygonArea(pts) {
+        let a = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const p1 = pts[i], p2 = pts[(i + 1) % pts.length];
+          a += p1.x * p2.y - p2.x * p1.y;
+        }
+        return 0.5 * a;
+      }
+
+      function computePlanarFaces(nodes, edges) {
+        const adj = new Map();
+        nodes.forEach(nd =>adj.set(nd.id, []));
+        edges.forEach(e => {
+          adj.get(e.u).push({ edgeId: e.id, to: e.v });
+          adj.get(e.v).push({ edgeId: e.id, to: e.u });
+        });
+
+        const compOf = new Map();
+        let compCount = 0;
+        nodes.forEach(nd => {
+          if (compOf.has(nd.id)) return;
+          const q = [nd.id];
+          compOf.set(nd.id, compCount);
+          while (q.length >0) {
+            const u = q.shift();
+            for (const item of adj.get(u)) {
+              if (!compOf.has(item.to)) { compOf.set(item.to, compCount); q.push(item.to); }
+            }
+          }
+          compCount++;
+        });
+
+        nodes.forEach(nd => {
+          const list = adj.get(nd.id);
+          list.sort((a, b) => {
+            const na = nodes.find(x =>x.id === a.to), nb = nodes.find(x =>x.id === b.to);
+            return Math.atan2(na.y - nd.y, na.x - nd.x) - Math.atan2(nb.y - nd.y, nb.x - nd.x);
+          });
+        });
+
+        const halfEdges = [], heIndex = new Map();
+        edges.forEach(e => {
+          const h1 = { key: `${e.u}->${e.v}#${e.id}`, u: e.u, v: e.v, edgeId: e.id };
+          const h2 = { key: `${e.v}->${e.u}#${e.id}`, u: e.v, v: e.u, edgeId: e.id };
+          heIndex.set(h1.key, halfEdges.length); halfEdges.push(h1);
+          heIndex.set(h2.key, halfEdges.length); halfEdges.push(h2);
+        });
+
+        const nextMap = new Map();
+        halfEdges.forEach(h => {
+          const vList = adj.get(h.v);
+          const idx = vList.findIndex(item =>item.edgeId === h.edgeId && item.to === h.u);
+          const chosen = vList[(idx - 1 + vList.length) % vList.length];
+          nextMap.set(h.key, `${h.v}->${chosen.to}#${chosen.edgeId}`);
+        });
+
+        const visited = new Set(), rawCycles = [];
+        halfEdges.forEach(h => {
+          if (visited.has(h.key)) return;
+          const cyc = [];
+          let cur = h.key, guard = 0;
+          while (!visited.has(cur) && guard < 1000) {
+            visited.add(cur);
+            cyc.push(halfEdges[heIndex.get(cur)]);
+            cur = nextMap.get(cur);
+            guard++;
+          }
+          const pts = cyc.map(he =>nodes.find(x =>x.id === he.u));
+          const area = signedPolygonArea(pts);
+          rawCycles.push({ halfEdges: cyc, pts, area, absArea: Math.abs(area), comp: compOf.get(cyc[0].u) });
+        });
+
+        const boundedFaces = [];
+        for (let c = 0; c < compCount; c++) {
+          const nonZero = rawCycles.filter(rc =>rc.comp === c && rc.absArea >1);
+          if (nonZero.length >0) {
+            let maxIdx = 0;
+            for (let i = 1; i < nonZero.length; i++) if (nonZero[i].absArea >nonZero[maxIdx].absArea) maxIdx = i;
+            nonZero.forEach((rc, idx) => {
+              if (idx !== maxIdx) boundedFaces.push({ id: boundedFaces.length + 1, pts: rc.pts, halfEdges: rc.halfEdges, area: rc.absArea });
+            });
+          }
+        }
+
+        const heFaceMap = new Map();
+        rawCycles.forEach(rc => {
+          const bf = boundedFaces.find(f =>f.halfEdges === rc.halfEdges);
+          const fid = bf ? bf.id : 0;
+          rc.halfEdges.forEach(he =>heFaceMap.set(he.key, fid));
+        });
+
+        const edgeIsBridge = new Map();
+        edges.forEach(e => {
+          edgeIsBridge.set(e.id, heFaceMap.get(`${e.u}->${e.v}#${e.id}`) === heFaceMap.get(`${e.v}->${e.u}#${e.id}`));
+        });
+
+        return { compCount, boundedFaces, totalFaces: 1 + boundedFaces.length, heFaceMap, edgeIsBridge };
+      }
+
+      let eulPresetName = 'cube';
+      let eulNodes = [];
+      let eulEdges = [];
+      let eulLastMsg = '';
+
+      function loadEulerTabPreset(name) {
+        eulPresetName = name;
+        eulNodes = [];
+        eulEdges = [];
+        const add = (u, v) =>eulEdges.push({ id: eulEdges.length, u, v });
+        if (name === 'k4') {
+          eulNodes = [
+            { id: 0, label: '1', x: 320, y: 65 },
+            { id: 1, label: '2', x: 155, y: 345 },
+            { id: 2, label: '3', x: 485, y: 345 },
+            { id: 3, label: '4', x: 320, y: 245 }
+          ];
+          [[0,1],[1,2],[2,0],[0,3],[1,3],[2,3]].forEach(([a,b]) =>add(a,b));
+        } else if (name === 'cube') {
+          const cx = 320, cy = 210;
+          for (let i = 0; i < 4; i++) {
+            const ang = -3 * Math.PI / 4 + (i * Math.PI) / 2;
+            eulNodes.push({ id: i, label: String(i + 1), x: cx + 82 * Math.cos(ang), y: cy + 82 * Math.sin(ang) });
+            eulNodes.push({ id: 4 + i, label: String(5 + i), x: cx + 175 * Math.cos(ang), y: cy + 175 * Math.sin(ang) });
+          }
+          for (let i = 0; i < 4; i++) { add(i, (i + 1) % 4); add(4 + i, 4 + ((i + 1) % 4)); add(i, 4 + i); }
+        } else if (name === 'oct') {
+          const cx = 320, cy = 215;
+          for (let i = 0; i < 3; i++) {
+            const angIn = Math.PI / 2 + (2 * Math.PI * i) / 3;
+            const angOut = -Math.PI / 2 + (2 * Math.PI * i) / 3;
+            eulNodes.push({ id: i, label: String(i + 1), x: cx + 56 * Math.cos(angIn), y: cy + 56 * Math.sin(angIn) });
+            eulNodes.push({ id: 3 + i, label: String(4 + i), x: cx + 190 * Math.cos(angOut), y: cy + 190 * Math.sin(angOut) });
+          }
+          [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[3,1],[3,2],[4,2],[4,0],[5,0],[5,1]].forEach(([a,b]) =>add(a,b));
+        } else {
+          eulNodes = [
+            { id: 0, label: 'a₁', x: 95, y: 205 },
+            { id: 1, label: 'a₂', x: 170, y: 100 },
+            { id: 2, label: 'a₃', x: 265, y: 185 },
+            { id: 3, label: 'a₄', x: 195, y: 295 },
+            { id: 4, label: 'a₅', x: 105, y: 335 },
+            { id: 5, label: 'b₁', x: 390, y: 120 },
+            { id: 6, label: 'b₂', x: 545, y: 145 },
+            { id: 7, label: 'b₃', x: 495, y: 300 },
+            { id: 8, label: 'b₄', x: 385, y: 270 }
+          ];
+          [[0,1],[1,2],[2,3],[3,0],[1,3],[0,4], [5,6],[6,7],[7,8],[8,5],[5,7]].forEach(([a,b]) =>add(a,b));
+        }
+        eulLastMsg = 'Kattints bármely kék körélre (két különböző tartomány határa) a törléséhez, és figyeld az n − e + t invariánst!';
+        renderEulerTab('normal');
+      }
+
+      function renderEulerTab(bannerKind) {
+        const res = computePlanarFaces(eulNodes, eulEdges);
+        const n = eulNodes.length, e = eulEdges.length, t = res.totalFaces, c = res.compCount, inv = n - e + t;
+
+        const pill = document.getElementById('eulStatusPill');
+        pill.className = 'pill pill-ok';
+        pill.textContent = c === 1 ? `n − e + t = ${inv} (2)` : `n − e + t = ${inv} = c + 1 (${c}+1)`;
+
+        const banner = document.getElementById('eulBanner');
+        banner.className = 'step-banner' + (bannerKind === 'ok' ? ' ok' : bannerKind === 'warn' ? ' warn' : '');
+        banner.textContent = eulLastMsg;
+
+        document.getElementById('eulFormulaBox').innerHTML = `
+          <div class="f-term"><span>${n}</span><span class="f-lbl">csúcs (n)</span></div> <span>−</span> <div class="f-term"><span>${e}</span><span class="f-lbl">él (e)</span></div> <span>+</span> <div class="f-term"><span>${t}</span><span class="f-lbl">tartomány (t)</span></div> <span>=</span> <div class="f-term"style="color:var(--success);"><span>${inv}</span><span class="f-lbl">${c === 1 ? 'invariáns (2)' : `c+1 (${c}+1)`}</span></div> `;
+
+        const cycleEdgeCount = eulEdges.filter(ed => !res.edgeIsBridge.get(ed.id)).length;
+        document.getElementById('eulInfoBox').innerHTML = `
+          Komponensek száma: <strong class="mono">c = ${c}</strong><br/>Törölhető körélek: <strong class="mono">${cycleEdgeCount}</strong> |
+          Hidak (feszítőerdő-élek): <strong class="mono">${e - cycleEdgeCount}</strong> ${cycleEdgeCount === 0 ? '<br/><strong style="color:var(--success);">Elértük a feszítőfát / feszítőerdőt! Egyetlen belső tartomány sem maradt (t = 1).</strong>' : ''}
+        `;
+
+        document.getElementById('eulFaceList').innerHTML =
+          `<span class="face-chip"style="background:var(--surface);">T₀ (külső)</span>` +
+          res.boundedFaces.map((f, idx) => `<span class="face-chip"style="background:${FACE_FILLS[idx % FACE_FILLS.length]}">T${f.id} (${f.pts.length} él)</span>`
+          ).join('');
+
+        const svg = document.getElementById('eulSvg');
+        svg.innerHTML = '';
+
+        const sortedFaces = [...res.boundedFaces].sort((a, b) =>b.area - a.area);
+        sortedFaces.forEach(f => {
+          const poly = document.createElementNS(SVG_NS, 'polygon');
+          poly.setAttribute('points', f.pts.map(p => `${p.x},${p.y}`).join(' '));
+          poly.setAttribute('fill', FACE_FILLS[(f.id - 1) % FACE_FILLS.length]);
+          svg.appendChild(poly);
+
+          const cx = f.pts.reduce((s, p) =>s + p.x, 0) / f.pts.length;
+          const cy = f.pts.reduce((s, p) =>s + p.y, 0) / f.pts.length;
+          const lbl = document.createElementNS(SVG_NS, 'text');
+          lbl.setAttribute('x', cx); lbl.setAttribute('y', cy + 4);
+          lbl.setAttribute('text-anchor', 'middle'); lbl.setAttribute('font-size', '11.5'); lbl.setAttribute('font-weight', '700');
+          lbl.setAttribute('fill', 'var(--muted)');
+          lbl.textContent = `T${f.id}`;
+          svg.appendChild(lbl);
+        });
+
+        const outLbl = document.createElementNS(SVG_NS, 'text');
+        outLbl.setAttribute('x', '18'); outLbl.setAttribute('y', '26');
+        outLbl.setAttribute('font-size', '11.5'); outLbl.setAttribute('font-weight', '700'); outLbl.setAttribute('fill', 'var(--muted)');
+        outLbl.textContent = 'T₀ (külső tartomány)';
+        svg.appendChild(outLbl);
+
+        eulEdges.forEach(ed => {
+          const n1 = eulNodes[ed.u], n2 = eulNodes[ed.v];
+          const isBridge = res.edgeIsBridge.get(ed.id);
+          const l = document.createElementNS(SVG_NS, 'line');
+          l.setAttribute('x1', n1.x); l.setAttribute('y1', n1.y);
+          l.setAttribute('x2', n2.x); l.setAttribute('y2', n2.y);
+          l.setAttribute('stroke', isBridge ? 'var(--text)' : 'var(--primary)');
+          l.setAttribute('stroke-width', isBridge ? '2.8' : '3.6');
+          l.style.cursor = 'pointer';
+          l.addEventListener('click', () => {
+            if (isBridge) {
+              eulLastMsg = `A(z) ${n1.label}–${n2.label} él HÍD: mindkét oldalán ugyanaz a tartomány fekszik, törlése szétszakítaná a komponenst!`;
+              renderEulerTab('warn');
+            } else {
+              const fA = res.heFaceMap.get(`${ed.u}->${ed.v}#${ed.id}`);
+              const fB = res.heFaceMap.get(`${ed.v}->${ed.u}#${ed.id}`);
+              eulEdges = eulEdges.filter(x =>x.id !== ed.id);
+              eulLastMsg = `Töröltük a(z) ${n1.label}–${n2.label} körélt: T${fA} és T${fB} tartományok összeolvadtak! (e' = e − 1, t' = t − 1, az invariáns változatlan!)`;
+              renderEulerTab('ok');
+            }
+          });
+          svg.appendChild(l);
+        });
+
+        eulNodes.forEach(nd => {
+          const c = document.createElementNS(SVG_NS, 'circle');
+          c.setAttribute('cx', nd.x); c.setAttribute('cy', nd.y); c.setAttribute('r', '14');
+          c.setAttribute('fill', 'var(--surface)'); c.setAttribute('stroke', 'var(--text)'); c.setAttribute('stroke-width', '2.2');
+          svg.appendChild(c);
+          const t = document.createElementNS(SVG_NS, 'text');
+          t.setAttribute('x', nd.x); t.setAttribute('y', nd.y + 4);
+          t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '10.5'); t.setAttribute('font-weight', '700');
+          t.setAttribute('fill', 'var(--text)');
+          t.textContent = nd.label;
+          svg.appendChild(t);
+        });
+      }
+
+      document.querySelectorAll('.eul-preset').forEach(b =>b.addEventListener('click', () =>loadEulerTabPreset(b.getAttribute('data-preset'))));
+      document.getElementById('eulResetBtn').addEventListener('click', () =>loadEulerTabPreset(eulPresetName));
+      document.getElementById('eulAutoStepBtn').addEventListener('click', () => {
+        const res = computePlanarFaces(eulNodes, eulEdges);
+        const cyc = eulEdges.find(ed => !res.edgeIsBridge.get(ed.id));
+        if (!cyc) {
+          eulLastMsg = 'Már nincs több körél — feszítőfához (feszítőerdőhöz) jutottunk!';
+          renderEulerTab('ok');
+          return;
+        }
+        eulEdges = eulEdges.filter(x =>x.id !== cyc.id);
+        eulLastMsg = `Automatikus lépés: ${eulNodes[cyc.u].label}–${eulNodes[cyc.v].label} körél törölve, két tartomány egyesült (e−1, t−1).`;
+        renderEulerTab('ok');
+      });
+      document.getElementById('eulAutoAllBtn').addEventListener('click', () => {
+        while (true) {
+          const res = computePlanarFaces(eulNodes, eulEdges);
+          const cyc = eulEdges.find(ed => !res.edgeIsBridge.get(ed.id));
+          if (!cyc) break;
+          eulEdges = eulEdges.filter(x =>x.id !== cyc.id);
+        }
+        eulLastMsg = 'Minden körélt eltávolítottunk: egy feszítőerdő maradt (t = 1, e = n − c), n − e + t = c + 1 változatlan!';
+        renderEulerTab('ok');
+      });
+
+      loadEulerTabPreset('cube');
+    })();
+  </script>
+</body>
+</html>

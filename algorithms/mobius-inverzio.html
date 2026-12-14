@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Möbius-inverzió és Dirichlet-szorzás</title>
+<style>
+  :root {
+    --bg: #08090c;
+    --surface: #0e1014;
+    --surface-alt: #14171d;
+    --border: #232730;
+    --border-strong: #2a2f3a;
+    --text: #d4d8df;
+    --fg: #e2e8f0;
+    --muted: #8b949e;
+    --ok: #4ade80;
+    --bad: #f87171;
+    --hl: #fbbf24;
+    --primary: #60a5fa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
+  .plain-top { max-width: 960px; margin: 16px auto 4px; padding: 0 20px; }
+  .plain-top a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .plain-top a:hover { color: var(--text); text-decoration: underline; }
+  .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--fg); }
+  main { max-width: 960px; margin: 0 auto; padding: 14px 20px 48px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  .panel h2 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 700; color: var(--fg); }
+  .hint { margin: 0 0 12px; font-size: 0.86rem; color: var(--muted); }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .lab { font-size: 0.85rem; color: var(--muted); }
+  .mono { font-family: var(--mono); }
+  button, input, select {
+    font-family: inherit; font-size: 0.86rem; color: var(--text);
+    background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: 6px;
+  }
+  input[type="number"] { width: 72px; padding: 5px 8px; font-family: var(--mono); text-align: center; }
+  select { padding: 5px 8px; font-family: var(--mono); }
+  button { padding: 5px 11px; cursor: pointer; font-weight: 600; transition: background .15s, border-color .15s, color .15s; }
+  button:hover { background: #1c2029; border-color: #4b5563; color: #fff; }
+  .chip { min-width: 38px; padding: 4px 9px; font-size: 0.82rem; font-family: var(--mono); }
+  .chip.on { background: #1f2430; border-color: #6b7280; color: #fff; }
+  .err { color: var(--bad); font-size: 0.84rem; min-height: 18px; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .mut { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-family: var(--mono); font-size: 0.84rem; }
+  td, th { padding: 4px 10px; text-align: right; font-weight: 500; white-space: nowrap; }
+  th { color: var(--muted); border-bottom: 1px solid var(--border-strong); font-weight: 600; }
+  tr.hl td { background: #1f2430; color: #fff; font-weight: 700; }
+  .big { font-family: var(--mono); font-size: 0.92rem; }
+  svg { display: block; width: 100%; max-width: 520px; margin: 8px auto; }
+  svg text { font-family: var(--mono); }
+  .ctab { font-size: 0.8rem; }
+  .ctab td { text-align: center; min-width: 36px; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+  .ctab td.rl { text-align: left; color: var(--fg); padding-right: 10px; }
+  .ctab tr.zero td { color: var(--muted); opacity: 0.45; }
+  .ctab tr.sum td { border-top: 1px solid var(--muted); border-bottom: none; font-weight: 700; }
+  .ctab td.win { color: var(--ok); }
+  .lines { font-family: var(--mono); font-size: 0.83rem; margin: 0 0 10px; line-height: 1.65; }
+  .subhead { font-size: 0.84rem; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="plain-top">
+  <a href="../index.html?uri=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2005.%20V.%20R%C3%89SZ%20-%20SZ%C3%81MELM%C3%89LETI%20F%C3%9CGGV%C3%89NYEK.md">Jegyzet: Számelméleti függvények és Möbius-inverzió</a>
+  <h1>Möbius-inverzió és Dirichlet-szorzás osztópárokon</h1>
+</div>
+
+<main>
+  <section class="panel">
+    <div class="row">
+      <label class="lab" for="nin">n =</label>
+      <input type="number" id="nin" min="1" max="60" step="1" value="12">
+      <span class="lab mono" id="nfact"></span>
+    </div>
+    <div class="row" id="quick"></div>
+    <div class="err" id="err"></div>
+  </section>
+
+  <section class="panel">
+    <h2>1. Elemi számelméleti függvények</h2>
+    <p class="hint">A kiválasztott n sora kiemelve. μ(n) = 0, ha van prím négyzetosztója, különben (−1)^r (r a különböző prímosztók száma).</p>
+    <div class="scroll"><table id="ftab"></table></div>
+    <p class="big" id="muexp" style="margin:12px 0 0"></p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Dirichlet-szorzás: (f * g)(n) = Σ f(d)·g(n/d)</h2>
+    <p class="hint">Bal oszlop: d növekvő sorrendben (f-be). Jobb oszlop: n/d csökkenő sorrendben (g-be).</p>
+    <div class="row">
+      <span class="lab">f =</span><select id="fsel"></select>
+      <span class="lab" style="margin-left:6px">g =</span><select id="gsel"></select>
+      <button class="chip" id="presetMuOne" style="margin-left:auto">μ * 𝟙 = ε</button>
+      <button class="chip" id="presetPhiOne">φ * 𝟙 = id</button>
+      <button class="chip" id="presetMuId">μ * id = φ</button>
+    </div>
+    <svg id="convsvg" role="img" aria-label="Osztópár-ábra a Dirichlet-szorzáshoz"></svg>
+    <div class="row" style="justify-content:center">
+      <button id="cstep">Következő sor</button>
+      <button id="call">Mind</button>
+      <button id="creset">Elölről</button>
+    </div>
+    <p class="big" id="convres" style="text-align:center;margin:8px 0 0"></p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Möbius-inverzió: F = g * 𝟙 ⟹ g = μ * F</h2>
+    <p class="hint">Ha F(m) = Σ_{d∣m} g(d), akkor a μ * F összegben minden g(e) (e &lt; n) kioltja magát, és csak g(n) marad.</p>
+    <div class="row">
+      <span class="lab">Rejtett g =</span><select id="hsel"></select>
+      <span class="lab mono" id="Fname"></span>
+    </div>
+
+    <div class="subhead">a) F(m) értékei m ∣ n osztókra</div>
+    <div class="lines scroll" id="Flines"></div>
+
+    <div class="subhead">b) (μ * F)(n) osztópárokon</div>
+    <svg id="invsvg" role="img" aria-label="Osztópár-ábra a Möbius-inverzióhoz"></svg>
+
+    <div class="subhead">c) Kioltási táblázat (oszloponként Σ_{d ∣ (n/e)} μ(d) = ε(n/e))</div>
+    <div class="scroll"><table class="ctab" id="ctab"></table></div>
+    <p class="lab" id="ctabhint" style="margin:4px 0 0"></p>
+    <p class="big" id="invres" style="margin:12px 0 0"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const MAXN = 60;
+  const factorize = k => {
+    const f = [];
+    let x = k;
+    for (let p = 2; p * p <= x; p++) {
+      let e = 0;
+      while (x % p === 0) { x /= p; e++; }
+      if (e) f.push([p, e]);
+    }
+    if (x > 1) f.push([x, 1]);
+    return f;
+  };
+  const divisors = n => {
+    const d = [];
+    for (let k = 1; k <= n; k++) if (n % k === 0) d.push(k);
+    return d;
+  };
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const mu = k => {
+    const f = factorize(k);
+    if (f.some(([, e]) => e > 1)) return 0;
+    return f.length % 2 ? -1 : 1;
+  };
+  const FUN = {
+    one:   { name: '𝟙',  f: () => 1 },
+    eps:   { name: 'ε',  f: k => (k === 1 ? 1 : 0) },
+    id:    { name: 'id', f: k => k },
+    mu:    { name: 'μ',  f: mu },
+    tau:   { name: 'd',  f: k => divisors(k).length },
+    sigma: { name: 'σ',  f: k => divisors(k).reduce((a, b) => a + b, 0) },
+    phi:   { name: 'φ',  f: k => { let c = 0; for (let j = 1; j <= k; j++) if (gcd(j, k) === 1) c++; return c; } }
+  };
+  const ORDER = ['one', 'eps', 'id', 'mu', 'tau', 'sigma', 'phi'];
+  const conv = (f, g) => n => divisors(n).reduce((s, d) => s + f(d) * g(n / d), 0);
+  const identify = h => {
+    for (const key of ORDER) {
+      let ok = true;
+      for (let k = 1; k <= MAXN; k++) {
+        if (h(k) !== FUN[key].f(k)) { ok = false; break; }
+      }
+      if (ok) return FUN[key].name;
+    }
+    return null;
+  };
+  const fmt = v => (v < 0 ? '−' + (-v) : String(v));
+  const factStr = n => n === 1 ? '1' : factorize(n).map(([p, e]) => e > 1 ? p + '<sup>' + e + '</sup>' : String(p)).join('·');
+
+  const S = { n: 12, f: 'mu', g: 'one', h: 'phi', cshown: 1 };
+  const $ = id => document.getElementById(id);
+
+  function fillSelect(sel, val) {
+    sel.innerHTML = ORDER.map(k => `<option value="${k}"${k === val ? ' selected' : ''}>${FUN[k].name}</option>`).join('');
+  }
+
+  function renderQuick() {
+    const q = $('quick');
+    q.innerHTML = '';
+    [1, 6, 8, 12, 18, 30, 36, 60].forEach(v => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (v === S.n ? ' on' : '');
+      b.textContent = v;
+      b.onclick = () => { $('nin').value = v; $('err').textContent = ''; setN(v); };
+      q.appendChild(b);
+    });
+  }
+
+  function renderTable() {
+    const N = Math.max(12, Math.min(S.n, 20));
+    let h = '<tr><th>k</th>' + ORDER.map(k => `<th>${FUN[k].name}</th>`).join('') + '</tr>';
+    for (let k = 1; k <= N; k++) {
+      h += `<tr${k === S.n ? ' class="hl"' : ''}><td>${k}</td>` + ORDER.map(key => `<td>${fmt(FUN[key].f(k))}</td>`).join('') + '</tr>';
+    }
+    if (S.n > N) {
+      h += `<tr class="hl"><td>${S.n}</td>` + ORDER.map(key => `<td>${fmt(FUN[key].f(S.n))}</td>`).join('') + '</tr>';
+    }
+    $('ftab').innerHTML = h;
+    const n = S.n, f = factorize(n), m = mu(n);
+    let e;
+    if (n === 1) e = 'μ(1) = 1 (definíció szerint)';
+    else if (f.some(([, x]) => x > 1)) {
+      const p = f.find(([, x]) => x > 1)[0];
+      e = `${n} = ${factStr(n)}: osztható ${p}<sup>2</sup>-nel → μ(${n}) = 0`;
+    } else {
+      e = `${n} = ${factStr(n)}: ${f.length} különböző prím → μ(${n}) = (−1)<sup>${f.length}</sup> = ${fmt(m)}`;
+    }
+    $('muexp').innerHTML = e;
+  }
+
+  function pairSvg(svg, n, leftName, rightName, rows, shown) {
+    const D = divisors(n), H = 34, top = 44, W = 520;
+    const xl = 54, xr = 166, xt = 212;
+    let s = `<defs><marker id="ah${svg.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>`;
+    s += `<text x="${xl}" y="16" text-anchor="middle" style="font-size:13px;fill:var(--fg)">d</text>`;
+    s += `<text x="${xl}" y="31" text-anchor="middle" style="font-size:11px;fill:var(--muted)">${leftName}-be</text>`;
+    s += `<text x="${xr}" y="16" text-anchor="middle" style="font-size:13px;fill:var(--fg)">${n}/d</text>`;
+    s += `<text x="${xr}" y="31" text-anchor="middle" style="font-size:11px;fill:var(--muted)">${rightName}-be</text>`;
+    const yEnd = top + (D.length - 1) * H;
+    if (D.length > 1) {
+      s += `<line x1="20" y1="${top - 8}" x2="20" y2="${yEnd + 8}" style="stroke:var(--muted)" marker-end="url(#ah${svg.id})"/>`;
+      s += `<line x1="194" y1="${yEnd + 8}" x2="194" y2="${top - 8}" style="stroke:var(--muted)" marker-end="url(#ah${svg.id})"/>`;
+    }
+    D.forEach((d, i) => {
+      const y = top + i * H, vis = i < shown, op = vis ? 1 : 0.18, r = rows[i];
+      s += `<g style="opacity:${op}">`;
+      s += `<text x="${xl}" y="${y + 5}" text-anchor="middle" style="font-size:14px;fill:var(--fg)">${d}</text>`;
+      s += `<text x="${xr}" y="${y + 5}" text-anchor="middle" style="font-size:14px;fill:var(--fg)">${n / d}</text>`;
+      s += `<line x1="${xl + 18}" y1="${y}" x2="${xr - 18}" y2="${y}" style="stroke:var(--border-strong)"/>`;
+      s += `<text x="${(xl + xr) / 2}" y="${y - 5}" text-anchor="middle" style="font-size:11px;fill:var(--muted)">${d}·${n / d}</text>`;
+      s += `<text x="${xt}" y="${y + 5}" style="font-size:13px;fill:${r.zero ? 'var(--muted)' : 'var(--fg)'}">${r.text}</text>`;
+      s += `</g>`;
+    });
+    svg.setAttribute('viewBox', `0 0 ${W} ${yEnd + 26}`);
+    svg.innerHTML = s;
+  }
+
+  function renderConv() {
+    const n = S.n, f = FUN[S.f], g = FUN[S.g], D = divisors(n);
+    const rows = D.map(d => {
+      const a = f.f(d), b = g.f(n / d), v = a * b;
+      return { text: `${f.name}(${d})·${g.name}(${n / d}) = ${fmt(a)}·${fmt(b)} = ${fmt(v)}`, zero: v === 0, v };
+    });
+    const shown = Math.min(S.cshown, D.length);
+    pairSvg($('convsvg'), n, f.name, g.name, rows, shown);
+    const total = rows.slice(0, shown).reduce((s, r) => s + r.v, 0);
+    if (shown < D.length) {
+      $('convres').innerHTML = `<span class="mut">Részösszeg (${shown}/${D.length} sor): ${fmt(total)}</span>`;
+      return;
+    }
+    const who = identify(conv(f.f, g.f));
+    $('convres').innerHTML = `(${f.name} * ${g.name})(${n}) = <b>${fmt(total)}</b>` +
+      (who ? `<br><span class="ok">${f.name} * ${g.name} = ${who}</span>` : `<br><span class="mut">Ez nem egy a fenti elemi függvények közül.</span>`);
+  }
+
+  function renderInv() {
+    const n = S.n, g = FUN[S.h], D = divisors(n);
+    const Ff = conv(g.f, FUN.one.f), Fn = identify(Ff);
+    $('Fname').innerHTML = `ekkor F = ${g.name} * 𝟙` + (Fn ? ` = <b>${Fn}</b>` : '');
+    $('Flines').innerHTML = D.map(m =>
+      `F(${m}) = ${divisors(m).map(e => `g(${e})`).join(' + ')} = ${divisors(m).map(e => fmt(g.f(e))).join(' + ').replace(/\+ −/g, '− ')} = <b>${fmt(Ff(m))}</b>`
+    ).join('<br>');
+    const rows = D.map(d => {
+      const m = mu(d), Fv = Ff(n / d);
+      return { text: `μ(${d})·F(${n / d}) = ${fmt(m)}·${fmt(Fv)} = ${fmt(m * Fv)}`, zero: m === 0 };
+    });
+    pairSvg($('invsvg'), n, 'μ', 'F', rows, D.length);
+
+    let h = `<tr><td class="rl mut">μ(d)·F(n/d)</td>` + D.map(e => `<td>g(${e})</td>`).join('') + '</tr>';
+    D.forEach(d => {
+      const m = mu(d);
+      const lab = m === 0 ? `0·F(${n / d})` : (m > 0 ? '+' : '−') + `F(${n / d})`;
+      h += `<tr${m === 0 ? ' class="zero"' : ''}><td class="rl">${lab}</td>` +
+        D.map(e => ((n / d) % e === 0 && m !== 0) ? `<td>${m > 0 ? '+1' : '−1'}</td>` : '<td></td>').join('') + '</tr>';
+    });
+    h += `<tr class="sum"><td class="rl">Összeg</td>` + D.map(e => {
+      const s = D.filter(d => (n / d) % e === 0).reduce((a, d) => a + mu(d), 0);
+      return `<td class="${s !== 0 ? 'win' : ''}">${fmt(s)}</td>`;
+    }).join('') + '</tr>';
+    $('ctab').innerHTML = h;
+    $('ctabhint').textContent = D.length > 8 ? '(A táblázat oldalra görgethető.)' : '';
+    const val = D.reduce((s, d) => s + mu(d) * Ff(n / d), 0);
+    $('invres').innerHTML = `Csak a g(${n}) oszlopa marad meg (együtthatója 1):<br>(μ * F)(${n}) = <b>${fmt(val)}</b> = ${g.name}(${n}) <span class="ok">✓</span>`;
+  }
+
+  function setN(n) {
+    S.n = n;
+    S.cshown = 1;
+    $('nfact').innerHTML = `${n} = ${factStr(n)} · osztói: ${divisors(n).join(', ')}`;
+    renderQuick();
+    renderTable();
+    renderConv();
+    renderInv();
+  }
+
+  fillSelect($('fsel'), S.f);
+  fillSelect($('gsel'), S.g);
+  fillSelect($('hsel'), S.h);
+  $('fsel').onchange = e => { S.f = e.target.value; S.cshown = 1; renderConv(); };
+  $('gsel').onchange = e => { S.g = e.target.value; S.cshown = 1; renderConv(); };
+  $('hsel').onchange = e => { S.h = e.target.value; renderInv(); };
+  $('presetMuOne').onclick = () => { S.f = 'mu'; S.g = 'one'; $('fsel').value = 'mu'; $('gsel').value = 'one'; S.cshown = divisors(S.n).length; renderConv(); };
+  $('presetPhiOne').onclick = () => { S.f = 'phi'; S.g = 'one'; $('fsel').value = 'phi'; $('gsel').value = 'one'; S.cshown = divisors(S.n).length; renderConv(); };
+  $('presetMuId').onclick = () => { S.f = 'mu'; S.g = 'id'; $('fsel').value = 'mu'; $('gsel').value = 'id'; S.cshown = divisors(S.n).length; renderConv(); };
+  $('cstep').onclick = () => { if (S.cshown < divisors(S.n).length) { S.cshown++; renderConv(); } };
+  $('call').onclick = () => { S.cshown = divisors(S.n).length; renderConv(); };
+  $('creset').onclick = () => { S.cshown = 1; renderConv(); };
+  $('nin').addEventListener('input', e => {
+    const v = Number(e.target.value);
+    if (!Number.isInteger(v) || v < 1 || v > MAXN) {
+      $('err').textContent = `Adj meg egy egész számot 1 és ${MAXN} között.`;
+      return;
+    }
+    $('err').textContent = '';
+    setN(v);
+  });
+
+  setN(12);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gráfparaméterek: α, τ, ν, ρ és a Gallai-tételek</title>
+<style>
+  :root {
+    --bg: #08090c;
+    --surface: #0e1014;
+    --surface-alt: #14171d;
+    --border: #232730;
+    --border-strong: #2a2f3a;
+    --text: #d4d8df;
+    --fg: #e2e8f0;
+    --muted: #8b949e;
+    --ok: #4ade80;
+    --bad: #f87171;
+    --hl: #fbbf24;
+    --c0: #f87171; --c1: #60a5fa; --c2: #4ade80; --c3: #a78bfa; --c4: #fb923c;
+    --c5: #2dd4bf; --c6: #facc15; --c7: #f472b6; --c8: #c084fc; --c9: #94a3b8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+  .plain-top { max-width: 1120px; margin: 16px auto 4px; padding: 0 20px; }
+  .plain-top a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .plain-top a:hover { color: var(--text); text-decoration: underline; }
+  .plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--fg); }
+  main { max-width: 1120px; margin: 0 auto; padding: 14px 20px 48px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  .panel h2 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 700; color: var(--fg); }
+  .hint { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .lab { font-size: 0.83rem; color: var(--muted); font-weight: 600; }
+  button, input {
+    font-family: inherit; font-size: 0.84rem; color: var(--text);
+    background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: 6px;
+  }
+  button { padding: 5px 10px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+  button:hover { background: #1c2029; border-color: #4b5563; color: #fff; }
+  .chip.on { background: #1f2430; border-color: #6b7280; color: #fff; }
+  .pgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 780px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pc { border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 0.82rem; background: var(--bg); }
+  .pc .sym { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: var(--fg); margin-right: 6px; }
+  .pc .mx { float: right; color: var(--muted); font-family: var(--mono); font-size: 0.76rem; }
+  .pc .desc { display: block; color: var(--muted); margin-top: 3px; font-size: 0.78rem; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+  .fig {
+    display: block; width: 100%; height: auto; aspect-ratio: 600 / 440;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  svg text { font-family: var(--mono); user-select: none; }
+  .note { font-size: 0.88rem; margin: 4px 0 0; }
+  .note p { margin: 0 0 8px; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .mut { color: var(--muted); font-size: 0.83rem; }
+  .scroll { overflow-x: auto; }
+  table.t { border-collapse: collapse; font-family: var(--mono); font-size: 0.83rem; width: 100%; }
+  table.t th, table.t td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+  table.t th { color: var(--muted); font-weight: 600; }
+  table.t td.n, table.t th.n { text-align: right; }
+  .pgq { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 12px; }
+  .pgq label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); }
+  .pgq label b { font-family: var(--mono); font-size: 1.05rem; color: var(--fg); }
+  .pgq input { width: 100%; padding: 6px; text-align: center; font-family: var(--mono); }
+  .pgq .mk { font-size: 0.82rem; min-height: 18px; }
+  .pgscore { margin-left: auto; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="plain-top">
+  <a href="../index.html?uri=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2003.09.%20III.%20R%C3%89SZ%20-%20Gr%C3%A1fparam%C3%A9terek%20%C3%A9s%20p%C3%A1ros%C3%ADt%C3%A1sok.md">Jegyzet: Gráfparaméterek és párosítások</a>
+  <h1>Gráfparaméterek (α, τ, ν, ρ) és a Gallai-tételek</h1>
+</div>
+
+<main>
+  <section class="panel">
+    <h2>1. A négy paraméter és a Gallai-azonosságok (α + τ = n, ν + ρ = n)</h2>
+    <div class="pgrid">
+      <div class="pc"><span class="sym">α</span>Független csúcsok<span class="mx">max</span><span class="desc">Semelyik kettő közt nincs él</span></div>
+      <div class="pc"><span class="sym">τ</span>Lefogó csúcsok<span class="mx">min</span><span class="desc">Minden élnek van végpontja köztük</span></div>
+      <div class="pc"><span class="sym">ν</span>Párosítás<span class="mx">max</span><span class="desc">Közös csúcs nélküli élek</span></div>
+      <div class="pc"><span class="sym">ρ</span>Lefogó élek<span class="mx">min</span><span class="desc">Minden csúcsra illeszkedik él (izolált nélkül)</span></div>
+    </div>
+    <div class="row" id="paG"></div>
+    <div class="row" id="paM"></div>
+    <div class="split">
+      <div><svg id="paSvg" class="fig" viewBox="0 0 600 440" aria-label="Gráfparaméterek ábrája"></svg></div>
+      <div><div class="note" id="paNote"></div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Nevezetes gráfok (élőben számolva, mellette a zárt képlet)</h2>
+    <div class="row" id="paN"></div>
+    <div class="scroll"><table class="t" id="paTab"></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Gyakorló: keresd meg vagy számold ki</h2>
+    <p class="hint">Kijelölős mód: kattintással jelöld ki az optimális halmazt a gráfon. Kvíz mód: add meg mind a négy paramétert.</p>
+    <div class="row" id="pgMode"></div>
+    <div class="row" id="pgCtl"></div>
+    <div class="split">
+      <div><svg id="pgSvg" class="fig" viewBox="0 0 600 440" aria-label="Gyakorló gráf"></svg></div>
+      <div>
+        <div id="pgQuiz"></div>
+        <div class="row" id="pgBtns"></div>
+        <div class="note" id="pgNote"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const pc = x => { let c = 0; while (x) { x &= x - 1; c++; } return c; };
+  const ctz = x => 31 - Math.clz32(x & -x);
+  const $ = s => document.querySelector(s);
+  const col = k => `var(--c${k % 10})`;
+  const SUBD = '₀₁₂₃₄₅₆₇₈₉';
+  const sb = n => String(n).replace(/\d/g, d => SUBD[d]);
+  const setStr = a => '{' + a.join(', ') + '}';
+  const bits = m => { const r = []; for (let i = 0; m; i++, m >>= 1) if (m & 1) r.push(i); return r; };
+
+  function mkG(n, E) {
+    const adj = Array.from({ length: n }, () => []);
+    const M = Array.from({ length: n }, () => new Array(n).fill(0));
+    const mask = new Array(n).fill(0);
+    E.forEach(([u, v]) => { adj[u].push(v); adj[v].push(u); M[u][v] = M[v][u] = 1; mask[u] |= 1 << v; mask[v] |= 1 << u; });
+    return { n, E, adj, M, mask, deg: adj.map(a => a.length) };
+  }
+  function complementE(n, E) {
+    const g = mkG(n, E), out = [];
+    for (let u = 0; u < n; u++) for (let v = u + 1; v < n; v++) if (!g.M[u][v]) out.push([u, v]);
+    return out;
+  }
+  function maxCliqueM(n, masks) {
+    let best = 0, bestSet = 0;
+    (function rec(R, P, size) {
+      if (!P) { if (size > best) { best = size; bestSet = R; } return; }
+      while (P) {
+        if (size + pc(P) <= best) return;
+        const v = ctz(P);
+        rec(R | (1 << v), P & masks[v], size + 1);
+        P &= ~(1 << v);
+      }
+    })(0, n ? (1 << n) - 1 : 0, 0);
+    return { size: best, set: bestSet };
+  }
+  const maxIndep = g => { const all = (1 << g.n) - 1; return maxCliqueM(g.n, g.mask.map((m, v) => all & ~m & ~(1 << v))); };
+  function maxMatching(g) {
+    const memo = new Map();
+    const f = m => {
+      if (!m) return 0;
+      if (memo.has(m)) return memo.get(m);
+      const v = ctz(m), r = m & ~(1 << v);
+      let best = f(r), nb = g.mask[v] & r;
+      while (nb) { const u = ctz(nb); nb &= nb - 1; best = Math.max(best, 1 + f(r & ~(1 << u))); }
+      memo.set(m, best); return best;
+    };
+    const all = g.n ? (1 << g.n) - 1 : 0, size = f(all), M = [];
+    let m = all;
+    while (m) {
+      const v = ctz(m), r = m & ~(1 << v), cur = f(m);
+      if (f(r) === cur) { m = r; continue; }
+      let nb = g.mask[v] & r;
+      while (nb) { const u = ctz(nb); nb &= nb - 1; if (1 + f(r & ~(1 << u)) === cur) { M.push([v, u]); m = r & ~(1 << u); break; } }
+    }
+    return { size, M };
+  }
+  function minEdgeCover(g) {
+    if (g.deg.some(d => d === 0)) return null;
+    const { M } = maxMatching(g), cov = new Array(g.n).fill(false), extra = [];
+    M.forEach(([u, v]) => { cov[u] = cov[v] = true; });
+    for (let v = 0; v < g.n; v++) if (!cov[v]) {
+      const u = g.adj[v].find(w => cov[w]) ?? g.adj[v][0];
+      extra.push([v, u]); cov[v] = cov[u] = true;
+    }
+    return { M, extra };
+  }
+  function minMaximalMatching(g) {
+    const E = g.E, m = E.length; let best = null;
+    const used = new Array(g.n).fill(false), cur = [];
+    (function rec(i) {
+      if (best && cur.length >= best.length) return;
+      if (i === m) { if (E.every(([u, v]) => used[u] || used[v])) best = cur.slice(); return; }
+      const [u, v] = E[i];
+      if (!used[u] && !used[v]) { used[u] = used[v] = true; cur.push(E[i]); rec(i + 1); cur.pop(); used[u] = used[v] = false; }
+      if (used[u] || used[v] || E.slice(i + 1).some(([a, b]) => a === u || b === u || a === v || b === v)) rec(i + 1);
+    })(0);
+    return best || [];
+  }
+  function minMaximalIndep(g) {
+    const n = g.n, all = (1 << n) - 1; let best = all, bs = n + 1;
+    for (let m = 0; m <= all; m++) {
+      const k = pc(m); if (k >= bs) continue;
+      let ok = true;
+      for (let v = 0; v < n && ok; v++) {
+        if (m >> v & 1) { if (g.mask[v] & m) ok = false; }
+        else if (!(g.mask[v] & m)) ok = false;
+      }
+      if (ok) { best = m; bs = k; }
+    }
+    return best;
+  }
+  function distSeg(p, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy;
+    let t = L ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / L : 0; t = Math.max(0, Math.min(1, t));
+    return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+  }
+  function svgPt(svg, ev) {
+    const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  function chipRow(el, items, cur, cb) {
+    el.innerHTML = items.map(([k, t]) => `<button class="chip${k === cur ? ' on' : ''}" data-k="${k}">${t}</button>`).join('');
+    el.onclick = e => {
+      const b = e.target.closest('button[data-k]'); if (!b) return;
+      el.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+      cb(b.dataset.k);
+    };
+  }
+  function gsvg(V, E, o = {}) {
+    const R = o.R || 18; let h = '';
+    E.forEach(([u, v], i) => {
+      const s = (o.es && o.es(i)) || {};
+      h += `<line x1="${V[u].x}" y1="${V[u].y}" x2="${V[v].x}" y2="${V[v].y}" stroke-linecap="round" style="stroke:${s.c || '#64748b'};stroke-width:${s.w || 2.3};${s.dash ? 'stroke-dasharray:' + s.dash + ';' : ''}opacity:${s.o == null ? 1 : s.o}"/>`;
+    });
+    V.forEach((p, i) => {
+      const s = (o.vs && o.vs(i)) || {};
+      if (s.ring) h += `<circle cx="${p.x}" cy="${p.y}" r="${R + 6}" style="fill:none;stroke:${s.ring};stroke-width:2.5;${s.rd ? 'stroke-dasharray:5 4' : ''}"/>`;
+      h += `<circle cx="${p.x}" cy="${p.y}" r="${R}" style="fill:${s.f || '#14171d'};stroke:${s.s || '#e2e8f0'};stroke-width:${s.sw || 1.8}"/>`;
+      h += `<text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-size="15" font-weight="700" style="fill:${s.f ? '#08090c' : '#e2e8f0'}">${i + 1}</text>`;
+    });
+    return h;
+  }
+
+  const CX = 300, CY = 220;
+  const ring = (k, r, off = -90, cx = CX, cy = CY) => Array.from({ length: k }, (_, i) => {
+    const a = (off + 360 * i / k) * Math.PI / 180;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+  });
+  const cyc = (k, s = 0) => Array.from({ length: k }, (_, i) => [s + i, s + (i + 1) % k]);
+  const allPairs = (k, s = 0) => { const E = []; for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) E.push([s + i, s + j]); return E; };
+  const okta = () => ({ V: ring(3, 195, -90).concat(ring(3, 70, 90)), E: cyc(3).concat(cyc(3, 3), [[0, 4], [0, 5], [1, 5], [1, 3], [2, 3], [2, 4]]) });
+
+  const GR = {
+    'C₅': () => ({ V: ring(5, 170), E: cyc(5) }),
+    'K₁,₃': () => ({ V: [{ x: 300, y: 250 }].concat(ring(3, 165, -90, 300, 250)), E: [[0, 1], [0, 2], [0, 3]] }),
+    'P₄': () => ({ V: [0, 1, 2, 3].map(i => ({ x: 120 + 120 * i, y: i % 2 ? 260 : 180 })), E: [[0, 1], [1, 2], [2, 3]] }),
+    'P₅': () => ({ V: [0, 1, 2, 3, 4].map(i => ({ x: 80 + 110 * i, y: i % 2 ? 270 : 170 })), E: [[0, 1], [1, 2], [2, 3], [3, 4]] }),
+    'K₄': () => ({ V: ring(3, 175, -90).concat([{ x: CX, y: CY + 30 }]), E: allPairs(4) }),
+    'K₂,₃': () => ({ V: [0, 1].map(i => ({ x: 200 + 200 * i, y: 100 })).concat([0, 1, 2].map(i => ({ x: 120 + 180 * i, y: 340 }))), E: [0, 1].flatMap(i => [2, 3, 4].map(j => [i, j])) }),
+    'Kocka Q₃': () => ({ V: ring(4, 190, -135).concat(ring(4, 80, -135)), E: cyc(4).concat(cyc(4, 4), [0, 1, 2, 3].map(i => [i, i + 4])) }),
+    'Petersen': () => ({ V: ring(5, 190).concat(ring(5, 85)), E: cyc(5).concat([[5, 7], [7, 9], [9, 6], [6, 8], [8, 5]], [0, 1, 2, 3, 4].map(i => [i, i + 5])) }),
+    'Kerék W₆': () => ({ V: ring(6, 180).concat([{ x: CX, y: CY }]), E: cyc(6).concat([0, 1, 2, 3, 4, 5].map(i => [i, 6])) }),
+    '|i − j| ≤ 2 (n = 10)': () => ({ V: Array.from({ length: 10 }, (_, i) => ({ x: 45 + i * 57, y: i % 2 ? 280 : 160 })), E: Array.from({ length: 10 }, (_, i) => [[i, i + 1], [i, i + 2]]).flat().filter(([, b]) => b < 10) }),
+    'C̄₆': () => ({ V: ring(6, 170), E: complementE(6, cyc(6)) })
+  };
+
+  // Section 1: Explorer
+  const Pa = { g: 'C₅', mode: 'vt' };
+  chipRow($('#paG'), Object.keys(GR).map(k => [k, k]), 'C₅', k => { Pa.g = k; drawPa(); });
+  chipRow($('#paM'), [['vt', 'α és τ (csúcsok)'], ['er', 'ν és ρ (élek)'], ['trap', 'Csapda: bővíthetetlen ≠ maximális']], 'vt', k => { Pa.mode = k; drawPa(); });
+
+  function drawPa() {
+    const G = GR[Pa.g](), V = G.V, E = G.E, n = V.length, g = mkG(n, E), nm = i => i + 1;
+    const ind = maxIndep(g), mm = maxMatching(g), iso = g.deg.map((d, i) => d ? -1 : i).filter(i => i >= 0);
+    const ek = (u, v) => E.findIndex(([a, b]) => (a === u && b === v) || (a === v && b === u));
+    let es = () => ({ o: 0.7 }), vs = () => ({}), note = '';
+
+    if (Pa.mode === 'vt') {
+      const I = new Set(bits(ind.set));
+      vs = i => I.has(i) ? { f: col(1) } : { ring: 'var(--bad)', rd: true };
+      note =
+        `<p>Kék csúcsok: maximális független halmaz, <strong>α = ${ind.size}</strong> ${setStr(bits(ind.set).map(nm))}. Karikás csúcsok: a komplementere, minimális lefogó halmaz, <strong>τ = ${n - ind.size}</strong>.</p>` +
+        `<p>Gallai I.: U független ⟺ V \\ U lefogó, így α + τ = ${ind.size} + ${n - ind.size} = ${n} = n <span class="ok">✓</span>.</p>`;
+    }
+    if (Pa.mode === 'er') {
+      const M = new Set(mm.M.map(([u, v]) => ek(u, v)));
+      if (iso.length) {
+        es = i => M.has(i) ? { c: 'var(--ok)', w: 5.5 } : { o: 0.55 };
+        vs = i => iso.includes(i) ? { ring: 'var(--bad)' } : {};
+        note = `<p>Zöld élek: maximális párosítás, <strong>ν = ${mm.size}</strong>. ρ <span class="bad">nem létezik</span> (izolált csúcs: ${iso.map(nm).join(', ')}).</p>`;
+      } else {
+        const ec = minEdgeCover(g), X = new Set(ec.extra.map(([u, v]) => ek(u, v))), F = ec.M.concat(ec.extra);
+        const comp = new Array(n).fill(-1);
+        F.forEach(([u, v], k) => { const c = comp[u] >= 0 ? comp[u] : comp[v] >= 0 ? comp[v] : k; comp[u] = comp[v] = c; });
+        const ids = [...new Set(comp)], ci = i => ids.indexOf(comp[i]);
+        es = i => M.has(i) ? { c: 'var(--ok)', w: 5.5 } : X.has(i) ? { c: 'var(--hl)', w: 4.5, dash: '8 5' } : { o: 0.4 };
+        vs = i => ({ f: col(ci(i) + 3) });
+        note = (n === 2 * mm.size
+          ? `<p>Zöld: teljes párosítás, <strong>ν = ${mm.size}</strong>, amely egyben minimális lefogó élhalmaz: <strong>ρ = n − ν = ${n - mm.size}</strong>.</p>`
+          : `<p>Zöld: maximális párosítás, <strong>ν = ${mm.size}</strong> (${2 * mm.size} csúcsot fed). Sárga szaggatott: a maradék ${n - 2 * mm.size} csúcs fedése → összesen <strong>ρ = ${n - mm.size}</strong> él.</p>`)
+          + `<p>Gallai II.: ν + ρ = ${mm.size} + ${n - mm.size} = ${n} = n <span class="ok">✓</span>. A színezett komponensek csillagok (${ids.length} = n − ρ db).</p>`;
+      }
+    }
+    if (Pa.mode === 'trap') {
+      const mmx = minMaximalMatching(g), mi = minMaximalIndep(g), MX = new Set(mmx.map(([u, v]) => ek(u, v))), I = new Set(bits(mi));
+      es = i => MX.has(i) ? { c: 'var(--hl)', w: 5.5 } : { o: 0.5 };
+      vs = i => I.has(i) ? { f: col(0) } : {};
+      const same = mmx.length === mm.size && pc(mi) === ind.size;
+      note =
+        `<p>Sárga élek: legkisebb bővíthetetlen párosítás (<strong>${mmx.length}</strong> él, pedig ν = ${mm.size}).</p>` +
+        `<p>Piros csúcsok: legkisebb bővíthetetlen független halmaz (<strong>${pc(mi)}</strong> csúcs, pedig α = ${ind.size}).</p>` +
+        (same ? '<p class="mut">Ennél a gráfnál a legkisebb bővíthetetlen egyben maximális. Próbáld a P₄, K₁,₃ vagy Petersen-gráfot.</p>'
+          : '<p class="bad">A mohón (bővíthetetlenre) választott halmaz nem feltétlenül maximális — csak alsó becslést ad.</p>');
+    }
+    $('#paSvg').innerHTML = gsvg(V, E, { es, vs });
+    const chk = !iso.length ? ` · ν ≤ τ (${mm.size} ≤ ${n - ind.size}) ✓ · α ≤ ρ (${ind.size} ≤ ${n - mm.size}) ✓` : ` · ν ≤ τ (${mm.size} ≤ ${n - ind.size}) ✓`;
+    $('#paNote').innerHTML = note + `<p class="mut">Összefoglaló: n = ${n}, α = ${ind.size}, τ = ${n - ind.size}, ν = ${mm.size}, ρ = ${iso.length ? 'nincs' : n - mm.size}${chk}.</p>`;
+  }
+  drawPa();
+
+  // Section 2: Notable graphs table
+  let tn = 6;
+  function renderTabN() {
+    $('#paN').innerHTML = '<span class="lab">n =</span>' + [3, 4, 5, 6, 7, 8, 9, 10].map(x => `<button class="chip${x === tn ? ' on' : ''}" data-n="${x}">${x}</button>`).join('');
+  }
+  $('#paN').onclick = e => { const b = e.target.closest('button[data-n]'); if (b) { tn = +b.dataset.n; renderTabN(); renderTab(); } };
+  function renderTab() {
+    const n = tn, a = Math.floor(n / 2), b = n - a, path = [...Array(n - 1).keys()].map(i => [i, i + 1]);
+    const rows = [
+      ['Kₙ', allPairs(n), '1 · n−1 · ⌊n/2⌋ · ⌈n/2⌉'],
+      ['Cₙ', cyc(n), '⌊n/2⌋ · ⌈n/2⌉ · ⌊n/2⌋ · ⌈n/2⌉'],
+      ['Pₙ (n csúcs)', path, '⌈n/2⌉ · ⌊n/2⌋ · ⌊n/2⌋ · ⌈n/2⌉'],
+      ['Csillag K₁,ₙ₋₁', [...Array(n - 1).keys()].map(i => [0, i + 1]), 'n−1 · 1 · 1 · n−1'],
+      [`K${sb(a)},${sb(b)}`, [...Array(a).keys()].flatMap(i => [...Array(b).keys()].map(j => [i, a + j])), 'Kₐ,ᵦ (a ≤ b): b · a · a · b']
+    ];
+    $('#paTab').innerHTML =
+      '<tr><th>Gráf</th><th class="n">α</th><th class="n">τ</th><th class="n">ν</th><th class="n">ρ</th><th>Képlet (α · τ · ν · ρ)</th></tr>' +
+      rows.map(([t, E, f]) => {
+        const g = mkG(n, E), al = maxIndep(g).size, nu = maxMatching(g).size;
+        return `<tr><td>${t}</td><td class="n">${al}</td><td class="n">${n - al}</td><td class="n">${nu}</td><td class="n">${n - nu}</td><td class="mut">${f}</td></tr>`;
+      }).join('');
+  }
+  renderTabN();
+  renderTab();
+
+  // Section 3: Practice / Quiz
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const rowsPos = (k, y, x0 = 70, x1 = 530) => Array.from({ length: k }, (_, i) => ({ x: k > 1 ? x0 + i * (x1 - x0) / (k - 1) : 300, y }));
+  const FAM = [
+    () => { const n = rnd(5, 8); return { name: 'C' + sb(n), V: ring(n, 170), E: cyc(n) }; },
+    () => { const n = rnd(4, 8); return { name: 'P' + sb(n), V: Array.from({ length: n }, (_, i) => ({ x: 60 + i * 480 / (n - 1), y: i % 2 ? 270 : 170 })), E: Array.from({ length: n - 1 }, (_, i) => [i, i + 1]) }; },
+    () => { const a = rnd(2, 3), b = rnd(a, 4); return { name: `K${sb(a)},${sb(b)}`, V: rowsPos(a, 110, 300 - (a - 1) * 75, 300 + (a - 1) * 75).concat(rowsPos(b, 330, 300 - (b - 1) * 75, 300 + (b - 1) * 75)), E: Array.from({ length: a }, (_, i) => Array.from({ length: b }, (_, j) => [i, a + j])).flat() }; },
+    () => { const n = rnd(5, 7); return { name: 'Kerék W' + sb(n), V: ring(n, 175).concat([{ x: 300, y: 220 }]), E: cyc(n).concat(Array.from({ length: n }, (_, i) => [i, n])) }; },
+    () => { const k = rnd(3, 5); return { name: k === 4 ? 'Kocka Q₃' : `Prizma (C${sb(k)} × K₂)`, V: ring(k, 185).concat(ring(k, 80)), E: cyc(k).concat(cyc(k, k), Array.from({ length: k }, (_, i) => [i, i + k])) }; },
+    () => ({ name: 'Petersen', ...GR.Petersen() }),
+    () => { const k = rnd(3, 5); return { name: `Létra (P${sb(k)} × K₂)`, V: rowsPos(k, 140).concat(rowsPos(k, 300)), E: Array.from({ length: k - 1 }, (_, i) => [[i, i + 1], [k + i, k + i + 1]]).flat().concat(Array.from({ length: k }, (_, i) => [i, k + i])) }; },
+    () => { const V = [], E = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { V.push({ x: 160 + c * 140, y: 80 + r * 140 }); if (c) E.push([3 * r + c - 1, 3 * r + c]); if (r) E.push([3 * (r - 1) + c, 3 * r + c]); } return { name: '3×3-as rács', V, E }; },
+    () => ({ name: 'Oktaéder', ...okta() }),
+    () => { const n = rnd(6, 7); return { name: 'C̄' + sb(n), V: ring(n, 170), E: complementE(n, cyc(n)) }; },
+    () => { const n = rnd(4, 6); return { name: 'Csillag K₁,' + sb(n), V: [{ x: 300, y: 220 }].concat(ring(n, 170)), E: Array.from({ length: n }, (_, i) => [0, i + 1]) }; },
+    () => ({ name: 'Két háromszög híddal', V: ring(3, 100, 0, 150, 220).concat(ring(3, 100, 180, 450, 220)), E: cyc(3).concat(cyc(3, 3), [[0, 3]]) }),
+    () => { const n = rnd(5, 6); return { name: `K${sb(n)}`, V: ring(n, 170), E: allPairs(n) }; }
+  ];
+  function randomG() {
+    const n = rnd(6, 8), V = ring(n, 175).map(p => ({ x: p.x + (Math.random() - 0.5) * 24, y: p.y + (Math.random() - 0.5) * 24 })), E = [], p = 0.3 + Math.random() * 0.15;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (Math.random() < p) E.push([i, j]);
+    const g = mkG(n, E);
+    for (let v = 0; v < n; v++) if (!g.deg[v] && !E.some(e => e.includes(v))) { let u = rnd(0, n - 2); if (u >= v) u++; E.push([Math.min(u, v), Math.max(u, v)]); }
+    return { name: 'Véletlen gráf', V, E };
+  }
+
+  const PG = { mode: 'sel', target: 'a', diff: 'mix', G: null, g: null, sel: new Set(), checked: false, shown: false, score: [0, 0], scored: false };
+  const TG = [['a', 'α: független csúcsok (max)'], ['t', 'τ: lefogó csúcsok (min)'], ['v', 'ν: párosítás (max)'], ['r', 'ρ: lefogó élek (min)']];
+  const SYM = { a: 'α', t: 'τ', v: 'ν', r: 'ρ' };
+
+  function newGraph() {
+    const G = PG.diff === 'rnd' ? randomG() : PG.diff === 'fam' ? FAM[rnd(0, FAM.length - 1)]() : (Math.random() < 0.55 ? FAM[rnd(0, FAM.length - 1)]() : randomG());
+    PG.G = G; PG.g = mkG(G.V.length, G.E); PG.sel = new Set(); PG.checked = PG.shown = PG.scored = false;
+    const g = PG.g; PG.ind = maxIndep(g); PG.mm = maxMatching(g); PG.ec = minEdgeCover(g);
+    PG.ans = { a: PG.ind.size, t: g.n - PG.ind.size, v: PG.mm.size, r: PG.ec ? g.n - PG.mm.size : null };
+    ui(); drawPg();
+  }
+
+  chipRow($('#pgMode'), [['sel', 'Kijelölős: keresd meg'], ['quiz', 'Kvíz: számold ki']], 'sel', k => {
+    PG.mode = k; PG.sel = new Set(); PG.checked = PG.shown = false; ui(); drawPg();
+  });
+
+  function ui() {
+    if (PG.mode === 'sel') {
+      chipRow($('#pgCtl'), TG, PG.target, k => { PG.target = k; PG.sel = new Set(); PG.checked = PG.shown = false; drawPg(); });
+      $('#pgQuiz').innerHTML = '';
+      $('#pgBtns').innerHTML = '<button data-pg="check">Ellenőriz</button><button data-pg="clear">Törlés</button><button data-pg="sol">Megoldás</button><button data-pg="new">Új gráf</button>';
+    } else {
+      chipRow($('#pgCtl'), [['fam', 'Nevezetes gráfok'], ['mix', 'Vegyes'], ['rnd', 'Véletlen']], PG.diff, k => { PG.diff = k; newGraph(); });
+      $('#pgQuiz').innerHTML = '<div class="pgq">' + ['a', 't', 'v', 'r'].map(k => `<label><b>${SYM[k]}</b><input type="number" inputmode="numeric" min="0" id="pgi-${k}" aria-label="${SYM[k]}"><span class="mk" id="pgm-${k}"></span></label>`).join('') + '</div>';
+      $('#pgBtns').innerHTML = `<button data-pg="qcheck">Ellenőriz</button><button data-pg="sol">Megoldás</button><button data-pg="new">Új feladat</button><span class="pgscore" id="pgScore">Pont: ${PG.score[0]} / ${PG.score[1]}</span>`;
+      $('#pgQuiz').querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') qcheck(); }));
+    }
+  }
+
+  function analyze() {
+    const g = PG.g, E = PG.G.E, S = PG.sel, t = PG.target, n = g.n, r = { size: S.size };
+    if (t === 'a') { r.bad = E.map((e, i) => S.has(e[0]) && S.has(e[1]) ? i : -1).filter(i => i >= 0); r.valid = !r.bad.length; r.ext = r.valid ? [...Array(n).keys()].filter(v => !S.has(v) && !g.adj[v].some(u => S.has(u))) : []; }
+    if (t === 't') { r.bad = E.map((e, i) => !S.has(e[0]) && !S.has(e[1]) ? i : -1).filter(i => i >= 0); r.valid = !r.bad.length; r.red = r.valid ? [...S].filter(v => g.adj[v].every(u => S.has(u))) : []; }
+    if (t === 'v') { const d = new Array(n).fill(0); S.forEach(i => { d[E[i][0]]++; d[E[i][1]]++; }); r.badV = [...Array(n).keys()].filter(v => d[v] > 1); r.valid = !r.badV.length; r.ext = r.valid ? E.map((e, i) => !S.has(i) && !d[e[0]] && !d[e[1]] ? i : -1).filter(i => i >= 0) : []; }
+    if (t === 'r') { const d = new Array(n).fill(0); S.forEach(i => { d[E[i][0]]++; d[E[i][1]]++; }); r.badV = [...Array(n).keys()].filter(v => !d[v]); r.valid = !r.badV.length; r.red = r.valid ? [...S].filter(i => d[E[i][0]] > 1 && d[E[i][1]] > 1) : []; }
+    return r;
+  }
+
+  function drawPg() {
+    const G = PG.G, E = G.E, vt = PG.target === 'a' || PG.target === 't', nm = i => i + 1;
+    let es = () => ({ o: 0.7 }), vs = () => ({}), note = '';
+    if (PG.mode === 'sel') {
+      const r = analyze(), S = PG.sel, best = PG.ans[PG.target], sym = SYM[PG.target];
+      if (vt) {
+        const bad = new Set(r.bad);
+        es = i => bad.has(i) ? (PG.target === 'a' ? { c: 'var(--bad)', w: 4.5 } : { c: 'var(--bad)', w: 3.5, dash: '7 5' }) : { o: 0.75 };
+        vs = i => S.has(i) ? { f: 'var(--hl)' } : {};
+      } else {
+        const badV = new Set(r.badV);
+        es = i => S.has(i) ? { c: 'var(--hl)', w: 5.5 } : { o: 0.6 };
+        vs = i => badV.has(i) ? { ring: 'var(--bad)', rd: PG.target === 'r' } : {};
+      }
+      const what = { a: 'független', t: 'lefogó', v: 'párosítás', r: 'lefogó élhalmaz' }[PG.target];
+      let st = `<p>Kijelölve: <strong>${r.size}</strong> ${vt ? 'csúcs' : 'él'}. `;
+      if (!r.size && PG.target !== 'a' && PG.target !== 'v') st += 'Kattints ' + (vt ? 'csúcsokra.' : 'élekre.');
+      else if (!r.valid) {
+        st += PG.target === 'a' ? `<span class="bad">Nem független: ${r.bad.map(i => nm(E[i][0]) + '–' + nm(E[i][1])).join(', ')} szomszédos.</span>`
+          : PG.target === 't' ? `<span class="bad">Nem lefogó: ${r.bad.length} él nincs lefogva.</span>`
+          : PG.target === 'v' ? `<span class="bad">Nem párosítás: ${r.badV.map(nm).join(', ')} csúcsra több kijelölt él illeszkedik.</span>`
+          : `<span class="bad">Nem lefogó: ${r.badV.map(nm).join(', ')} csúcs fedetlen.</span>`;
+      } else {
+        st += `<span class="ok">${what} ✓</span>`;
+        if (PG.target === 'a' || PG.target === 'v') st += r.ext.length ? ` · bővíthető (pl. ${PG.target === 'a' ? nm(r.ext[0]) + '. csúcs' : nm(E[r.ext[0]][0]) + '–' + nm(E[r.ext[0]][1]) + ' él'})` : ' · bővíthetetlen';
+        else st += r.red.length ? ` · csökkenthető (pl. ${PG.target === 't' ? nm(r.red[0]) + '. csúcs' : nm(E[r.red[0]][0]) + '–' + nm(E[r.red[0]][1]) + ' él'})` : ' · nem csökkenthető';
+      }
+      st += '</p>';
+      if (PG.target === 'r' && !PG.ec) st = '<p class="bad">Van izolált csúcs, ρ nem létezik. Kérj új gráfot.</p>';
+      if (PG.checked && r.valid) {
+        const okOpt = r.size === best, maxT = PG.target === 'a' || PG.target === 'v';
+        st += okOpt
+          ? `<p class="ok">Optimális: ${sym} = ${best}.</p>`
+          : `<p class="bad">Van ${maxT ? 'nagyobb' : 'kisebb'}: ${sym} = ${best} (tiéd: ${r.size}).${(maxT ? !r.ext.length : !r.red.length) ? ` Ez a klasszikus csapda: ${maxT ? 'bővíthetetlen' : 'nem csökkenthető'}, mégsem ${maxT ? 'maximális' : 'minimális'}.` : ''}</p>`;
+      } else if (PG.checked) {
+        st += '<p class="mut">Előbb legyen érvényes a kijelölés.</p>';
+      }
+      note = `<p class="mut">${G.name}, n = ${PG.g.n}, e = ${E.length}. Feladat: ${TG.find(x => x[0] === PG.target)[1]}.</p>` + st;
+    } else {
+      if (PG.shown) {
+        const I = new Set(bits(PG.ind.set)), M = new Set(PG.mm.M.map(([u, v]) => E.findIndex(([a, b]) => (a === u && b === v) || (a === v && b === u))));
+        es = i => M.has(i) ? { c: 'var(--ok)', w: 5.5 } : { o: 0.6 };
+        vs = i => I.has(i) ? { f: col(1) } : { ring: 'var(--bad)', rd: true };
+        note = `<p>Kék: max. független halmaz (α = ${PG.ans.a}); karikás: lefogó (τ = ${PG.ans.t}). Zöld élek: max. párosítás (ν = ${PG.ans.v}); ρ = ${PG.ans.r == null ? 'nincs' : PG.ans.r}.</p>`;
+      }
+      note = `<p class="mut">${G.name}, n = ${PG.g.n}, e = ${E.length}.</p>` + note;
+    }
+    $('#pgSvg').innerHTML = gsvg(G.V, E, { es, vs });
+    $('#pgNote').innerHTML = note;
+  }
+
+  function qcheck() {
+    let allOk = true; const val = {}, msgs = [];
+    ['a', 't', 'v', 'r'].forEach(k => {
+      const raw = $('#pgi-' + k).value.trim(), ans = PG.ans[k], m = $('#pgm-' + k);
+      val[k] = raw === '' ? null : +raw;
+      const ok = ans == null ? (raw === '' || raw === '-') : val[k] === ans;
+      if (!ok) allOk = false;
+      m.innerHTML = ok ? '<span class="ok">✓</span>' : raw === '' ? '<span class="mut">üres</span>' : '<span class="bad">✗</span>';
+    });
+    const n = PG.g.n;
+    if (val.a != null && val.t != null && val.a + val.t !== n) msgs.push(`Gallai: α + τ = ${n} kell.`);
+    if (PG.ans.r != null && val.v != null && val.r != null && val.v + val.r !== n) msgs.push(`Gallai: ν + ρ = ${n} kell.`);
+    if (val.v != null && val.v > Math.floor(n / 2)) msgs.push(`ν ≤ ⌊n/2⌋ = ${Math.floor(n / 2)}.`);
+    if (val.v != null && val.t != null && val.v > val.t) msgs.push('Mindig ν ≤ τ.');
+    if (!PG.scored) { PG.scored = true; PG.score[1]++; if (allOk) PG.score[0]++; }
+    $('#pgScore').textContent = `Pont: ${PG.score[0]} / ${PG.score[1]}`;
+    $('#pgNote').innerHTML = `<p class="mut">${PG.G.name}, n = ${n}, e = ${PG.G.E.length}.</p>` +
+      (allOk ? '<p class="ok">Mind a négy helyes!</p>' : `<p class="bad">Nem mind stimmel.</p>${msgs.length ? '<p>' + msgs.join(' ') + '</p>' : ''}`);
+  }
+
+  $('#pgBtns').addEventListener('click', e => {
+    const b = e.target.closest('button[data-pg]'); if (!b) return; const a = b.dataset.pg;
+    if (a === 'new') newGraph();
+    if (a === 'clear') { PG.sel = new Set(); PG.checked = false; drawPg(); }
+    if (a === 'check') { PG.checked = true; drawPg(); }
+    if (a === 'qcheck') qcheck();
+    if (a === 'sol') {
+      PG.shown = true;
+      if (PG.mode === 'sel') {
+        const t = PG.target, g = PG.g, E = PG.G.E, ix = ([u, v]) => E.findIndex(([a2, b2]) => (a2 === u && b2 === v) || (a2 === v && b2 === u));
+        if (t === 'a') PG.sel = new Set(bits(PG.ind.set));
+        if (t === 't') PG.sel = new Set([...Array(g.n).keys()].filter(v => !(PG.ind.set >> v & 1)));
+        if (t === 'v') PG.sel = new Set(PG.mm.M.map(ix));
+        if (t === 'r' && PG.ec) PG.sel = new Set(PG.ec.M.concat(PG.ec.extra).map(ix));
+        PG.checked = true;
+      } else {
+        ['a', 't', 'v', 'r'].forEach(k => { $('#pgm-' + k).innerHTML = `<span class="mut">= ${PG.ans[k] == null ? 'nincs' : PG.ans[k]}</span>`; });
+        if (!PG.scored) { PG.scored = true; PG.score[1]++; $('#pgScore').textContent = `Pont: ${PG.score[0]} / ${PG.score[1]}`; }
+      }
+      drawPg();
+    }
+  });
+
+  $('#pgSvg').addEventListener('pointerup', ev => {
+    if (PG.mode !== 'sel') return;
+    const p = svgPt($('#pgSvg'), ev), V = PG.G.V, E = PG.G.E;
+    if (PG.target === 'a' || PG.target === 't') {
+      let b = -1, bd = 28; V.forEach((q, i) => { const d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; b = i; } });
+      if (b < 0) return; PG.sel.has(b) ? PG.sel.delete(b) : PG.sel.add(b);
+    } else {
+      let b = -1, bd = 16; E.forEach(([u, v], i) => { const d = distSeg(p, V[u], V[v]); if (d < bd) { bd = d; b = i; } });
+      if (b < 0) return; PG.sel.has(b) ? PG.sel.delete(b) : PG.sel.add(b);
+    }
+    PG.checked = false; drawPg();
+  });
+
+  newGraph();
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ## 48. A deficites Hall-tétel és a Kőnig-tétel
 
-> **Algoritmikus példa:** [Magyar módszer, deficites Hall- és Kőnig-tétel (ν = τ)](../../animations/parositas-hall-konig.html)
+> **Algoritmikus példa:** [Magyar módszer, deficites Hall- és Kőnig-tétel (ν = τ)](../../algorithms/parositas-hall-konig.html)
 
 A Hall-tétel megmondja, mikor van $A$-t fedő párosítás. De mi a helyzet, ha a Hall-feltétel **nem** teljesül? Ekkor nincs $A$-t fedő párosítás — de mekkora a legnagyobb? A válasz meglepően pontos: a Hall-feltétel „hiánya” éppen a fedetlenül maradó csúcsok számát adja meg.
 
@@ -113,7 +113,7 @@ A Gallai-tétel két egyenletét ($\alpha + \tau = n$ és $\rho + \nu = n$) öss
 
 ## 49. Stabil párosítások
 
-> **Algoritmikus példa:** [Stabil párosítások: Gale–Shapley (Leányvásár) & blokkoló párok](../../animations/stabil-parositas.html)
+> **Algoritmikus példa:** [Stabil párosítások: Gale–Shapley (Leányvásár) & blokkoló párok](../../algorithms/stabil-parositas.html)
 
 Eddig a párosításnál csak az számított, hogy két csúcs **összeköthető**-e. A valóságban a résztvevőknek gyakran **preferenciáik** is vannak: nem mindegy, kivel kerülnek párba.
 

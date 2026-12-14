@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="hu"data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
+<title>Kínai maradéktétel (CRT) &amp; Tóruszrács</title>
+<style> :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #2563eb;
+    --primary-soft: rgba(37, 99, 235, 0.12);
+    --accent: #7c3aed;
+    --accent-soft: rgba(124, 58, 237, 0.12);
+    --success: #16a34a;
+    --success-soft: rgba(22, 163, 74, 0.13);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.12);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.14);
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-soft: rgba(96, 165, 250, 0.16);
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, 0.16);
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.5; transition: background 0.2s, color 0.2s; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 0.7rem 1.25rem; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 0.75rem; box-shadow: var(--shadow);
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: none;
+    color: var(--text); background: var(--surface-alt); border: 1px solid var(--border);
+    padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600; transition: border-color 0.15s, color 0.15s;
+  }
+  .nav-link:hover { border-color: var(--primary); color: var(--primary); }
+  .badge { padding: 0.28rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+  .page-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+  .btn {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+    padding: 0.42rem 0.8rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600; font-family: inherit;
+    transition: all 0.15s; display: inline-flex; align-items: center; gap: 0.35rem;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { opacity: 0.9; color: #fff; }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-accent:hover:not(:disabled) { opacity: 0.9; color: #fff; }
+  .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+  .btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+  .container { max-width: 1360px; margin: 0 auto; padding: 1.25rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.15rem; box-shadow: var(--shadow); margin-bottom: 1rem; }
+  .card-title { margin: 0 0 0.7rem 0; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1rem; align-items: start; }
+  @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .presets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }
+  .preset-chip {
+    font-size: 0.8rem; padding: 0.3rem 0.65rem; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+    cursor: pointer; font-weight: 600; transition: all 0.15s;
+  }
+  .preset-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+  .cong-row {
+    display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+    padding: 0.55rem 0.7rem; background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 0.5rem; font-family: var(--mono); font-size: 0.94rem;
+  }
+  input[type="number"] {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 0.35rem 0.5rem; font-family: var(--mono); font-size: 0.9rem;
+    width: 4.3rem; text-align: center;
+  }
+  input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+  .playback-bar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem;
+    padding: 0.65rem 0.85rem; background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 0.85rem;
+  }
+  .speed-wrap { margin-left: auto; display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+  .banner { padding: 0.8rem 1rem; border-radius: 10px; border-left: 4px solid var(--primary); background: var(--primary-soft); margin-bottom: 0.9rem; font-size: 0.92rem; }
+  .banner.success { border-left-color: var(--success); background: var(--success-soft); }
+  .banner.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+  .banner.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .banner > strong:first-child { display: block; margin-bottom: 0.2rem; }
+
+  .steps-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .step-item { padding: 0.65rem 0.85rem; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-alt); cursor: pointer; transition: all 0.15s; font-size: 0.89rem; }
+  .step-item.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 1px var(--primary); }
+  .step-item.done { border-left: 4px solid var(--success); }
+  .step-item.fail { border-left: 4px solid var(--danger); background: var(--danger-soft); }
+  .math { font-family: var(--mono); font-weight: 600; }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+
+  .svg-wrap {
+    width: 100%; overflow-x: auto; display: flex; justify-content: center; align-items: center;
+    background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; min-height: 280px;
+  }
+  svg text { font-family: var(--sans); user-select: none; }
+  svg text.mono { font-family: var(--mono); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; }
+  .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); }
+  .inspector-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.88rem; }
+  .pill { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  .pill-ok { background: var(--success-soft); color: var(--success); }
+  .pill-bad { background: var(--danger-soft); color: var(--danger); }
+  .pill-info { background: var(--primary-soft); color: var(--primary); }
+
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+
+[data-theme="dark"] {
+  --bg: #08090c;
+  --surface: #0e1014;
+  --surface-alt: #14171d;
+  --border: #3e4756;
+  --text: #e2e8f0;
+  --muted: #8b949e;
+}
+body { background: #08090c; color: #d4d8df; }
+.card, .panel, .box {
+  background: #0e1014;
+  border-color: #232730;
+  box-shadow: none;
+}
+button, .btn, .btn-primary, .btn-accent, .btn-success, .btn-danger, .btn-warn,
+.tab-btn, .preset-chip, .pill, .chip {
+  background: #14171d !important;
+  color: #d4d8df !important;
+  border: 1px solid #2a2f3a !important;
+  box-shadow: none !important;
+}
+button:hover, .btn:hover, .tab-btn:hover, .preset-chip:hover {
+  background: #1c2029 !important;
+  border-color: #4b5563 !important;
+  color: #ffffff !important;
+}
+button.active, .btn.active, .tab-btn.active, .preset-chip.active {
+  background: #1f2430 !important;
+  border-color: #6b7280 !important;
+  color: #ffffff !important;
+}
+.banner, .info-box, .status-bar {
+  background: #0e1014 !important;
+  border-color: #2a2f3a !important;
+  color: #d4d8df !important;
+}
+.plain-top a { color: #8b949e; }
+.plain-top a:hover { color: #d4d8df; }
+</style>
+</head>
+<body>
+<div class="plain-top"> <a href="../index.html?uri=Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%2FJegyzet%2FSz%C3%A1melm%C3%A9let%2FSz%C3%A1melm%C3%A9let%20Jegyzet%20-%2004.%20IV.%20R%C3%89SZ%20-%20KONGRUENCIARENDSZEREK%20%C3%89S%20POLINOMKONGRUENCI%C3%81K.md">Jegyzet: Kínai maradéktétel (CRT) &amp; Tóruszrács</a> <h1>Kínai maradéktétel (CRT) &amp; Tóruszrács</h1>
+</div> <main class="container"> <div class="grid-2"> <div> <div class="card"> <div class="card-title"> <span>Kongruenciarendszer megadása</span> <div style="display:flex;gap:0.4rem;"> <button class="btn btn-sm"id="eqCount2"type="button">2 kongruencia</button> <button class="btn btn-sm active"id="eqCount3"type="button">3 kongruencia</button> </div> </div> <div class="presets"> <button class="preset-chip"data-crt-preset="szuncu">Szun Cu (3, 5, 7)</button> <button class="preset-chip"data-crt-preset="torus2">2 kongr. (3, 5)</button> <button class="preset-chip"data-crt-preset="torus47">2 kongr. (4, 7)</button> <button class="preset-chip"data-crt-preset="coeff">Együtthatós (aᵢ ≠ 1)</button> <button class="preset-chip"data-crt-preset="noncoprime_bad">Nem rel. prím — ellentmondás</button> <button class="preset-chip"data-crt-preset="noncoprime_ok">Nem rel. prím — megoldható</button> </div> <div id="crtInputs"></div> <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-top:0.75rem;"> <span class="muted"style="font-weight:700;">Módszer:</span> <button class="btn btn-sm active"id="methodConstructive"type="button">Konstruktív módszer (Mᵢ, yᵢ)</button> <button class="btn btn-sm"id="methodSubstitution"type="button">Egymás utáni behelyettesítés</button> </div> </div> <div class="card"> <div class="card-title"> <span>Lépésről lépésre levezetés</span> <span id="crtStepLabel"class="muted"></span> </div> <div class="playback-bar"> <button class="btn btn-sm"id="crtFirst">Első</button> <button class="btn btn-sm"id="crtPrev">Előző</button> <button class="btn btn-sm btn-primary"id="crtPlay">Lejátszás</button> <button class="btn btn-sm"id="crtNext">Következő </button> <button class="btn btn-sm"id="crtLast">Vége </button> <label class="speed-wrap">Sebesség
+            <input type="range"id="crtSpeed"min="250"max="2000"step="150"value="950"> </label> </div> <div id="crtBanner"class="banner"></div> <div id="crtStepsList"class="steps-list"></div> </div> </div> <div> <div class="card"> <div class="card-title"> <span id="torusTitle">m₁ × m₂ Tóruszrács — (x mod m₁, x mod m₂) pálya</span> <span id="torusBadge"class="pill pill-info"></span> </div> <div id="torusSubnote"class="muted"style="margin-bottom:0.65rem;"></div> <div class="playback-bar"> <button class="btn btn-sm"id="torFirst">0</button> <button class="btn btn-sm"id="torPrev">x−1</button> <button class="btn btn-sm btn-accent"id="torPlay">Pálya animálása</button> <button class="btn btn-sm"id="torNext">x+1 </button> <button class="btn btn-sm"id="torLast">Teljes pálya </button> <span id="torCurrentX"class="math"style="margin-left:auto;"></span> </div> <div class="svg-wrap"id="torusWrap"></div> <div class="legend"> <span class="legend-item"><span class="dot"style="background:var(--primary)"></span>Jelenlegi x pozíció</span> <span class="legend-item"><span class="dot"style="background:var(--success)"></span>Célcella (b₁', b₂')</span> <span class="legend-item"><span class="dot"style="background:var(--warn)"></span>Bejárt cellák</span> <span class="legend-item"><span class="dot"style="background:var(--danger)"></span>Ütközés (nem rel. prím)</span> </div> <div id="torusInspector"class="inspector-box"style="margin-top:0.75rem;">Kattints bármelyik cellára a rácsban: megnézheted, melyik <span class="math">x</span>esik oda (vagy beállíthatod új jobb oldalnak)!
+        </div> </div> </div> </div>
+</main> <script>document.documentElement.setAttribute('data-theme', 'dark');
+(function() {
+  const root = document.documentElement;
+  
+  function mod(a, m) { const r = a % m; return r < 0 ? r + m : r; }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b !== 0) { const t = a % b; a = b; b = t; } return a; }
+  function egcd(a, b) {
+    let oldR = a, r = b, oldS = 1, s = 0, oldT = 0, t = 1;
+    while (r !== 0) {
+      const q = Math.trunc(oldR / r);
+      [oldR, r] = [r, oldR - q * r];
+      [oldS, s] = [s, oldS - q * s];
+      [oldT, t] = [t, oldT - q * t];
+    }
+    if (oldR < 0) { oldR = -oldR; oldS = -oldS; oldT = -oldT; }
+    return { g: oldR, x: oldS, y: oldT };
+  }
+  function modInv(a, m) {
+    const res = egcd(mod(a, m), m);
+    return res.g !== 1 ? null : mod(res.x, m);
+  }
+  function lcm(a, b) { return (a / gcd(a, b)) * b; }
+
+  const crtState = {
+    count: 3,
+    method: 'constructive',
+    eqs: [{ a: 1, b: 2, m: 3 }, { a: 1, b: 3, m: 5 }, { a: 1, b: 2, m: 7 }],
+    stepIdx: 0,
+    steps: [],
+    timer: null,
+    torStep: 0,
+    torTimer: null,
+    torData: null
+  };
+
+  function renderCrtInputs() {
+    const wrap = document.getElementById('crtInputs');
+    wrap.innerHTML = '';
+    for (let i = 0; i < crtState.count; i++) {
+      const eq = crtState.eqs[i];
+      const row = document.createElement('div');
+      row.className = 'cong-row';
+      row.innerHTML = `
+        <span class="muted"style="min-width:1.4rem;">(${i + 1})</span> <input type="number"class="eq-a"data-idx="${i}"value="${eq.a}"> <span>x ≡</span> <input type="number"class="eq-b"data-idx="${i}"value="${eq.b}"> <span>(mod</span> <input type="number"class="eq-m"data-idx="${i}"value="${eq.m}"min="2"max="500"> <span>)</span> `;
+      wrap.appendChild(row);
+    }
+    wrap.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const idx = Number(inp.dataset.idx);
+        const val = parseInt(inp.value, 10);
+        if (Number.isNaN(val)) return;
+        if (inp.classList.contains('eq-a')) crtState.eqs[idx].a = val;
+        if (inp.classList.contains('eq-b')) crtState.eqs[idx].b = val;
+        if (inp.classList.contains('eq-m')) crtState.eqs[idx].m = Math.max(2, Math.min(500, val));
+        stopCrtPlay();
+        stopTorPlay();
+        recomputeCRT();
+      });
+    });
+  }
+
+  function buildCrtSteps() {
+    const raw = crtState.eqs.slice(0, crtState.count);
+    const steps = [];
+    const normalized = [];
+
+    let normOk = true;
+    const normLines = [];
+    for (let i = 0; i < raw.length; i++) {
+      const { a, b, m } = raw[i];
+      const d = gcd(a, m);
+      if (mod(b, d) !== 0) {
+        normOk = false;
+        normLines.push(`(${i + 1}) ${a}x ≡ ${b} (mod ${m}): gcd(${a}, ${m}) = ${d} ∤ ${b} → nincs megoldás!`);
+      } else {
+        const m1 = m / d;
+        const a1 = mod(a / d, m1);
+        const b1 = mod(b / d, m1);
+        const inv = a1 === 0 ? null : modInv(a1, m1);
+        if (inv === null) {
+          normOk = false;
+          normLines.push(`(${i + 1}) ${a}x ≡ ${b} (mod ${m}): 0·x ≡ ${b1} (mod ${m1}) → ellentmondás`);
+        } else {
+          const r = mod(b1 * inv, m1);
+          normalized.push({ r, m: m1, origIdx: i + 1 });
+          normLines.push(a === 1 && b >= 0 && b < m
+            ? `(${i + 1}) x ≡ ${r} (mod ${m1})`
+            : `(${i + 1}) ${a}x ≡ ${b} (mod ${m}) ⇒ ÷${d} ⇒ x ≡ ${r} (mod ${m1})`);
+        }
+      }
+    }
+
+    steps.push({
+      title: '1. lépés: Egyedi kongruenciák redukálása',
+      why: normOk
+        ? 'Minden aᵢx ≡ bᵢ (mod mᵢ) kongruenciát x ≡ rᵢ (mod mᵢ\') alakra hozunk (ha (aᵢ, mᵢ) ∣ bᵢ, egyszerűsítünk és szorzunk az inverzzel).'
+        : 'Legalább az egyik kongruencia önmagában megoldhatatlan, mert (aᵢ, mᵢ) nem osztja bᵢ-t.',
+      body: normLines.join('<br>'),
+      status: normOk ? 'done' : 'fail'
+    });
+    if (!normOk) return { steps, normalized: null };
+
+    let pairwiseCoprime = true;
+    const nonCoprimePairs = [];
+    let compatible = true;
+    for (let i = 0; i < normalized.length; i++) {
+      for (let j = i + 1; j < normalized.length; j++) {
+        const g = gcd(normalized[i].m, normalized[j].m);
+        if (g >1) {
+          pairwiseCoprime = false;
+          const ok = mod(normalized[i].r - normalized[j].r, g) === 0;
+          if (!ok) compatible = false;
+          nonCoprimePairs.push({ i: i + 1, j: j + 1, mi: normalized[i].m, mj: normalized[j].m, g, ok, ri: normalized[i].r, rj: normalized[j].r });
+        }
+      }
+    }
+
+    if (crtState.method === 'constructive') {
+      if (!pairwiseCoprime) {
+        const pairTxt = nonCoprimePairs.map(p => `gcd(m${p.i}, m${p.j}) = gcd(${p.mi}, ${p.mj}) = ${p.g}, és ${p.ri} − ${p.rj} = ${p.ri - p.rj} ${p.ok ? 'osztója' : 'NEM osztható ' + p.g + '-vel'}`
+        ).join('<br>');
+        steps.push({
+          title: '2. lépés: Páronkénti relatív prímség ellenőrzése',
+          why: compatible
+            ? 'A modulusok nem páronként relatív prímek, ezért Mᵢ = M/mᵢ nem invertálható mod mᵢ! A rendszer azonban összeegyeztethető — válts az „Egymás utáni behelyettesítés” módszerre a közös megoldásért!'
+            : 'A modulusok nem relatív prímek, és az ütköző feltételek ellentmondanak egymásnak: nincs közös megoldás.',
+          body: pairTxt,
+          status: compatible ? 'warn' : 'fail'
+        });
+        return { steps, normalized };
+      }
+
+      const M = normalized.reduce((acc, e) =>acc * e.m, 1);
+      steps.push({
+        title: '2. lépés: Közös modulus M és a kiegészítő szorzatok Mᵢ',
+        why: 'Mivel a modulusok páronként relatív prímek, M = ∏ mᵢ egyértelmű modulus. Minden Mᵢ = M / mᵢ osztható a többi mⱼ-vel (j ≠ i), és (Mᵢ, mᵢ) = 1.',
+        body: `M = ${normalized.map(e =>e.m).join(' · ')} = <strong>${M}</strong><br>` +
+          normalized.map((e, idx) => `M${idx + 1} = ${M} / ${e.m} = <strong>${M / e.m}</strong>`).join(' &nbsp;|&nbsp; '),
+        status: 'done'
+      });
+
+      const ys = [];
+      const invLines = [];
+      for (let i = 0; i < normalized.length; i++) {
+        const Mi = M / normalized[i].m;
+        const yi = modInv(Mi, normalized[i].m);
+        const ei = mod(Mi * yi, M);
+        ys.push(yi);
+        invLines.push(`M${i + 1}·y${i + 1} ≡ 1 (mod ${normalized[i].m}) ⇒ ${Mi}·y${i + 1} ≡ 1 ⇒ <strong>y${i + 1} = ${yi}</strong> &nbsp;(bázisvektor e${i + 1} = ${ei})`);
+      }
+      steps.push({
+        title: '3. lépés: Inverzek (yᵢ ≡ Mᵢ⁻¹ mod mᵢ) és ortogonális bázis',
+        why: 'Az eᵢ = Mᵢ·yᵢ számra eᵢ ≡ 1 (mod mᵢ), de minden j ≠ i esetén eᵢ ≡ 0 (mod mⱼ). Így az egyes feltételek függetlenül kapcsolhatók be!',
+        body: invLines.join('<br>'),
+        status: 'done'
+      });
+
+      let sum = 0;
+      const sumTerms = [];
+      for (let i = 0; i < normalized.length; i++) {
+        const Mi = M / normalized[i].m;
+        sum += normalized[i].r * Mi * ys[i];
+        sumTerms.push(`${normalized[i].r}·${Mi}·${ys[i]}`);
+      }
+      const x0 = mod(sum, M);
+      const checkStr = normalized.map(e => `${x0} ≡ ${mod(x0, e.m)} (mod ${e.m}) ✓`).join(' &nbsp;|&nbsp; ');
+      steps.push({
+        title: '4. lépés: Lineáris kombináció és végső maradék',
+        why: 'A szuperpozíció miatt x = ∑ rᵢ·Mᵢ·yᵢ egyszerre elégíti ki mindegyik kongruenciát, és a megoldás mod M egyértelmű.',
+        body: `x ≡ ${sumTerms.join(' + ')} = ${sum} ≡ <strong style="color:var(--success);font-size:1.05em;">${x0} (mod ${M})</strong><br><span class="muted">Ellenőrzés: ${checkStr}</span>`,
+        status: 'done'
+      });
+      return { steps, normalized };
+    } else {
+      let curX = normalized[0].r;
+      let curM = normalized[0].m;
+      steps.push({
+        title: '2. lépés: Első feltétel felírása paraméteresen',
+        why: 'Az első kongruencia minden megoldása x = r₁ + m₁·t alakú, ahol t ∈ ℤ.',
+        body: `x = ${curM}·t₁ + ${curX} &nbsp;(t₁ ∈ ℤ)`,
+        status: 'done'
+      });
+
+      for (let i = 1; i < normalized.length; i++) {
+        const nextR = normalized[i].r;
+        const nextM = normalized[i].m;
+        const rhs = mod(nextR - curX, nextM);
+        const g = gcd(curM, nextM);
+        if (rhs % g !== 0) {
+          steps.push({
+            title: `${i + 2}. lépés: Behelyettesítés a(z) (${i + 1}). kongruenciába`,
+            why: `Behelyettesítjük x = ${curM}t + ${curX}-t a ${nextM} modulusú feltételbe: (${curM}, ${nextM}) = ${g} nem osztja (${nextR} − ${curX})-t, ezért nincs megoldás!`,
+            body: `${curM}·t + ${curX} ≡ ${nextR} (mod ${nextM}) ⇒ ${curM}·t ≡ ${nextR - curX} (mod ${nextM}) — <strong>ELLENTMONDÁS!</strong>`,
+            status: 'fail'
+          });
+          return { steps, normalized };
+        }
+        const mRed = nextM / g;
+        const aRed = mod(curM / g, mRed);
+        const bRed = mod(rhs / g, mRed);
+        const inv = modInv(aRed, mRed);
+        const t0 = mod(bRed * inv, mRed);
+        const newX = mod(curX + curM * t0, curM * mRed);
+        const newM = curM * mRed;
+        steps.push({
+          title: `${i + 2}. lépés: Behelyettesítés a(z) (${i + 1}). kongruenciába`,
+          why: `Megoldjuk a t paraméterre kapott lineáris kongruenciát, majd visszaírjuk x-be. Az új modulus lcm(${curM}, ${nextM}) = ${newM}.`,
+          body: `${curM}·t + ${curX} ≡ ${nextR} (mod ${nextM}) ⇒ ${curM}·t ≡ ${rhs} (mod ${nextM})` +
+            (g >1 ? ` &nbsp;[÷${g} ⇒ ${aRed}·t ≡ ${bRed} (mod ${mRed})]` : '') +
+            `<br>⇒ t ≡ ${t0} (mod ${mRed}) ⇒ t = ${mRed}·k + ${t0}<br>⇒ x ≡ <strong>${newX} (mod ${newM})</strong>`,
+          status: 'done'
+        });
+        curX = newX;
+        curM = newM;
+      }
+
+      const checkStr = normalized.map(e => `${curX} ≡ ${mod(curX, e.m)} (mod ${e.m}) ✓`).join(' &nbsp;|&nbsp; ');
+      steps.push({
+        title: `${normalized.length + 2}. lépés: Végső megoldás és ellenőrzés`,
+        why: 'Minden feltételt egyesítettünk egyetlen kongruenciába.',
+        body: `Megoldás: <strong style="color:var(--success);font-size:1.05em;">x ≡ ${curX} (mod ${curM})</strong><br><span class="muted">${checkStr}</span>`,
+        status: 'done'
+      });
+      return { steps, normalized };
+    }
+  }
+
+  function renderCrtSteps() {
+    const res = buildCrtSteps();
+    crtState.steps = res.steps;
+    if (crtState.stepIdx >= crtState.steps.length) crtState.stepIdx = crtState.steps.length - 1;
+    if (crtState.stepIdx < 0) crtState.stepIdx = 0;
+
+    const list = document.getElementById('crtStepsList');
+    const banner = document.getElementById('crtBanner');
+    document.getElementById('crtStepLabel').textContent = `${crtState.stepIdx + 1} / ${crtState.steps.length}. lépés`;
+
+    const cur = crtState.steps[crtState.stepIdx];
+    banner.className = 'banner' + (cur.status === 'fail' ? ' danger' : cur.status === 'warn' ? ' warn' : crtState.stepIdx === crtState.steps.length - 1 ? ' success' : '');
+    banner.innerHTML = `<strong>${cur.title}</strong>${cur.why}`;
+
+    list.innerHTML = '';
+    crtState.steps.forEach((st, idx) => {
+      const div = document.createElement('div');
+      div.className = 'step-item' + (idx === crtState.stepIdx ? ' active' : '') + (idx <= crtState.stepIdx ? ' ' + st.status : '');
+      div.innerHTML = `<div style="font-weight:700;margin-bottom:0.2rem;">${st.title}</div><div class="math"style="font-weight:500;">${st.body}</div>`;
+      div.addEventListener('click', () => { stopCrtPlay(); crtState.stepIdx = idx; renderCrtStepsOnly(); });
+      list.appendChild(div);
+    });
+    prepareTorus(res.normalized);
+  }
+
+  function renderCrtStepsOnly() {
+    document.getElementById('crtStepLabel').textContent = `${crtState.stepIdx + 1} / ${crtState.steps.length}. lépés`;
+    const cur = crtState.steps[crtState.stepIdx];
+    const banner = document.getElementById('crtBanner');
+    banner.className = 'banner' + (cur.status === 'fail' ? ' danger' : cur.status === 'warn' ? ' warn' : crtState.stepIdx === crtState.steps.length - 1 ? ' success' : '');
+    banner.innerHTML = `<strong>${cur.title}</strong>${cur.why}`;
+    document.querySelectorAll('#crtStepsList .step-item').forEach((el, idx) => {
+      el.classList.toggle('active', idx === crtState.stepIdx);
+      el.classList.remove('done', 'warn', 'fail');
+      if (idx <= crtState.stepIdx) el.classList.add(crtState.steps[idx].status);
+    });
+  }
+
+  function prepareTorus(normalized) {
+    const wrap = document.getElementById('torusWrap');
+    const badge = document.getElementById('torusBadge');
+    const sub = document.getElementById('torusSubnote');
+    if (!normalized || normalized.length < 2) {
+      wrap.innerHTML = '<div class="muted">Adj meg érvényes kongruenciarendszert a tóruszrács megjelenítéséhez.</div>';
+      badge.textContent = '—';
+      crtState.torData = null;
+      return;
+    }
+    const m1 = normalized[0].m, m2 = normalized[1].m, r1 = normalized[0].r, r2 = normalized[1].r;
+    if (m1 >18 || m2 >18) {
+      wrap.innerHTML = `<div class="muted"style="padding:1.5rem;text-align:center;">A tóruszrács ${m1} × ${m2} túl nagy az áttekinthető rajzoláshoz (max. 18 × 18 javasolt). Válassz kisebb m₁, m₂ modulusokat!</div>`;
+      badge.textContent = `${m1} × ${m2}`;
+      crtState.torData = null;
+      return;
+    }
+
+    const g = gcd(m1, m2), L = lcm(m1, m2);
+    const maxTrace = g === 1 ? m1 * m2 - 1 : L + Math.min(L, 6);
+    const cells = new Map();
+    const trace = [];
+    for (let x = 0; x <= maxTrace; x++) {
+      const c = x % m1, r = x % m2, key = c + ',' + r;
+      const collision = cells.has(key);
+      if (!cells.has(key)) cells.set(key, []);
+      cells.get(key).push(x);
+      trace.push({ x, c, r, collision });
+    }
+    crtState.torData = { m1, m2, r1, r2, g, L, maxTrace, trace, cells };
+    if (crtState.torStep >maxTrace) crtState.torStep = maxTrace;
+    if (crtState.torStep === 0 && maxTrace >0) crtState.torStep = Math.min(maxTrace, L - 1);
+
+    if (g === 1) {
+      badge.className = 'pill pill-ok';
+      badge.textContent = `gcd(${m1},${m2}) = 1 • Bijekció`;
+      sub.innerHTML = crtState.count === 3
+        ? `Az első két egyenlet (${m1} × ${m2}) átlós pályája mind a(z) <strong>${m1 * m2}</strong> cellát pontosan egyszer érinti!`
+        : `Az x = 0…${m1 * m2 - 1} számok átlósan bejárják mind a(z) <strong>${m1 * m2}</strong> cellát — ezért van pontosan egy megoldás mod ${m1 * m2}.`;
+    } else {
+      badge.className = 'pill pill-bad';
+      badge.textContent = `gcd(${m1},${m2}) = ${g} >1 • Ütközés!`;
+      sub.innerHTML = `Mivel (${m1}, ${m2}) = ${g} >1, a pálya <strong>${L}</strong> lépés után körbeér és ütközik: csak ${L} cella érhető el a(z) ${m1 * m2}-ből, a többi üresen marad!`;
+    }
+    renderTorusSVG();
+  }
+
+  function renderTorusSVG() {
+    const d = crtState.torData;
+    const wrap = document.getElementById('torusWrap');
+    const curLabel = document.getElementById('torCurrentX');
+    if (!d) { curLabel.textContent = ''; return; }
+
+    const { m1, m2, r1, r2, g, trace } = d;
+    const step = crtState.torStep;
+    const curPt = trace[step];
+    curLabel.textContent = `x = ${curPt.x} → (${curPt.c}, ${curPt.r})`;
+
+    const cell = Math.max(26, Math.min(44, Math.floor(380 / Math.max(m1, m2))));
+    const padL = 44, padT = 46, padR = 20, padB = 26;
+    const w = padL + m1 * cell + padR, h = padT + m2 * cell + padB;
+
+    const visitedMap = new Map();
+    for (let i = 0; i <= step; i++) {
+      const t = trace[i], k = t.c + ',' + t.r;
+      if (!visitedMap.has(k)) visitedMap.set(k, []);
+      visitedMap.get(k).push(t.x);
+    }
+
+    let svg = `<svg viewBox="0 0 ${w} ${h}"width="${Math.min(w, 560)}"style="max-width:100%;height:auto;">`;
+    svg += `<text x="${padL + (m1 * cell) / 2}"y="15"text-anchor="middle"font-size="12"font-weight="700"fill="var(--text)">x mod ${m1}</text>`;
+    svg += `<text x="14"y="${padT + (m2 * cell) / 2}"text-anchor="middle"font-size="12"font-weight="700"fill="var(--text)"transform="rotate(-90 14 ${padT + (m2 * cell) / 2})">x mod ${m2}</text>`;
+
+    for (let c = 0; c < m1; c++) {
+      const hl = c === r1;
+      svg += `<text x="${padL + c * cell + cell / 2}"y="${padT - 8}"text-anchor="middle"font-size="11"font-weight="${hl ? '700' : '500'}"fill="${hl ? 'var(--success)' : 'var(--muted)'}"class="mono">${c}</text>`;
+    }
+    for (let r = 0; r < m2; r++) {
+      const hl = r === r2;
+      svg += `<text x="${padL - 10}"y="${padT + r * cell + cell / 2 + 4}"text-anchor="end"font-size="11"font-weight="${hl ? '700' : '500'}"fill="${hl ? 'var(--success)' : 'var(--muted)'}"class="mono">${r}</text>`;
+    }
+
+    for (let r = 0; r < m2; r++) {
+      for (let c = 0; c < m1; c++) {
+        const x0 = padL + c * cell, y0 = padT + r * cell, k = c + ',' + r;
+        const xs = visitedMap.get(k);
+        const isTarget = c === r1 && r === r2, isCur = c === curPt.c && r === curPt.r, isRowCol = c === r1 || r === r2;
+        let fill = 'var(--surface)', stroke = 'var(--border)', sw = 1;
+        if (isRowCol) fill = 'var(--primary-soft)';
+        if (xs && xs.length >1) fill = 'var(--danger-soft)';
+        else if (xs && xs.length === 1) fill = 'var(--warn-soft)';
+        if (isTarget) { stroke = 'var(--success)'; sw = 2.4; if (!xs) fill = 'var(--success-soft)'; }
+        if (isCur) { fill = 'var(--primary)'; stroke = 'var(--primary)'; sw = 2.5; }
+
+        svg += `<rect class="tor-cell"data-c="${c}"data-r="${r}"x="${x0}"y="${y0}"width="${cell}"height="${cell}"fill="${fill}"stroke="${stroke}"stroke-width="${sw}"style="cursor:pointer;"/>`;
+        if (xs) {
+          const label = xs.length >1 ? `${xs[0]}≡${xs[xs.length - 1]}` : String(xs[0]);
+          svg += `<text class="mono"pointer-events="none"x="${x0 + cell / 2}"y="${y0 + cell / 2 + 4}"text-anchor="middle"font-size="${xs.length >1 ? 9 : 11}"font-weight="700"fill="${isCur ? '#fff' : (xs.length >1 ? 'var(--danger)' : 'var(--text)')}">${label}</text>`;
+        } else if (isTarget) {
+          svg += `<text class="mono"pointer-events="none"x="${x0 + cell / 2}"y="${y0 + cell / 2 + 4}"text-anchor="middle"font-size="11"font-weight="700"fill="var(--success)">★</text>`;
+        }
+      }
+    }
+
+    for (let i = 1; i <= step; i++) {
+      const a = trace[i - 1], b = trace[i];
+      if (b.c === a.c + 1 && b.r === a.r + 1) {
+        svg += `<line pointer-events="none"x1="${padL + a.c * cell + cell / 2}"y1="${padT + a.r * cell + cell / 2}"x2="${padL + b.c * cell + cell / 2}"y2="${padT + b.r * cell + cell / 2}"stroke="${b.collision ? 'var(--danger)' : 'var(--accent)'}"stroke-width="1.6"stroke-opacity="0.55"/>`;
+      }
+    }
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+
+    wrap.querySelectorAll('.tor-cell').forEach(rect => {
+      rect.addEventListener('click', () => {
+        const c = Number(rect.dataset.c), r = Number(rect.dataset.r);
+        const xs = d.cells.get(c + ',' + r);
+        const insp = document.getElementById('torusInspector');
+        if (xs) {
+          insp.innerHTML = `Cella <strong>(${c}, ${r})</strong>: elérhető! Az <span class="math">x = ${xs.join(', ')}</span>értékek esnek ide.` +
+            ` <button class="btn btn-sm btn-primary"id="applyCellBtn"style="margin-left:0.5rem;">Legyen ez (b₁, b₂)!</button>`;
+        } else {
+          insp.innerHTML = `Cella <strong>(${c}, ${r})</strong>: <span style="color:var(--danger);font-weight:700;">ELÉRHETETLEN!</span>Mivel gcd(${m1}, ${m2}) = ${g} nem osztja (${c} − ${r}) = ${c - r}-t, egyetlen x sem adja egyszerre ezeket a maradékokat.` +
+            ` <button class="btn btn-sm"id="applyCellBtn"style="margin-left:0.5rem;">Teszt (b₁, b₂)-ként</button>`;
+        }
+        document.getElementById('applyCellBtn').addEventListener('click', () => {
+          crtState.eqs[0].a = 1; crtState.eqs[0].b = c; crtState.eqs[0].m = m1;
+          crtState.eqs[1].a = 1; crtState.eqs[1].b = r; crtState.eqs[1].m = m2;
+          renderCrtInputs();
+          recomputeCRT();
+        });
+      });
+    });
+  }
+
+  function stopCrtPlay() {
+    if (crtState.timer) { clearInterval(crtState.timer); crtState.timer = null; }
+    document.getElementById('crtPlay').textContent = ' Lejátszás';
+  }
+  function stopTorPlay() {
+    if (crtState.torTimer) { clearInterval(crtState.torTimer); crtState.torTimer = null; }
+    document.getElementById('torPlay').textContent = ' Pálya animálása';
+  }
+  function recomputeCRT() { renderCrtSteps(); }
+
+  document.getElementById('eqCount2').addEventListener('click', () => {
+    crtState.count = 2;
+    document.getElementById('eqCount2').classList.add('active');
+    document.getElementById('eqCount3').classList.remove('active');
+    renderCrtInputs(); recomputeCRT();
+  });
+  document.getElementById('eqCount3').addEventListener('click', () => {
+    crtState.count = 3;
+    document.getElementById('eqCount3').classList.add('active');
+    document.getElementById('eqCount2').classList.remove('active');
+    renderCrtInputs(); recomputeCRT();
+  });
+  document.getElementById('methodConstructive').addEventListener('click', () => {
+    crtState.method = 'constructive';
+    document.getElementById('methodConstructive').classList.add('active');
+    document.getElementById('methodSubstitution').classList.remove('active');
+    recomputeCRT();
+  });
+  document.getElementById('methodSubstitution').addEventListener('click', () => {
+    crtState.method = 'substitution';
+    document.getElementById('methodSubstitution').classList.add('active');
+    document.getElementById('methodConstructive').classList.remove('active');
+    recomputeCRT();
+  });
+
+  const crtPresets = {
+    szuncu: { count: 3, eqs: [{ a: 1, b: 2, m: 3 }, { a: 1, b: 3, m: 5 }, { a: 1, b: 2, m: 7 }] },
+    torus2: { count: 2, eqs: [{ a: 1, b: 2, m: 3 }, { a: 1, b: 3, m: 5 }, { a: 1, b: 2, m: 7 }] },
+    torus47: { count: 2, eqs: [{ a: 1, b: 3, m: 4 }, { a: 1, b: 5, m: 7 }, { a: 1, b: 1, m: 3 }] },
+    coeff: { count: 3, eqs: [{ a: 2, b: 1, m: 5 }, { a: 3, b: 4, m: 7 }, { a: 1, b: 1, m: 3 }] },
+    noncoprime_bad: { count: 2, eqs: [{ a: 1, b: 1, m: 4 }, { a: 1, b: 2, m: 6 }, { a: 1, b: 0, m: 5 }] },
+    noncoprime_ok: { count: 2, eqs: [{ a: 1, b: 1, m: 4 }, { a: 1, b: 3, m: 6 }, { a: 1, b: 0, m: 5 }] }
+  };
+  document.querySelectorAll('[data-crt-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopCrtPlay(); stopTorPlay();
+      const p = crtPresets[btn.dataset.crtPreset];
+      crtState.count = p.count;
+      crtState.eqs = p.eqs.map(e => ({ ...e }));
+      document.getElementById('eqCount2').classList.toggle('active', p.count === 2);
+      document.getElementById('eqCount3').classList.toggle('active', p.count === 3);
+      if (btn.dataset.crtPreset === 'noncoprime_ok') {
+        crtState.method = 'substitution';
+        document.getElementById('methodSubstitution').classList.add('active');
+        document.getElementById('methodConstructive').classList.remove('active');
+      }
+      crtState.stepIdx = 0; crtState.torStep = 0;
+      renderCrtInputs(); recomputeCRT();
+    });
+  });
+
+  document.getElementById('crtFirst').addEventListener('click', () => { stopCrtPlay(); crtState.stepIdx = 0; renderCrtStepsOnly(); });
+  document.getElementById('crtPrev').addEventListener('click', () => { stopCrtPlay(); crtState.stepIdx = Math.max(0, crtState.stepIdx - 1); renderCrtStepsOnly(); });
+  document.getElementById('crtNext').addEventListener('click', () => { stopCrtPlay(); crtState.stepIdx = Math.min(crtState.steps.length - 1, crtState.stepIdx + 1); renderCrtStepsOnly(); });
+  document.getElementById('crtLast').addEventListener('click', () => { stopCrtPlay(); crtState.stepIdx = crtState.steps.length - 1; renderCrtStepsOnly(); });
+  document.getElementById('crtPlay').addEventListener('click', () => {
+    if (crtState.timer) { stopCrtPlay(); return; }
+    if (crtState.stepIdx >= crtState.steps.length - 1) crtState.stepIdx = 0;
+    renderCrtStepsOnly();
+    document.getElementById('crtPlay').textContent = ' Szünet';
+    const sp = Number(document.getElementById('crtSpeed').value);
+    crtState.timer = setInterval(() => {
+      if (crtState.stepIdx < crtState.steps.length - 1) { crtState.stepIdx++; renderCrtStepsOnly(); }
+      else stopCrtPlay();
+    }, sp);
+  });
+
+  document.getElementById('torFirst').addEventListener('click', () => { stopTorPlay(); crtState.torStep = 0; renderTorusSVG(); });
+  document.getElementById('torPrev').addEventListener('click', () => { stopTorPlay(); if (crtState.torData) { crtState.torStep = Math.max(0, crtState.torStep - 1); renderTorusSVG(); } });
+  document.getElementById('torNext').addEventListener('click', () => { stopTorPlay(); if (crtState.torData) { crtState.torStep = Math.min(crtState.torData.maxTrace, crtState.torStep + 1); renderTorusSVG(); } });
+  document.getElementById('torLast').addEventListener('click', () => { stopTorPlay(); if (crtState.torData) { crtState.torStep = crtState.torData.maxTrace; renderTorusSVG(); } });
+  document.getElementById('torPlay').addEventListener('click', () => {
+    if (!crtState.torData) return;
+    if (crtState.torTimer) { stopTorPlay(); return; }
+    if (crtState.torStep >= crtState.torData.maxTrace) crtState.torStep = 0;
+    renderTorusSVG();
+    document.getElementById('torPlay').textContent = ' Szünet';
+    crtState.torTimer = setInterval(() => {
+      if (crtState.torStep < crtState.torData.maxTrace) { crtState.torStep++; renderTorusSVG(); }
+      else stopTorPlay();
+    }, 260);
+  });
+
+  renderCrtInputs();
+  recomputeCRT();
+})();
+</script>
+</body>
+</html>

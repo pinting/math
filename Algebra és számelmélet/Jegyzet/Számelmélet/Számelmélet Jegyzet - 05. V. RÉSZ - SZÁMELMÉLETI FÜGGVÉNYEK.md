@@ -4,7 +4,7 @@ Az ötödik rész olyan függvényekkel foglalkozik, amelyek minden pozitív eg�
 
 ## 17. Számelméleti függvények
 
-> **Algoritmikus példa:** [φ(ab)=φ(a)φ(b) táblázat & ∑φ(d)=n törtek](../../../animations/phi-multiplikativitas.html)
+> **Algoritmikus példa:** [φ(ab)=φ(a)φ(b) táblázat & ∑φ(d)=n törtek](../../../algorithms/phi-multiplikativitas.html)
 
 Számelméleti függvényekkel már sokszor találkoztunk, csak nem neveztük őket így.
 
@@ -184,7 +184,7 @@ törteket, és hozzuk mindegyiket legegyszerűbb alakra. Mindegyik $\frac{a}{d}$
 
 ### A Möbius-féle megfordítási formula
 
-> **Algoritmikus példa:** [Möbius-inverzió és Dirichlet-szorzás osztópárokon](../../../animations/mobius-inverzio.html)
+> **Algoritmikus példa:** [Möbius-inverzió és Dirichlet-szorzás osztópárokon](../../../algorithms/mobius-inverzio.html)
 
 Fontos ismerni a **Möbius-féle megfordítási formulát** is: ha ismerjük egy függvény összegzési függvényét, abból visszakaphatjuk magát a függvényt.
 

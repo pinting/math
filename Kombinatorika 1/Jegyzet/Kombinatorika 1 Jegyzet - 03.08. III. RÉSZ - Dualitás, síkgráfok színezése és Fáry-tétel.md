@@ -1,6 +1,6 @@
 ## 43. Tartományok színezése és a duális gráf
 
-> **Algoritmikus példa:** [Duális gráf (G*) & tartományszínezés](../../animations/dualis-graf.html)
+> **Algoritmikus példa:** [Duális gráf (G*) & tartományszínezés](../../algorithms/dualis-graf.html)
 
 Most visszatérünk a 36. szakasz végén elhalasztott kérdéshez. Egy síkba rajzolt gráf a síkot tartományokra bontja — gondoljunk egy térképre, ahol a tartományok az országok. Szeretnénk az országokat úgy kiszínezni, hogy a szomszédos országok különböző színűek legyenek.
 
@@ -59,7 +59,7 @@ A tartományok kiszínezéséhez szükséges színek minimális száma tehát $\
 
 ## 44. Az öt- és a hatszíntétel, a Fáry-tétel
 
-> **Algoritmikus példa:** [Ötszíntétel, Kempe-lánc & Fáry egyenesvonalú rajza](../../animations/otszintetel-fary.html)
+> **Algoritmikus példa:** [Ötszíntétel, Kempe-lánc & Fáry egyenesvonalú rajza](../../algorithms/otszintetel-fary.html)
 
 Emlékeztető: $G$ síkbarajzolható gráf tartományainak színezése a $G^*$ duális gráf csúcsszínezésével egyenértékű, és $G^*$ is síkgráf. A kérdés tehát: **ha $G$ síkbarajzolható, mekkora lehet $\chi(G)$?**
 $$G \text{ síkbarajzolható} \implies \chi(G) \le 4 \quad (\text{Négyszín-tétel}), \qquad \text{illetve} \qquad \chi(G) \le 5, \quad \chi(G) \le 6.$$

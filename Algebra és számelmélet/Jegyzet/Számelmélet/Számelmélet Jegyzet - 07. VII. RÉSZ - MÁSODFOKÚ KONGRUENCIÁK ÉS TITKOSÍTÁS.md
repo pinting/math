@@ -150,7 +150,7 @@ A fenti algoritmusnak van egy lassú lépése: a faktorizálás, ugyanis a fakto
 
 ### A Gauss-lemma
 
-> **Algoritmikus példa:** [Gauss-lemma & Kvadratikus reciprocitás rácsa](../../../animations/kvadratikus-reciprocitas.html)
+> **Algoritmikus példa:** [Gauss-lemma & Kvadratikus reciprocitás rácsa](../../../algorithms/kvadratikus-reciprocitas.html)
 
 A 23.6. és a 23.7. Tétel bizonyítása Gauss következő lemmáján alapul.
 
@@ -210,7 +210,7 @@ ami (mivel $\left(\frac{q}{p}\right)^2 = 1$) a bizonyítandó állítás. $\blac
 
 ### 23.1. A Jacobi-szimbólum
 
-> **Algoritmikus példa:** [Jacobi-szimbólum számítási algoritmusa](../../../animations/jacobi-szimbolum.html)
+> **Algoritmikus példa:** [Jacobi-szimbólum számítási algoritmusa](../../../algorithms/jacobi-szimbolum.html)
 
 A Legendre-szimbólum kiszámításának leglassabb lépése az, amikor a „számlálót” prímtényezőkre bontjuk. Ez megkerülhető az úgynevezett Jacobi-szimbólummal.
 
@@ -318,7 +318,7 @@ Ha a Vernam-féle eljárás kulcsaként a fenti, Legendre-szimbólummal megadott
 
 ### 24.3. Az RSA
 
-> **Algoritmikus példa:** [RSA titkosítási eljárás](../../../animations/rsa-titkositas.html)
+> **Algoritmikus példa:** [RSA titkosítási eljárás](../../../algorithms/rsa-titkositas.html)
 
 Ron Rivest, Adi Shamir és Leonard Adleman 1977-ben alkotta meg az egyik legismertebb titkosítási eljárást, az RSA-t (a név a szerzők nevének kezdőbetűiből ered; a cikk 1978-ban jelent meg). Az RSA évtizedek óta számtalan informatikai és kommunikációs rendszerben játszik jelentős szerepet. Az alkalmazás során nagyon fontos a körültekintő megvalósítás, és hogy az alapvető biztonsági szempontok mellett az apróságoknak tűnő dolgokra is ügyeljünk: ilyen például, hogy az algoritmusban szereplő $p$ és $q$ prímek ne legyenek túl közel egymáshoz; de más fontos feltételek is vannak, amelyek részletezésére nem térünk ki.
 

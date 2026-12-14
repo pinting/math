@@ -1,6 +1,6 @@
 ## 46. Gráfparaméterek: független és lefogó halmazok
 
-> **Algoritmikus példa:** [Gráfparaméterek (α, τ, ν, ρ) és a Gallai-tételek](../../animations/grafparameterek-gallai.html)
+> **Algoritmikus példa:** [Gráfparaméterek (α, τ, ν, ρ) és a Gallai-tételek](../../algorithms/grafparameterek-gallai.html)
 
 Egy **gráfparaméter** egy gráfhoz rendelt szám, amely nem függ a gráf lerajzolásától (izomorf gráfokra ugyanaz). Eddig ezekkel találkoztunk:
 
@@ -62,7 +62,7 @@ A két egyenlőtlenségből $\nu + \rho = n$. $\blacksquare$
 
 ## 47. Párosítások: a Hall-, a Frobenius- és a Tutte-tétel
 
-> **Algoritmikus példa:** [Párosítások: Magyar módszer, Hall- és Kőnig-tétel](../../animations/parositas-hall-konig.html)
+> **Algoritmikus példa:** [Párosítások: Magyar módszer, Hall- és Kőnig-tétel](../../algorithms/parositas-hall-konig.html)
 
 Az előző szakasz négy paramétere közül most a $\nu(G)$-vel foglalkozunk. Emlékeztetőül: egy $M \subseteq E(G)$ élhalmaz **párosítás**, ha semelyik két élének nincs közös csúcsa, és $\nu(G)$ a legnagyobb párosítás élszáma. A **cél: minél több élt** szeretnénk kiválasztani úgy, hogy az élek páronként diszjunktak legyenek.
 
@@ -206,7 +206,7 @@ Egy teljes párosítás minden sorból és minden oszlopból pontosan egy $1$-es
 
 ### Általános gráfok teljes párosításai: a Tutte-tétel
 
-> **Algoritmikus példa:** [Tutte-tétel: páratlan komponensek és teljes párosítás](../../animations/tutte-tetel.html)
+> **Algoritmikus példa:** [Tutte-tétel: páratlan komponensek és teljes párosítás](../../algorithms/tutte-tetel.html)
 
 Nem páros gráfokban az „$A$” és „$B$” oldal nem értelmes, mégis meg lehet fogalmazni egy hasonló szükséges és elégséges feltételt. Ha $X \subseteq V(G)$, jelölje
 $$c_{\mathrm{ptl}}(X)$$

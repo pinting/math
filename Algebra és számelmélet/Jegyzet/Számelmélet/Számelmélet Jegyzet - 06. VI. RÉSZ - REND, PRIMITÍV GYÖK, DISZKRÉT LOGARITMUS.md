@@ -4,7 +4,7 @@ A hatodik részben a hatványok maradékait vizsgáljuk közelebbről. Az Euler�
 
 ## 19. Rend
 
-> **Algoritmikus példa:** [Rend (oₘ(a)) & Primitív gyökök (h(d)=φ(d))](../../../animations/rend-primitiv-gyok.html)
+> **Algoritmikus példa:** [Rend (oₘ(a)) & Primitív gyökök (h(d)=φ(d))](../../../algorithms/rend-primitiv-gyok.html)
 
 Az Euler–Fermat-tételből következik, hogy ha $(a, m) = 1$, akkor van olyan $t$ pozitív egész, amelyre
 $$a^t \equiv 1 \pmod m, \qquad (19.1)$$
@@ -173,7 +173,7 @@ Valóban, a kis Fermat-tétel szerint $p \mid g^{p-1} - 1 = \left(g^{\frac{p-1}{
 
 ## 21. Diszkrét logaritmus (index)
 
-> **Algoritmikus példa:** [Diszkrét logaritmus (index) & Binom kongruencia](../../../animations/diszkret-logaritmus.html)
+> **Algoritmikus példa:** [Diszkrét logaritmus (index) & Binom kongruencia](../../../algorithms/diszkret-logaritmus.html)
 
 Gauss a logaritmusfüggvény moduláris megfelelőjét is megalkotta.
 
@@ -249,7 +249,7 @@ $$p - 1 \ \Big|\ \operatorname{ind} a \cdot \frac{p-1}{e} \iff \frac{p-1}{e} \cd
 
 ## 22. Diffie–Hellman-kulcscsere
 
-> **Algoritmikus példa:** [Diffie–Hellman-kulcscsere (Aliz, Bob, Éva)](../../../animations/diffie-hellman.html)
+> **Algoritmikus példa:** [Diffie–Hellman-kulcscsere (Aliz, Bob, Éva)](../../../algorithms/diffie-hellman.html)
 
 Ha a modulus nagyon nagy, a diszkrét logaritmus kiszámítása — a moduláris hatványozással ellentétben — nagyon lassú. Erre a különbségre épül a kriptográfia egyik leghíresebb eljárása, a **Diffie–Hellman-kulcscsere** (Whitfield Diffie és Martin Hellman, 1976), amely Ralph Merkle egy ötletén alapul. Ez a nyilvános kulcsú kriptográfia egyik legfontosabb fejezete: a felek úgy állapodnak meg egy közös titkos kulcsban, hogy *teljes kommunikációjuk nyilvános*, mégsem tudja más kitalálni a kulcsot.
 

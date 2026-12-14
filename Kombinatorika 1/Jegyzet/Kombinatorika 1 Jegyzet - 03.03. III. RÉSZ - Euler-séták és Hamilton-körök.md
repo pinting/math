@@ -1,6 +1,6 @@
 ## 30. Euler-séták és Euler-körséták
 
-> **Algoritmikus példa:** [Euler-körséta & Hierholzer-befűzés](../../animations/euler-korseta.html)
+> **Algoritmikus példa:** [Euler-körséta & Hierholzer-befűzés](../../algorithms/euler-korseta.html)
 
 A gráfelmélet születését egy **Leonhard Euler** által 1736-ban megoldott feladathoz kötik, a **königsbergi hidak problémájához**. Königsberg városát a Pregel folyó négy részre (két partra és két szigetre) osztotta, és a részeket hét híd kötötte össze. A kérdés: be lehet-e járni a várost úgy, hogy **minden hídon pontosan egyszer** menjünk át?
 
@@ -111,7 +111,7 @@ A Hamilton-út egy (nem zárt) **lánc**: ha $k$ szemet kiszedünk belőle, legf
 
 ## 32. Elégséges feltétel: a Dirac- és az Ore-tétel
 
-> **Algoritmikus példa:** [Hamilton-kör: Dirac/Ore keresztéles körzárás & Petersen-gráf](../../animations/hamilton-dirac-ore.html)
+> **Algoritmikus példa:** [Hamilton-kör: Dirac/Ore keresztéles körzárás & Petersen-gráf](../../algorithms/hamilton-dirac-ore.html)
 
 Az elégséges feltételek azt mondják ki, hogy ha egy gráfnak „elég sok” éle van, akkor van Hamilton-köre.
 

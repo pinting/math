@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="hu"data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
+<title>Ramsey-tételek (K₅, K₈, Paley(17)) és Schur tétele</title>
+<script>document.documentElement.setAttribute('data-theme', 'dark');
+(function(){
+  try {
+    } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --accent: #7c3aed;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warn: #d97706;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #60a5fa;
+  --accent: #a78bfa;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow);
+}
+.topbar-left, .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.back-link {
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.back-link:hover { text-decoration: none; border-color: var(--primary); }
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.note-link {
+  font-size: 0.84rem;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.note-link:hover { border-color: var(--primary); text-decoration: none; }
+.theme-btn {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.theme-btn:hover { border-color: var(--primary); }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 18px; }
+h1 { margin: 0 0 6px 0; font-size: 1.55rem; }
+.subtitle { margin: 0 0 14px 0; color: var(--muted); font-size: 0.95rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.card h2, .card h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+
+.controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+button.btn {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+button.btn:hover { border-color: var(--primary); }
+select, input[type="range"] {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 0.85rem;
+}
+
+.banner {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+.banner.success { border-left-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--surface)); }
+.banner.danger { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 14px;
+}
+@media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.svg-wrap {
+  width: 100%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+svg { display: block; width: 100%; height: auto; user-select: none; }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+.metric-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.metric-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.metric-val { font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.schur-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.schur-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  cursor: pointer;
+  color: #fff;
+  border: 2px solid rgba(0,0,0,0.18);
+  user-select: none;
+}
+.schur-tile.c0 { background: #dc2626; }
+.schur-tile.c1 { background: #2563eb; }
+.schur-tile.c2 { background: #d97706; }
+
+[data-theme="dark"] { --bg: #0d1117; --surface: #161b22; }
+.plain-top { max-width: 1280px; margin: 16px auto 4px; padding: 0 20px; }
+.plain-top a { color: #79c0ff; text-decoration: none; font-size: 14px; }
+.plain-top a:hover { text-decoration: underline; }
+.plain-top h1 { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text, #f1f5f9); }
+
+[data-theme="dark"] {
+  --bg: #08090c;
+  --surface: #0e1014;
+  --surface-alt: #14171d;
+  --border: #3e4756;
+  --text: #e2e8f0;
+  --muted: #8b949e;
+}
+body { background: #08090c; color: #d4d8df; }
+.card, .panel, .box {
+  background: #0e1014;
+  border-color: #232730;
+  box-shadow: none;
+}
+button, .btn, .btn-primary, .btn-accent, .btn-success, .btn-danger, .btn-warn,
+.tab-btn, .preset-chip, .pill, .chip {
+  background: #14171d !important;
+  color: #d4d8df !important;
+  border: 1px solid #2a2f3a !important;
+  box-shadow: none !important;
+}
+button:hover, .btn:hover, .tab-btn:hover, .preset-chip:hover {
+  background: #1c2029 !important;
+  border-color: #4b5563 !important;
+  color: #ffffff !important;
+}
+button.active, .btn.active, .tab-btn.active, .preset-chip.active {
+  background: #1f2430 !important;
+  border-color: #6b7280 !important;
+  color: #ffffff !important;
+}
+.banner, .info-box, .status-bar {
+  background: #0e1014 !important;
+  border-color: #2a2f3a !important;
+  color: #d4d8df !important;
+}
+.plain-top a { color: #8b949e; }
+.plain-top a:hover { color: #d4d8df; }
+</style>
+</head>
+<body> <div class="plain-top"> <a href="../index.html?uri=Kombinatorika%201%2FJegyzet%2FKombinatorika%201%20Jegyzet%20-%2004.02.%20IV.%20R%C3%89SZ%20-%20Ramsey-t%C3%A9telek.md">Jegyzet: Ramsey-tételek (K₅, K₈, Paley(17)) és Schur tétele</a> <h1>Ramsey-tételek (K₅, K₈, Paley(17)) és Schur tétele</h1>
+</div> <main class="container"> <div class="card"> <div class="controls-row"style="margin-bottom:0;"> <label for="ramseyPreset"style="font-weight:600;font-size:0.86rem;">Ramsey-példa:</label> <select id="ramseyPreset"> <option value="k5">K₅: R(3,3) &gt; 5 (piros C₅, kék csillag)</option> <option value="k6">K₆: R(3,3) = 6 (mindig van egyszínű K₃)</option> <option value="k8">K₈: R(3,4) &gt; 8 (jegyzetbeli konstrukció: ±1, 4 mod 8)</option> <option value="k9">K₉: R(3,4) = 9 (fokszám-paritás bizonyítás)</option> <option value="paley17">Paley(17): R(4,4) &gt; 17 (kvadratikus maradékok mod 17)</option> </select> <label for="edgeFilter"style="font-weight:600;font-size:0.86rem;margin-left:6px;">Élek mutatása:</label> <select id="edgeFilter"> <option value="both">Mindkét szín</option> <option value="red">Csak piros élek</option> <option value="blue">Csak kék élek</option> </select> <button class="btn"id="btnFlipAll"type="button">Színek felcserélése</button> <span style="font-size:0.82rem;color:var(--muted);margin-left:auto;">Kattints egy élre a színváltáshoz, vagy egy csúcsra a szomszédsága kiemeléséhez!</span> </div> </div> <div id="banner"class="banner"></div> <div class="grid-2"> <div class="card"> <h3>Kétszínezett teljes gráf K<sub>n</sub></h3> <div class="svg-wrap"> <svg id="ramseySvg"viewBox="0 0 600 450"></svg> </div> </div> <div class="card"> <h3>Egyszínű klikkek és szerkezeti információ</h3> <div class="metrics-grid"id="metrics"></div> <div id="ramseyDetails"style="margin-top:12px;font-size:0.88rem;"></div> </div> </div> <div class="card"> <h3>Schur tétele: {1, …, n} színezése x + y = z egyszínű megoldás nélkül</h3> <div class="controls-row"> <label style="font-weight:600;font-size:0.85rem;">n:
+        <input id="schurN"type="range"min="4"max="13"value="4"style="vertical-align:middle;"> <span id="schurNVal"class="mono"style="font-weight:700;">4</span> </label> <label style="font-weight:600;font-size:0.85rem;margin-left:8px;">Színek (t):
+        <select id="schurColors"> <option value="2">2 szín (piros / kék)</option> <option value="3">3 szín (piros / kék / sárga)</option> </select> </label> <button class="btn"id="btnSchurGood4"type="button">Jó 2-színezés (n=4: {1,4} vs {2,3})</button> <button class="btn"id="btnSchurBad5"type="button">n=5 (R₂−1=5, mindig van x+y=z)</button> <button class="btn"id="btnSchurGood13"type="button">Jó 3-színezés (n=13)</button> </div> <div style="font-size:0.84rem;color:var(--muted);">Kattints a számokra a színük váltásához! (Az <span class="mono">x + y = z</span>egyenletben <span class="mono">x = y</span>is megengedett, pl. <span class="mono">1 + 1 = 2</span>.)</div> <div class="schur-strip"id="schurStrip"></div> <div id="schurResult"style="font-size:0.88rem;"></div> </div>
+</main> <script>
+(function() {
+  
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) Object.keys(attrs).forEach(function(k) { el.setAttribute(k, attrs[k]); });
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  var state = {
+    preset: 'k5', n: 5, edges: [], filter: 'both', focusV: null,
+    schurN: 4, schurColors: 2, schurAssign: [0, 1, 1, 0]
+  };
+  var PALEY17_Q = { 1:1, 2:1, 4:1, 8:1, 9:1, 13:1, 15:1, 16:1 };
+
+  function loadPreset(name) {
+    state.preset = name;
+    state.focusV = null;
+    var n = name === 'k5' ? 5 : (name === 'k6' ? 6 : (name === 'k8' ? 8 : (name === 'k9' ? 9 : 17)));
+    state.n = n;
+    var mat = [];
+    for (var i = 0; i < n; i++) mat.push(new Array(n).fill('B'));
+    for (var u = 0; u < n; u++) {
+      for (var v = u + 1; v < n; v++) {
+        var col = 'B', diff = Math.min(v - u, n - (v - u));
+        if (name === 'k5') col = (diff === 1) ? 'R' : 'B';
+        else if (name === 'k6') col = (diff === 1 || (u === 0 && v === 3)) ? 'R' : 'B';
+        else if (name === 'k8') { var d8 = (v - u) % 8; col = (d8 === 1 || d8 === 7 || d8 === 4) ? 'R' : 'B'; }
+        else if (name === 'k9') { var d9 = (v - u) % 9; col = (d9 === 1 || d9 === 8 || d9 === 4 || d9 === 5) ? 'R' : 'B'; }
+        else if (name === 'paley17') { var d17 = ((v - u) % 17 + 17) % 17; col = PALEY17_Q[d17] ? 'R' : 'B'; }
+        mat[u][v] = col; mat[v][u] = col;
+      }
+    }
+    state.edges = mat;
+    render();
+  }
+
+  function findCliques(n, mat, targetColor, k) {
+    var found = [];
+    if (k === 3) {
+      for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++) if (mat[a][b] === targetColor) {
+        for (var c = b + 1; c < n; c++) if (mat[a][c] === targetColor && mat[b][c] === targetColor) found.push([a, b, c]);
+      }
+    } else if (k === 4) {
+      for (var a2 = 0; a2 < n; a2++) for (var b2 = a2 + 1; b2 < n; b2++) if (mat[a2][b2] === targetColor) {
+        for (var c2 = b2 + 1; c2 < n; c2++) if (mat[a2][c2] === targetColor && mat[b2][c2] === targetColor) {
+          for (var d2 = c2 + 1; d2 < n; d2++) if (mat[a2][d2] === targetColor && mat[b2][d2] === targetColor && mat[c2][d2] === targetColor) found.push([a2, b2, c2, d2]);
+        }
+      }
+    }
+    return found;
+  }
+
+  function render() {
+    var n = state.n, mat = state.edges;
+    var rK3 = findCliques(n, mat, 'R', 3), bK3 = findCliques(n, mat, 'B', 3);
+    var rK4 = findCliques(n, mat, 'R', 4), bK4 = findCliques(n, mat, 'B', 4);
+
+    var targetDesc = '', hasWitness = false, highlightClique = null;
+    if (n <= 6) {
+      targetDesc = 'Cél: elkerülni a piros K₃-at és kék K₃-at (R(3,3) = 6)';
+      hasWitness = (rK3.length === 0 && bK3.length === 0);
+      highlightClique = rK3[0] ? { col: '#dc2626', nodes: rK3[0] } : (bK3[0] ? { col: '#2563eb', nodes: bK3[0] } : null);
+    } else if (n <= 9) {
+      targetDesc = 'Cél: elkerülni a piros K₃-at és kék K₄-et (R(3,4) = 9)';
+      hasWitness = (rK3.length === 0 && bK4.length === 0);
+      highlightClique = rK3[0] ? { col: '#dc2626', nodes: rK3[0] } : (bK4[0] ? { col: '#2563eb', nodes: bK4[0] } : null);
+    } else {
+      targetDesc = 'Cél: elkerülni a piros K₄-et és kék K₄-et (R(4,4) = 18)';
+      hasWitness = (rK4.length === 0 && bK4.length === 0);
+      highlightClique = rK4[0] ? { col: '#dc2626', nodes: rK4[0] } : (bK4[0] ? { col: '#2563eb', nodes: bK4[0] } : null);
+    }
+
+    var banner = document.getElementById('banner');
+    if (hasWitness) {
+      banner.className = 'banner success';
+      banner.textContent = 'Sikeres alsó korlát-színezés K_' + n + '-re! ' + targetDesc + ' — Egyik tiltott egyszínű klikk sem fordul elő!';
+    } else {
+      banner.className = 'banner danger';
+      banner.textContent = 'Egyszínű klikk található! ' + targetDesc + ' — Lásd alább a kiemelt klikket.';
+    }
+
+    document.getElementById('metrics').innerHTML =
+      '<div class="metric-box"><div class="metric-label">Piros K₃</div><div class="metric-val mono"style="color:var(--danger);">' + rK3.length + '</div></div>' +
+      '<div class="metric-box"><div class="metric-label">Kék K₃</div><div class="metric-val mono"style="color:var(--primary);">' + bK3.length + '</div></div>' +
+      '<div class="metric-box"><div class="metric-label">Piros K₄</div><div class="metric-val mono"style="color:var(--danger);">' + rK4.length + '</div></div>' +
+      '<div class="metric-box"><div class="metric-label">Kék K₄</div><div class="metric-val mono"style="color:var(--primary);">' + bK4.length + '</div></div>';
+
+    var det = '<p style="margin:0 0 8px 0;"><strong>' + targetDesc + '</strong></p>';
+    if (highlightClique) {
+      det += '<p style="margin:0 0 8px 0;color:' + highlightClique.col + ';font-weight:700;">Kiemelt egyszínű klikk: {' + highlightClique.nodes.join(', ') + '}</p>';
+    }
+    if (state.focusV !== null) {
+      var fv = state.focusV, degR = 0, degB = 0;
+      for (var j = 0; j < n; j++) if (j !== fv) { if (mat[fv][j] === 'R') degR++; else degB++; }
+      det += '<div class="metric-box"style="margin-bottom:8px;">Fókuszált csúcs: <span class="mono">' + fv + '</span> — piros fok: <span class="mono">' + degR + '</span>, kék fok: <span class="mono">' + degB + '</span></div>';
+    }
+    if (state.preset === 'paley17') {
+      det += '<div class="metric-box"style="font-size:0.84rem;"><strong>Paley(17) szerkezete:</strong><br>' +
+        'Kvadratikus maradékok mod 17: <span class="mono">Q = {1, 2, 4, 8, 9, 13, 15, 16}</span> (piros élek)<br>' +
+        'Nemmaradékok: <span class="mono">N = {3, 5, 6, 7, 10, 11, 12, 14}</span> (kék élek)<br>' +
+        'Mivel <span class="mono">−1 ≡ 16 = 4² ∈ Q</span>, az <span class="mono">(a − b) ∈ Q</span>reláció szimmetrikus!</div>';
+    } else if (state.preset === 'k9') {
+      det += '<div class="metric-box"style="font-size:0.84rem;"><strong>Miért R(3,4) ≤ 9?</strong> K₉-ben ha minden csúcs piros foka 3 volna, akkor a piros fokszámösszeg <span class="mono">9 · 3 = 27</span> (páratlan!) — ellentmondás a kézfogási lemmával!</div>';
+    }
+    document.getElementById('ramseyDetails').innerHTML = det;
+
+    renderSvg(highlightClique);
+    renderSchur();
+  }
+
+  function renderSvg(highlightClique) {
+    var svg = document.getElementById('ramseySvg');
+    svg.innerHTML = '';
+    var n = state.n, W = 600, H = 450, cx = W / 2, cy = H / 2, R = n === 17 ? 185 : 165, pts = [];
+    for (var i = 0; i < n; i++) {
+      var ang = -Math.PI / 2 + i * (2 * Math.PI / n);
+      pts.push({ x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) });
+    }
+
+    var clSet = {};
+    if (highlightClique) {
+      var nds = highlightClique.nodes;
+      for (var a = 0; a < nds.length; a++) for (var b = a + 1; b < nds.length; b++) {
+        clSet[Math.min(nds[a], nds[b]) + '-' + Math.max(nds[a], nds[b])] = highlightClique.col;
+      }
+    }
+
+    for (var i2 = 0; i2 < n; i2++) {
+      for (var j2 = i2 + 1; j2 < n; j2++) {
+        var col = state.edges[i2][j2];
+        if (state.filter === 'red' && col !== 'R') continue;
+        if (state.filter === 'blue' && col !== 'B') continue;
+        var dimmed = (state.focusV !== null && state.focusV !== i2 && state.focusV !== j2);
+        var clCol = clSet[i2 + '-' + j2];
+        var stroke = col === 'R' ? '#dc2626' : '#2563eb';
+        var sw = clCol ? 4.2 : (n === 17 ? (dimmed ? 0.6 : 1.35) : (dimmed ? 0.9 : 2.3));
+        var op = clCol ? 1 : (dimmed ? 0.16 : (n === 17 ? 0.65 : 0.88));
+        var line = svgEl('line', {
+          x1: pts[i2].x, y1: pts[i2].y, x2: pts[j2].x, y2: pts[j2].y,
+          stroke: stroke, 'stroke-width': sw, 'stroke-opacity': op,
+          'stroke-dasharray': (col === 'B' && n <= 9) ? '6 4' : 'none', style: 'cursor:pointer;'
+        });
+        (function(u, v) {
+          line.addEventListener('click', function() {
+            state.edges[u][v] = state.edges[u][v] === 'R' ? 'B' : 'R';
+            state.edges[v][u] = state.edges[u][v];
+            render();
+          });
+        })(i2, j2);
+        svg.appendChild(line);
+      }
+    }
+
+    for (var k = 0; k < n; k++) {
+      var p = pts[k], isFoc = state.focusV === k, inCl = highlightClique && highlightClique.nodes.indexOf(k) !== -1;
+      var rNode = n === 17 ? 13 : 16, g = svgEl('g', { style: 'cursor:pointer;' });
+      g.appendChild(svgEl('circle', {
+        cx: p.x, cy: p.y, r: rNode, fill: isFoc ? '#fef3c7' : (inCl ? '#fee2e2' : '#ffffff'),
+        stroke: isFoc ? '#d97706' : (inCl ? highlightClique.col : '#334155'), 'stroke-width': (isFoc || inCl) ? 3 : 2
+      }));
+      g.appendChild(svgEl('text', {
+        x: p.x, y: p.y + 4, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': n === 17 ? 11 : 12.5, 'font-weight': 700
+      }, String(k)));
+      (function(idx) {
+        g.addEventListener('click', function() { state.focusV = (state.focusV === idx) ? null : idx; render(); });
+      })(k);
+      svg.appendChild(g);
+    }
+  }
+
+  function renderSchur() {
+    var n = state.schurN, t = state.schurColors;
+    document.getElementById('schurNVal').textContent = n;
+    document.getElementById('schurN').value = n;
+    document.getElementById('schurColors').value = String(t);
+
+    while (state.schurAssign.length < n) state.schurAssign.push(state.schurAssign.length % t);
+    state.schurAssign = state.schurAssign.slice(0, n).map(function(c) { return c % t; });
+
+    var strip = document.getElementById('schurStrip');
+    strip.innerHTML = '';
+    for (var i = 0; i < n; i++) {
+      var tile = document.createElement('div');
+      tile.className = 'schur-tile c' + state.schurAssign[i];
+      tile.textContent = String(i + 1);
+      (function(idx) {
+        tile.addEventListener('click', function() { state.schurAssign[idx] = (state.schurAssign[idx] + 1) % t; renderSchur(); });
+      })(i);
+      strip.appendChild(tile);
+    }
+
+    var sols = [], colNames = ['Piros', 'Kék', 'Sárga'];
+    for (var x = 1; x <= n; x++) for (var y = x; y <= n; y++) {
+      var z = x + y;
+      if (z >n) break;
+      var cx = state.schurAssign[x - 1];
+      if (cx === state.schurAssign[y - 1] && cx === state.schurAssign[z - 1]) sols.push(x + ' + ' + y + ' = ' + z + ' (' + colNames[cx] + ')');
+    }
+
+    var resEl = document.getElementById('schurResult');
+    if (sols.length === 0) resEl.innerHTML = '<span style="color:var(--success);font-weight:700;">Nincs egyszínű megoldása az x + y = z egyenletnek!</span> (Jó színezés {1,…,' + n + '}-re ' + t + ' színnel.)';
+    else resEl.innerHTML = '<span style="color:var(--danger);font-weight:700;">Egyszínű megoldás(ok) találhatók:</span> <span class="mono">' + sols.join('; ') + '</span>.';
+  }
+
+  document.getElementById('ramseyPreset').addEventListener('change', function(e) { loadPreset(e.target.value); });
+  document.getElementById('edgeFilter').addEventListener('change', function(e) { state.filter = e.target.value; render(); });
+  document.getElementById('btnFlipAll').addEventListener('click', function() {
+    for (var i = 0; i < state.n; i++) for (var j = 0; j < state.n; j++) if (i !== j) state.edges[i][j] = state.edges[i][j] === 'R' ? 'B' : 'R';
+    render();
+  });
+  document.getElementById('schurN').addEventListener('input', function(e) { state.schurN = parseInt(e.target.value, 10); renderSchur(); });
+  document.getElementById('schurColors').addEventListener('change', function(e) { state.schurColors = parseInt(e.target.value, 10); renderSchur(); });
+  document.getElementById('btnSchurGood4').addEventListener('click', function() { state.schurN = 4; state.schurColors = 2; state.schurAssign = [0, 1, 1, 0]; renderSchur(); });
+  document.getElementById('btnSchurBad5').addEventListener('click', function() { state.schurN = 5; state.schurColors = 2; state.schurAssign = [0, 1, 1, 0, 0]; renderSchur(); });
+  document.getElementById('btnSchurGood13').addEventListener('click', function() { state.schurN = 13; state.schurColors = 3; state.schurAssign = [0, 1, 1, 0, 2, 2, 2, 2, 2, 0, 1, 1, 0]; renderSchur(); });
+
+  loadPreset('k5');
+})();
+</script>
+</body>
+</html>

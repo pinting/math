@@ -160,7 +160,7 @@ $$\varphi(30) = 30 \cdot \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right
 
 ### Az Euler–Fermat-tétel
 
-> **Algoritmikus példa:** [Maradékrendszerek & Euler–Fermat „keveredés”](../../../animations/euler-fermat-maradek.html)
+> **Algoritmikus példa:** [Maradékrendszerek & Euler–Fermat „keveredés”](../../../algorithms/euler-fermat-maradek.html)
 
 Elérkeztünk a számelmélet egyik legnevezetesebb tételéhez.
 
@@ -216,7 +216,7 @@ Vagyis $p \mid f(m)$. Mivel $m > N_0$, $f(m)$ prím, és osztja a $p$ prím, ez�
 
 ## 7. Moduláris hatványozás
 
-> **Algoritmikus példa:** [Moduláris hatványozás (ismételt négyzetre emelés)](../../../animations/modularis-hatvanyozas.html)
+> **Algoritmikus példa:** [Moduláris hatványozás (ismételt négyzetre emelés)](../../../algorithms/modularis-hatvanyozas.html)
 
 Számítsuk ki $2^{331}$ maradékát $17$-tel osztva! Ilyen feladat a titkosítási eljárásokban (24. fejezet) óriási, több száz jegyű számokkal fordul elő, ezért fontos, hogy *gyorsan* el tudjuk végezni.
 
@@ -254,7 +254,7 @@ Tehát $3^{2026} \equiv 30 \pmod{101}$. (Figyeljük meg, mennyit segít, hogy ne
 
 ## 8. Lineáris kongruencia
 
-> **Algoritmikus példa:** [Lineáris kongruencia & Diofantikus egyenletek](../../../animations/linearis-kongruencia-diofantikus.html)
+> **Algoritmikus példa:** [Lineáris kongruencia & Diofantikus egyenletek](../../../algorithms/linearis-kongruencia-diofantikus.html)
 
 Lineáris kongruenciákkal sokoldalú alkalmazhatóságuk miatt már az ókori Indiában is foglalkoztak, például a csillagászatban, az égitestek mozgásának kiszámításakor. A fejezet első részében megnézzük, hogyan oldható meg egy lineáris kongruencia a $\varphi$ függvény segítségével, majd rátérünk Brahmagupta (598–668) indiai matematikus módszerére, amely lényegesen gyorsabb. Brahmaguptáról érdemes megjegyezni, hogy a nullát önálló számként kezelte, és ismertette a negatív számokkal végzett műveletek szabályait is.
 

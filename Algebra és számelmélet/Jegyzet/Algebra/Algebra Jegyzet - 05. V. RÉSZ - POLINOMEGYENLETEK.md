@@ -92,7 +92,7 @@ ami átrendezve éppen a Newton-azonosság. $\blacksquare$
 
 ## 16. Interpoláció
 
-> **Algoritmikus példa:** [Lagrange- & Newton-interpoláció + Runge-jelenség](../../../animations/interpolacio-lagrange-newton.html)
+> **Algoritmikus példa:** [Lagrange- & Newton-interpoláció + Runge-jelenség](../../../algorithms/interpolacio-lagrange-newton.html)
 
 Az **interpoláció** — ismeretlen értékek becslése ismert adatok alapján — már az ókori görögök és babiloniak csillagászati táblázataiban is megjelent, tudományos módszerré azonban csak később vált. A XVII. században James Gregory és Isaac Newton dolgozta ki az első szisztematikus módszereket (a csillagászati és logaritmustáblák hiányainak kitöltésére és hibáinak kiszűrésére); a legfontosabb áttörést a **Newton-féle (előre) differenciaformula** hozta, az első általános módszer egy függvény közelítésére ismert pontjain keresztül. Az interpolációs polinom egy másik, elegáns, közvetlenül a megadott pontokból felírható formáját Joseph-Louis Lagrange tette ismertté 1795-ben (lényegében ugyanezt a képletet Edward Waring már 1779-ben közölte). Az interpoláció fejlődése szorosan összekapcsolódott a differenciaszámítással és a numerikus analízis kialakulásával, hiszen gépek híján minden számítást kézzel végeztek. 1901-ben Carl Runge rámutatott a magas fokú interpolációs polinomok korlátaira (**Runge-jelenség**: egyenlő közű alappontok esetén a fokszámot növelve a közelítés a széleken egyre rosszabb lehet), ami a ma is használt jobb közelítési módszerek (például a spline-függvények) felé terelte a kutatást.
 
@@ -136,7 +136,7 @@ Ez a négy feltételt teljesítő (egyetlen) legfeljebb harmadfokú polinom.
 
 ## 17. Az itáliai reneszánsz: titkok, párbajok és magasabb fokú egyenletek
 
-> **Algoritmikus példa:** [Cardano (Casus Irreducibilis) & Ferrari módszere](../../../animations/cardano-ferrari.html)
+> **Algoritmikus példa:** [Cardano (Casus Irreducibilis) & Ferrari módszere](../../../algorithms/cardano-ferrari.html)
 
 A másodfokú egyenlet ($ax^2 + bx + c = 0$) megoldása már az ókor óta ismert volt, a harmadfokú ($ax^3 + bx^2 + cx + d = 0$) viszont több mint ezer éven át ellenállt a matematikusoknak.
 
@@ -236,7 +236,7 @@ $$x^2 - 2x - 1 = 0 \quad \text{vagy} \quad x^2 + 2x + 3 = 0,$$
 
 ## 18. A körosztási polinomok elmélete
 
-> **Algoritmikus példa:** [Körosztási polinomok (Φₙ) & egységgyökök rendje](../../../animations/korosztasi-polinomok.html)
+> **Algoritmikus példa:** [Körosztási polinomok (Φₙ) & egységgyökök rendje](../../../algorithms/korosztasi-polinomok.html)
 
 A **körosztási polinomok** (ciklotomikus polinomok — a görög *kyklos* „kör” és *temnein* „vágni” szavakból) a matematika legszebb kapcsolódási pontjain helyezkednek el, az algebra, a geometria és a számelmélet határán.
 

@@ -222,7 +222,7 @@ A $K_7$-nek $n = 7$ csúcsa és $e = 21 = 3 \cdot 7$ éle van: éppen a korláto
 
 ## 42. Az Euler-féle poliédertétel és a szabályos testek
 
-> **Algoritmikus példa:** [Platóni testek, élszám-korlátok és lap-egyenletrendszer](../../animations/poliederek-elszam-korlatok.html)
+> **Algoritmikus példa:** [Platóni testek, élszám-korlátok és lap-egyenletrendszer](../../algorithms/poliederek-elszam-korlatok.html)
 
 Euler eredetileg nem síkgráfokra, hanem **testekre** fogalmazta meg a formuláját.
 

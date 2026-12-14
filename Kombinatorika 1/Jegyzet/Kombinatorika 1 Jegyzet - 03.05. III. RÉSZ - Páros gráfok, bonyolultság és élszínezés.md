@@ -1,6 +1,6 @@
 ## 35. Páros gráfok és a 2-színezhetőség
 
-> **Algoritmikus példa:** [Páros gráfok BFS-rétegezése & páratlan kör](../../animations/paros-graf-bfs.html)
+> **Algoritmikus példa:** [Páros gráfok BFS-rétegezése & páratlan kör](../../algorithms/paros-graf-bfs.html)
 
 A színezések legegyszerűbb nemtriviális esete a $2$ színnel való színezhetőség: mikor elég $2$ szín egy gráf kiszínezéséhez?
 
@@ -243,7 +243,7 @@ Ez azonnal ad egy triviális alsó korlátot:
 
 ### Vizing tétele: az élkromatikus szám csodája
 
-> **Algoritmikus példa:** [Élszínezés: Vizing-tétel (Misra–Gries-legyező)](../../animations/vizing-elszines.html)
+> **Algoritmikus példa:** [Élszínezés: Vizing-tétel (Misra–Gries-legyező)](../../algorithms/vizing-elszines.html)
 
 Vajon milyen messze eshet $\chi'(G)$ a maximális fokszámtól?
 A válasz a gráfelmélet egyik legszebb és legmeglepőbb tétele:
