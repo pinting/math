@@ -1137,6 +1137,101 @@ $$\sum_{k=1}^{n} a_k b_k c_k \le \left(\sum_{k=1}^{n} a_k^2\right)^{1/2} \left(\
 
 *(Ábrák a lap alján: balra ortogonális hiperbolacsalád [$x^2 - y^2 = c$ és $xy = k$ szintvonalak]; középen az $y = x^2 \log(x)$ függvény grafikonja; jobbra az $y = x^2 \exp(-x)$ függvény grafikonja.)*
 
+# Analízis 1 – 18. feladatlap
+
+### I. Mat. BSc Analízis 1 · 2026/27 első félév
+
+## 187. feladat
+
+Határozzuk meg az $f(x) = \dfrac{x^2 - 6x + 3}{x - 3}$ függvény aszimptotáit.
+
+## 188. feladat
+
+Végezzünk teljes függvényvizsgálatot:
+
+a) $x e^{-x}$;
+
+b) $x^2 e^{-x}$;
+
+c) $x^2 \log x$;
+
+d) $\dfrac{2x^3}{x^2 - 4}$.
+
+## 189. feladat
+
+Igaz-e, hogy ha $x_1 < x_2$ az $f$ függvény inflexiós pontjai, akkor $\exists c \in (x_1, x_2)$ ahol $f$-nek lokális szélsőértéke van.
+
+## 190. feladat
+
+a) $\displaystyle\lim_{x \to 0} \frac{\operatorname{tg} x - x}{x - \sin x} = ?$
+
+b) $\displaystyle\lim_{x \to \infty} \frac{\log x}{x^{\varepsilon}}$, $\varepsilon > 0$,
+
+c) $\displaystyle\lim_{x \to 0+0} \frac{\log(\sin 5x)}{\log(\sin 10x)} = ?$
+
+d) $\displaystyle\lim_{x \to 0} \frac{2\sin x - \sin 2x}{x - \sin x} = ?$
+
+## 191. feladat
+
+Gondoljuk meg, hogy a következő feladatokban nem alkalmazható a L'Hospital szabály. Miért nem? Léteznek-e a megadott határértékek?
+
+a) $\displaystyle\lim_{x \to 0} \frac{x^2 \sin \frac{1}{x}}{\sin x} = ?$
+
+b) $\displaystyle\lim_{x \to \infty} \frac{x - \sin x}{x + \sin x} = ?$
+
+c) $\displaystyle\lim_{x \to \infty} \frac{1 + x + \sin x \cos x}{(x + \sin x \cos x) e^{\sin x}} = ?$
+
+## 192. feladat
+
+Végezzünk teljes függvényvizsgálatot:
+
+a) $x - \log x$;
+
+b) $\dfrac{x^4}{(1 + x)^3}$;
+
+c) $\dfrac{e^x}{1 + x}$.
+
+## 193. feladat
+
+Bizonyítsuk be az előadáson kimondott, de nem bizonyított Cauchy-féle maradéktagos Taylor formulát, azaz mutassuk meg, hogy ha $f$, $(n+1)$-szer differenciálható az $[a, x]$-en, akkor $\exists d \in (a, x)$, hogy
+$$f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!} (x - a)^k + \frac{f^{(n+1)}(d)}{n!} (x - d)^n (x - a).$$
+
+## 194. feladat
+
+Adjuk meg az $f(x) = \log(1 + x)$, $a = 0$ pont körüli $9$-edfokú Taylor polinomját és a Lagrange maradéktag segítségével adjunk becslést arra, hogy mekkora hibát követünk el akkor, ha a $[0, 1]$ intervallumon a Taylor polinommal közelítjük $f$-et.
+
+## 195. feladat
+
+Mutassuk meg, hogy a $\sin(x + \delta)$ és $\sin(x) + \delta \cos x$ közötti eltérés nem nagyobb, mint $\delta^2 / 2$.
+
+## 196*. feladat
+
+Legyenek $f$ és $g$ az $x_0 \in \mathbb{R}$ pont egy környezetében $(n+1)$-szer folytonosan differenciálható függvények, és jelölje $T_{n, f}(x)$, illetve $T_{n, g}(x)$ az $f$, illetve $g$ függvény $x_0$ pont körüli $n$-edfokú Taylor-polinomját. Ekkor az $h(x) = f(x) g(x)$ szorzatfüggvény $x_0$ körüli $n$-edfokú Taylor-polinomja, $T_{n, fg}(x)$ megegyezik azzal a polinommal, amelyet úgy kapunk, hogy a $T_{n, f}(x) \cdot T_{n, g}(x)$ szorzatból elhagyjuk az $(x - x_0)$ szerinti $n$-ediknél magasabb fokú tagokat.
+
+## 197. feladat
+
+Határozzuk meg az $f(x) = e^x \sin x$ függvény $4$-edfokú Taylor-polinomját az $x_0 = 0$ pont körül!
+
+## 198. feladat
+
+Írjuk fel az $f(x) = \ln\!\left(\sqrt{1 + x^2}\right)$ függvény $6$-odfokú Taylor-polinomját az $x_0 = 0$ pont körül!
+
+## 199. feladat
+
+Határozzuk meg az $f(x) = \tan x$ függvény $5$-ödfokú Taylor-polinomját az $x_0 = 0$ pont körül!
+
+## 200. feladat
+
+Cukor vízben oldódása során az oldódás sebessége arányos a még fel nem oldódott cukor mennyiségével. Ha eredetileg $50\text{ kg}$ cukor volt az oldatban és öt óra elteltével $20\text{ kg}$ fel nem oldódott cukor maradt, akkor mennyi időt kell még várni hogy a cukor $90\%$-a feloldódjon.
+
+## 201. feladat
+
+Egy radioaktív anyag $30\%$-a bomlik el $15$ év alatt. Mennyi a felezési ideje?
+
+## 202. feladat
+
+Az újszülöttek testsúlynövekedési sebessége kezdetben arányos a súlyukkal. Ha egy újszülött $4\text{ kg}$ súllyal születik és két hét múlva $4{,}4$ kilogrammot nyom, akkor mennyi volt a súlya öt nappal a születése után?
+
 # Analízis 1 – Gyakorló feladatsor: Deriválási szabályok
 
 ### I. Mat. BSc Analízis 1 · Gyakorló feladatsor
@@ -1486,3 +1581,52 @@ Legyen $f : [a, b] \to \mathbb{R}$ egy olyan folytonos függvény, hogy minden $
 ## 7. feladat
 
 Tegyük fel, hogy $f$ folytonos és szigorúan konvex $(-\infty, 0]$-n és $[0, +\infty)$-en, továbbá a következő véges határértékek léteznek: $A = \lim_{x \to 0-0} \frac{f(x)}{x}$ és $B = \lim_{x \to 0+0} \frac{f(x)}{x}$. Mutassuk meg, hogy $f$ akkor és csak akkor szigorúan konvex $(-\infty, +\infty)$-en, ha $A \le B$. (A feladat megoldása során csak ebben a félévben tanult anyagot szabad használni, pl. differenciálszámítást nem lehet.)
+
+# Analízis 1 – 2. ZH (2026)
+
+### B. Sc. I. Mat. Analízis 1 · Második ZH (2026/27-I. félév)
+
+> Minden lapra kérjük, hogy mindenki írja rá a nevét és a gyakorlatvezetője nevét.
+> A feladatok nem nehézségi sorrendben következnek. A feladatok tetszőleges sorrendben kidolgozhatóak.
+> Minden feladat 1 pontot ér. Részpontszám is kapható. A dolgozat értéke osztályzatban körülbelül az összpontszámmal egyezik meg.
+> Végeredmény közlése önmagában nem elegendő, megfelelő indoklás szükséges.
+> Semmilyen segédeszköz sem használható. **Számológép sem!**
+
+## 1. feladat
+
+Számítsuk ki a derivált definíciójának segítségével az $f(x) = \sqrt{2x + 1}$ függvény deriváltját az $a = 4$ pontban!
+
+## 2. feladat
+
+Számítsuk ki a differenciálási szabályokat felhasználva a következő függvények deriváltjait!
+
+a) $f(x) = \dfrac{x^3 \cdot \log x}{\cos x} + 5^x$,
+
+b) $g(x) = \log\left(\sin(e^{3x^2})\right)$.
+
+## 3. feladat
+
+$f^{(2026)}(x) = ?$ ha $f(x) = x^2 \sin(2x)$.
+
+## 4. feladat
+
+Végezzünk teljes függvényvizsgálatot az $f(x) = x^4 - 4x^3 + 10$ függvényre!
+
+## 5. feladat
+
+Egy egyenes körhenger alakú, felül nyitott, $V$ térfogatú tartályt készítünk. Az alapkör anyaga négyzetméterenként $k$ forintba kerül, míg az oldalfal (palást) anyaga ennek a háromszorosába, $3k$ forintba. Milyen legyen a henger magasságának és alapköre sugarának aránya ($m/r$), hogy a tartály anyagköltsége minimális legyen?
+
+## 6. feladat
+
+Számítsuk ki az alábbi határértékeket:
+
+a) $\displaystyle\lim_{x \to 0} \frac{e^{2x} - 1 - 2x}{x^2}$,
+
+b) $\displaystyle\lim_{x \to 0^+} (\cos x)^{\frac{1}{x^2}}$.
+
+## 7. feladat
+
+Bizonyítsuk be, hogy a
+$$\operatorname{tg}(x) = x$$
+egyenletnek minden $k \in \mathbb{Z}$ egész szám esetén pontosan egy megoldása van a $I_k = \left(k\pi - \frac{\pi}{2},\, k\pi + \frac{\pi}{2}\right)$ nyílt intervallumon. Jelöljük ezt a gyököt $x_k$-val, és mutassuk meg, hogy $k \to +\infty$ esetén
+$$\lim_{k \to \infty} \left(x_k - \left(k\pi + \frac{\pi}{2}\right)\right) = 0.$$
