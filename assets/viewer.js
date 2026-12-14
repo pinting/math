@@ -6,7 +6,7 @@
   // ---------------------------------------------------------------------------
 
   const DEFAULT_DOCUMENT = 'index.md';
-  const SITE_TITLE = 'Egyetemi Jegyzetek';
+  const SITE_TITLE = 'Matematika Jegyzetgyűjtemény';
   const HEADING_SELECTOR = 'h1, h2, h3';
   const MAX_SLUG_LENGTH = 64;
   const SETTLE_GRACE_MS = 400;

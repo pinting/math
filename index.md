@@ -1,6 +1,10 @@
-# Egyetemi Jegyzetek
+# Matematika Jegyzetgyűjtemény
 
 Egyetemi előadás- és gyakorlatjegyzetek, fejezetenként csoportosított interaktív algoritmusokkal és megoldásokkal párosított feladatsorokkal.
+
+GitHub: [github.com/pinting/math](https://github.com/pinting/math)
+
+Email: [astameteo@posteo.net](mailto:astameteo@posteo.net)
 
 ---
 
