@@ -145,7 +145,7 @@ A 21. szakaszban az $e$ számot az $\left(1 + \frac{1}{n}\right)^n$ sorozat hat�
 
 *Bizonyítás.* Írjuk fel a binomiális tétellel az $\left(1 + \frac{1}{n}\right)^n$ sorozat $n$-edik tagját ($n \in \mathbb{N}$). Minden $0 \le k \le n$ esetén $\binom{n}{k}\frac{1}{n^k} = \frac{1}{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}$, tehát
 $$\left(1 + \frac{1}{n}\right)^n = \sum_{k=0}^{n}\binom{n}{k}\frac{1}{n^k}\cdot 1^{n-k} = \sum_{k=0}^{n}\frac{1}{k!}\prod_{m=0}^{k-1}\left(1 - \frac{m}{n}\right),$$
-ahol $k = 0$-ra az üres szorzat értéke $1$ (és $0! = 1$).
+ahol a $\prod$ a **produktumjel** (a $\sum$-hoz hasonlóan, csak szorzásra vonatkozik), és $k = 0$-ra az üres szorzat értéke $1$ (valamint $0! = 1$).
 
 *Alsó becslés és a sor konvergenciája.* Rögzítsünk egy tetszőleges $N \in \mathbb{N}$ számot. Minden $n > N$ esetén a szumma $N$-ig tartó részében szereplő összes tényező $1 - \frac{m}{n} > 0$, a maradék tagok ($k = N + 1, \dots, n$) pedig szigorúan pozitívak, így
 $$\left(1 + \frac{1}{n}\right)^n > \sum_{k=0}^{N}\frac{1}{k!}\prod_{m=0}^{k-1}\left(1 - \frac{m}{n}\right).$$

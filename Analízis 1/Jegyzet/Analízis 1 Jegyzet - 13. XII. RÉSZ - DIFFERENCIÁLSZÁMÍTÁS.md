@@ -372,7 +372,16 @@ Ha $y \to +\infty$, akkor $y - 1 \to +\infty$, így az első tényező az előz�
 $$\left(1 + \frac{b}{x}\right)^x = \left[\left(1 + \frac{1}{u}\right)^u\right]^b \to e^b,$$
 az előző tétel, a kompozíciós tétel és a $t \mapsto t^b$ hatványfüggvény folytonossága szerint. $\blacksquare$
 
-Ez a „folytonos kamatozás” képlete: ha évi $b$ (pl. $b = 0{,}05$, azaz $5\%$) kamatot $x$ részletben tőkésítenek, akkor egy év alatt a tőke $\left(1 + \frac{b}{x}\right)^x$-szeresére nő, ami $x \to \infty$ esetén $e^b$-hez tart.
+Ez a **folytonos kamatozás** képlete. Nézzük meg egy konkrét példán: tegyünk be $1000\text{ Ft}$-ot egy bankba $1$ évre, évi $5\%$-os ($b = 0{,}05$) kamatra!
+
+- Ha a bank csak év végén fizet kamatot, akkor $1000\cdot(1 + 0{,}05) = 1050\text{ Ft}$-unk lesz.
+- Ha fél év elteltével tőkésíti a kamatot (vagyis félévre megkapjuk az éves kamat felét, majd a megnövelt összeg kamatozik tovább a második félévben), akkor év végén
+  $$\left(1000\cdot\left(1 + \frac{0{,}05}{2}\right)\right)\left(1 + \frac{0{,}05}{2}\right) = 1000\cdot\left(1 + \frac{0{,}05}{2}\right)^2 = 1050{,}625\text{ Ft}\text{-unk lesz.}$$
+- Ha havonta tőkésítünk, akkor $1000\cdot\left(1 + \frac{0{,}05}{12}\right)^{12} \approx 1051{,}16\text{ Ft}$ gyűlik össze.
+- Ha pedig egy „minden pillanatban tőkésítő” banknál folytonos kamatozást alkalmazunk ($n \to +\infty$), akkor
+  $$1000\lim_{n \to \infty}\left(1 + \frac{0{,}05}{n}\right)^n = 1000\cdot e^{0{,}05} \approx 1051{,}2711\text{ Ft}\text{-ot kapunk.}$$
+
+(Történeti érdekesség: Jacob Bernoulli éppen a kamatos kamat vizsgálata során „fedezte fel” az $e$ számot.)
 
 > **Tétel.** $\displaystyle \lim_{t \to 0}(1 + t)^{1/t} = e$.
 

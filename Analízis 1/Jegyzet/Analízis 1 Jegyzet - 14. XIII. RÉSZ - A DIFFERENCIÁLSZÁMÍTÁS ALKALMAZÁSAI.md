@@ -153,7 +153,7 @@ megfelelő $k_0 \in \mathbb{N}$ és $0 \le t < 2^{k_0}$ mellett (elég $\frac{2}
 Ha $x \in I$, akkor $x$ első $k_0$ kettes számrendszerbeli jegye $(a_{x,1}, \dots, a_{x,k_0})$ rögzített (megegyezik $\frac{t}{2^{k_0}}$ véges alakjának első $k_0$ jegyével), míg a $j > k_0$ indexű jegyek szabadon választhatók, feltéve, hogy a sorozat sem csupa $0$-ra, sem csupa $1$-re nem végződik (így $x$ biztosan az $I$ nyílt intervallumba esik, és a megadott alak éppen a választott kanonikus felírása). A $j > k_0$ jegyeket a következő három eset szerint választjuk meg:
 
 1. **Ha $y = 0$:** Legyen $a_{x,j} = 1$, ha $j = k_0 + m^2$ valamely $m \in \mathbb{N}$-re, és $a_{x,j} = 0$ egyébként ($j > k_0$). Ekkor a sorozat nem végződik sem csupa $0$-ra, sem csupa $1$-re, tehát $x \in I$. Az első $n$ jegy között a $k_0$-on túl legfeljebb $\sqrt{n}$ darab $1$-es van, így $0 \le f_n(x) \le \frac{k_0 + \sqrt{n}}{n} \to 0$, tehát $\tilde{f}(x) = 0 = y$.
-2. **Ha $y = 1$:** Legyen $a_{x,j} = 0$, ha $j = k_0 + m^2$ valamely $m \in \mathbb{N}$-re, és $a_{x,j} = 1$ egyébként ($j > k_0$). Ekkor szintén $x \in I$, és $1 - \frac{k_0 + \sqrt{n}}{n} \le f_n(x) \le 1$, így $f_n(x) \to 1$, tehát $\tilde{f}(x) = 1 = y$.
+2. **Ha $y = 1$:** Legyen $a_{x,j} = 0$, ha $j = k_0 + m^2$ valamely $m \in \mathbb{N}$-re, és $a_{x,j} = 1$ egyébként ($j > k_0$). Ekkor szintén $x \in I$, és $1 - \frac{k_0 + \sqrt{n}}{n} \le f_n(x) \le 1$, így $f_n(x) \to 1$, tehát $\tilde{f}(x) = 1 = y$. (Ugyanilyen jó választás például az is, ha a $k > k_0$ indexek közül a $k = 2^m$ kettőhatványokra választunk $0$-t és minden más helyre $1$-est: ekkor az első $n$ jegy között legfeljebb $k_0 + \log_2 n$ darab $0$ van, és $1 - \frac{k_0 + \log_2 n}{n} \le f_n(x) \le 1$, tehát ismét $f_n(x) \to 1$.)
 3. **Ha $0 < y < 1$:** Válasszunk egy $k_1 > k_0$ indexet úgy, hogy $\frac{a_{x,1} + \dots + a_{x,k_0}}{k_1} < y$, és legyen $a_{x,j} = 0$ minden $k_0 < j \le k_1$ esetén; ekkor $f_{k_1}(x) < y$. Indukcióval, ha $k \ge k_1$-re már definiáltuk $a_{x,1}, \dots, a_{x,k}$-t úgy, hogy $f_k(x) < y$, akkor legyen
    $$a_{x,k+1} = \begin{cases} 1, & \text{ha } \frac{a_{x,1} + \dots + a_{x,k} + 1}{k + 1} < y, \\ 0, & \text{egyébként.} \end{cases}$$
    Ha $a_{x,k+1} = 1$, akkor definíció szerint $f_{k+1}(x) < y$; ha $a_{x,k+1} = 0$, akkor $f_{k+1}(x) = \frac{k}{k+1}f_k(x) < y$. Így minden $k \ge k_1$-re teljesül, hogy $f_k(x) < y$, tehát $\limsup_{k \to \infty} f_k(x) \le y$.
@@ -642,7 +642,11 @@ Most legyen $h(t) = (x - t)^{n+1}$; erre $h(x) = 0$, $h(a) = (x - a)^{n+1}$, és
 $$\frac{R(x) - R(a)}{h(x) - h(a)} = \frac{R'(c)}{h'(c)}.$$
 A bal oldal $\frac{-R(a)}{-(x - a)^{n+1}} = \frac{R(a)}{(x - a)^{n+1}}$, a jobb oldal pedig — az $(x - c)^n \neq 0$ tényezővel egyszerűsítve —
 $$\frac{\frac{f^{(n+1)}(c)}{n!}(x - c)^n}{-(n + 1)(x - c)^n} = -\frac{f^{(n+1)}(c)}{(n + 1)!}.$$
-Tehát $R(a) = -\frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n+1}$, és mivel $R(a) = T_n(x) - f(x)$, éppen a kívánt formulát kapjuk. $\blacksquare$
+Tehát $R(a) = -\frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n+1}$, és mivel $R(a) = T_n(x) - f(x)$, éppen a kívánt formulát kapjuk.
+
+*A Cauchy-féle maradéktag bizonyítása* teljesen hasonló: ugyanerre az $R(t)$ függvényre és a $h_1(t) = x - t$ választásra ($h_1(x) = 0$, $h_1(a) = x - a$, $h_1'(t) = -1$) alkalmazzuk a Cauchy-féle középértéktételt az $[a, x]$-en. Ekkor van olyan $d \in (a, x)$, amelyre
+$$\frac{R(x) - R(a)}{h_1(x) - h_1(a)} = \frac{R'(d)}{h_1'(d)}, \qquad \text{azaz} \qquad \frac{-R(a)}{-(x - a)} = \frac{\frac{f^{(n+1)}(d)}{n!}(x - d)^n}{-1},$$
+ahonnan $f(x) - T_n(x) = -R(a) = \frac{f^{(n+1)}(d)}{n!}(x - d)^n(x - a)$. (Az $x < a$ eset mindkét maradéktagnál ugyanígy bizonyítható az $[x, a]$ intervallumon.) $\blacksquare$
 
 ### A Taylor-formula alkalmazása: közelítő számítás hibabecsléssel
 
@@ -701,11 +705,77 @@ $$\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \dots = \sum_{
 $$\operatorname{sh}x = x + \frac{x^3}{3!} + \frac{x^5}{5!} + \dots, \qquad \operatorname{ch}x = 1 + \frac{x^2}{2!} + \frac{x^4}{4!} + \dots$$
 Figyeljük meg: **ugyanazok a tagok, mint a $\sin$ és a $\cos$ soraiban, csak váltakozó előjelek nélkül.** Ez a legmélyebb magyarázata a trigonometrikus és a hiperbolikus függvények közötti párhuzamnak. (Komplex számokkal: ha az $e^x$ sorába $x$ helyett $ix$-et írunk, és felhasználjuk, hogy $i^2 = -1$, akkor a valós rész a $\cos x$, a képzetes rész a $\sin x$ sorát adja — ez az **Euler-formula**, $e^{ix} = \cos x + i\sin x$.)
 
-**Kitekintés: az $e$ irracionális (Fourier bizonyítása).** Az exponenciális sor segítségével egyszerű bizonyítás adható. Tegyük fel, hogy $e = \frac{p}{q}$ ($p, q \in \mathbb{N}$). Mivel $2 < e < 1 + 1 + \frac{1}{2} + \frac{1}{4} + \dots = 3$, $e$ nem egész, tehát $q \ge 2$. Tekintsük az
-$$a = q!\left(e - \sum_{k=0}^{q}\frac{1}{k!}\right) = q!\sum_{k=q+1}^{\infty}\frac{1}{k!}$$
-számot. Egyrészt $a$ **egész**: $q!e = (q - 1)!\,p$, és $k \le q$ esetén $\frac{q!}{k!}$ egész. Másrészt $a > 0$, és
-$$a = \frac{1}{q + 1} + \frac{1}{(q + 1)(q + 2)} + \dots < \frac{1}{q + 1} + \frac{1}{(q + 1)^2} + \dots = \frac{1}{q} \le \frac{1}{2}.$$
-Egy $0$ és $\frac{1}{2}$ közé eső egész szám nem létezik — ellentmondás. Tehát $e$ irracionális. $\blacksquare$
+### A $\ln(1 + x)$ függvény Maclaurin-sorfejtése
+
+Az előző tétel — a deriváltak egyenletes korlátossága — nem minden függvényre alkalmazható. A $\ln(1 + x)$ (más jelöléssel $\log(1 + x)$) függvény deriváltjai például $x = 0$-ban faktoriális gyorsasággal nőnek, mégis előállítható a Maclaurin-sorával a $(-1, 1]$ intervallumon. A bizonyítás jól megmutatja, miért volt érdemes a Lagrange-féle maradéktag mellett a **Cauchy-féle maradéktagot** is bevezetni.
+
+> **Tétel.** Minden $x \in (-1, 1]$ esetén fennáll a
+> $$\ln(1 + x) = \sum_{k=1}^{\infty} (-1)^{k-1}\frac{x^k}{k} = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \dots$$
+> Maclaurin-sorfejtés.
+
+*Bizonyítás.* Legyen $f(x) = \ln(1 + x)$ ($x > -1$). Számítsuk ki $f$ magasabb rendű deriváltjait és azok helyettesítési értékeit az $x_0 = 0$ pontban:
+$$\begin{aligned}
+f(x) &= \ln(1 + x), & f(0) &= 0, \\
+f'(x) &= (1 + x)^{-1}, & f'(0) &= 1, \\
+f''(x) &= -1\cdot(1 + x)^{-2}, & f''(0) &= -1, \\
+f'''(x) &= (-1)(-2)(1 + x)^{-3} = 2!(1 + x)^{-3}, & f'''(0) &= 2!, \\
+&\ \ \vdots & &\ \ \vdots \\
+f^{(k)}(x) &= (-1)^{k-1}(k - 1)!(1 + x)^{-k}, & f^{(k)}(0) &= (-1)^{k-1}(k - 1)! \qquad (k \ge 1).
+\end{aligned}$$
+Az általános képlet teljes indukcióval azonnal igazolható, hiszen deriváláskor a kitevő, $-k$ előrehozása éppen a $(-1)\cdot k$ tényezőt szorozza hozzá az együtthatóhoz.
+
+Ebből $f$ az $x_0 = 0$ pont körüli $n$-edfokú Taylor-polinomja:
+$$T_n(x) = f(0) + \sum_{k=1}^{n}\frac{f^{(k)}(0)}{k!}x^k = \sum_{k=1}^{n}(-1)^{k-1}\frac{x^k}{k}.$$
+Megmutatjuk, hogy az $R_n(x) = f(x) - T_n(x)$ maradéktag minden $x \in (-1, 1]$ esetén $0$-hoz tart, ha $n \to \infty$. Két esetet különböztetünk meg.
+
+**1. eset: $0 \le x \le 1$ (Lagrange-féle maradéktaggal).** A Taylor-formula szerint létezik olyan $c_n = \theta_n x$ köztes pont ($\theta_n \in (0, 1)$), amelyre
+$$R_n(x) = \frac{f^{(n+1)}(\theta_n x)}{(n + 1)!}x^{n+1} = \frac{(-1)^n n!(1 + \theta_n x)^{-(n+1)}}{(n + 1)!}x^{n+1} = \frac{(-1)^n}{n + 1}\left(\frac{x}{1 + \theta_n x}\right)^{n+1}.$$
+Mivel $0 \le x \le 1$ és $\theta_n > 0$, teljesül a $0 \le x \le 1 \le 1 + \theta_n x$ egyenlőtlenség, így $0 \le \frac{x}{1 + \theta_n x} \le 1$. Ebből $\theta_n$-től független felső korlátot kapunk:
+$$|R_n(x)| = \frac{1}{n + 1}\left(\frac{x}{1 + \theta_n x}\right)^{n+1} \le \frac{1}{n + 1}.$$
+Mivel $\lim_{n\to\infty}\frac{1}{n + 1} = 0$, a rendőrelv szerint $\lim_{n\to\infty} R_n(x) = 0$.
+
+**2. eset: $-1 < x < 0$ (Cauchy-féle maradéktaggal).** Jegyezzük meg előre, miért nem elég itt a Lagrange-féle maradéktag: negatív $x$-re $1 + \theta_n x$ egészen $1 + x$-ig lecsökkenhet, így a $\left|\frac{x}{1 + \theta_n x}\right| \le \frac{|x|}{1 - |x|}$ becslés csak akkor kisebb $1$-nél, ha $|x| < \frac{1}{2}$, vagyis a Lagrange-féle maradéktag csak a $(-1/2, 0)$ intervallumon működik!
+
+Használjuk ezért a 84. szakaszban bizonyított **Cauchy-féle maradéktagot**: létezik olyan $d_n = \theta_n x$ ($\theta_n \in (0, 1)$), amelyre
+$$R_n(x) = \frac{f^{(n+1)}(d_n)}{n!}(x - d_n)^n(x - 0) = \frac{f^{(n+1)}(\theta_n x)}{n!}(1 - \theta_n)^n x^{n+1} = (-1)^n\frac{x}{1 + \theta_n x}\left(\frac{x - \theta_n x}{1 + \theta_n x}\right)^n.$$
+Ekkor $|x| = -x \in (0, 1)$. Mivel $\theta_n \in (0, 1)$ és $|x| < 1$, igaz, hogy
+$$1 - \theta_n < 1 - \theta_n|x| \qquad \text{és} \qquad 1 + \theta_n x = 1 - \theta_n|x| > 1 - |x| = 1 + x > 0.$$
+Így
+$$\left|\frac{x - \theta_n x}{1 + \theta_n x}\right| = \frac{|x|(1 - \theta_n)}{1 - \theta_n|x|} < |x|,$$
+tehát ismét $\theta_n$-től független felső korláthoz jutunk:
+$$|R_n(x)| = \frac{|x|}{1 + \theta_n x}\left(\frac{|x|(1 - \theta_n)}{1 - \theta_n|x|}\right)^n \le \frac{|x|}{1 + x}\,|x|^n.$$
+Mivel $|x| < 1$, ezért $\lim_{n\to\infty}|x|^n = 0$, így a rendőrelv alapján $\lim_{n\to\infty} R_n(x) = 0$.
+
+Mindkét esetben $\lim_{n\to\infty} R_n(x) = 0$, tehát minden $x \in (-1, 1]$-re $\ln(1 + x) = \lim_{n\to\infty} T_n(x) = \sum_{k=1}^{\infty}(-1)^{k-1}\frac{x^k}{k}$. $\blacksquare$
+
+**Speciális eset ($x = 1$).** Az $x = 1$ helyettesítés igazolja a 37. szakaszban említett nevezetes összeget: a váltakozó előjelű harmonikus sor összege éppen $\ln 2$:
+$$\ln 2 = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \dots = \sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}.$$
+(Megjegyezzük, hogy $x = -1$-re a sor a divergens $-\sum\frac{1}{k}$ harmonikus sor lesz, $|x| > 1$ esetén pedig az általános tag sem tart nullához, így a sor pontosan a $(-1, 1]$ intervallumon konvergens.)
+
+### Az $e$ szám irracionalitása
+
+Az $e = \sum_{k=0}^\infty\frac{1}{k!}$ sor-előállításból (amelyet a 37. szakaszban közvetlenül, itt pedig az $e^x$ sorából $x = 1$-re kaptunk) Joseph Fourier elegáns, teljesen elemi bizonyítást adott arra, hogy az $e$ szám irracionális.
+
+> **Tétel (Fourier).** Az $e$ szám irracionális, azaz $e \notin \mathbb{Q}$.
+
+*Bizonyítás.* Először vegyük észre, hogy $e$ nem egész szám: a 17. és 63. szakaszban látott monoton $(e_n)$ és $(d_n)$ sorozatok segítségével
+$$2 = \left(1 + \frac{1}{1}\right)^1 < e < \left(1 + \frac{1}{10}\right)^{11} < 2{,}86 < 3.$$
+Tegyük fel indirekt, hogy $e$ racionális, azaz $e = \frac{p}{q}$ valamely $p, q \in \mathbb{N}$ pozitív egészekre (a $2 < e < 3$ becslés miatt $q \ge 2$). Definiáljuk az
+$$\alpha \stackrel{\text{def}}{=} q!\left(e - \sum_{k=0}^{q}\frac{1}{k!}\right) = q!\left(\frac{p}{q} - \sum_{k=0}^{q}\frac{1}{k!}\right) = p\cdot(q - 1)! - \sum_{k=0}^{q}\frac{q!}{k!}$$
+számot. Mivel minden $0 \le k \le q$ esetén $\frac{q!}{k!} = (k + 1)(k + 2)\cdots q$ egész szám, nyilvánvaló, hogy **$\alpha \in \mathbb{Z}$**.
+
+Belátjuk, hogy másrészt **$0 < \alpha < 1$**, ami ellentmond annak, hogy $\alpha$ egész szám.
+
+- **$\alpha > 0$:** az $e = \sum_{k=0}^{\infty}\frac{1}{k!}$ sorfejtésből
+  $$\alpha = q!\left(\sum_{k=0}^{\infty}\frac{1}{k!} - \sum_{k=0}^{q}\frac{1}{k!}\right) = \sum_{k=q+1}^{\infty}\frac{q!}{k!} > 0,$$
+  mivel csupa szigorúan pozitív tag összege.
+- **$\alpha < 1$:** minden $k \ge q + 1$ esetén
+  $$\frac{q!}{k!} = \frac{1}{(q + 1)(q + 2)\cdots\big(q + (k - q)\big)} \le \frac{1}{(q + 1)^{k - q}},$$
+  és minden $k \ge q + 2$ esetén **szigorú** egyenlőtlenség ($<$) áll. Ezt összegezve és a mértani sor összegképletét használva:
+  $$\alpha = \sum_{k=q+1}^{\infty}\frac{q!}{k!} < \sum_{k=q+1}^{\infty}\frac{1}{(q + 1)^{k - q}} = \sum_{m=1}^{\infty}\frac{1}{(q + 1)^m} = \frac{1}{q + 1}\cdot\frac{1}{1 - \frac{1}{q + 1}} = \frac{1}{q + 1}\cdot\frac{q + 1}{q} = \frac{1}{q} < 1,$$
+  hiszen $q \ge 2$ (sőt már a szigorú $\alpha < \frac{1}{q} \le 1$ is elegendő).
+
+Így $0 < \alpha < 1$ és $\alpha \in \mathbb{Z}$, ami lehetetlen. Tehát $e$ irracionális. $\blacksquare$
 
 **Figyelem: a Taylor-sor nem mindig a függvényt adja vissza!** Augustin-Louis Cauchy ellenpéldája:
 $$f(x) = \begin{cases} e^{-1/x^2} & \text{ha } x \neq 0, \\ 0 & \text{ha } x = 0. \end{cases}$$
@@ -819,7 +889,7 @@ $$45 = 20 + 80e^{kt} \implies e^{kt} = \frac{25}{80} \implies t = \frac{\ln\frac
 - **Szélsőérték:** a derivált előjelváltása vagy $f'(a) = 0$, $f''(a) \neq 0$ dönt.
 - **Konvexitás:** $f$ konvex $\iff f'$ nő $\iff f'' \ge 0$ $\iff$ az érintők a grafikon alatt vannak. Inflexiós pont: görbületváltás; szükséges feltétel $f'' = 0$.
 - **L'Hospital-szabály:** $\frac{0}{0}$ és $\frac{\ast}{\infty}$ esetben $\lim\frac{f}{g} = \lim\frac{f'}{g'}$ (ha az utóbbi létezik).
-- **Taylor-formula:** $f(x) = T_n(x) + \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1}$; egyenletesen korlátos deriváltak esetén a Taylor-sor előállítja a függvényt ($e^x$, $\sin$, $\cos$, $\operatorname{sh}$, $\operatorname{ch}$).
+- **Taylor-formula:** $f(x) = T_n(x) + \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1}$ (Lagrange-féle maradéktag) és $f(x) = T_n(x) + \frac{f^{(n+1)}(d)}{n!}(x - d)^n(x - a)$ (Cauchy-féle maradéktag); egyenletesen korlátos deriváltak esetén a Taylor-sor előállítja a függvényt ($e^x$, $\sin$, $\cos$, $\operatorname{sh}$, $\operatorname{ch}$), míg $\ln(1 + x) = \sum_{k=1}^{\infty}(-1)^{k-1}\frac{x^k}{k}$ a $(-1, 1]$ intervallumon (Lagrange- és Cauchy-maradéktaggal), és az $e$ sorából következik $e$ irracionalitása.
 - **Differenciálegyenletek:** $f' = kf \iff f = Ce^{kt}$; a megoldások egyértelműsége az „$f' \equiv 0 \implies f$ állandó” tételen múlik.
 
 ## Feladatok a XIII. részhez

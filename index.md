@@ -60,6 +60,7 @@ Email: [astameteo@posteo.net](mailto:astameteo@posteo.net)
   - Algoritmikus példa: [Turán tétele és a Turán-gráf $T(n, r)$](algorithms/turan-tetel.html)
   - Algoritmikus példa: [Boole-háló, Sperner-tétel & LYM-egyenlőtlenség](algorithms/sperner-boole-halo.html)
   - Algoritmikus példa: [Erdős–Ko–Rado-tétel: Katona ciklikus módszere](algorithms/katona-ekr.html)
+- [05. VIZSGATÉTELEK](Kombinatorika%201/Jegyzet/Kombinatorika%201%20Jegyzet%20-%2005.%20VIZSGAT%C3%89TELEK.md)
 
 ### Gyakorlatok és megoldások
 - [1. feladatsor](Kombinatorika%201/Gyakorlat/Feladatsorok/Kombinatorika%201%20-%201.%20feladatsor.md) — [megoldások](Kombinatorika%201/Gyakorlat/Megold%C3%A1sok/Kombinatorika%201%20-%201.%20megold%C3%A1sok.md)
@@ -115,6 +116,7 @@ Email: [astameteo@posteo.net](mailto:astameteo@posteo.net)
 - [06. VI. RÉSZ - GEOMETRIAI SZERKESZTÉSEK](Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let/Jegyzet/Algebra/Algebra%20Jegyzet%20-%2006.%20VI.%20R%C3%89SZ%20-%20GEOMETRIAI%20SZERKESZT%C3%89SEK.md)
   - Algoritmikus példa: [Körző–vonalzó szerkesztések & Gauss–Wantzel (17-szög)](algorithms/korzo-vonalzo-wantzel.html)
 - [07. UTÓSZÓ](Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let/Jegyzet/Algebra/Algebra%20Jegyzet%20-%2007.%20UT%C3%93SZ%C3%93.md)
+- [08. VIZSGATÉTELEK](Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let/Jegyzet/Algebra/Algebra%20Jegyzet%20-%2008.%20VIZSGAT%C3%89TELEK.md)
 
 ### Számelmélet Jegyzet és interaktív algoritmusok
 - [00. Előszó](Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let/Jegyzet/Sz%C3%A1melm%C3%A9let/Sz%C3%A1melm%C3%A9let%20Jegyzet%20-%2000.%20El%C5%91sz%C3%B3.md)
@@ -143,6 +145,7 @@ Email: [astameteo@posteo.net](mailto:astameteo@posteo.net)
   - Algoritmikus példa: [RSA titkosítási eljárás](algorithms/rsa-titkositas.html)
 - [08. VIII. RÉSZ - A PRÍMSZÁMOK ELOSZLÁSA](Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let/Jegyzet/Sz%C3%A1melm%C3%A9let/Sz%C3%A1melm%C3%A9let%20Jegyzet%20-%2008.%20VIII.%20R%C3%89SZ%20-%20A%20PR%C3%8DMSZ%C3%81MOK%20ELOSZL%C3%81SA.md)
 - [09. UTÓSZÓ](Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let/Jegyzet/Sz%C3%A1melm%C3%A9let/Sz%C3%A1melm%C3%A9let%20Jegyzet%20-%2009.%20UT%C3%93SZ%C3%93.md)
+- [10. VIZSGATÉTELEK](Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let/Jegyzet/Sz%C3%A1melm%C3%A9let/Sz%C3%A1melm%C3%A9let%20Jegyzet%20-%2010.%20VIZSGAT%C3%89TELEK.md)
 
 ### Gyakorlatok és megoldások
 - [1. feladatsor](Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let/Gyakorlat/Feladatsorok/Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%20-%201.%20feladatsor.md) — [megoldások](Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let/Gyakorlat/Megold%C3%A1sok/Algebra%20%C3%A9s%20sz%C3%A1melm%C3%A9let%20-%201.%20megold%C3%A1sok.md)
@@ -201,6 +204,7 @@ Email: [astameteo@posteo.net](mailto:astameteo@posteo.net)
   - Algoritmikus példa: [Taylor-polinomok és hibabecslés](algorithms/taylor-polinomok.html)
   - Algoritmikus példa: [Differenciálegyenletek: iránymező](algorithms/differencialegyenletek-iranymezo.html)
 - [15. UTÓSZÓ](Anal%C3%ADzis%201/Jegyzet/Anal%C3%ADzis%201%20Jegyzet%20-%2015.%20UT%C3%93SZ%C3%93.md)
+- [16. VIZSGATÉTELEK](Anal%C3%ADzis%201/Jegyzet/Anal%C3%ADzis%201%20Jegyzet%20-%2016.%20VIZSGAT%C3%89TELEK.md)
 
 ### Gyakorlatok és megoldások
 - [1. feladatlap](Anal%C3%ADzis%201/Gyakorlat/Feladatlapok/Anal%C3%ADzis%201%20-%201.%20feladatlap.md) — [megoldások](Anal%C3%ADzis%201/Gyakorlat/Megold%C3%A1sok/Anal%C3%ADzis%201%20-%201.%20megold%C3%A1sok.md)

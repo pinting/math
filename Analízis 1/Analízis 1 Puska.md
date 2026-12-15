@@ -469,7 +469,7 @@
 | $\operatorname{sh} x$ | $\sum_{n=0}^{\infty}\frac{x^{2n+1}}{(2n + 1)!} = x + \frac{x^3}{3!} + \frac{x^5}{5!} + \dots$ | $x \in \mathbb{R}$ |
 | $\operatorname{ch} x$ | $\sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!} = 1 + \frac{x^2}{2!} + \frac{x^4}{4!} + \dots$ | $x \in \mathbb{R}$ |
 | $\frac{1}{1 - x}$ | $\sum_{n=0}^{\infty} x^n = 1 + x + x^2 + x^3 + \dots$ | $\vert{}x\vert{} < 1$ |
-| $\ln(1 + x)$ ($T_n$ polinom) | $T_n(x) = \sum_{k=1}^{n}\frac{(-1)^{k-1}x^k}{k} = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-1}\frac{x^n}{n}$ | $a = 0$ körüli $n$-edik Taylor-polinom |
+| $\ln(1 + x)$ | $\sum_{k=1}^{\infty}\frac{(-1)^{k-1}x^k}{k} = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \dots$ | $x \in (-1, 1]$ (spec. $\ln 2 = 1 - \frac{1}{2} + \frac{1}{3} - \dots$) |
 | **Euler-formula** | $e^{ix} = \cos x + i\sin x$ | $x \in \mathbb{R}$ |
 
 ---
