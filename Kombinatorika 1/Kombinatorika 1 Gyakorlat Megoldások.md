@@ -1,8 +1,1359 @@
 <!-- Generated file, do not edit! Source: Kombinatorika 1/Gyakorlat/Megoldások/, regenerate with: make concat -->
 
-# Kombinatorika 1 – 1. feladatsor – megoldások
+# 2023 - normál - ZH 1 megoldások
 
-### Kombinatorika 1 normál · 2026.
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Fibonacci-sorozat és Zeckendorf-felbontás.** $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$; a mohó algoritmus $F_2 = 1$-től induló különböző (sőt nem szomszédos) Fibonacci-számok összegére bont minden pozitív egészet.
+- **Ismétléses permutáció és rések módszere.** Tiltott szomszédos blokkokat összevonással és komplementer elvvel, általános nem-szomszédságot a többi betű közti résekbe helyezéssel számolunk.
+- **Logikai szita (részletesen korlátos változókra).** Ha több változón van felső korlát, a túlcsorduló változók halmazain alkalmazzuk a szitaformulát.
+- **Skatulyaelv maradékosztály-láncokon és párosított paritás.** Párhuzamosan párosítható számláncokon a párok képezik a skatulyákat; páratlan számú és értékű paritásvektoroknál a $2^4 = 16$ osztály kényszerít ismétlődést.
+- **Kettős leszámlálás, irányított gráfok és komplementer-érvelés.** Félkifokos/kifok-összeg ($\sum d^+ = \sum d^-$), komplementer gráf élszámkorlátai ($|E(\overline{G})| \le n - 2 \implies G$ összefüggő) és háromszög-kényszer ($\lfloor n^2/4 \rfloor$ felett van $K_3$).
+
+---
+
+## 1. feladat
+
+Bizonyítsd be, hogy minden pozitív egész szám felírható különböző Fibonacci számok összegeként.
+
+**Megoldás.**
+
+A Fibonacci-sorozat: $F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, F_6 = 8, F_7 = 13, \dots$
+A szigorúan növekvő tagokat $F_2 = 1$-től kezdve indexeljük, hogy ne használjunk két azonos értékű 1-est:
+$$f_1 = F_2 = 1, \quad f_2 = F_3 = 2, \quad f_3 = F_4 = 3, \quad f_4 = F_5 = 5, \quad \dots$$
+
+Az állítást $N$ szerinti teljes indukcióval igazoljuk:
+- **Bázis:** $N = 1 = F_2$, kész.
+- **Indukciós lépés:** Tegyük fel, hogy minden $k < N$ pozitív egész szám felírható az $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként.
+  Válasszuk ki a legnagyobb olyan $F_m$ Fibonacci-számot ($m \ge 2$), amelyre $F_m \le N$.
+  - Ha $N = F_m$, akkor $N$ maga egy Fibonacci-szám.
+  - Ha $N > F_m$, akkor szükségképpen $N \ge 4$ és $m \ge 4$ (hiszen $1 = F_2, 2 = F_3, 3 = F_4$), így az $N' = N - F_m$ maradékra $1 \le N' < N$ és $F_{m-1} \ge F_3 = 2$.
+    Az indukciós feltevés szerint $N'$ felírható a $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként:
+    $$N' = F_{i_1} + F_{i_2} + \dots + F_{i_r}, \quad \text{ahol } 2 \le i_1 < i_2 < \dots < i_r.$$
+    Mivel $F_m$ a maximális Fibonacci-szám $\le N$, a rákövetkező $F_{m+1} > N$. A Fibonacci-rekurzió miatt:
+    $$N' = N - F_m < F_{m+1} - F_m = F_{m-1}.$$
+    Mivel $N' < F_{m-1}$, a felbontásában szereplő minden tagra $F_{i_j} \le N' < F_{m-1} < F_m$.
+    Ezért $i_r \le m - 2 < m$, tehát $F_m$ nem szerepelhet $N'$ felírásában.
+
+Ezzel $N = F_m + F_{i_1} + \dots + F_{i_r}$ csupa különböző Fibonacci-szám összege. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — Zeckendorf-tétel és mohó felbontás.** A Fibonacci-sorozat rekurziója ($F_{m+1} - F_m = F_{m-1}$) biztosítja, hogy a mohó algoritmussal levont legnagyobb tag után maradó rész szigorúan kisebb, mint az azt megelőző Fibonacci-szám. Ez garantálja, hogy a felhasznált számok mind különbözők, sőt nem szomszédosak a Fibonacci-sorozatban (Zeckendorf-tétel).
+:::
+
+---
+
+## 2. feladat
+
+Hány anagrammája van a KRASZNAHORKAI szónak, amelyben
+
+a) nem követi egymást közvetlenül három A betű?
+
+b) semelyik két A nincs egymás mellett?
+
+**Megoldás.**
+
+A betűk száma: K: 2, R: 2, A: 3, S: 1, Z: 1, N: 1, H: 1, O: 1, I: 1; összesen 13 betű.
+Az összes anagramma száma:
+$$N_{\text{összes}} = \frac{13!}{2! \, 2! \, 3!} = \frac{13!}{24} = 259\,459\,200.$$
+
+**a) Nem követi egymást közvetlenül 3 db A:**
+A komplementer eset: a 3 db A egymás mellett áll ($[AAA]$ blokk).
+Ekkor 11 szimbólum van ($[AAA]$, 2 db K, 2 db R és az 5 egyszeri betű), ezek száma:
+$$\frac{11!}{2! \, 2!} = \frac{11!}{4} = 9\,979\,200.$$
+A jó esetek száma:
+$$N_{\text{összes}} - \frac{11!}{4} = \frac{13!}{24} - \frac{11!}{4} = \frac{11!}{4}(26 - 1) = 25 \cdot 9\,979\,200 = \mathbf{249\,480\,000}.$$
+
+**b) Semelyik két A nincs egymás mellett:**
+A 10 egyéb betűt elrendezzük: $\frac{10!}{2! \, 2!} = 907\,200$ módon.
+A betűk között és a széleken keletkező 11 helyre tesszük a 3 db A betűt: $\binom{11}{3} = 165$ módon.
+A kedvező anagrammák száma:
+$$\frac{10!}{4} \cdot \binom{11}{3} = 907\,200 \cdot 165 = \mathbf{149\,688\,000}.$$
+
+::: elmelet
+**Elméleti háttér — szomszédsági feltételek permutációkban.** Tiltott szomszédságoknál a közvetlen egymás mellettiséget blokk-képzéssel (szuperbetű) és komplementer leszámlálással számoljuk. Ha semelyik két elem nem lehet szomszédos, a többi elemet helyezzük le előbb, és a köztük lévő résekbe választunk helyet kombinációval.
+:::
+
+---
+
+## 3. feladat
+
+Hány olyan egymilliónál kisebb pozitív egész szám van, melyben a számjegyek összege 25?
+
+**Megoldás.**
+
+**53 262 ilyen szám van.**
+
+A számokat 6 jegyű formában írjuk fel: $d_1 d_2 d_3 d_4 d_5 d_6$, ahol $0 \le d_i \le 9$ és $\sum_{i=1}^6 d_i = 25$.
+Logikai szita formulával:
+- Korlátozás nélküli nemnegatív egész megoldások: $|S| = \binom{25 + 6 - 1}{5} = \binom{30}{5} = 142\,506$.
+- Legalább egy számjegy $\ge 10$ ($A_i$): $25 - 10 = 15$ marad az összegre, $|A_i| = \binom{15 + 6 - 1}{5} = \binom{20}{5} = 15\,504$.
+- Legalább két számjegy $\ge 10$ ($A_i \cap A_j$): $25 - 20 = 5$ marad, $|A_i \cap A_j| = \binom{5 + 6 - 1}{5} = \binom{10}{5} = 252$.
+- Három számjegy $\ge 10$ összege legalább $30 > 25$, így a háromszoros metszet üres.
+
+A megoldásszám:
+$$N = \binom{30}{5} - \binom{6}{1}\binom{20}{5} + \binom{6}{2}\binom{10}{5} = 142\,506 - 6 \cdot 15\,504 + 15 \cdot 252 = \mathbf{53\,262}.$$
+
+::: elmelet
+**Elméleti háttér — korlátozott diofantikus egyenletek szitával.** Ha $x_1 + \dots + x_n = K$ egyenletet oldunk meg $0 \le x_i \le 9$ feltétellel, az $x_i \ge 10$ tulajdonságok szitálásával kapjuk meg a megoldást.
+:::
+
+---
+
+## 4. feladat
+
+Az első 100 pozitív egész számot felírtuk egy-egy cédulára, és beletettük egy kalapba. Bekötött szemmel, visszatevés nélkül kihúzunk 55 számot. Igaz-e, hogy a kihúzott számok között biztosan van két olyan szám, melyek különbsége éppen 10?
+
+**Megoldás.**
+
+**Igaz.**
+
+Bontsuk az $\{1, 2, \dots, 100\}$ halmazt 10 darab, modulo 10 maradékosztály szerinti láncra:
+$$C_r = \{r, r + 10, r + 20, \dots, r + 90\}, \quad \text{ahol } r \in \{1, 2, \dots, 10\}.$$
+Minden $C_r$ halmaz pontosan 10 darab számot tartalmaz:
+$$C_r = \{a_0, a_1, \dots, a_9\}, \quad \text{ahol } a_t = r + 10t \ (0 \le t \le 9).$$
+
+Két szám különbsége egy $C_r$ osztályon belül pontosan akkor 10, ha szomszédosak a láncban ($|t_1 - t_2| = 1$).
+Párosítsuk össze a $C_r$-beli számokat diszjunkt párokba:
+$$\{a_0, a_1\}, \ \{a_2, a_3\}, \ \{a_4, a_5\}, \ \{a_6, a_7\}, \ \{a_8, a_9\}.$$
+Ez $C_r$-enként 5 pár. A 10 darab osztályban összesen
+$$10 \cdot 5 = 50 \text{ darab diszjunkt pár}$$
+keletkezik, és ezek a párok együttesen lefedik mind a 100 számot.
+
+Minden ilyen párban a két szám különbsége pontosan 10:
+$$(r + 10(2k + 1)) - (r + 10(2k)) = 10.$$
+
+Tekintsük ezt az 50 párt mint 50 „skatulyát”.
+Amikor kihúzunk 55 számot a kalapból, a **skatulya-elv** szerint az 50 skatulya közül legalább egybe legalább $\lceil 55/50 \rceil = 2$ szám fog esni.
+Mivel minden skatulya egyetlen 10 különbségű számpárból áll, ez a két szám pontosan a skatulya mindkét elemét jelenti.
+
+Így a kihúzott 55 szám között **biztosan van két olyan szám, amelyek különbsége pontosan 10**. $\blacksquare$
+
+*(Megjegyzés: legfeljebb 50 számot lehetne úgy kihúzni, hogy ne legyen köztük 10 különbségű pár: például minden láncból a páros indexűeket választva: $\{r, r + 20, r + 40, r + 60, r + 80\}$, ami $10 \cdot 5 = 50$ szám. 55 számnál ez már lehetetlen.)*
+
+::: elmelet
+**Elméleti háttér — skatulyaelv particionálással.** Ha azt akarjuk igazolni, hogy egy részhalmazban biztosan van egy tiltott relációt (itt $|x - y| = 10$) teljesítő pár, az alaphalmazt olyan diszjunkt párokra bontjuk, melyek mindegyike teljesíti a relációt. Ha a kiválasztott elemek száma meghaladja a párok számát, a skatulyaelv miatt legalább egy teljes pár bekerül a kiválasztottak közé.
+:::
+
+---
+
+## 5. feladat
+
+Hozd zárt alakra a következő kifejezést és igazold az egyenlőséget a kettős leszámlálás módszerével:
+$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}$$
+
+[2 pontért megmondjuk, mi a zárt alak]
+
+**Megoldás.**
+
+**A zárt alak: $\mathbf{\binom{n}{m} 2^{n-m}}$.**
+
+**Bizonyítás kettős leszámlálással:**
+
+Tekintsünk egy $n$ elemű társaságot. Azt számoljuk meg kétféleképpen, hogy hányféleképpen választhatunk ki egy tetszőleges méretű $k$ fős bizottságot és azon belül egy $m$ fős elnökséget ($m \le k \le n$).
+
+- **1. számlálás:** Először a $k$ fős bizottságot választjuk ki az $n$ emberből $\binom{n}{k}$ módon, majd a bizottság $k$ tagja közül az $m$ fős elnökséget $\binom{k}{m}$ módon. Összegezve a lehetséges $k = m, \dots, n$ értékekre:
+  $$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}.$$
+- **2. számlálás:** Először közvetlenül az $n$ ember közül választjuk ki az $m$ fős elnökséget $\binom{n}{m}$ módon. Ezután a megmaradt $n - m$ ember mindegyikéről függetlenül eldöntjük, hogy a bizottság sima tagja legyen-e vagy sem ($2^{n-m}$ lehetőség). Így a lehetőségek száma:
+  $$\binom{n}{m} 2^{n-m}.$$
+
+Mivel mindkét módszer ugyanazt a halmazt számlálja meg:
+$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m} = \binom{n}{m} 2^{n-m}. \quad \blacksquare$$
+
+::: elmelet
+**Elméleti háttér — beágyazott részhalmazok kettős leszámlálása.** A kettős leszámlálás lényege a kiválasztási lépések sorrendjének felcserélése: az elnökség kijelölése a bizottság előtt lényegesen egyszerűbb, közvetlen szorzatalakot ad.
+:::
+
+---
+
+## 6. feladat
+
+Egy paintball meccsen mindenki hat másik embert talált el és a meccs után nincs két olyan ember, akit ugyanannyi találat ért. Hány fős társaság paintballozott egymással?
+
+**Megoldás.**
+
+**A társaság 13 fős volt.**
+
+Legyen a résztvevők száma $n$. Tekintsük a játékot irányított gráfként ($u \to v$ él jelzi, ha $u$ eltalálta $v$-t).
+- Mindenki kimenő foka $d^+(v) = 6$, így az élek száma $|E| = 6n$.
+- A bejövő fokok $d^-(v)$ adják a kapott találatokat. Mivel mindenkit más számú találat ért, a bejövő fokok különböző nemnegatív egészek.
+- Senkit sem érhetett több találat, mint ahány másik ember van a pályán, így $0 \le d^-(v) \le n - 1$.
+- $n$ darab csúcsra $n$ darab különböző érték jut $\{0, 1, \dots, n - 1\}$-ből, tehát a bejövő fokok pontosan a $0, 1, \dots, n - 1$ számok.
+
+A bejövő fokok összege:
+$$\sum_{v \in V} d^-(v) = \frac{(n-1)n}{2}.$$
+Mivel $\sum d^+(v) = \sum d^-(v)$:
+$$6n = \frac{n(n-1)}{2} \implies 12 = n - 1 \implies n = 13.$$
+
+*Létezik is ilyen 13 fős játék.* Az eddigiek csak azt mutatták meg, hogy más létszám nem lehetséges; azt is ellenőrizni kell, hogy $13$ fővel a feltételek teljesíthetők. Legyenek a játékosok $E_0, E_1, \dots, E_{12}$, és $E_j$-t érje pontosan $j$ találat. Az alábbi táblázat egy megfelelő meccset ad meg (minden sorban hat név áll, és az $E_j$ név pontosan $j$ sorban fordul elő — ez oszloponként megszámolva könnyen ellenőrizhető):
+
+| játékos | akiket eltalált |
+|:-:|:--|
+| $E_0$ | $E_5, E_8, E_9, E_{10}, E_{11}, E_{12}$ |
+| $E_1$ | $E_5, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
+| $E_2$ | $E_5, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
+| $E_3$ | $E_4, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
+| $E_4$ | $E_3, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
+| $E_5$ | $E_4, E_6, E_8, E_{10}, E_{11}, E_{12}$ |
+| $E_6$ | $E_4, E_5, E_8, E_{10}, E_{11}, E_{12}$ |
+| $E_7$ | $E_4, E_6, E_8, E_{10}, E_{11}, E_{12}$ |
+| $E_8$ | $E_3, E_6, E_7, E_9, E_{11}, E_{12}$ |
+| $E_9$ | $E_3, E_6, E_7, E_8, E_{11}, E_{12}$ |
+| $E_{10}$ | $E_2, E_6, E_7, E_8, E_9, E_{12}$ |
+| $E_{11}$ | $E_2, E_6, E_8, E_9, E_{10}, E_{12}$ |
+| $E_{12}$ | $E_1, E_5, E_8, E_9, E_{10}, E_{11}$ |
+
+(Senki sem lőtte önmagát. A táblázatot mohón készítettük: a legtöbb találatot igénylő $E_{12}$-től lefelé haladva minden $E_j$-hez azt a $j$ játékost választottuk lövőnek, akinek a legtöbb lövése maradt még.)
+
+::: elmelet
+**Elméleti háttér — fokszámösszeg irányított gráfban.** Irányított gráfban az élek száma a kimenő fokok és a bejövő fokok összegeként is megkapható. A skatulyaelv miatt $n$ darab különböző, legfeljebb $n-1$ értékű nemnegatív egész összege szükségszerűen $\binom{n}{2}$.
+:::
+
+---
+
+## 7. feladat
+
+Adott $n \ge 5$ valós szám. Minden lehetséges módon számpárokat képeztünk belőlük, és vettük minden számpárban a számok összegét. Az így kapott $\binom{n}{2}$ összeg közül legalább $(n^2 - 3n + 4)/2$ racionális. Bizonyítsuk be, hogy akkor az összes összeg racionális. Következik-e a feltételből az is, hogy minden megadott szám racionális?
+
+**Megoldás.**
+
+Jelölje a számokat $x_1, \dots, x_n$. Legyen $G$ az a gráf, melyben $\{i, j\}$ él, ha $x_i + x_j \in \mathbb{Q}$.
+A komplementer élhalmaza:
+$$|E(\overline{G})| = \binom{n}{2} - |E(G)| \le \frac{n(n-1)}{2} - \frac{n^2 - 3n + 4}{2} = n - 2.$$
+
+1. **$G$ összefüggő:** Ha $G$-nek legalább 2 komponense volna ($k$ és $n - k$ méretűek), akkor $|E(\overline{G})| \ge k(n - k) \ge n - 1$ volna, ami ellentmondás.
+2. **$G$-ben van háromszög ($K_3$):** Mantel tétele szerint egy háromszögmentes gráf élszáma legfeljebb $\lfloor n^2/4 \rfloor$. Mivel $n \ge 5$-re
+   $$|E(G)| - \frac{n^2}{4} \ge \frac{(n-2)(n-4)}{4} > 0,$$
+   $G$-ben biztosan van háromszög, csúcsai legyenek $a, b, c$.
+3. **Minden szám racionális:** A háromszög éleiből $x_a + x_b = q_1, x_b + x_c = q_2, x_c + x_a = q_3 \in \mathbb{Q}$, amiből
+   $$x_a = \frac{q_1 - q_2 + q_3}{2} \in \mathbb{Q}.$$
+   Mivel $G$ összefüggő, bármely más csúcsra $x_j \in \mathbb{Q}$, mert az élek mentén $x_j = (x_i + x_j) - x_i$.
+
+Mivel **mind az $n$ megadott szám racionális**, bármely két szám összege $x_i + x_j$ is racionális, tehát **az összes összeg racionális**.
+
+**Válasz:** Igen, következik, hogy mindegyik megadott szám racionális. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — Mantel-tétel és gráf-összefüggőség.** Az élek nagy száma ($> n^2/4$) kikényszeríti a háromszöget. A háromszög három egyenletéből a három ismeretlen egyértelműen kiszámolható és racionálisnak adódik. Az összefüggőség ezután a racionális tulajdonságot az egész gráfra kiterjeszti.
+
+*A Mantel-tétel bizonyítása.* Legyen $H$ egy $n$ csúcsú, $e$ élű háromszögmentes gráf. Ha $xy$ él, akkor $x$-nek és $y$-nak nincs közös szomszédja (különben háromszög volna), így $\deg(x) + \deg(y) \le n$. Ezt minden élre összeadva a bal oldalon minden $v$ csúcs $\deg(v)$-szer szerepel ($\deg(v)$ élnek végpontja), tehát
+$$\sum_{v} \deg(v)^2 \le n\,e.$$
+A számtani és négyzetes közép közti egyenlőtlenség (Cauchy–Schwarz) szerint $\sum_v \deg(v)^2 \ge \frac{1}{n}\Big(\sum_v \deg(v)\Big)^2 = \frac{(2e)^2}{n}$. A kettőt összevetve $\frac{4e^2}{n} \le ne$, azaz $e \le \frac{n^2}{4}$. (A korlát éles: a $K_{\lfloor n/2\rfloor, \lceil n/2\rceil}$ teljes páros gráf háromszögmentes, és $\lfloor n^2/4 \rfloor$ éle van.)
+:::
+
+# 2023 - normál - ZH 1 pótZH megoldások
+
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Fibonacci-sorozat.** $F_0 = 0$, $F_1 = 1$, és $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
+- **Kompozíciók (rendezett felbontások) és ismétléses kombináció.** Az $N$ szám $k$ pozitív összeadandóra való bontásainak száma $\binom{N-1}{k-1}$, tetszőleges számú tagra bontva $2^{N-1}$.
+- **Skatulyaelv paritási és prefixösszeg-érveléssel.** Táblázatösszegeknél a kétszeres leszámlálás paritása ellentmondást adhat a teljes értéktartomány összegének paritásával; prefixösszegeknél ($s_0 = 0, s_1, \dots$) két azonos $\bmod\ m$ maradék ad $m$-mel osztható részösszeget.
+- **Logikai szita (derangement) és kettős leszámlálás.** Fixpontmentes permutációk száma $D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}$; a $\sum k^2 \binom{n}{k} = n(n+1)2^{n-2}$ azonosság „bizottság + elnök + titkár (akik egybeeshetnek)” leszámlálásával igazolható.
+- **Leghosszabb út módszere ($\delta(G) \ge 3$).** Maximális egyszerű út végpontjának minden szomszédja az úton van, így három belső kör keletkezik, amelyek közül legalább egy páros hosszúságú.
+
+---
+
+## 1. feladat
+
+a) Hányféleképpen írhatjuk fel a 25-öt pontosan 5 darab pozitív egész szám összegeként, ha figyelembe vesszük az összeadandók sorrendjét is? (Tehát az $1+1+1+1+21$ és az $1+1+21+1+1$ felírásokat különbözőnek tekintjük.)
+
+b) Hányféleképpen írhatjuk fel a 25-öt legalább két darab pozitív egész szám összegeként, ha figyelembe vesszük az összeadandók sorrendjét is?
+
+**Megoldás.**
+
+**a) $\mathbf{\binom{24}{4} = 10\,626}$ féleképpen.**
+
+A feladat az $x_1 + x_2 + x_3 + x_4 + x_5 = 25$ egyenlet pozitív egész ($x_i \ge 1$) megoldásainak száma.
+Képzeljünk el 25 darab 1-est egy sorban. Közöttük $25 - 1 = 24$ lehetséges hely van. Ezen 24 hely közül $5 - 1 = 4$ helyre teszünk elválasztójelet:
+$$\binom{25 - 1}{5 - 1} = \binom{24}{4} = \frac{24 \cdot 23 \cdot 22 \cdot 21}{24} = 23 \cdot 22 \cdot 21 = \mathbf{10\,626}.$$
+
+*(Vagy új változókkal: $y_i = x_i - 1 \ge 0$, ekkor $y_1 + \dots + y_5 = 20$, megoldásszám $\binom{20 + 5 - 1}{5 - 1} = \binom{24}{4}$.)*
+
+**b) $\mathbf{2^{24} - 1 = 16\,777\,215}$ féleképpen.**
+
+A 25 szám összes lehetséges rendezett felbontásában (kompozíciójában) a 25 darab 1-es közötti 24 hely mindegyikén vagy teszünk vágást, vagy nem. Mivel mind a 24 helyen egymástól függetlenül dönthetünk (2 lehetőség helyenként), az összes kompozíciók száma:
+$$2^{24} = 16\,777\,216.$$
+Ezek közül pontosan egyetlen olyan felírás van, amelyben a tagok száma nem legalább 2: az 1 tagú felírás, azaz maga a $25$ (ahol egyetlen helyre sem tettünk vágást).
+Tehát a legalább két tagú felírások száma:
+$$2^{24} - 1 = 16\,777\,216 - 1 = \mathbf{16\,777\,215}.$$
+
+::: elmelet
+**Elméleti háttér — kompozíciók és pálcika-golyó módszer.** Egy $n$ szám $k$ darab pozitív egész tag összegére való felbontásainak száma a sorrend figyelembevételével $\binom{n-1}{k-1}$. Az összes pozitív tagú kompozíciók száma tetszőleges tagszám mellett $\sum_{k=1}^n \binom{n-1}{k-1} = 2^{n-1}$.
+:::
+
+---
+
+## 2. feladat
+
+Egy polcon lévő $n$ könyv közül hányféleképpen vehetünk le néhányat, ha nem szeretnénk szomszédos könyveket levenni?
+
+**Megoldás.**
+
+**$\mathbf{F_{n+2}}$ féleképpen (ha a 0 könyv levétele is megengedett), illetve $\mathbf{F_{n+2} - 1}$ féleképpen (ha legalább 1 könyvet le kell venni).**
+
+Jelölje $a_n$ az $\{1, 2, \dots, n\}$ sorozat olyan részhalmazainak számát, amelyek nem tartalmaznak két szomszédos számot.
+
+Bontsuk az eseteket az $n$-edik könyv állapota szerint:
+- **Ha az $n$-edik könyvet NEM vesszük le:** ekkor az első $n - 1$ könyv közül kell szomszédmentes részhalmazt választanunk, erre a definíció szerint $a_{n-1}$ lehetőség van.
+- **Ha az $n$-edik könyvet LEVESSZÜK:** ekkor az $(n-1)$-edik könyvet a feltétel miatt nem vehetjük le, a maradék első $n - 2$ könyv közül választhatunk szomszédmentesen, erre $a_{n-2}$ lehetőség van.
+
+Ez a két eset egymást kizárja és lefedi az összes esetet, így:
+$$a_n = a_{n-1} + a_{n-2}.$$
+
+Nézzük a kezdőértékeket:
+- $n = 0$: $a_0 = 1$ (az üres választás: 0 könyv levétele),
+- $n = 1$: $a_1 = 2$ (nem veszünk le semmit, vagy levesszük az 1-es könyvet),
+- $n = 2$: $a_2 = 3$ ($\emptyset, \{1\}, \{2\}$),
+- $n = 3$: $a_3 = 5$ ($\emptyset, \{1\}, \{2\}, \{3\}, \{1, 3\}$).
+
+A Fibonacci-sorozat definíciója szerint $F_0 = 0, F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, \dots$
+Látható, hogy $a_n = F_{n+2}$.
+- Ha a „néhány” könyv megengedi a 0 könyv levételét is (üres halmaz), akkor az eredmény: **$F_{n+2}$**.
+- Ha legalább egy könyvet le kell venni (nem üres halmaz), akkor az eredmény: **$F_{n+2} - 1$**.
+
+::: elmelet
+**Elméleti háttér — szomszédmentes részhalmazok és Fibonacci-rekurzió.** Az utolsó elem szerinti esetszétválasztás közvetlenül a Fibonacci-rekurzióra ($a_n = a_{n-1} + a_{n-2}$) vezet. Ismert összefüggés a binomiális együtthatókkal is: $a_n = \sum_{k \ge 0} \binom{n - k + 1}{k} = F_{n+2}$.
+:::
+
+---
+
+## 3. feladat
+
+Egy $2025 \times 2025$-ös táblázat mezőibe tetszőlegesen beírjuk az 1, 2, 3 számok valamelyikét és kiszámítjuk a 2025 darab sorban, a 2025 darab oszlopban és a főátlóban (mely a bal felső saroktól a jobb alsó sarokig húzódik) az ott lévő számok összegét. Tudjuk, hogy a főátlóban páros sok 2-es szerepel, igaz-e, hogy a kapott összegek között lesz két azonos?
+
+**Megoldás.**
+
+**Igaz, biztosan lesz két azonos összeg.**
+
+A kiszámított összegek száma:
+$$2025 \text{ (sorösszeg)} + 2025 \text{ (oszlopösszeg)} + 1 \text{ (főátló összege)} = 4051 \text{ darab összeg}.$$
+
+1. **A lehetséges összegek tartománya:**
+   Minden sorban, oszlopban és a főátlóban pontosan 2025 darab szám van, és mindegyik szám az $\{1, 2, 3\}$ halmazból való.
+   - A legkisebb lehetséges összeg: $2025 \cdot 1 = 2025$ (ha csupa 1-es van).
+   - A legnagyobb lehetséges összeg: $2025 \cdot 3 = 6075$ (ha csupa 3-as van).
+   A lehetséges összegek száma:
+   $$6075 - 2025 + 1 = 4051 \text{ darab lehetséges egész érték}.$$
+
+2. **Indirekt feltevés:**
+   Tegyük fel indirekt, hogy a 4051 összeg **mind különböző**.
+   Mivel pontosan 4051 összegünk van és pontosan 4051 lehetséges érték a $[2025, 6075]$ intervallumban, a kapott összegeknek a $\{2025, 2026, \dots, 6075\}$ halmaz **minden egyes elemét pontosan egyszer** fel kell venniük!
+
+3. **Paritásvizsgálat:**
+   - **A 4051 összeg teljes összege a táblázat mezői alapján:**
+     Legyen $S = \sum_{i,j} a_{i,j}$ a táblázat összes mezőjében lévő számok összege.
+     Minden mező pontosan egy sorban és egy oszlopban szerepel. Így a 2025 sorösszeg összege $S$, a 2025 oszlopösszeg összege szintén $S$.
+     A 4051 összeg összege tehát:
+     $$\Sigma_{\text{összes}} = \sum_{i=1}^{2025} (\text{sor}_i) + \sum_{j=1}^{2025} (\text{oszlop}_j) + (\text{főátló}) = S + S + (\text{főátló}) = 2S + (\text{főátló}).$$
+     Mivel $2S$ páros egész szám, a teljes összeg paritása **megegyezik a főátló összegének paritásával**:
+     $$\Sigma_{\text{összes}} \equiv (\text{főátló}) \pmod 2.$$
+
+   - **A főátló összegének paritása:**
+     A főátlóban 2025 darab szám áll az $\{1, 2, 3\}$ halmazból. Modulo 2 vizsgálva:
+     $$1 \equiv 1, \quad 3 \equiv 1, \quad 2 \equiv 0 \pmod 2.$$
+     Tehát a főátló összege páros $\iff$ páros sok páratlan szám (1-es és 3-as) van benne.
+     A feltétel szerint a főátlóban **páros sok 2-es** szerepel.
+     Mivel a főátlóban a számok teljes száma 2025 (páratlan), az 1-esek és 3-asok száma:
+     $$2025 - (\text{páros}) = \text{PÁRATLAN}.$$
+     Mivel páratlan sok páratlan szám van a főátlóban, **a főátló összege PÁRATLAN**:
+     $$(\text{főátló}) \equiv 1 \pmod 2 \implies \Sigma_{\text{összes}} \equiv 1 \pmod 2.$$
+
+   - **A $\{2025, \dots, 6075\}$ halmaz elemeinek összege:**
+     Ha mind a 4051 szám megjelenne egyszer, az összegük:
+     $$\sum_{k=2025}^{6075} k = \frac{2025 + 6075}{2} \cdot 4051 = 4050 \cdot 4051 = 16\,406\,550,$$
+     ami **PÁROS** szám (hiszen a $4050$ páros)!
+     *(Vagy paritással: az intervallum első száma 2025 (páratlan), utolsó száma 6075 (páratlan). A páratlan számok száma $\frac{6075 - 2025}{2} + 1 = 2026$, ami páros, így a páratlan számok összege páros, a párosaké páros, a teljes összeg páros.)*
+
+4. **Ellentmondás:**
+   A táblázat mezőinek összeadásából $\Sigma_{\text{összes}}$ páratlan, míg a feltételezett 4051 különböző érték összege páros.
+   Ez lehetetlen, tehát az indirekt feltevés hamis: **nem lehet mind a 4051 összeg különböző**, vagyis biztosan van legalább két azonos összeg. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — kettős összegzés és paritási invariáns.** Amikor az értékek elméleti tartománya méretében megegyezik a minták számával, az injektivitás (különbözőség) szürjektivitást kényszerít ki: minden lehetséges értéknek pontosan egyszer kell előfordulnia. Ezt gyakran paritási ellentmondással cáfoljuk: a rendszert leíró összesített invariáns (itt $2S + \text{átló}$) paritása összevethető a teljes értékkészlet összegének paritásával.
+:::
+
+---
+
+## 4. feladat
+
+Adott 6 levél és minden levélhez egy megcímkézett boríték. Hányféleképpen helyezhetjük el a leveleket a megcímkézett borítékokba úgy, hogy semelyik levél se kerüljön a hozzá tartozó borítékba, ha
+
+a) minden borítékba pontosan egy levél kerül?
+
+b) egy borítékba több levél is kerülhet?
+
+**Megoldás.**
+
+**a) Minden borítékba pontosan egy levél kerül:**
+
+**265 féleképpen.**
+
+Ez a klasszikus derangement (fixpontmentes permutáció) feladat 6 elemre ($D_6$).
+Jelölje $A_i$ ($i = 1, \dots, 6$) azon bijekciókat, ahol az $i$-edik levél a saját borítékjába kerül.
+A logikai szita formula szerint:
+$$D_6 = 6! \sum_{k=0}^6 \frac{(-1)^k}{k!} = 720 \left(1 - 1 + \frac{1}{2!} - \frac{1}{3!} + \frac{1}{4!} - \frac{1}{5!} + \frac{1}{6!}\right)$$
+$$D_6 = 720 \left(\frac{1}{2} - \frac{1}{6} + \frac{1}{24} - \frac{1}{120} + \frac{1}{720}\right) = 360 - 120 + 30 - 6 + 1 = \mathbf{265}.$$
+
+**b) Egy borítékba több levél is kerülhet:**
+
+**$\mathbf{5^6 = 15\,625}$ féleképpen.**
+
+Mivel egy borítékba tetszőlegesen több levél is kerülhet (és boríték üresen is maradhat), a levelek elhelyezése egymástól teljesen független.
+Az $i$-edik levél tetszőleges borítékba tehető, kivéve az $i$-edik borítékot.
+Mivel 6 boríték van, minden levél számára pontosan $6 - 1 = 5$ megengedett boríték áll rendelkezésre.
+A 6 levélre a független döntések száma a szorzási szabály szerint:
+$$5^6 = \mathbf{15\,625}.$$
+
+::: elmelet
+**Elméleti háttér — derangement és független függvények.** (a) Bijekciók esetén (minden dobozba 1 golyó) a feltételek erősen csatoltak, a megoldást a szitaformula általános derangement-képlete ($n! \sum \frac{(-1)^k}{k!} = [\frac{n!}{e}]$) adja. (b) Általános leképezéseknél a kapacitáskorlát nélkül a komponensek szétesnek független választások szorzatára: minden elem a sajátján kívüli $n - 1$ dobozba mehet, így a válasz $(n - 1)^n$.
+:::
+
+---
+
+## 5. feladat
+
+Keressünk zárt formulát az alábbi kifejezésre és igazoljuk az egyenlőséget a kettős leszámlálás módszerével!
+$$\sum_{k=0}^n k^2 \binom{n}{k}$$
+
+[2 pontért megmondjuk, mi a zárt alak]
+
+**Megoldás.**
+
+**A zárt alak: $\mathbf{n(n+1) 2^{n-2}}$ (vagy $n 2^{n-1} + n(n-1)2^{n-2}$).**
+
+**Bizonyítás kettős leszámlálással:**
+
+Tekintsünk egy $n$ fős társaságot. Azt számoljuk meg kétféleképpen, hogy hányféleképpen választhatunk ki a társaságból egy tetszőleges méretű bizottságot, és a bizottság tagjai közül egy **elnököt** és egy **titkárt**, ha az elnök és a titkár **lehet ugyanaz a személy is**.
+
+- **1. számlálás (előbb a bizottság, majd a tisztviselők):**
+  Rögzítsük a bizottság létszámát: legyen ez $k$ ($1 \le k \le n$).
+  1. A $k$ fős bizottságot $\binom{n}{k}$ módon választhatjuk ki.
+  2. A kiválasztott $k$ ember közül az elnököt $k$ módon választhatjuk ki.
+  3. A titkárt szintén a bizottság tagjai közül $k$ módon választhatjuk ki (mivel megengedett, hogy ugyanaz a személy töltse be mindkét posztot).
+  Ez a bizottság kijelölése után $k \cdot k = k^2$ lehetőség.
+  Összegezve az összes $k = 0, 1, \dots, n$ értékre (a $k = 0$ eset 0-t ad):
+  $$\sum_{k=0}^n k^2 \binom{n}{k}.$$
+
+- **2. számlálás (előbb a tisztviselők, majd a többi bizottsági tag):**
+  Bontsuk a lehetőségeket két diszjunkt esetre:
+  1. **Az elnök és a titkár ugyanaz a személy:**
+     Ezt a közös tisztséget viselő embert $n$ féleképpen választhatjuk ki az $n$ főből.
+     A megmaradt $n - 1$ ember mindegyikéről függetlenül eldöntjük, hogy tagja legyen-e a bizottságnak vagy sem: erre $2^{n-1}$ lehetőség van.
+     Ebben az esetben a lehetőségek száma:
+     $$n 2^{n-1}.$$
+  2. **Az elnök és a titkár két különböző személy:**
+     Az elnököt $n$ féleképpen, a titkárt tőle különbözően $n - 1$ féleképpen választhatjuk ki: ez $n(n - 1)$ lehetőség.
+     A maradék $n - 2$ ember mindegyikéről függetlenül döntünk a bizottsági tagságról: erre $2^{n-2}$ lehetőség van.
+     Ebben az esetben a lehetőségek száma:
+     $$n(n - 1) 2^{n-2}.$$
+
+  A két diszjunkt eset összege:
+  $$n 2^{n-1} + n(n - 1) 2^{n-2} = n 2^{n-2} \cdot 2 + n(n - 1) 2^{n-2} = n 2^{n-2} (2 + n - 1) = \mathbf{n(n+1) 2^{n-2}}.$$
+
+Mivel mindkét számolás ugyanannak a struktúrának a száma:
+$$\sum_{k=0}^n k^2 \binom{n}{k} = n(n+1) 2^{n-2}. \quad \blacksquare$$
+
+*(Algebrai levezetés deriválással: $(1 + x)^n = \sum \binom{n}{k} x^k$. Deriválva: $n(1+x)^{n-1} = \sum k \binom{n}{k} x^{k-1}$. Megszorozva $x$-szel: $nx(1+x)^{n-1} = \sum k \binom{n}{k} x^k$. Újra deriválva: $n(1+x)^{n-1} + n(n-1)x(1+x)^{n-2} = \sum k^2 \binom{n}{k} x^{k-1}$. Behelyettesítve $x = 1$-et: $n 2^{n-1} + n(n-1)2^{n-2} = n(n+1)2^{n-2}$.)*
+
+::: elmelet
+**Elméleti háttér — tisztviselő-választás modell és generátorfüggvények.** A $k^2$ szorzó kombinatorikusan egy rendezett pár kiválasztását jelenti a $k$ elemű halmazból. Mivel a pár két eleme lehet azonos vagy különböző, az esetbontás a $k^2 = k(k-1) + k$ azonosság kombinatorikus megfelelője (ahol $\binom{k}{2} = \frac{k(k-1)}{2}$ két különböző elem kiválasztása).
+:::
+
+---
+
+## 6. feladat
+
+Mutasd meg, hogy ha egy egyszerű gráfban minden pont foka legalább három, akkor a gráfban van páros hosszúságú kör!
+
+**Megoldás.**
+
+Tekintsük a gráf egy **leghosszabb egyszerű útját**:
+$$P = v_1 v_2 \dots v_m.$$
+
+1. **A kezdőpont szomszédai mind a pályára illeszkednek:**
+   Mivel $P$ maximális hosszúságú egyszerű út a gráfban, a $v_1$ végpont nem köthető össze egyetlen olyan csúccsal sem, amely nem szerepel a $P$ úton (ellenkező esetben a sétát az új csúccsal meghosszabbítva egy $m+1$ csúcsú egyszerű utat kapnánk, ami ellentmondana $P$ maximalitásának).
+   Ezért $v_1$ minden szomszédja szükségképpen a $P$ út csúcsai közül kerül ki:
+   $$N(v_1) \subseteq \{v_2, v_3, \dots, v_m\}.$$
+
+2. **Legalább három szomszéd az úton:**
+   Mivel $G$ egyszerű gráf és minden pont foka legalább $3$, a $v_1$ csúcsnak legalább 3 szomszédja van $P$-n. A közvetlen szomszédja $v_2$, így létezik még legalább két további szomszédja a $P$ úton.
+   Jelölje e két szomszédot $v_i$ és $v_j$, ahol indexeikre:
+   $$2 < i < j \le m.$$
+
+3. **Három egyszerű kör képzése:**
+   A $v_1 v_i$ és $v_1 v_j$ élek a $P$ út szakaszaival három egyszerű kört határoznak meg:
+   - $C_1 = v_1 v_2 \dots v_i v_1$, melynek hossza $i$;
+   - $C_2 = v_1 v_2 \dots v_j v_1$, melynek hossza $j$;
+   - $C_3 = v_1 v_i v_{i+1} \dots v_j v_1$, amely a $v_1 v_i$ élből, a $P$ út $v_i$-től $v_j$-ig tartó szakaszából ($j - i$ darab él) és a $v_j v_1$ élből áll. Ennek hossza:
+     $$|C_3| = 1 + (j - i) + 1 = j - i + 2.$$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  scale=1.1,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
+]
+  % P ut csucsai
+  \node[v, fill=yellow!20] (v1) at (0, 0) {$v_1$};
+  \node[v] (v2) at (1.2, 0) {$v_2$};
+  \node[font=\small] (dots1) at (2.2, 0) {$\dots$};
+  \node[v, fill=blue!15] (vi) at (3.2, 0) {$v_i$};
+  \node[font=\small] (dots2) at (4.2, 0) {$\dots$};
+  \node[v, fill=green!15] (vj) at (5.2, 0) {$v_j$};
+  \node[font=\small] (dots3) at (6.2, 0) {$\dots$};
+  \node[v] (vm) at (7.2, 0) {$v_m$};
+
+  % P ut szakaszai
+  \draw[very thick] (v1) -- (v2) -- (dots1) -- (vi) -- (dots2) -- (vj) -- (dots3) -- (vm);
+
+  % Hurkok (v1-bol vi-be es vj-be)
+  \draw[thick, blue!80!black] (v1) to[bend left=42] node[above, font=\scriptsize] {$v_1 v_i \text{ húr}$} (vi);
+  \draw[thick, red!80!black] (v1) to[bend left=50] node[above, font=\scriptsize] {$v_1 v_j \text{ húr}$} (vj);
+
+  % Feliratok a harom korre
+  \node[font=\footnotesize, blue!80!black] at (1.6, 0.42) {$C_1 \ (h=i)$};
+  \node[font=\footnotesize, red!80!black] at (3.2, 0.72) {$C_2 \ (h=j)$};
+  \node[font=\footnotesize, green!50!black] at (4.2, -0.5) {$C_3 \ (h=j-i+2)$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+4. **Paritásvizsgálat:**
+   - Ha $i$ páros, akkor $C_1$ egy **páros hosszúságú kör**.
+   - Ha $j$ páros, akkor $C_2$ egy **páros hosszúságú kör**.
+   - Ha mind $i$, mind $j$ páratlan szám, akkor a különbségük $j - i$ páros szám (két páratlan szám különbsége páros). Ekkor
+     $$|C_3| = j - i + 2$$
+     szintén **páros szám**, tehát $C_3$ egy **páros hosszúságú kör**.
+
+Mivel minden esetben találunk páros hosszúságú kört, a gráfban **biztosan van páros hosszúságú kör**. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — leghosszabb út technika és körparitás.** Az extremális gráfelmélet egyik legerősebb módszere a leghosszabb út vizsgálata: ha egy $P$ egyszerű út maximális hosszúságú, akkor végpontjaiból nem indulhat él a $P$-n kívüli csúcsokba, így minden szomszédjuk magán a $P$ úton helyezkedik el. Ha a minimális fokszám $\delta(G) \ge 3$, akkor a kezdőpontnak a közvetlen szomszédján kívül még legalább két éle (húrja) vezet az út későbbi pontjaiba, melyek három különböző kört határoznak meg. A három kör hosszai ($i$, $j$ és $j - i + 2$) közül a paritási összefüggések miatt legalább az egyik szükségszerűen páros.
+:::
+
+---
+
+## 7. feladat
+
+Mutasd meg, hogy ha 51 db pozitív egész összege 100, akkor két csoportba oszthatóak úgy, hogy a számok összege mindkét csoportban 50.
+
+**Megoldás.**
+
+Jelölje a megadott számokat $a_1, a_2, \dots, a_{51} \in \mathbb{Z}^+$, összegük $\sum_{i=1}^{51} a_i = 100$.
+
+Rendezzük a számokat tetszőleges rögzített sorrendbe, és tekintsük az első 51 darab részletösszeget (prefixösszeget):
+$$s_0 = 0, \quad s_1 = a_1, \quad s_2 = a_1 + a_2, \quad \dots, \quad s_m = \sum_{k=1}^m a_k, \quad \dots, \quad s_{50} = \sum_{k=1}^{50} a_k.$$
+
+Mivel mindegyik $a_i$ pozitív egész ($a_i \ge 1$), a részletösszegek sorozata szigorúan monoton növekvő:
+$$0 = s_0 < s_1 < s_2 < \dots < s_{50}.$$
+Mivel az összes 51 szám összege 100, és az utolsó szám $a_{51} \ge 1$, az $s_{50}$ összegre:
+$$s_{50} = 100 - a_{51} \le 100 - 1 = 99 < 100.$$
+Ez a sorozat tehát összesen **51 darab különböző egész számot** tartalmaz, melyek mind a $[0, 99]$ tartományba esnek ($0 \le s_m < 100$).
+
+Tekintsük ezen 51 szám **modulo 50 vett maradékait**:
+$$r_m = s_m \bmod 50 \in \{0, 1, 2, \dots, 49\} \quad (m = 0, 1, \dots, 50).$$
+A lehetséges maradékosztályok száma pontosan **50**.
+
+Mivel 51 darab számunk van, de csak 50 lehetséges maradékosztály létezik, a **skatulya-elv** szerint van legalább két olyan index, $0 \le i < j \le 50$, amelyekhez azonos maradék tartozik:
+$$s_j \equiv s_i \pmod{50} \implies 50 \mid (s_j - s_i).$$
+
+Mivel $s_j > s_i$, a különbségük pozitív, továbbá $s_j < 100$ és $s_i \ge 0$ miatt:
+$$0 < s_j - s_i \le s_{50} < 100.$$
+
+A 0 és 100 nyílt intervallumba eső egészek között egyetlenegy 50-nel osztható szám létezik: maga az **50**. Szükségképpen tehát:
+$$s_j - s_i = 50.$$
+
+Mivel $s_j - s_i = \sum_{k=i+1}^j a_k = 50$, az $\{a_{i+1}, a_{i+2}, \dots, a_j\}$ számok összege **pontosan 50**.
+A megmaradt számok összege szintén:
+$$\sum_{k=1}^{51} a_k - 50 = 100 - 50 = \mathbf{50}.$$
+
+Ez a kiválasztás a megadott 51 darab számot pontosan két olyan csoportra osztja, amelyekben az elemek összege 50. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — prefixösszegek és skatulyaelv részösszegekre.** A prefixösszegek módszere a részösszegek keresésének leghatékonyabb eszköze: egymást követő tagok összege két prefixösszeg különbségeként ($s_j - s_i = \sum_{k=i+1}^j a_k$) fejezhető ki. Ha csupán az első 51 prefixösszeget vizsgáljuk ($s_0, s_1, \dots, s_{50}$), akkor a skatulyaelv miatt azonnal kapunk két mod 50 kongruens összeget, miközben $s_{50} < 100$ miatt a különbségük szigorúan 0 és 100 közé esik — így a 100-as határeset vizsgálata nélkül, közvetlenül az 50 adódik.
+:::
+
+# 2024 - normál - Régi ZH feladatok megoldások
+
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Fák fokszámsorozata és irányított fokszámösszeg.** Egy $n$ csúcsú fa élszáma $n-1$, így $\sum \deg(v) = 2(n-1)$; irányított gráfban $\sum d^+(v) = \sum d^-(v) = |E|$.
+- **Körök, komplementer gráf és háromszög-létezés.** Maximális útból kiinduló élek három kört hoznak létre, melyek közül legalább egy páros; ha $|E(G)| \ge \binom{n-1}{2} + 1$, akkor $|E(\overline{G})| \le n - 2$, ami garantálja $G$ összefüggőségét, $n \ge 5$-re pedig Turán/Mantel-érték felett egy $K_3$-at is.
+- **Fibonacci-számok és skatulyaelv paritásvektorokon.** $F_0 = 0$, $F_1 = 1$, $F_n = F_{n-1} + F_{n-2}$ ($n \ge 2$); különböző páronként összegzett halmazoknál a Zeckendorf-felbontás és a bináris paritásvektorok ($2^k$) adnak direkt skatulyaelvi becslést.
+- **Kettős leszámlálás, anagrammák és logikai szita.** Részhalmaz-párok fordított sorrendű leszámlálása ($\sum \binom{n}{k}\binom{k}{m} = \binom{n}{m}2^{n-m}$), ismétléses permutációk résekkel, és korlátos változós egyenletek / univerzális metszetek kizárása szitaformulával.
+
+---
+
+## 75. feladat
+
+Egy 13 csúcsú fában van két 6 fokú csúcs. Mutassuk meg, hogy a fában nincs 3 fokú csúcs!
+
+**Megoldás.**
+
+Egy $n = 13$ csúcsú fának $n - 1 = 12$ éle van, így a kézfogási lemma szerint a csúcsok fokszámának összege
+$$\sum_{v \in V} \deg(v) = 2|E| = 2 \cdot 12 = 24.$$
+Mivel a fa összefüggő és $n \ge 2$, nincsenek benne izolált pontok, azaz minden csúcs foka legalább 1: $\deg(v) \ge 1$.
+
+Jelölje a két 6 fokú csúcsot $u$ és $v$, a maradék 11 csúcs fokszámait pedig $d_1, d_2, \dots, d_{11}$. Ekkor:
+$$\deg(u) + \deg(v) + \sum_{i=1}^{11} d_i = 6 + 6 + \sum_{i=1}^{11} d_i = 24 \implies \sum_{i=1}^{11} d_i = 12.$$
+Mivel mind a 11 darab $d_i$ szám pozitív egész ($d_i \ge 1$), összegük csak úgy lehet 12, ha közülük 10 darab értéke 1, és 1 darab értéke 2:
+$$10 \cdot 1 + 1 \cdot 2 = 12.$$
+Ha ugyanis létezne olyan csúcs, amelynek foka legalább 3 (azaz valamelyik $d_i \ge 3$), akkor a maradék 10 csúcs foka legalább 1 lévén a fokszámösszeg legalább
+$$3 + 10 \cdot 1 = 13 > 12$$
+volna, ami ellentmondás.
+
+Tehát a fa fokszámsorozata szükségképpen $6, 6, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1$. Így a fában **nem lehet 3 fokú csúcs**. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — fokszámösszeg fákban.** Egy $n$ csúcsú fa élszáma mindig $|E| = n - 1$, és a fokszámok összege $2(n - 1)$. Mivel minden összefüggő, $n \ge 2$ csúcsú gráfban a minimális fokszám $\delta(G) \ge 1$, a nagy fokú csúcsok erősen korlátozzák a többi csúcs lehetséges fokait: az átlagos fokszám $\frac{2n-2}{n} < 2$, ezért minél nagyobb fokú csúcsok vannak a fában, annál több 1-edfokú csúcsnak (levélnek) kell lennie.
+:::
+
+---
+
+## 76. feladat
+
+Egy paintball meccsen mindenki hat másik embert talált el és a meccs után nincs két olyan ember, akit ugyanannyi találat ért. Hány fős társaság paintballozott egymással?
+
+**Megoldás.**
+
+**A társaság 13 fős volt.**
+
+Tekintsük a játékot egy olyan irányított gráfként, ahol a csúcsok a résztvevők ($n$ ember), és egy $u \to v$ irányított él pontosan akkor fut, ha $u$ eltalálta $v$-t.
+
+- Mivel mindenki pontosan 6 másik embert talált el, minden csúcs kimenő foka $d^+(v) = 6$. Így az élek (összes leadott érvényes találat) száma:
+  $$|E| = \sum_{v \in V} d^+(v) = 6n.$$
+- Egy $v$ csúcs bejövő foka $d^-(v)$ azt adja meg, hogy $v$-t hány találat érte. Mivel nincs két ember, akit ugyanannyi találat ért volna, a $\{d^-(v) : v \in V\}$ bejövő fokok mind különböző nemnegatív egész számok.
+- Mindenki legfeljebb a többi $n - 1$ másik embertől kaphatott találatot, így minden csúcsra $0 \le d^-(v) \le n - 1$.
+- Mivel $n$ darab csúcs van, a lehetséges értékek száma szintén $n$ (a $\{0, 1, 2, \dots, n - 1\}$ halmaz), és ezek mind különbözők, így a bejövő fokok pontosan a $0, 1, 2, \dots, n - 1$ számok valamilyen sorrendben.
+
+A bejövő fokok összege:
+$$\sum_{v \in V} d^-(v) = 0 + 1 + 2 + \dots + (n - 1) = \frac{(n - 1)n}{2}.$$
+Mivel minden élnek van egy kezdőpontja és egy végpontja, az összes kimenő fok összege megegyezik az összes bejövő fok összegével:
+$$6n = \frac{(n - 1)n}{2}.$$
+Mivel mindenki 6 embert talált el, $n \ge 7 > 0$, így oszthatunk $n$-nel:
+$$6 = \frac{n - 1}{2} \implies n - 1 = 12 \implies n = 13.$$
+
+*Létezik is ilyen 13 fős játék.* Az eddigiek csak azt mutatták meg, hogy más létszám nem lehetséges; azt is ellenőrizni kell, hogy $13$ fővel a feltételek teljesíthetők. Legyenek a játékosok $E_0, E_1, \dots, E_{12}$, és $E_j$-t érje pontosan $j$ találat. Az alábbi táblázat egy megfelelő meccset ad meg (minden sorban hat név áll, és az $E_j$ név pontosan $j$ sorban fordul elő — ez oszloponként megszámolva könnyen ellenőrizhető):
+
+| játékos | akiket eltalált |
+|:-:|:--|
+| $E_0$ | $E_5, E_8, E_9, E_{10}, E_{11}, E_{12}$ |
+| $E_1$ | $E_5, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
+| $E_2$ | $E_5, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
+| $E_3$ | $E_4, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
+| $E_4$ | $E_3, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
+| $E_5$ | $E_4, E_6, E_8, E_{10}, E_{11}, E_{12}$ |
+| $E_6$ | $E_4, E_5, E_8, E_{10}, E_{11}, E_{12}$ |
+| $E_7$ | $E_4, E_6, E_8, E_{10}, E_{11}, E_{12}$ |
+| $E_8$ | $E_3, E_6, E_7, E_9, E_{11}, E_{12}$ |
+| $E_9$ | $E_3, E_6, E_7, E_8, E_{11}, E_{12}$ |
+| $E_{10}$ | $E_2, E_6, E_7, E_8, E_9, E_{12}$ |
+| $E_{11}$ | $E_2, E_6, E_8, E_9, E_{10}, E_{12}$ |
+| $E_{12}$ | $E_1, E_5, E_8, E_9, E_{10}, E_{11}$ |
+
+(Senki sem lőtte önmagát. A táblázatot mohón készítettük: a legtöbb találatot igénylő $E_{12}$-től lefelé haladva minden $E_j$-hez azt a $j$ játékost választottuk lövőnek, akinek a legtöbb lövése maradt még.)
+
+::: elmelet
+**Elméleti háttér — irányított gráfok fokszámösszege és a skatulyaelv.** Bármely irányított gráfban az összes kimenő fok összege megegyezik az összes bejövő fok összegével és az élek számával: $\sum d^+(v) = \sum d^-(v) = |E|$. Ha $n$ csúcson $n$ darab különböző fokszám szerepel a $\{0, 1, \dots, n-1\}$ tartományból, akkor azok szükségképpen a $0, 1, \dots, n-1$ számok teljes permutációját alkotják, így összegük determinisztikusan $\binom{n}{2}$.
+:::
+
+---
+
+## 77. feladat
+
+Mutasd meg, hogy ha egy egyszerű gráfban minden pont foka legalább három, akkor a gráfban van páros hosszúságú kör!
+
+**Megoldás.**
+
+Tekintsük a gráf egy **leghosszabb egyszerű útját**:
+$$P = v_1 v_2 \dots v_m.$$
+
+1. **A kezdőpont szomszédai mind a pályára illeszkednek:**
+   Mivel $P$ maximális hosszúságú egyszerű út a gráfban, a $v_1$ végpont nem köthető össze egyetlen olyan csúccsal sem, amely nem szerepel a $P$ úton (ellenkező esetben a sétát az új csúccsal meghosszabbítva egy $m+1$ csúcsú egyszerű utat kapnánk, ami ellentmondana $P$ maximalitásának).
+   Ezért $v_1$ minden szomszédja szükségképpen a $P$ út csúcsai közül kerül ki:
+   $$N(v_1) \subseteq \{v_2, v_3, \dots, v_m\}.$$
+
+2. **Legalább három szomszéd az úton:**
+   Mivel $G$ egyszerű gráf és minden pont foka legalább $3$, a $v_1$ csúcsnak legalább 3 szomszédja van $P$-n. A közvetlen szomszédja $v_2$, így létezik még legalább két további szomszédja a $P$ úton.
+   Jelölje e két szomszédot $v_i$ és $v_j$, ahol indexeikre:
+   $$2 < i < j \le m.$$
+
+3. **Három egyszerű kör képzése:**
+   A $v_1 v_i$ és $v_1 v_j$ élek a $P$ út szakaszaival három egyszerű kört határoznak meg:
+   - $C_1 = v_1 v_2 \dots v_i v_1$, melynek hossza $i$;
+   - $C_2 = v_1 v_2 \dots v_j v_1$, melynek hossza $j$;
+   - $C_3 = v_1 v_i v_{i+1} \dots v_j v_1$, amely a $v_1 v_i$ élből, a $P$ út $v_i$-től $v_j$-ig tartó szakaszából ($j - i$ darab él) és a $v_j v_1$ élből áll. Ennek hossza:
+     $$|C_3| = 1 + (j - i) + 1 = j - i + 2.$$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  scale=1.1,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
+]
+  % P ut csucsai
+  \node[v, fill=yellow!20] (v1) at (0, 0) {$v_1$};
+  \node[v] (v2) at (1.2, 0) {$v_2$};
+  \node[font=\small] (dots1) at (2.2, 0) {$\dots$};
+  \node[v, fill=blue!15] (vi) at (3.2, 0) {$v_i$};
+  \node[font=\small] (dots2) at (4.2, 0) {$\dots$};
+  \node[v, fill=green!15] (vj) at (5.2, 0) {$v_j$};
+  \node[font=\small] (dots3) at (6.2, 0) {$\dots$};
+  \node[v] (vm) at (7.2, 0) {$v_m$};
+
+  % P ut szakaszai
+  \draw[very thick] (v1) -- (v2) -- (dots1) -- (vi) -- (dots2) -- (vj) -- (dots3) -- (vm);
+
+  % Hurkok (v1-bol vi-be es vj-be)
+  \draw[thick, blue!80!black] (v1) to[bend left=42] node[above, font=\scriptsize] {$v_1 v_i \text{ húr}$} (vi);
+  \draw[thick, red!80!black] (v1) to[bend left=50] node[above, font=\scriptsize] {$v_1 v_j \text{ húr}$} (vj);
+
+  % Feliratok a harom korre
+  \node[font=\footnotesize, blue!80!black] at (1.6, 0.42) {$C_1 \ (h=i)$};
+  \node[font=\footnotesize, red!80!black] at (3.2, 0.72) {$C_2 \ (h=j)$};
+  \node[font=\footnotesize, green!50!black] at (4.2, -0.5) {$C_3 \ (h=j-i+2)$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+4. **Paritásvizsgálat:**
+   - Ha $i$ páros, akkor $C_1$ egy **páros hosszúságú kör**.
+   - Ha $j$ páros, akkor $C_2$ egy **páros hosszúságú kör**.
+   - Ha mind $i$, mind $j$ páratlan szám, akkor a különbségük $j - i$ páros szám (két páratlan szám különbsége páros). Ekkor
+     $$|C_3| = j - i + 2$$
+     szintén **páros szám**, tehát $C_3$ egy **páros hosszúságú kör**.
+
+Mivel minden esetben találunk páros hosszúságú kört, a gráfban **biztosan van páros hosszúságú kör**. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — leghosszabb út technika és körparitás.** Az extremális gráfelmélet egyik legerősebb módszere a leghosszabb út vizsgálata: ha egy $P$ egyszerű út maximális hosszúságú, akkor végpontjaiból nem indulhat él a $P$-n kívüli csúcsokba, így minden szomszédjuk magán a $P$ úton helyezkedik el. Ha a minimális fokszám $\delta(G) \ge 3$, akkor a kezdőpontnak a közvetlen szomszédján kívül még legalább két éle (húrja) vezet az út későbbi pontjaiba, melyek három különböző kört határoznak meg. A három kör hosszai ($i$, $j$ és $j - i + 2$) közül a paritási összefüggések miatt legalább az egyik szükségszerűen páros.
+:::
+
+---
+
+## 78. feladat
+
+Adott $n \ge 5$ valós szám. Minden lehetséges módon számpárokat képeztünk belőlük, és vettük minden számpárban a számok összegét. Az így kapott $\binom{n}{2}$ összeg közül legalább $(n^2 - 3n + 4)/2$ racionális. Bizonyítsuk be, hogy akkor az összes összeg racionális. Következik-e a feltételből az is, hogy minden megadott szám racionális?
+
+**Megoldás.**
+
+Jelölje a megadott valós számokat $x_1, x_2, \dots, x_n$. Tekintsük azt az $n$ csúcsú $G$ egyszerű gráfot, amelynek csúcsai az indexek, és az $\{i, j\}$ él pontosan akkor van behúzva, ha az $x_i + x_j$ összeg racionális ($x_i + x_j \in \mathbb{Q}$).
+
+A komplementer gráf, $\overline{G}$ élei a nem racionális (irracionális) összegeknek felelnek meg.
+A racionális összegek száma legalább:
+$$|E(G)| \ge \frac{n^2 - 3n + 4}{2} = \binom{n-1}{2} + 1.$$
+Így a komplementer gráf élszáma legfeljebb:
+$$|E(\overline{G})| = \binom{n}{2} - |E(G)| \le \frac{n(n-1)}{2} - \frac{n^2 - 3n + 4}{2} = \frac{2n - 4}{2} = n - 2.$$
+
+1. **A $G$ gráf összefüggő:**
+   Ha $G$ nem volna összefüggő, akkor legalább 2 komponensre esne. Ha ezen komponensek csúcsszáma $k$ és $n - k$ ($1 \le k \le n - 1$), akkor $\overline{G}$-ban az összes komponensek közötti élnek szerepelnie kellene. Így
+   $$|E(\overline{G})| \ge k(n - k) \ge 1 \cdot (n - 1) = n - 1.$$
+   Ez ellentmond annak, hogy $|E(\overline{G})| \le n - 2$. Tehát $G$ összefüggő.
+
+2. **$G$-ben van háromszög (páratlan kör):**
+   Mantel tétele (illetve Turán tétele) szerint egy $n$ csúcsú háromszögmentes (speciálisan páros) egyszerű gráfban legfeljebb $\lfloor n^2/4 \rfloor$ él lehet. Hasonlítsuk össze $|E(G)|$ minimális értékét $\frac{n^2}{4}$-gyel $n \ge 5$ esetén:
+   $$|E(G)| - \frac{n^2}{4} \ge \frac{n^2 - 3n + 4}{2} - \frac{n^2}{4} = \frac{n^2 - 6n + 8}{4} = \frac{(n-2)(n-4)}{4}.$$
+   Mivel $n \ge 5$, $n - 2 \ge 3$ és $n - 4 \ge 1$, tehát $\frac{(n-2)(n-4)}{4} \ge \frac{3}{4} > 0$.
+   Mivel $|E(G)| > \lfloor n^2/4 \rfloor$, a $G$ gráf nem lehet páros, azaz **$G$-ben biztosan van háromszög** (páratlan kör).
+
+3. **A háromszög csúcsai racionálisak:**
+   Legyen a háromszög három csúcsa $a, b, c$. Ekkor:
+   $$x_a + x_b = q_1 \in \mathbb{Q}, \quad x_b + x_c = q_2 \in \mathbb{Q}, \quad x_c + x_a = q_3 \in \mathbb{Q}.$$
+   Összeadva és kivonva:
+   $$2x_a = (x_a + x_b) - (x_b + x_c) + (x_c + x_a) = q_1 - q_2 + q_3 \in \mathbb{Q} \implies x_a \in \mathbb{Q}.$$
+   Hasonlóan $x_b = \frac{q_1 + q_2 - q_3}{2} \in \mathbb{Q}$ és $x_c = \frac{-q_1 + q_2 + q_3}{2} \in \mathbb{Q}$.
+
+4. **Minden szám és minden összeg racionális:**
+   Mivel $x_a \in \mathbb{Q}$, és $G$ összefüggő, bármely $i$ csúcshoz vezet út $a$-ból $G$-ben: $a = v_0, v_1, \dots, v_m = i$.
+   Ha $x_{v_k} \in \mathbb{Q}$, és $v_k v_{k+1} \in E(G)$ (azaz $x_{v_k} + x_{v_{k+1}} \in \mathbb{Q}$), akkor
+   $$x_{v_{k+1}} = (x_{v_k} + x_{v_{k+1}}) - x_{v_k} \in \mathbb{Q}.$$
+   Indukcióval a komponens minden csúcsára, vagyis **minden $x_i$ szám racionális** ($x_i \in \mathbb{Q}$ minden $i = 1, \dots, n$-re).
+
+Mivel minden megadott szám racionális, bármely két szám összege $x_i + x_j$ is két racionális szám összege, tehát **az összes összeg racionális**.
+
+**Válasz a kérdésre:** Igen, a feltételből az is következik, hogy **mind az $n$ megadott szám racionális**. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — Mantel-tétel és algebrai összefüggőség.** Ha egy gráf éleinek száma meghaladja a $\lfloor n^2/4 \rfloor$ Turán-korlátot, a gráfban garantáltan van háromszög ($K_3$). Egy háromszög három élének összegeiből a csúcsok értékei lineárisan kifejezhetők (egy páratlan körön a váltakozó összeg a csúcs kétszeresét adja). Ha egy csúcs racionális, az összefüggőség révén az egész komponens összes csúcsa racionálissá válik.
+
+*A Mantel-tétel bizonyítása.* Legyen $H$ egy $n$ csúcsú, $e$ élű háromszögmentes gráf. Ha $xy$ él, akkor $x$-nek és $y$-nak nincs közös szomszédja (különben háromszög volna), így $\deg(x) + \deg(y) \le n$. Ezt minden élre összeadva a bal oldalon minden $v$ csúcs $\deg(v)$-szer szerepel ($\deg(v)$ élnek végpontja), tehát
+$$\sum_{v} \deg(v)^2 \le n\,e.$$
+A számtani és négyzetes közép közti egyenlőtlenség (Cauchy–Schwarz) szerint $\sum_v \deg(v)^2 \ge \frac{1}{n}\Big(\sum_v \deg(v)\Big)^2 = \frac{(2e)^2}{n}$. A kettőt összevetve $\frac{4e^2}{n} \le ne$, azaz $e \le \frac{n^2}{4}$. (A korlát éles: a $K_{\lfloor n/2\rfloor, \lceil n/2\rceil}$ teljes páros gráf háromszögmentes, és $\lfloor n^2/4 \rfloor$ éle van.)
+:::
+
+---
+
+## 79. feladat
+
+Bizonyítsd be, hogy minden pozitív egész szám felírható különböző Fibonacci számok összegeként.
+
+**Megoldás.**
+
+A Fibonacci-sorozat elemei: $F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, F_6 = 8, F_7 = 13, \dots$
+A kétértelműség elkerülése végett tekintsük a szigorúan növekvő sorozatot a 2. tagtól:
+$$f_1 = F_2 = 1, \quad f_2 = F_3 = 2, \quad f_3 = F_4 = 3, \quad f_4 = F_5 = 5, \quad f_5 = F_6 = 8, \quad \dots$$
+ahol $f_k = F_{k+1}$ ($k \ge 1$).
+
+Az állítást $N$ szerinti teljes indukcióval bizonyítjuk a **mohó algoritmus** segítségével:
+- **Bázis:** $N = 1 = f_1 = F_2$ (vagy $F_1$), az állítás igaz.
+- **Indukciós feltevés:** Tegyük fel, hogy minden $1 \le k < N$ egész szám felírható az $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként.
+- **Indukciós lépés:** Tekintsük az $N$ számot. Válasszuk ki a legnagyobb olyan $F_m$ Fibonacci-számot ($m \ge 2$), amely még nem haladja meg $N$-et:
+  $$F_m \le N < F_{m+1}.$$
+  - Ha $N = F_m$, akkor $N$ maga egy Fibonacci-szám, a felírás készen van.
+  - Ha $N > F_m$, akkor szükségképpen $N \ge 4$ és $m \ge 4$ (hiszen $1 = F_2, 2 = F_3, 3 = F_4$), így képezve az $N' = N - F_m$ maradékot világos, hogy $1 \le N' < N$ és $F_{m-1} \ge F_3 = 2$.
+    Az indukciós feltevés szerint $N'$ felírható a $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként:
+    $$N' = F_{i_1} + F_{i_2} + \dots + F_{i_r}, \quad \text{ahol } 2 \le i_1 < i_2 < \dots < i_r.$$
+    Megmutatjuk, hogy a legnagyobb felhasznált indexre $i_r < m$, azaz $F_m$ biztosan nem szerepel $N'$ felbontásában.
+    Mivel $F_{m+1} = F_m + F_{m-1}$, a definícióból:
+    $$N' = N - F_m < F_{m+1} - F_m = F_{m-1}.$$
+    Mivel $N' < F_{m-1}$, a felbontásban szereplő minden tagra $F_{i_j} \le N' < F_{m-1} < F_m$.
+    Ezért $i_r \le m - 2 < m$.
+
+Így $N = F_m + N' = F_m + F_{i_1} + \dots + F_{i_r}$ csupa különböző Fibonacci-szám összege. $\blacksquare$
+
+*(Megjegyzés: ez a bizonyítás azt is mutatja, hogy $N$ felírható olyan különböző Fibonacci-számok összegeként, amelyek között nincsenek szomszédosak — ez a híres Zeckendorf-tétel.)*
+
+::: elmelet
+**Elméleti háttér — Zeckendorf-tétel és mohó felbontás.** A Fibonacci-számok rekurziójából ($F_{m+1} - F_m = F_{m-1}$) következik, hogy a legnagyobb $\le N$ Fibonacci-szám levonása után maradó rész szigorúan kisebb, mint az azt megelőző $F_{m-1}$. Emiatt a mohó algoritmus nemcsak különböző, hanem nem szomszédos Fibonacci-számok összegére bontja fel a számot, és ez az előállítás egyértelmű (Zeckendorf-tétel).
+:::
+
+---
+
+## 80. feladat
+
+Hozd zárt alakra a következő kifejezést és igazold az egyenlőséget a kettős leszámlálás módszerével:
+$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}$$
+
+**Megoldás.**
+
+**A zárt alak: $\mathbf{\binom{n}{m} 2^{n-m}}$.**
+
+**Bizonyítás kettős leszámlálással:**
+
+Tekintsünk egy $n$ fős társaságot. A célunk megszámolni, hogy hányféleképpen lehet kiválasztani a társaságból egy tetszőleges $k$ fős bizottságot, és a bizottság tagjai közül egy $m$ fős elnökséget ($m \le k \le n$).
+
+- **1. számlálás (előbb a bizottság, majd az elnökség):**
+  Rögzítsük a bizottság létszámát: legyen ez $k$ ($m \le k \le n$).
+  1. Az $n$ emberből a $k$ fős bizottságot $\binom{n}{k}$ módon választhatjuk ki.
+  2. A kiválasztott $k$ tag közül az $m$ fős elnökséget $\binom{k}{m}$ módon jelölhetjük ki.
+  Mivel a bizottság mérete $k = m, m+1, \dots, n$ lehet, az összes lehetőség száma az esetek összege:
+  $$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}.$$
+
+- **2. számlálás (előbb az elnökség, majd a többi bizottsági tag):**
+  1. Először közvetlenül az egész $n$ fős társaságból válasszuk ki az $m$ fős elnökséget: erre $\binom{n}{m}$ lehetőség van.
+  2. A maradék $n - m$ ember mindegyikéről függetlenül döntsük el, hogy tagja legyen-e a bizottságnak (mint sima bizottsági tag) vagy sem. Mivel minden személyre 2 lehetőség van (bekerül / nem kerül be), a maradék emberekből a bizottságot $2^{n-m}$ féleképpen egészíthetjük ki.
+  Így a lehetőségek száma:
+  $$\binom{n}{m} 2^{n-m}.$$
+
+Mivel mindkét eljárás ugyanazokat a struktúrákat (elnökség $\subseteq$ bizottság $\subseteq$ társaság) számolja meg, a két kifejezés egyenlő:
+$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m} = \binom{n}{m} 2^{n-m}. \quad \blacksquare$$
+
+*(Algebrai ellenőrzés: $\binom{n}{k}\binom{k}{m} = \frac{n!}{k!(n-k)!}\frac{k!}{m!(k-m)!} = \frac{n!}{m!(n-m)!}\frac{(n-m)!}{(k-m)!(n-k)!} = \binom{n}{m}\binom{n-m}{k-m}$. Összegezve $j = k - m$-re: $\binom{n}{m} \sum_{j=0}^{n-m}\binom{n-m}{j} = \binom{n}{m}2^{n-m}$.)*
+
+::: elmelet
+**Elméleti háttér — kettős leszámlálás részhalmazpárokra.** Részhalmazpárok $\{(A, B) : B \subseteq A \subseteq S, |B| = m\}$ megszámlálásakor a sorrend felcserélhető: $A$ választása után $B$ kijelölése a $\sum \binom{n}{k}\binom{k}{m}$ összeget adja, míg $B$ azonnali rögzítése után $A \setminus B$ az $S \setminus B$ tetszőleges részhalmaza lehet, ami $\binom{n}{m}2^{n-m}$ lehetőséget ad.
+:::
+
+---
+
+## 81. feladat
+
+17 doboz mindegyikében piros, kék, sárga és zöld golyók vannak. Bizonyítsuk be, hogy található két olyan doboz, amelyekben együttvéve mind a négyféle golyóból páros sok van!
+
+**Megoldás.**
+
+Jellemezzünk minden dobozt a benne található négyféle golyó számának paritásával! Rendeljünk a dobozhoz egy $(p_1, p_2, p_3, p_4) \in \{0, 1\}^4$ paritásvektort, ahol a koordináták értéke $0$, ha a megfelelő színű golyóból páros sok van a dobozban, és $1$, ha páratlan sok:
+- $p_1$: piros golyók paritása,
+- $p_2$: kék golyók paritása,
+- $p_3$: sárga golyók paritása,
+- $p_4$: zöld golyók paritása.
+
+Két dobozban egy adott színű golyók összege pontosan akkor páros, ha a két dobozban az adott szín paritása megegyezik:
+- páros + páros = páros ($0 + 0 \equiv 0 \pmod 2$),
+- páratlan + páratlan = páros ($1 + 1 \equiv 0 \pmod 2$),
+- páros + páratlan = páratlan ($0 + 1 \equiv 1 \pmod 2$).
+
+Tehát két dobozban együttvéve **mind a négyféle golyóból pontosan akkor van páros sok**, ha a hozzájuk tartozó paritásvektor mind a 4 koordinátában megegyezik, azaz **a két dobozhoz pontosan ugyanaz a paritásvektor tartozik**.
+
+Hány különböző paritásvektor létezik?
+Mivel mind a 4 koordináta 2 lehetséges értéket vehet fel ($0$ vagy $1$), a lehetséges paritásvektorok száma:
+$$2^4 = 16.$$
+Mivel 17 dobozunk van, de csak 16 különböző paritásvektor, a **skatulya-elv** szerint létezik legalább két olyan doboz, amelyhez ugyanaz a paritásvektor tartozik.
+
+Ebben a két dobozban mind a négyféle golyó összege páros. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — skatulyaelv $\mathbb{Z}_2^d$ felett.** Ha $d$ darab független paritási feltételt vizsgálunk, az állapotok a $d$ dimenziós bináris tér elemei, melynek mérete $2^d$. Ha több mint $2^d$ objektumunk van, a skatulyaelv miatt legalább kettő azonos állapotú lesz. Mivel modulo $2$ a különbség megegyezik az összeggel ($x + y \equiv 0 \iff x \equiv y$), az azonos állapotú párok összege minden koordinátában páros.
+:::
+
+---
+
+## 82. feladat
+
+Hány olyan egymilliónál kisebb pozitív egész szám van, melyben a számjegyek összege 25?
+
+**Megoldás.**
+
+**53 262 ilyen szám van.**
+
+Egy egymilliónál kisebb pozitív egész szám legfeljebb 6 számjegyből áll. Írjuk fel a számokat 6 jegyű formában, szükség esetén balról vezető nullákkal kiegészítve:
+$$d_1 d_2 d_3 d_4 d_5 d_6, \quad \text{ahol } 0 \le d_i \le 9 \text{ minden } i \in \{1, \dots, 6\}\text{-ra}.$$
+A feladat feltétele:
+$$d_1 + d_2 + d_3 + d_4 + d_5 + d_6 = 25.$$
+*(Mivel a számjegyek összege $25 > 0$, a csupa 0 számjegyű $0$ nem adódhat, így minden megoldás automatikusan egy pozitív egész számnak felel meg.)*
+
+Ez egy diofantikus egyenlet nemnegatív egész megoldásainak száma a $d_i \le 9$ felső korláttal. Használjuk a **logikai szita formulát**!
+
+1. **Alaphalmaz korlát nélkül:**
+   A $d_1 + \dots + d_6 = 25$ egyenlet nemnegatív egész ($d_i \ge 0$) megoldásainak száma (25 golyó szétosztása 6 dobozba):
+   $$|S| = \binom{25 + 6 - 1}{6 - 1} = \binom{30}{5} = \frac{30 \cdot 29 \cdot 28 \cdot 27 \cdot 26}{120} = 142\,506.$$
+
+2. **Rossz tulajdonságok ($A_i$: $d_i \ge 10$):**
+   - **Egy feltétel sérül:** Ha $d_i \ge 10$, legyen $d_i' = d_i - 10 \ge 0$. Ekkor az új változók összege $25 - 10 = 15$:
+     $$|A_i| = \binom{15 + 6 - 1}{5} = \binom{20}{5} = \frac{20 \cdot 19 \cdot 18 \cdot 17 \cdot 16}{120} = 15\,504.$$
+     Mivel 6 számjegy van, $\binom{6}{1} = 6$ ilyen eset van.
+   - **Két feltétel sérül:** Ha $d_i \ge 10$ és $d_j \ge 10$ ($i \ne j$), akkor az összegből $20$-at levonva az új változók összege $25 - 20 = 5$:
+     $$|A_i \cap A_j| = \binom{5 + 6 - 1}{5} = \binom{10}{5} = \frac{10 \cdot 9 \cdot 8 \cdot 7 \cdot 6}{120} = 252.$$
+     Ilyen párból $\binom{6}{2} = 15$ van.
+   - **Három vagy több feltétel sérül:** Három számjegy összege már legalább $3 \cdot 10 = 30 > 25$ lenne, így nem sérülhet 3 vagy több feltétel: $|A_i \cap A_j \cap A_k| = 0$.
+
+A szitaformula szerint a jó megoldások száma:
+$$N = |S| - \binom{6}{1}|A_1| + \binom{6}{2}|A_1 \cap A_2| = \binom{30}{5} - 6 \binom{20}{5} + 15 \binom{10}{5}$$
+$$N = 142\,506 - 6 \cdot 15\,504 + 15 \cdot 252 = 142\,506 - 93\,024 + 3\,780 = \mathbf{53\,262}.$$
+
+::: elmelet
+**Elméleti háttér — szitaformula számjegyösszegre.** Felső korláttal terhelt összegek számlálásánál ($x_1 + \dots + x_n = K$, $0 \le x_i \le M$) a standard módszer a logikai szita: a komplementer feltételek ($x_i \ge M + 1$) változócserével ($x_i' = x_i - (M+1)$) sima nemnegatív diofantikus egyenletekre vezetnek, melyek megoldásszáma az $\binom{K' + n - 1}{n - 1}$ képlettel adódik.
+:::
+
+---
+
+## 83. feladat
+
+Hány anagrammája van a KRASZNAHORKAI szónak, amelyben
+
+a) nem követi egymást közvetlenül három A betű?
+
+b) semelyik két A nincs egymás mellett?
+
+**Megoldás.**
+
+Számoljuk meg a KRASZNAHORKAI szó betűit:
+- K: 2 db,
+- R: 2 db,
+- A: 3 db,
+- S: 1 db,
+- Z: 1 db,
+- N: 1 db,
+- H: 1 db,
+- O: 1 db,
+- I: 1 db.
+
+Összesen: $2 + 2 + 3 + 1 + 1 + 1 + 1 + 1 + 1 = 13$ betű.
+Az összes lehetséges anagramma száma (ismétléses permutáció):
+$$N_{\text{összes}} = \frac{13!}{2! \, 2! \, 3! \, 1! \, 1! \, 1! \, 1! \, 1! \, 1!} = \frac{13!}{24} = 259\,459\,200.$$
+
+**a) Nem követi egymást közvetlenül három A betű:**
+
+Számoljuk ki a komplementer esetet: hány olyan anagramma van, ahol a három A egymás mellett áll, vagyis tartalmazza az „AAA” blokkot.
+
+Kössük össze a három A betűt egyetlen szimbólummá: $[AAA]$.
+Ekkor a felhasznált elemek:
+$$\{[AAA], K, K, R, R, S, Z, N, H, O, I\},$$
+ez összesen $13 - 3 + 1 = 11$ elem, melyek között 2 darab K és 2 darab R van.
+Ezek sorrendjeinek száma:
+$$\frac{11!}{2! \, 2!} = \frac{11!}{4} = 9\,979\,200.$$
+
+A keresett anagrammák száma tehát az összes esetből a komplementer levonásával:
+$$N_{\text{összes}} - \frac{11!}{4} = \frac{13!}{24} - \frac{11!}{4} = \frac{11!}{4} \left(\frac{13 \cdot 12}{6} - 1\right) = \frac{11!}{4} (26 - 1) = 25 \cdot 9\,979\,200 = \mathbf{249\,480\,000}.$$
+
+**b) Semelyik két A nincs egymás mellett:**
+
+Először helyezzük el a többi $13 - 3 = 10$ darab betűt: $\{K, K, R, R, S, Z, N, H, O, I\}$.
+Ezek száma:
+$$\frac{10!}{2! \, 2!} = \frac{10!}{4} = 907\,200.$$
+
+A 10 lehelyezett betű között és a két végén összesen $10 + 1 = 11$ lehetséges hely van:
+$$\_ \, B_1 \, \_ \, B_2 \, \_ \, B_3 \, \_ \, \dots \, \_ \, B_{10} \, \_$$
+Ahhoz, hogy semelyik két A ne kerüljön egymás mellé, ezen 11 hely közül kell kiválasztanunk 3-at, mindegyikbe pontosan egy A betűt téve. Erre $\binom{11}{3}$ lehetőség van:
+$$\binom{11}{3} = \frac{11 \cdot 10 \cdot 9}{6} = 165.$$
+
+A kedvező anagrammák száma a szorzási szabály szerint:
+$$\frac{10!}{4} \cdot \binom{11}{3} = 907\,200 \cdot 165 = \mathbf{149\,688\,000}.$$
+
+::: elmelet
+**Elméleti háttér — anagrammák és tiltott szomszédságok.** Ismétléses permutációnál az azonos betűk megkülönböztethetetlenek. (a) Egymás melletti betűknél a betűcsoportot egyetlen új szimbólumként kezeljük („összeragasztás”), majd a komplementer elvvel vonjuk le az összesből. (b) Ha semelyik két azonos betű nem lehet szomszédos, a többi betűt rendezzük el először, és a köztük keletkező résekbe skatulyázzuk be az azonos betűket kombinációval ($\binom{m+1}{k}$).
+:::
+
+---
+
+## 84. feladat
+
+Egy trafikban $k$ fajta képeslap kapható. Hányféleképpen küldhetünk belőlük $n$ barátunknak 2–2 különbözőt úgy, hogy egy fajta képeslapot több barátunknak is elküldhetünk, de azt szeretnénk, hogy ne legyen olyan, amit mindegyiküknek elküldtünk?
+
+**Megoldás.**
+
+**$\mathbf{\binom{k}{2}^n - k(k - 1)^n + \binom{k}{2}}$ féleképpen.**
+
+Egy barátnak a $k$ fajta képeslapból 2 különbözőt küldünk, erre $\binom{k}{2}$ lehetőség van.
+Ha semmilyen megkötés nincs, az $n$ barátnak összesen
+$$\binom{k}{2}^n$$
+féleképpen küldhetünk képeslapokat.
+
+Azt szeretnénk kizárni, hogy legyen olyan képeslapfajta, amelyet **mind az $n$ barát megkap**.
+Használjuk a **logikai szita formulát**!
+Jelölje $A_i$ ($i = 1, \dots, k$) azon választások halmazát, ahol az $i$-edik fajta képeslapot mind az $n$ barát megkapta.
+
+- **Egy rögzített képeslapot ($i$) mindenki megkapott ($|A_i|$):**
+  Ekkor az $i$-edik képeslapot minden barát megkapta, így minden barát számára a második képeslapot a maradék $k - 1$ képeslap közül kell kiválasztani: erre barátonként $k - 1$ lehetőség van.
+  Az $n$ barátra függetlenül: $(k - 1)^n$.
+  Ilyen képeslapból $\binom{k}{1} = k$ darab van.
+
+- **Két rögzített képeslapot ($i$ és $j$) mindenki megkapott ($|A_i \cap A_j|$):**
+  Mivel minden barát pontosan 2 képeslapot kap, ha az $i$-ediket és a $j$-ediket is mindenki megkapta, akkor minden barát pontosan ezt a $\{i, j\}$ párt kapta meg! Erre barátonként csak 1 lehetőség van, így $n$ barátra: $1^n = 1$.
+  Ilyen párból $\binom{k}{2}$ darab van.
+
+- **Három vagy több rögzített képeslapot mindenki megkapott:**
+  Mivel minden barát legfeljebb 2 képeslapot kap, lehetetlen, hogy 3 vagy több különböző képeslapot mindenki megkapjon:
+  $$|A_{i_1} \cap A_{i_2} \cap A_{i_3}| = 0.$$
+
+A szitaformula szerint a jó elrendezések száma:
+$$N = \binom{k}{2}^n - \sum_{i=1}^k |A_i| + \sum_{1 \le i < j \le k} |A_i \cap A_j| = \binom{k}{2}^n - k(k - 1)^n + \binom{k}{2}.$$
+
+*(Ellenőrzés kis értékekre: $k = 3, n = 2$ esetén minden barát $2$-t kap $3$ képeslapból, így skatulyaelv szerint biztosan lesz közös lapjuk — és valóban $\binom{3}{2}^2 - 3 \cdot 2^2 + \binom{3}{2} = 9 - 12 + 3 = 0$. Ha viszont $k = 3, n = 3$, akkor a három barátnak a $\{1,2\}, \{2,3\}, \{1,3\}$ párokat oszthatjuk ki tetszőleges $3! = 6$ sorrendben, és a képletből is $3^3 - 3 \cdot 2^3 + 3 = 27 - 24 + 3 = 6$ adódik!)*
+
+::: elmelet
+**Elméleti háttér — szitaformula és metszetek leállása.** A szitaformula alkalmazásakor a magasabb rendű metszetek gyakran strukturális okokból üressé válnak: mivel egy személy kapacitása $2$ képeslap, semelyik személy nem kaphat $3$ közös képeslapot, így a háromszoros és magasabb metszetek mind $0$-k. A formula emiatt mindössze három tagból áll.
+:::
+
+# 2025 - normál - ZH 2 megoldások
+
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Euler-formula és nagy bőségű síkgráfok.** Összefüggő síkgráfra $n - e + t = 2$; ha a gráf tartalmaz kört és minden körének hossza legalább $p \ge 3$, akkor $pt \le 2e$, ahonnan $e \le \frac{p}{p-2}(n - 2)$.
+- **Gráfparaméterek és Gallai-tételek.** Minden $n$ csúcsú gráfra $\alpha(G) + \tau(G) = n$, és izolált csúcsok nélkül $\nu(G) + \varrho(G) = n$; felső korlát $\alpha$-ra a klikk-partíció, teljes párosítással $\nu = \varrho = n/2$.
+- **Dirac-tétel.** Ha egy $n \ge 3$ csúcsú egyszerű gráfban minden csúcs foka legalább $n/2$, akkor van benne Hamilton-kör.
+- **Euler-séták és ceruzafelemelések.** Egy izolált csúcs nélküli összefüggő gráf $2k$ ($k \ge 1$) páratlan fokú csúccsal minimálisan $k$ élidegen vonallal rajzolható le ($k - 1$ ceruzafelemeléssel).
+- **Turán-gráf és $k$-kromatikus gráfok élszáma.** Az $n$ csúcsú, $\chi(G) = k$ ($1 \le k \le n$) kromatikus számú egyszerű gráfok közül a kiegyensúlyozott osztályméretű teljes $k$ osztályú $T(n, k)$ Turán-gráfnak van a legtöbb éle.
+- **Hall- és Frobenius-tétel.** Az $(A, B)$ osztályú páros gráfban pontosan akkor van teljes párosítás, ha $|A| = |B|$ és minden $X \subseteq A$-ra $|N(X)| \ge |X|$.
+- **Petersen $2$-faktor-tétele.** Minden $2k$-reguláris ($k \ge 1$) egyszerű gráfban létezik feszítő $2$-reguláris részgráf ($2$-faktor), amely diszjunkt körök uniójára esik szét.
+
+---
+
+## 1. feladat
+
+Milyen $n$-re létezik olyan $n$ csúcsú egyszerű síkgráf, amelyben minden kör hossza legalább 6, az élek száma legalább $\frac{3}{2}n$?
+
+**Megoldás.**
+
+**Egyetlen $n \ge 1$ értékre sem létezik ilyen gráf.** *(Természetesen nemüres gráfokat tekintünk, tehát $n \ge 1$.)*
+
+Legyen $G$ egy $n \ge 1$ csúcsú, $e$ élű egyszerű síkgráf, amelyben minden kör hossza legalább $6$. Megmutatjuk, hogy ekkor szükségszerűen $e < \frac{3}{2}n$.
+
+**1. eset: $G$ összefüggő.**
+
+- Ha $G$ **körmentes**, akkor fa, így $e = n - 1$. Mivel $n \ge 1$, fennáll az
+  $$e = n - 1 < \frac{3}{2}n$$
+  egyenlőtlenség (hiszen $\frac{3}{2}n - (n - 1) = \frac{n}{2} + 1 > 0$).
+- Ha $G$ **tartalmaz kört**, akkor egy síkbeli lerajzolásában legyen $t$ a tartományok száma. Mivel $G$ összefüggő és tartalmaz kört, minden egyes $T$ tartomány határvonala tartalmaz legalább egy kört. *(Valóban: ha valamely $T$ tartomány határán nem lenne kör, akkor minden határéle csak híd lehetne, így $T$ körbeérne mindegyikük két oldalán; ekkor az összefüggőség miatt $G$ minden éle ehhez a fához tartozna, ami ellentmond annak, hogy $G$-ben van kör.)* Mivel $G$-ben minden kör hossza legalább $6$, minden tartomány határának hossza (azaz a határán végigjárható zárt séta élszáma, a hidakat kétszer számolva) legalább $6$.
+
+  Számoljuk össze kétféleképpen az illeszkedő $(\text{él}, \text{tartomány})$ párokat (minden hidat kétszer számolva annak a tartománynak a határán, amelyikbe benyúlik):
+  - Tartományonként legalább $6$ határél van, így a párok száma legalább $6t$.
+  - Minden él két oldalán egy-egy (esetleg azonos) tartomány fekszik, így minden él legfeljebb $2$-szer szerepel, vagyis a párok száma legfeljebb $2e$.
+
+  Ebből:
+  $$6t \le 2e \implies t \le \frac{e}{3}.$$
+  Az összefüggő síkgráfokra érvényes **Euler-formula** szerint $n - e + t = 2$. Behelyettesítve a $t$-re kapott felső becslést:
+  $$2 = n - e + t \le n - e + \frac{e}{3} = n - \frac{2}{3}e \implies \frac{2}{3}e \le n - 2 \implies e \le \frac{3}{2}n - 3 < \frac{3}{2}n.$$
+
+**2. eset: $G$ nem összefüggő.**
+
+Legyenek $G$ összefüggő komponensei $G_1, \dots, G_c$ ($c \ge 2$), amelyek csúcsszáma $n_1, \dots, n_c \ge 1$ és élszáma $e_1, \dots, e_c$ ($\sum_{i=1}^c n_i = n$, $\sum_{i=1}^c e_i = e$). Minden egyes $G_i$ komponens maga is összefüggő egyszerű síkgráf, amelyben minden kör hossza legalább $6$, így az 1. eset alapján minden $i = 1, \dots, c$-re $e_i < \frac{3}{2}n_i$. Ezeket összegezve:
+$$e = \sum_{i=1}^{c} e_i < \sum_{i=1}^{c} \frac{3}{2}n_i = \frac{3}{2}n.$$
+*(Alternatív indoklás: a $c$ komponenst a külső tartományon keresztül $c - 1$ új éllel összeköthetjük egyetlen összefüggő egyszerű síkgráffá $n$ csúccsal és $e' = e + c - 1 \ge e$ éllel úgy, hogy nem keletkezik új kör; így az 1. esetből $e \le e' < \frac{3}{2}n$.)*
+
+Minden $n \ge 1$-re tehát $e < \frac{3}{2}n$, ami ellentmond az $e \ge \frac{3}{2}n$ feltételnek. Így egyetlen $n$-re sem létezik ilyen gráf. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — adott bőségű síkgráfok élszáma és kis fokú csúcs.** Ha egy összefüggő síkgráf tartalmaz kört, és legrövidebb körének hossza (a **bősége**) legalább $p \ge 3$, akkor a $pt \le 2e$ és az $n - e + t = 2$ Euler-formula együttesen adja az
+$$e \le \frac{p}{p-2}(n - 2)$$
+korlátot ($p = 3$-ra $e \le 3n - 6$, $p = 4$-re $e \le 2n - 4$, $p = 6$-ra $e \le \frac{3}{2}n - 3$). Ebből a kézfogási lemmával azonnal következik, hogy minden legalább $6$ bőségű egyszerű síkgráfban $\sum \deg(v) = 2e < 3n$, vagyis **mindig van legfeljebb $2$-edfokú csúcs** ($\delta(G) \le 2$, így a gráf $3$ színnel is mindig színezhető).
+:::
+
+---
+
+## 2. feladat
+
+Legyen a $G$ gráf csúcshalmaza a $8 \times 8$-as sakktábla mezőinek halmaza, és két mező között pontosan akkor legyen él, ha át lehet lépni egyikről a másikra futóval (a futó átlósan tud lépni, ÉNY, ÉK, DNY, DK irányokba, akármekkora távolságra). Mennyi $\alpha(G)$, $\tau(G)$, $\varrho(G)$, $\nu(G)$?
+
+**Megoldás.**
+
+**$\alpha(G) = 14$, $\tau(G) = 50$, $\nu(G) = 32$, $\varrho(G) = 32$.**
+
+Indexeljük a sakktábla mezőit $(r, c)$ párokkal ($1 \le r, c \le 8$), ahol $r$ a sor, $c$ az oszlop sorszáma. A gráf csúcsszáma $|V(G)| = 64$. Két különböző $(r_1, c_1)$ és $(r_2, c_2)$ mező között pontosan akkor van él, ha ugyanazon az átlón fekszenek, azaz $r_1 + c_1 = r_2 + c_2$ (ÉK–DNY átló) vagy $r_1 - c_1 = r_2 - c_2$ (ÉNY–DK átló). Megjegyezzük, hogy $G$-ben nincs izolált csúcs (minden mezőnek legalább $7$ szomszédja van), így $\varrho(G)$ is értelmezett.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.45]
+  % Bal abra: 14 fuggetlen futo
+  \begin{scope}[xshift=0cm]
+    \foreach \r in {0,2,4,6} {
+      \foreach \c in {0,2,4,6} {
+        \fill[black!12] (\c, \r) rectangle (\c+1, \r+1);
+        \fill[black!12] (\c+1, \r+1) rectangle (\c+2, \r+2);
+      }
+    }
+    \draw[thick] (0,0) rectangle (8,8);
+    \foreach \k in {1,...,7} {
+      \draw[black!30, thin] (\k, 0) -- (\k, 8);
+      \draw[black!30, thin] (0, \k) -- (8, \k);
+    }
+    \foreach \c in {1,...,8} {
+      \node[circle, draw=red!80!black, fill=red!25, inner sep=1.7pt, thick] at (\c-0.5, 0.5) {};
+    }
+    \foreach \c in {2,...,7} {
+      \node[circle, draw=red!80!black, fill=red!25, inner sep=1.7pt, thick] at (\c-0.5, 7.5) {};
+    }
+    \node at (4, -0.75) {\footnotesize $\alpha(G) = 14$ független futó};
+  \end{scope}
+
+  % Jobb abra: teljes parositas 2x2-es blokkokban
+  \begin{scope}[xshift=10.2cm]
+    \foreach \r in {0,2,4,6} {
+      \foreach \c in {0,2,4,6} {
+        \fill[black!12] (\c, \r) rectangle (\c+1, \r+1);
+        \fill[black!12] (\c+1, \r+1) rectangle (\c+2, \r+2);
+      }
+    }
+    \draw[thick] (0,0) rectangle (8,8);
+    \foreach \k in {1,3,5,7} {
+      \draw[black!25, thin] (\k, 0) -- (\k, 8);
+      \draw[black!25, thin] (0, \k) -- (8, \k);
+    }
+    \foreach \k in {2,4,6} {
+      \draw[black!65, thick] (\k, 0) -- (\k, 8);
+      \draw[black!65, thick] (0, \k) -- (8, \k);
+    }
+    \foreach \a in {0,1,2,3} {
+      \foreach \b in {0,1,2,3} {
+        \draw[blue!80!black, thick] (2*\b+0.5, 2*\a+0.5) -- (2*\b+1.5, 2*\a+1.5);
+        \draw[red!80!black, thick] (2*\b+0.5, 2*\a+1.5) -- (2*\b+1.5, 2*\a+0.5);
+        \fill[blue!80!black] (2*\b+0.5, 2*\a+0.5) circle (2.2pt);
+        \fill[blue!80!black] (2*\b+1.5, 2*\a+1.5) circle (2.2pt);
+        \fill[red!80!black] (2*\b+0.5, 2*\a+1.5) circle (2.2pt);
+        \fill[red!80!black] (2*\b+1.5, 2*\a+0.5) circle (2.2pt);
+      }
+    }
+    \node at (4, -0.75) {\footnotesize $\nu(G) = 32$ élű teljes párosítás};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+1. **Függetlenségi szám ($\alpha(G) = 14$):**
+   - *Felső becslés ($\alpha(G) \le 14$):* Osszuk fel a $64$ mezőt a $15$ darab ÉK–DNY irányú átlóra:
+     $$D_k = \{(r, c) : r + c = k\} \qquad (k = 2, 3, \dots, 16).$$
+     Mindegyik $D_k$ klikket alkot $G$-ben, tehát egy $I$ független csúcshalmaz mindegyikből legfeljebb $1$ mezőt tartalmazhat. Továbbá a két sarokátló egy-egy mezője, $D_2 = \{(1, 1)\}$ és $D_{16} = \{(8, 8)\}$ ugyanazon az ÉNY–DK főátlón ($r - c = 0$) fekszik, vagyis éllel vannak összekötve. Így $|I \cap (D_2 \cup D_{16})| \le 1$, és a maradék $13$ átlóból ($D_3, \dots, D_{15}$) legfeljebb $1$-$1$ mező választható:
+     $$|I| \le 1 + 13 = 14.$$
+   - *Konstrukció ($14$ független futó):* Helyezzünk $8$ futót az első sor összes mezőjére: $(1, 1), (1, 2), \dots, (1, 8)$, és $6$ futót a nyolcadik sor belső mezőire: $(8, 2), (8, 3), \dots, (8, 7)$. Ellenőrizzük, hogy semelyik kettő nem üti egymást:
+     - az első sor mezőin $r + c \in \{2, 3, \dots, 9\}$ és $r - c \in \{0, -1, \dots, -7\}$;
+     - a nyolcadik sor kiválasztott mezőin $r + c \in \{10, 11, \dots, 15\}$ és $r - c \in \{6, 5, \dots, 1\}$.
+     Mind a $14$ összeg ($r + c$) és mind a $14$ különbség ($r - c$) páronként különböző, tehát ez a $14$ mező független csúcshalmazt alkot. Így **$\alpha(G) = 14$**.
+
+2. **Lefogó csúcsok minimális száma ($\tau(G) = 50$):**
+   Az első **Gallai-tétel** szerint minden $n$ csúcsú gráfra $\alpha(G) + \tau(G) = n$, tehát:
+   $$\tau(G) = 64 - 14 = \mathbf{50}.$$
+   *(Közvetlenül is: a $D_2 \cup D_{16}, D_3, D_4, \dots, D_{15}$ halmazok $14$ páronként diszjunkt klikkre bontják $V(G)$-t, így egy lefogó csúcshalmaz mindegyikből legfeljebb egyetlen csúcsot hagyhat ki, vagyis $\tau(G) \ge 64 - 14 = 50$; a fenti $14$-elemű $I$ független halmaz komplementere, $V(G) \setminus I$ eléri ezt.)*
+
+3. **Független élek maximális száma ($\nu(G) = 32$):**
+   - *Felső becslés:* Mivel $64$ csúcs van, bármely párosítás legfeljebb $\frac{64}{2} = 32$ élt tartalmazhat ($\nu(G) \le 32$).
+   - *Teljes párosítás konstrukciója:* Osszuk a $8 \times 8$-as sakktáblát $16$ darab diszjunkt $2 \times 2$-es négyzetre: az $(a, b)$ blokk ($1 \le a, b \le 4$) mezői $(2a-1, 2b-1)$, $(2a-1, 2b)$, $(2a, 2b-1)$, $(2a, 2b)$. Minden $2 \times 2$-es blokkban kössük párba a két-két átlósan szemközti mezőt:
+     $$e_{a,b}^{(1)} = \big\{(2a-1, 2b-1),\, (2a, 2b)\big\}, \qquad e_{a,b}^{(2)} = \big\{(2a-1, 2b),\, (2a, 2b-1)\big\}.$$
+     Mindkét pár egy-egy szabályos ($1$ hosszúságú átlós) futólépés, tehát valódi él $G$-ben. A $16 \cdot 2 = 32$ él páronként csúcsdiszjunkt és lefedi a sakktábla mind a $64$ mezőjét, azaz **teljes párosítás** $G$-ben. Így **$\nu(G) = 32$**.
+
+4. **Lefedő élek minimális száma ($\varrho(G) = 32$):**
+   Mivel $G$-ben nincs izolált csúcs, a második **Gallai-tétel** ($\nu(G) + \varrho(G) = |V(G)|$) szerint:
+   $$\varrho(G) = 64 - 32 = \mathbf{32}.$$
+   *(Ugyanez közvetlenül is nyilvánvaló: egy él legfeljebb $2$ csúcsot fed le, így $\varrho(G) \ge 64/2 = 32$, és a fenti $32$ élű teljes párosítás minden csúcsot lefed.)* $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — sakkgráfok és blokkos párosítások.** Az $N \times N$-es sakktáblán ($N \ge 2$) a futógráf két izomorf komponensre esik (világos és sötét mezők). A fenti gondolatmenettel általánosan $\alpha = 2N - 2$ ($N \ge 2$), $\tau = N^2 - 2N + 2$, és páros $N$ esetén a $2 \times 2$-es blokkos felbontás azonnal $\nu = \varrho = N^2/2$-t ad. (Páratlan $N$-re mindkét színosztály páratlan méretű — $\frac{N^2+1}{2}$ és $\frac{N^2-1}{2}$ —, ezért teljes párosítás nem létezhet, hanem mindkét komponensből $1$-$1$ csúcs kimarad.)
+:::
+
+---
+
+## 3. feladat
+
+A boltban színes gyöngyöket vásároltunk, mégpedig úgy, hogy minden színből a vásárolt gyöngyöknek kevesebb, mint a fele készült ugyanabból a színből. Bizonyítsuk be, hogy lehet olyan nyakláncot készíteni az összes gyöngy felhasználásával, amelyben azonos színű gyöngyök nem kerülnek egymás mellé!
+
+**Megoldás.**
+
+Jelölje $n$ a vásárolt gyöngyök összes számát. Először ellenőrizzük, hogy szükségképpen $n \ge 3$ (ha egyáltalán vásároltunk gyöngyöt):
+- $n = 1$ esetén az egyetlen gyöngy színéből $1 > \frac{1}{2}$ darab van, ami ellentmond a feltételnek;
+- $n = 2$ esetén az előforduló színek mindegyikéből legalább $1 = \frac{2}{2}$ darab van, ami szintén nem szigorúan kevesebb a felénél.
+
+Tehát $n \ge 3$.
+
+Készítsük el a következő $G = (V, E)$ egyszerű gráfot:
+- a csúcshalmaz $V$ legyen a $n$ darab megvásárolt gyöngy (minden gyöngy egy-egy megkülönböztetett csúcs);
+- két különböző csúcsot (gyöngyöt) pontosan akkor kössünk össze éllel, ha **különböző színűek**.
+
+Egy az összes gyöngyből álló olyan nyaklánc, amelyben semelyik két szomszédos gyöngy nem azonos színű, pontosan a $G$ gráf egy **Hamilton-körének** felel meg (a nyaklánc zárt körében minden gyöngy a két szomszédjával van összekötve).
+
+Becsüljük meg egy tetszőleges $v \in V$ csúcs fokszámát! Ha $v$ színe a $c$ szín, és ebből a színből összesen $k_c$ gyöngy van, akkor $v$ pontosan az összes többi színű gyönggyel szomszédos:
+$$\deg(v) = n - k_c.$$
+A feladat feltétele szerint minden színre $k_c < \frac{n}{2}$, így minden $v \in V$ csúcsra
+$$\deg(v) = n - k_c > n - \frac{n}{2} = \frac{n}{2}.$$
+
+Alkalmazzuk a **Dirac-tételt**, amely kimondja: *ha egy $n \ge 3$ csúcsú egyszerű gráfban minden csúcs foka legalább $\frac{n}{2}$, akkor a gráfban létezik Hamilton-kör.*
+
+Mivel $G$ egyszerű gráf, csúcsszáma $n \ge 3$, és minden csúcsára $\deg(v) > \frac{n}{2}$ (speciálisan $\deg(v) \ge \frac{n}{2}$), a Dirac-tétel feltételei teljesülnek. Tehát $G$-ben létezik Hamilton-kör, vagyis a gyöngyök felfűzhetők egy olyan nyakláncra, amelyben szomszédos gyöngyök különböző színűek. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — Dirac tétele és a feltétel élessége.** A feladat modelljében $G$ valójában egy teljes többrészes gráf ($K_{k_1, k_2, \dots, k_m}$). Érdekesség, hogy a feltétel valójában gyengíthető $k_c \le \lfloor n/2 \rfloor$-re is $n \ge 3$ mellett: páros $n = 2m$ és $k_c = m$ esetén még mindig igaz marad $\deg(v) \ge n/2$, így Dirac tétele továbbra is biztosítja a Hamilton-kört (pl. $m$ piros és $m$ kék gyöngy váltakozva felfűzhető). Páratlan $n = 2m + 1$ esetén viszont $k_c = m + 1$ mellett a skatulyaelv miatt a körön már biztosan lenne két szomszédos azonos színű gyöngy. A szigorú $k_c < n/2$ feltétel automatikusan kizárja az $n = 2$ (1 piros, 1 kék) esetet is, ahol $2$ hosszú kör nem létezik.
+:::
+
+---
+
+## 4. feladat
+
+Legalább hányszor kell felemelni a ceruzát a $K_{29,60}$ teljes páros gráf lerajzolása közben? (Egy megrajzolt vonalat keresztezhetünk, de nem haladhatunk rajta.)
+
+**Megoldás.**
+
+**Legalább $29$-szer kell felemelni a ceruzát.**
+
+A $K_{29,60}$ gráf összefüggő (és nincs izolált csúcsa), két csúcsosztályában $29$, illetve $60$ csúcs van:
+- a $29$ elemű osztály minden csúcsának foka $60$ (**páros**);
+- a $60$ elemű osztály minden csúcsának foka $29$ (**páratlan**).
+
+A gráfban tehát pontosan $60$ darab páratlan fokú csúcs található.
+
+1. **Alsó becslés ($\ge 29$ felemelés):**
+   A feladat feltétele szerint egyetlen megrajzolt élen sem haladhatunk végig többször, ezért minden ceruzafelemelés nélküli folytonos szakasz a gráf egy **vonala** (élismétlés nélküli sétája). Ha a ceruzát rajzolás közben $m$-szer emeljük fel, akkor a gráf összes élét $m + 1$ darab élidegen vonallal fedjük le.
+
+   Tekintsünk egy tetszőleges vonalat e fedésből: bármely közbülső csúcson áthaladva a vonal $2$-vel (páros számmal) járul hozzá a csúcs fokszámához, így egy csúcson páratlan számú élt csak a vonal két végpontja (ha a vonal nyílt, azaz a kezdő- és végpont különböző) kaphat belőle. Egy vonal tehát legfeljebb $2$ páratlan fokú csúcs fokparitását teheti páratlanná. Mivel $60$ páratlan fokú csúcs van, és minden él pontosan egy vonalhoz tartozik, legalább $\frac{60}{2} = 30$ vonal szükséges:
+   $$m + 1 \ge 30 \implies m \ge 29.$$
+
+2. **Megvalósíthatóság ($29$ felemeléssel):**
+   Párosítsuk össze a $60$ páratlan fokú csúcsot $30$ diszjunkt párba, és kössük össze mindegyik párt egy-egy új, „fiktív” éllel. Az így kapott $G'$ gráf továbbra is összefüggő, és minden csúcsának foka páros ($60$, illetve $30$), ezért **Euler tétele** szerint létezik benne **zárt Euler-vonal** (zárt Euler-séta).
+
+   Ha ebből a körbejárásból elhagyjuk a $30$ fiktív élt, a körséta pontosan $30$ darab élidegen vonalra szakad szét, amelyek együttesen lefedik $K_{29,60}$ minden élét (a lerajzolást az egyik fiktív él utáni csúcsnál kezdjük el). Ezt a $30$ vonalat egymás után megrajzolva pontosan $30 - 1 = 29$-szer kell felemelnünk a ceruzát. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — minimális vonalfedés és ceruzafelemelés.** Ha egy izolált csúcsok nélküli összefüggő gráfban $2k$ ($k \ge 1$) páratlan fokú csúcs van, akkor élei minimálisan $k$ élidegen vonalra bonthatók fel, ami $k - 1$ ceruzafelemelésnek felel meg. ($k = 0$ vagy $k = 1$ esetén $1$ zárt, illetve nyílt Euler-vonal elegendő, $0$ felemeléssel.)
+:::
+
+---
+
+## 5. feladat
+
+Legfeljebb hány éle lehet egy $n$ csúcsú 2 kromatikus számú gráfnak? És egy $n$ csúcsú $k$ kromatikus számú gráfnak?
+
+**Megoldás.**
+
+Egyszerű gráfokról van szó (ha többszörös élek megengedettek lennének, két különböző színű csúcs között végtelen sok él futhatna a kromatikus szám megváltozása nélkül).
+
+- **2 kromatikus számú $n$ csúcsú gráf ($n \ge 2$):** legfeljebb **$\left\lfloor \dfrac{n^2}{4} \right\rfloor = \left\lfloor \dfrac{n}{2} \right\rfloor \cdot \left\lceil \dfrac{n}{2} \right\rceil$** éle lehet. *(Az $n = 1$ esetben nem létezik $2$ kromatikus számú gráf, mert $\chi(K_1) = 1$.)*
+- **$k$ kromatikus számú $n$ csúcsú gráf ($1 \le k \le n$):** legfeljebb
+  $$e\big(T(n, k)\big) = \binom{n}{2} - r\binom{q + 1}{2} - (k - r)\binom{q}{2} = \frac{n^2 - r(q+1)^2 - (k - r)q^2}{2}$$
+  éle lehet, ahol $n = qk + r$ ($q = \lfloor n/k \rfloor$, $0 \le r < k$), vagyis a $T(n, k)$ **Turán-gráf** élszáma a maximum. *(Ha $k > n$, nincs $n$ csúcsú $k$ kromatikus számú gráf.)*
+
+**Bizonyítás.**
+
+1. **A $\chi(G) = 2$ eset ($n \ge 2$):**
+   Mivel $\chi(G) = 2$, a gráf csúcshalmaza felbontható két diszjunkt független színosztályra: $V(G) = A \cup B$, $|A| = a$, $|B| = b$, ahol $a + b = n$ ($a, b \ge 1$). Mivel sem $A$-n, sem $B$-n belül nem fut él, és az egyszerűség miatt két különböző osztálybeli csúcs között legfeljebb egy él lehet,
+   $$e(G) \le a \cdot b.$$
+   A számtani és mértani közép közötti egyenlőtlenség alapján:
+   $$a \cdot b \le \left(\frac{a + b}{2}\right)^2 = \frac{n^2}{4}.$$
+   Mivel $e(G)$ egész szám, $e(G) \le \left\lfloor \frac{n^2}{4} \right\rfloor$.
+
+   *Elérhetőség:* Válasszuk a $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$ teljes páros gráfot. Ennek élszáma $\lfloor n/2 \rfloor \cdot \lceil n/2 \rceil$: páros $n = 2m$-re $m^2 = \frac{n^2}{4}$, páratlan $n = 2m+1$-re $m(m+1) = \frac{n^2 - 1}{4} = \left\lfloor \frac{n^2}{4} \right\rfloor$. Mivel $n \ge 2$, mindkét osztály nemüres, így van benne él, tehát $\chi(K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}) = 2$.
+
+2. **Az általános $\chi(G) = k$ eset ($1 \le k \le n$):**
+   Ha $k = 1$, a gráfban egyáltalán nincs él, így a maximum $0 = e(T(n, 1))$. Legyen most $2 \le k \le n$.
+
+   Mivel $\chi(G) = k$, a csúcshalmaz felbontható $k$ darab nemüres, diszjunkt, független színosztályra: $V(G) = V_1 \cup \dots \cup V_k$, méreteik legyenek $n_1, \dots, n_k \ge 1$ ($\sum_{i=1}^k n_i = n$). (Ha valamelyik osztály üres lenne, $\chi(G) \le k - 1$ volna.) Az osztályokon belül nincs él, így a $K_n$ összes $\binom{n}{2}$ éléből legalább az osztályokon belüli élek hiányoznak:
+   $$e(G) \le \binom{n}{2} - \sum_{i=1}^{k} \binom{n_i}{2}.$$
+   Rögzített $(n_1, \dots, n_k)$ mellett az egyenlőséget a teljes $k$ osztályú gráf éri el.
+
+   Belátjuk, hogy a $k$ osztályú $n$ csúcsú gráfok közül a kiegyensúlyozott osztályméretű **Turán-gráfnak**, $T(n, k)$-nak van a legtöbb éle: tegyük fel, hogy egy maximális élszámú $k$ osztályú gráfban van két osztály $a$ és $b$ mérettel, amelyekre $a \ge b + 2$. Ha a nagyobb osztályból átteszünk egy $x$ csúcsot a kisebbikbe (és összekötjük a régi osztálytársaival, míg az új osztálytársaival való éleit töröljük), akkor $x$ elveszít $b$ élt és nyer $a - 1$ élt, a többi él nem változik. Az élszám így $(a - 1) - b \ge 1$-gyel nő, ami ellentmond a maximalitásnak.
+
+   Tehát a maximumot adó osztályméretek legfeljebb $1$-gyel térhetnek el egymástól: $n = qk + r$ ($0 \le r < k$) esetén pontosan $r$ osztály mérete $q + 1 = \lceil n/k \rceil$, és $k - r$ osztály mérete $q = \lfloor n/k \rfloor$. Ez éppen a $T(n, k)$ Turán-gráf, amelynek élszáma:
+   $$e\big(T(n, k)\big) = \binom{n}{2} - r\binom{q + 1}{2} - (k - r)\binom{q}{2} = \frac{n^2 - r(q+1)^2 - (k - r)q^2}{2}.$$
+   *(Az utolsó alak az $\binom{n}{2} - \sum \binom{n_i}{2} = \frac{n(n-1) - \sum (n_i^2 - n_i)}{2} = \frac{n^2 - \sum n_i^2}{2}$ azonosságból adódik, hiszen $\sum n_i = n$.)*
+
+   *Ellenőrzés, hogy $\chi(T(n, k)) = k$:* Mivel $k \le n$, teljesül, hogy $q = \lfloor n/k \rfloor \ge 1$, tehát mind a $k$ színosztály nemüres. Mivel $T(n, k)$ teljes $k$ osztályú, minden osztályból egy-egy csúcsot választva egy $K_k$ klikket kapunk, így $\chi(T(n, k)) \ge \omega(T(n, k)) = k$, másrészt $k$-színezhető, tehát valóban $\chi(T(n, k)) = k$. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — Turán-gráf és a gyengébb felső korlát.** A Cauchy–Schwarz-egyenlőtlenség szerint $\sum_{i=1}^k n_i^2 \ge \frac{1}{k}\big(\sum_{i=1}^k n_i\big)^2 = \frac{n^2}{k}$, amiből adódik a jól ismert zárt felső becslés:
+$$e\big(T(n, k)\big) \le \frac{n^2}{2}\left(1 - \frac{1}{k}\right).$$
+Fontos megjegyezni, hogy ez a felső becslés $k \mid n$ esetén pontos, és $k = 2$-re az egészrésze is mindig pontos ($\lfloor n^2/4 \rfloor$), azonban nagyobb $k$-ra az egészrész már eltérhet $e(T(n, k))$-tól! Például $n = 12, k = 8$ esetén a osztályméretek $2,2,2,2,1,1,1,1$, így $e(T(12,8)) = \frac{144 - 20}{2} = 62$, miközben $\lfloor (1 - 1/8)\cdot 72 \rfloor = 63$. Ezért $k$ kromatikus számú gráfra a pontos válasz a $T(n, k)$ élszáma. Turán tétele ennél is erősebb: $e(T(n, k))$ még az összes $K_{k+1}$-mentes gráf között is a maximum.
+:::
+
+---
+
+## 6. feladat
+
+A 100 hektáros Margit-sziget 100 db egyenként 1 hektáros parcellából áll. A nyulak pártja 10 db, egyenként 10 parcellából álló nyúl kerületre osztja a szigetet, és hasonlóan jár el a vadkacsák pártja is, mely a nyulak akciójáról mit sem sejtve, 10 db, egyenként 10 parcellából álló vadkacsa kerületet hoz létre. A Bölcs Vezető feladata, hogy a 10 tagú kutyák pártja minden tagjának kiutaljon egy-egy különböző nyúl kerületet, illetve egy-egy különböző vadkacsa kerületet, vadászterületként. Szét tudja-e osztani Bölcs Vezető úgy a kerületeket, hogy minden kutya olyan parcellára tudja állítani az ólját, mely egyszerre tartozik a neki kiosztott nyúl és a neki kiosztott vadkacsa kerülethez?
+
+**Megoldás.**
+
+**Igen, a Bölcs Vezető mindig szét tudja osztani a kerületeket a kívánt módon.**
+
+Jelölje $A = \{R_1, R_2, \dots, R_{10}\}$ a $10$ nyúl kerület, $B = \{D_1, D_2, \dots, D_{10}\}$ pedig a $10$ vadkacsa kerület halmazát. Mind az $A$-beli, mind a $B$-beli kerületek páronként diszjunktak, mindegyik $10$ parcellából áll, és együtt lefedik a sziget mind a $100$ parcelláját.
+
+Tekintsük azt a $G = (A, B, E)$ egyszerű páros gráfot, amelyben egy $R_i \in A$ nyúl kerületet és egy $D_j \in B$ vadkacsa kerületet pontosan akkor kötünk össze éllel, ha van közös parcellájuk, azaz $R_i \cap D_j \ne \emptyset$.
+
+A Bölcs Vezető pontosan akkor tudja a $10$ kutyának kiutalni az $(R_i, D_{\pi(i)})$ kerületpárokat úgy, hogy mindegyik kutya kapjon egy-egy különböző nyúl és egy-egy különböző vadkacsa kerületet, és minden kijelölt párnak legyen közös parcellája, ha $G$-ben létezik **teljes párosítás**.
+
+Ellenőrizzük a **Frobenius-tétel** (a teljes párosításokra vonatkozó **Hall-tétel**) feltételeit:
+1. $|A| = |B| = 10$.
+2. **Hall-feltétel:** Legyen $X \subseteq A$ tetszőleges részhalmaz, mérete legyen $|X| = m$ ($0 \le m \le 10$), és jelölje $N(X) \subseteq B$ az $X$ szomszédainak halmazát $G$-ben (vagyis azon vadkacsa kerületeket, amelyek metszenek legalább egy $X$-beli nyúl kerületet).
+   - Mivel a nyúl kerületek páronként diszjunktak és mindegyik $10$ parcellából áll, az $X$-beli kerületek uniójában, $\bigcup_{R \in X} R$-ben pontosan **$10m$** parcella található.
+   - E $10m$ parcella mindegyike tartozik valamelyik vadkacsa kerülethez is; ha egy $p \in R$ ($R \in X$) parcella a $D \in B$ vadkacsa kerületben van, akkor $p \in R \cap D \ne \emptyset$, tehát $D \in N(X)$. Így
+     $$\bigcup_{R \in X} R \subseteq \bigcup_{D \in N(X)} D.$$
+   - Mivel a vadkacsa kerületek is páronként diszjunktak és egyenként $10$ parcellásak, a jobb oldalon legfeljebb $10|N(X)|$ parcella van. Összevetve:
+     $$10m = \left|\bigcup_{R \in X} R\right| \le \left|\bigcup_{D \in N(X)} D\right| = 10|N(X)| \implies |N(X)| \ge m = |X|.$$
+
+A Hall-feltétel tehát minden $X \subseteq A$-ra teljesül, így a **Frobenius-tétel** szerint $G$-ben létezik teljes párosítás. Ha a párosítás $10$ éléhez tartozó $(R_i, D_j)$ kerületpárokat kiosztjuk a $10$ kutya között, minden kutya az $R_i \cap D_j \ne \emptyset$ metszet valamely parcellájára állíthatja az ólját. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — a multigráfos nézőpont és Kőnig tétele.** Ha az $A$ és $B$ osztályok között **minden egyes parcella** helyett egy-egy élt húzunk (az őt tartalmazó nyúl és vadkacsa kerület közé), egy $100$ élű, **$10$-reguláris páros multigráfot** kapunk (mert minden kerület $10$ parcellás). Egy $r$-reguláris ($r \ge 1$) páros multigráfban is mindig teljesül a Hall-feltétel ($r|X| = e(X, N(X)) \le r|N(X)| \implies |N(X)| \ge |X|$), sőt Kőnig élszínezési tétele alapján az élek $10$ darab diszjunkt teljes párosításra oszthatók — vagyis ha $10$ egymást követő napon akarnának új területpárokat kiosztani úgy, hogy minden parcellát pontosan egyszer használjanak, az is lehetséges volna!
+:::
+
+---
+
+## 7. feladat
+
+Egy társaságban mindenki 4 másik embert ismer (az ismeretség kölcsönös). Bizonyítsd be, hogy leültethetők néhány körasztal köré úgy, hogy mindenki ismerje mindkét szomszédját (minden asztal körül legalább három ember üljön)!
+
+**Megoldás.**
+
+Tekintsük az ismeretségi gráfot, $G$-t: ez egy véges, egyszerű, **$4$-reguláris** gráf. A feladat feltétele azt jelenti, hogy létezik $G$-ben egy olyan feszítő részgráf $H$, amelynek minden csúcsa $2$-edfokú (egy ún. **$2$-faktor**), hiszen egy véges, egyszerű, $2$-reguláris gráf minden összefüggő komponense egy legalább $3$ hosszú kör — ezek mentén ültetjük le a társaságot az egyes körasztalok köré.
+
+*1. bizonyítás (Petersen $2$-faktor-tétele, csúcsszétvágással).*
+
+1. **Euler-körséta és irányítás.** Mivel $G$ minden csúcsának foka $4$, vagyis **páros**, ezért $G$ minden összefüggő komponensében létezik zárt Euler-séta. Válasszunk minden komponensben egyet, és irányítsuk meg $G$ éleit a séta bejárási irányának megfelelően. Mivel a zárt Euler-séta minden $v$ csúcsba pontosan annyiszor lép be, ahányszor kilép onnan, és $v$ összes $4$ élén egyszer halad át, az irányított gráfban minden $v \in V(G)$ csúcsra
+   $$d^+(v) = d^-(v) = 2.$$
+2. **Páros gráf készítése.** Készítsünk egy $B$ páros gráfot, amelynek két csúcsosztálya $V^+ = \{v^+ : v \in V(G)\}$ és $V^- = \{v^- : v \in V(G)\}$. Minden irányított $u \to v$ élhez vegyünk fel egy $\{u^+, v^-\}$ élt $B$-ben. Ekkor $B$ egy **$2$-reguláris egyszerű páros gráf** (egyszerű, mert $G$ is egyszerű, így minden $\{u, v\}$ él csak egyetlen irányban szerepelt az irányítás után).
+3. **Teljes párosítás és visszaalakítás.** A reguláris páros gráfokra vonatkozó tétel (Frobenius-tétel) szerint minden $r$-reguláris ($r \ge 1$) páros gráfban létezik **teljes párosítás** $M$. Húzzuk össze újra a $v^+$ és $v^-$ csúcsokat $v$-vé, és tartsuk meg $G$-ben az $M$ éleinek megfelelő éleket; jelölje ezt a feszítő részgráfot $H$.
+   - Minden $v \in V(G)$ csúcsból pontosan egy $M$-beli él indul ki ($v^+$ párja) és pontosan egy $M$-beli él érkezik bele ($v^-$ párja), tehát $\deg_H(v) = 2$.
+   - Nem keletkezhet kétszeres él (vagy $2$-hosszú kör): mivel $G$ egyszerű, az $\{u, v\}$ élnek csak egyetlen iránya létezik az irányítás után, így $\{u^+, v^-\}$ és $\{v^+, u^-\}$ közül legfeljebb az egyik szerepelhet $B$-ben.
+4. **Körökre bontás.** Így $H$ egy véges, egyszerű, $2$-reguláris gráf, amely tehát diszjunkt, legalább $3$ csúcsú körök uniója. Minden kört egy-egy körasztal köré ültetve mindenki ismeri mindkét szomszédját, és minden asztalnál legalább $3$-an ülnek. $\blacksquare$
+
+*2. bizonyítás (közvetlenül, a zárt Euler-séta éleinek váltakozó színezésével).*
+
+Mivel $G$ $4$-reguláris, minden $C$ összefüggő komponensében a csúcsszám $n_C$-re a kézfogási lemma alapján
+$$2|E(C)| = 4n_C \implies |E(C)| = 2n_C,$$
+ami **páros szám**. Mivel $C$ minden foka páros ($4$), létezik benne $e_1, e_2, \dots, e_{2n_C}$ zárt Euler-séta. Színezzük a páratlan indexű éleket ($e_1, e_3, \dots, e_{2n_C-1}$) **pirosra**, a páros indexűeket ($e_2, e_4, \dots, e_{2n_C}$) **kékre**.
+
+Mivel $2n_C$ páros, a séta záródásánál ($e_{2n_C}$ után $e_1$) is különböző színű élek találkoznak: bármely csúcson áthaladva a séta egy bizonyos színű élen érkezik és a másik színű élen távozik. Mivel minden $v \in V(C)$ foka $4$, a séta pontosan kétszer halad át $v$-n, minden áthaladásnál $1$ piros és $1$ kék élt érintve — így összességében minden $v$ csúcsra pontosan **$2$ piros** és **$2$ kék** él illeszkedik. A piros élek tehát minden komponensben (így az egész $G$-ben is) egy egyszerű, $2$-reguláris feszítő részgráfot alkotnak, amely diszjunkt, legalább $3$ hosszú körökre bomlik szét. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — a két bizonyítás hatóköre.** A 2. bizonyítás azért működik ilyen elemi módon $4$-reguláris gráfra, mert minden komponens élszáma $2n_C$ (mindig páros!), és minden csúcs foka kettéosztva éppen $2$-t ad ($4 / 2 = 2$). Ha azonban mindenki $6$ másik embert ismerne, a 2. bizonyítás már nem alkalmazható (az élszám $3n_C$ páratlan is lehet, felezve pedig $3$-reguláris részgráfot adna, nem $2$-regulárist), míg az 1. bizonyítás (Petersen $2$-faktor-tétele) tetszőleges $2k$-reguláris gráfra ($k \ge 1$) változatlanul működik!
+:::
+
+# 2026 - normál - 1. megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 - **Összeadási és szorzási szabály:**
@@ -887,9 +2238,7 @@ $$\binom{n - k - 1}{k - 1} + \binom{n - k}{k} = \frac{(n - k - 1)!}{(k - 1)!(n -
 *(Közvetlen értelmezése: $n - k$ darab „üres” hely és $k$ kiválasztott csúcs körben $n$-féleképpen forgatható el, vagy egy rögzített pont és blokkok kombinálásával is adódik.)*
 :::
 
-# Kombinatorika 1 – 2. feladatsor – megoldások
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 2. megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 - **Teljes indukció:** Legyen $P(n)$ minden $n \ge n_0$ egész számra megfogalmazott állítás. Ha
@@ -1620,9 +2969,7 @@ Egy szabályos húszszög csúcsai mind kékre vagy pirosra vannak festve. A pir
 Általánosan, egy szabályos $2m$-szög csúcsai $m$ átmérőt alkotnak. Ha több mint $m$ kék csúcs van (tehát legalább $m + 1$, és $m \ge 2$, hogy maradjon harmadik kék csúcs is), akkor a skatulyaelv miatt biztosan van teljesen kék átmérő, így van csupa kék derékszögű háromszög. ($m$ kék csúcs esetén még elkerülhető, ha minden átmérőnek $1$ kék és $1$ piros végpontja van!)
 :::
 
-# Kombinatorika 1 – 3. feladatsor – megoldások
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 3. megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 - **Fibonacci-sorozat:** $F_0 = 0$, $F_1 = 1$, és minden $n \ge 2$-re $F_n = F_{n-1} + F_{n-2}$ (első tagjai: $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \dots$).
@@ -2467,9 +3814,7 @@ $$\sum_{k=1}^n F_{2k-1} = \sum_{k=1}^n (F_{2k} - F_{2k-2}) = F_{2n} - F_0 = F_{2
 Ha a két összeget összeadjuk ($F_0 + F_1 + \dots + F_{2n}$), akkor $(F_{2n+1} - 1) + F_{2n} = F_{2n+2} - 1$ adódik — pontosan visszakapjuk a **41. b)** feladat összegképletét!
 :::
 
-# Kombinatorika 1 – 4. feladatsor – megoldások
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 4. megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 - **Egyszerű gráf és multigráf:** Egy $G = (V, E)$ **egyszerű gráf** $V$ csúcsokból és két különböző csúcsot összekötő $E$ élekből áll, ahol nincsenek hurokélek és párhuzamos (többszörös) élek. (Általános gráfban hurokél és párhuzamos él is megengedett.)
@@ -3597,9 +4942,7 @@ $$\sum_{w \in A} \deg_G(w) = 2|E(G[A])| + 1 \equiv 1 \pmod 2!$$
 Tehát egy vágóél (híd) két oldalán fekvő csúcshalmazokban az eredeti fokszámok összege **mindig páratlan**, így mindkét oldalon kell lennie páratlan fokú csúcsnak! Ha minden csúcs foka páros, akkor egyetlen él törlésével sosem szakadhat szét a gráf — általánosabban, minden vágáson páros sok élnek kell átmennie.
 :::
 
-# Kombinatorika 1 – 5. feladatsor – megoldások
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 5. megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 - **Fák és erdők élszáma:** Egy $n$ csúcsú fa ($n \ge 1$) éleinek száma $n - 1$. Általánosabban, egy $n$ csúcsú, $k$ összefüggő komponensű körmentes gráf (erdő) éleinek száma $n - k$.
@@ -4584,9 +5927,7 @@ A Prüfer-kód két azonnali inverz kapcsolatot ad a fa szerkezetével:
 2. Minden csúcs foka pontosan akkor páratlan, ha a kódban minden elem páros sokszor szerepel; ebből az is látszik, hogy a kód hossza ($n - 2$) páros, vagyis **csak páros csúcsszámú fában lehet minden csúcs foka páratlan** (ami persze a kézfogási lemmából is azonnal következik!).
 :::
 
-# Kombinatorika 1 – 6. feladatsor – megoldások
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 6. megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 - **Séta (walk):** Csúcsok és élek váltakozó sorozata: $v_0, e_1, v_1, e_2, \dots, e_k, v_k$, ahol $e_i = \{v_{i-1}, v_i\}$. A séta hossza az élek száma ($k$). Ismétlődhetnek benne csúcsok és élek is.
@@ -6241,9 +7582,7 @@ Ezért:
 **Elméleti háttér — részhalmaz-tartalmazási gráf és a Gray-kód.** Az $X \subsetneq Y$ párok száma a $\{1, 2, 3\}^n$ háromállapotú karakterisztikus vektorokból ($3^n - 2^n$) azonnal adódik. A Hamilton-kör létezését pedig a $Q_n$ hiperkockagráf részgráfként való megtalálása (az $1$ elemszámkülönbségű szomszédos részhalmazok élei, amelyek mentén a bináris Gray-kód végighalad) adja meg minden $n \ge 2$-re.
 :::
 
-# Kombinatorika 1 – 7. feladatsor – megoldások
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 7. megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 
@@ -7348,9 +8687,7 @@ Egy egyszerű, $n$ csúcsú síkgráf valamennyi csúcsa egy közös tartomány 
 **Elméleti háttér — külsíkgráfok ($e \le 2n - 3$ és $3$-színezhetőség).** Az olyan síkgráfokat, amelyek lerajzolhatók úgy, hogy minden csúcs a külső tartomány határára essen, **külsíkgráfoknak** nevezzük. Ezeknél az élszám-korlát a síkgráfok $3n - 6$-jánál szigorúbb: $2n - 3$ (és mindig van bennük legfeljebb $2$-edfokú csúcs, ezért minden külsíkgráf $3$ színnel csúcsszínezhető). A $v_0$ segédcsúcs beillesztése a leggyorsabb bizonyítás, mert $e + n \le 3(n+1) - 6$ azonnal kiadja a felső határt!
 :::
 
-# Kombinatorika 1 – 8. feladatsor – megoldások
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 8. megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 - **Gráfparaméterek ($G = (V, E)$, $n = |V(G)|$):**
@@ -8348,9 +9685,7 @@ $$\text{van teljes párosítás } \iff \nu(G) = \frac{n}{2} \iff n - \alpha(G) =
 **Elméleti háttér — az $\alpha(G) + \nu(G) = n$ azonosság páros gráfokban.** Tetszőleges gráfban $\nu \le \tau = n - \alpha$, így általában csak $\alpha(G) + \nu(G) \le n$ igaz (például $K_3$-ban $\alpha = 1, \nu = 1$, összegük $2 < 3$). Páros gráfokban viszont Kőnig $\nu = \tau$ tétele miatt mindig $\alpha(G) + \nu(G) = n$ teljesül, így a teljes párosítás ($\nu = n/2$) létezése egyenértékű azzal, hogy nincs $n/2$-nél nagyobb független csúcshalmaz ($\alpha = n/2$).
 :::
 
-# Kombinatorika 1 – Gyakorló feladatok (2. ZH előtt) – megoldások
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - Gyakorló (2. ZH előtt) megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 
@@ -8516,9 +9851,7 @@ Tehát $G$ egyetlen élének két végpontja sem kapja ugyanazt a színt, vagyis
 **Elméleti háttér — szorzatszínezés és degeneráltság.** A bizonyítás a színezések szorzatának módszerét használja: ha egy gráf élhalmaza felbontható $G_1$ és $G_2$ részgráfokra, akkor $\chi(G) \le \chi(G_1)\cdot\chi(G_2)$. Egy másik, szintén elegáns bizonyítás a **degeneráltságon** alapul: $G$ minden nemüres $H$ feszített részgráfjában a piros és a kék részgráf is erdő, így $|E(H)| \le (|V(H)| - 1) + (|V(H)| - 1) = 2|V(H)| - 2$. A kézfogási lemma szerint $H$-ban a fokszámok átlaga $\frac{2|E(H)|}{|V(H)|} \le 4 - \frac{4}{|V(H)|} < 4$, tehát van legfeljebb $3$-adfokú csúcsa. Indukcióval (a legfeljebb $3$-adfokú csúcs levágásával, majd mohó visszaszínezéssel) azonnal adódik $\chi(G) \le 4$. (Érdemes megjegyezni, hogy $K_4$ színezhető két színnel egyszínű kör nélkül — pl. egy $P_4$ piros, a komplementere $P_4$ kék —, $K_5$-ben viszont $10$ él van, míg két erdőnek legfeljebb $4 + 4 = 8$ éle lehet, így $K_5$ nem bontható fel két erdőre.)
 :::
 
-# Kombinatorika 1 – Gyakorló feladatsor: Lineáris rekurziók – megoldások
-
-### Kombinatorika 1 normál · Gyakorló feladatsor megoldásai
+# 2026 - normál - Gyakorló (Lineáris rekurziók) megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 
@@ -8714,9 +10047,7 @@ $$\mathbf{a_0 = 1, \quad a_1 = 0, \quad a_2 = 6, \quad a_3 = 0, \qquad a_n = 6a_
 **Elméleti háttér — magasabb rendű és páros lépésközű rekurziók.** Amikor az egyes döntések költsége több napra/lépésre ugrik ($2$ euró és $4$ euró), a rekurzió rendje a legnagyobb lépésköz (itt $4$), ezért $4$ kezdőértékre van szükség az egyértelmű meghatározáshoz. A $2$ fagyigombóc sorrendnélküli és ismétlést megengedő választása az ismétléses kombináció ($\binom{n+k-1}{k}$) szép alkalmazása.
 :::
 
-# Kombinatorika 1 – Gyakorló feladatsor: Skatulyaelv – megoldások
-
-### Kombinatorika 1 normál · Gyakorló feladatsor megoldásai
+# 2026 - normál - Gyakorló (Skatulyaelv) megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 
@@ -9593,9 +10924,7 @@ Most vizsgáljuk meg ugyanazzal a módszerrel a $d = 11$ és $d = 12$ eseteket!
 $$f(N, d) = r \cdot \left\lceil \frac{q + 1}{2} \right\rceil + (d - r) \cdot \left\lceil \frac{q}{2} \right\rceil.$$
 :::
 
-# Kombinatorika 1 – Házi feladat (2026.11.20-ra) – megoldások
-
-### Kombinatorika 1 normál · Házi feladat · 2026.11.20.
+# 2026 - normál - Házi feladat (11.20) megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 
@@ -9654,1040 +10983,7 @@ ami kizárólag a $G$ gráftól függ, nem magától a feszítőfától. $\black
 **Elméleti háttér — minimális feszítőfák súlyeloszlásának egyértelműsége.** Ezt a tételt a kombinatorikus optimalizálásban a minimális feszítőfák **erős ekvivalencia-tulajdonságának** nevezik (általánosítása a matroidok mohó algoritmusára is érvényes). Nemcsak az összsúly egyértelmű minden minimális feszítőfában, hanem a súlyok teljes multihalmaza is — és az 1. bizonyítás egyben azt is megmutatja, hogy bármely két minimális feszítőfa azonos súlyú egyesével végzett élcserékkel átvihető egymásba.
 :::
 
-# Kombinatorika 1 – Régi ZH feladatok (2024) – megoldások
-
-### Kombinatorika 1 normál · 2024.
-
-Alapfogalmak és tételek a feladatsorhoz:
-
-- **Fák fokszámsorozata és irányított fokszámösszeg.** Egy $n$ csúcsú fa élszáma $n-1$, így $\sum \deg(v) = 2(n-1)$; irányított gráfban $\sum d^+(v) = \sum d^-(v) = |E|$.
-- **Körök, komplementer gráf és háromszög-létezés.** Maximális útból kiinduló élek három kört hoznak létre, melyek közül legalább egy páros; ha $|E(G)| \ge \binom{n-1}{2} + 1$, akkor $|E(\overline{G})| \le n - 2$, ami garantálja $G$ összefüggőségét, $n \ge 5$-re pedig Turán/Mantel-érték felett egy $K_3$-at is.
-- **Fibonacci-számok és skatulyaelv paritásvektorokon.** $F_0 = 0$, $F_1 = 1$, $F_n = F_{n-1} + F_{n-2}$ ($n \ge 2$); különböző páronként összegzett halmazoknál a Zeckendorf-felbontás és a bináris paritásvektorok ($2^k$) adnak direkt skatulyaelvi becslést.
-- **Kettős leszámlálás, anagrammák és logikai szita.** Részhalmaz-párok fordított sorrendű leszámlálása ($\sum \binom{n}{k}\binom{k}{m} = \binom{n}{m}2^{n-m}$), ismétléses permutációk résekkel, és korlátos változós egyenletek / univerzális metszetek kizárása szitaformulával.
-
----
-
-## 75. feladat
-
-Egy 13 csúcsú fában van két 6 fokú csúcs. Mutassuk meg, hogy a fában nincs 3 fokú csúcs!
-
-**Megoldás.**
-
-Egy $n = 13$ csúcsú fának $n - 1 = 12$ éle van, így a kézfogási lemma szerint a csúcsok fokszámának összege
-$$\sum_{v \in V} \deg(v) = 2|E| = 2 \cdot 12 = 24.$$
-Mivel a fa összefüggő és $n \ge 2$, nincsenek benne izolált pontok, azaz minden csúcs foka legalább 1: $\deg(v) \ge 1$.
-
-Jelölje a két 6 fokú csúcsot $u$ és $v$, a maradék 11 csúcs fokszámait pedig $d_1, d_2, \dots, d_{11}$. Ekkor:
-$$\deg(u) + \deg(v) + \sum_{i=1}^{11} d_i = 6 + 6 + \sum_{i=1}^{11} d_i = 24 \implies \sum_{i=1}^{11} d_i = 12.$$
-Mivel mind a 11 darab $d_i$ szám pozitív egész ($d_i \ge 1$), összegük csak úgy lehet 12, ha közülük 10 darab értéke 1, és 1 darab értéke 2:
-$$10 \cdot 1 + 1 \cdot 2 = 12.$$
-Ha ugyanis létezne olyan csúcs, amelynek foka legalább 3 (azaz valamelyik $d_i \ge 3$), akkor a maradék 10 csúcs foka legalább 1 lévén a fokszámösszeg legalább
-$$3 + 10 \cdot 1 = 13 > 12$$
-volna, ami ellentmondás.
-
-Tehát a fa fokszámsorozata szükségképpen $6, 6, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1$. Így a fában **nem lehet 3 fokú csúcs**. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — fokszámösszeg fákban.** Egy $n$ csúcsú fa élszáma mindig $|E| = n - 1$, és a fokszámok összege $2(n - 1)$. Mivel minden összefüggő, $n \ge 2$ csúcsú gráfban a minimális fokszám $\delta(G) \ge 1$, a nagy fokú csúcsok erősen korlátozzák a többi csúcs lehetséges fokait: az átlagos fokszám $\frac{2n-2}{n} < 2$, ezért minél nagyobb fokú csúcsok vannak a fában, annál több 1-edfokú csúcsnak (levélnek) kell lennie.
-:::
-
----
-
-## 76. feladat
-
-Egy paintball meccsen mindenki hat másik embert talált el és a meccs után nincs két olyan ember, akit ugyanannyi találat ért. Hány fős társaság paintballozott egymással?
-
-**Megoldás.**
-
-**A társaság 13 fős volt.**
-
-Tekintsük a játékot egy olyan irányított gráfként, ahol a csúcsok a résztvevők ($n$ ember), és egy $u \to v$ irányított él pontosan akkor fut, ha $u$ eltalálta $v$-t.
-
-- Mivel mindenki pontosan 6 másik embert talált el, minden csúcs kimenő foka $d^+(v) = 6$. Így az élek (összes leadott érvényes találat) száma:
-  $$|E| = \sum_{v \in V} d^+(v) = 6n.$$
-- Egy $v$ csúcs bejövő foka $d^-(v)$ azt adja meg, hogy $v$-t hány találat érte. Mivel nincs két ember, akit ugyanannyi találat ért volna, a $\{d^-(v) : v \in V\}$ bejövő fokok mind különböző nemnegatív egész számok.
-- Mindenki legfeljebb a többi $n - 1$ másik embertől kaphatott találatot, így minden csúcsra $0 \le d^-(v) \le n - 1$.
-- Mivel $n$ darab csúcs van, a lehetséges értékek száma szintén $n$ (a $\{0, 1, 2, \dots, n - 1\}$ halmaz), és ezek mind különbözők, így a bejövő fokok pontosan a $0, 1, 2, \dots, n - 1$ számok valamilyen sorrendben.
-
-A bejövő fokok összege:
-$$\sum_{v \in V} d^-(v) = 0 + 1 + 2 + \dots + (n - 1) = \frac{(n - 1)n}{2}.$$
-Mivel minden élnek van egy kezdőpontja és egy végpontja, az összes kimenő fok összege megegyezik az összes bejövő fok összegével:
-$$6n = \frac{(n - 1)n}{2}.$$
-Mivel mindenki 6 embert talált el, $n \ge 7 > 0$, így oszthatunk $n$-nel:
-$$6 = \frac{n - 1}{2} \implies n - 1 = 12 \implies n = 13.$$
-
-*Létezik is ilyen 13 fős játék.* Az eddigiek csak azt mutatták meg, hogy más létszám nem lehetséges; azt is ellenőrizni kell, hogy $13$ fővel a feltételek teljesíthetők. Legyenek a játékosok $E_0, E_1, \dots, E_{12}$, és $E_j$-t érje pontosan $j$ találat. Az alábbi táblázat egy megfelelő meccset ad meg (minden sorban hat név áll, és az $E_j$ név pontosan $j$ sorban fordul elő — ez oszloponként megszámolva könnyen ellenőrizhető):
-
-| játékos | akiket eltalált |
-|:-:|:--|
-| $E_0$ | $E_5, E_8, E_9, E_{10}, E_{11}, E_{12}$ |
-| $E_1$ | $E_5, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
-| $E_2$ | $E_5, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
-| $E_3$ | $E_4, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
-| $E_4$ | $E_3, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
-| $E_5$ | $E_4, E_6, E_8, E_{10}, E_{11}, E_{12}$ |
-| $E_6$ | $E_4, E_5, E_8, E_{10}, E_{11}, E_{12}$ |
-| $E_7$ | $E_4, E_6, E_8, E_{10}, E_{11}, E_{12}$ |
-| $E_8$ | $E_3, E_6, E_7, E_9, E_{11}, E_{12}$ |
-| $E_9$ | $E_3, E_6, E_7, E_8, E_{11}, E_{12}$ |
-| $E_{10}$ | $E_2, E_6, E_7, E_8, E_9, E_{12}$ |
-| $E_{11}$ | $E_2, E_6, E_8, E_9, E_{10}, E_{12}$ |
-| $E_{12}$ | $E_1, E_5, E_8, E_9, E_{10}, E_{11}$ |
-
-(Senki sem lőtte önmagát. A táblázatot mohón készítettük: a legtöbb találatot igénylő $E_{12}$-től lefelé haladva minden $E_j$-hez azt a $j$ játékost választottuk lövőnek, akinek a legtöbb lövése maradt még.)
-
-::: elmelet
-**Elméleti háttér — irányított gráfok fokszámösszege és a skatulyaelv.** Bármely irányított gráfban az összes kimenő fok összege megegyezik az összes bejövő fok összegével és az élek számával: $\sum d^+(v) = \sum d^-(v) = |E|$. Ha $n$ csúcson $n$ darab különböző fokszám szerepel a $\{0, 1, \dots, n-1\}$ tartományból, akkor azok szükségképpen a $0, 1, \dots, n-1$ számok teljes permutációját alkotják, így összegük determinisztikusan $\binom{n}{2}$.
-:::
-
----
-
-## 77. feladat
-
-Mutasd meg, hogy ha egy egyszerű gráfban minden pont foka legalább három, akkor a gráfban van páros hosszúságú kör!
-
-**Megoldás.**
-
-Tekintsük a gráf egy **leghosszabb egyszerű útját**:
-$$P = v_1 v_2 \dots v_m.$$
-
-1. **A kezdőpont szomszédai mind a pályára illeszkednek:**
-   Mivel $P$ maximális hosszúságú egyszerű út a gráfban, a $v_1$ végpont nem köthető össze egyetlen olyan csúccsal sem, amely nem szerepel a $P$ úton (ellenkező esetben a sétát az új csúccsal meghosszabbítva egy $m+1$ csúcsú egyszerű utat kapnánk, ami ellentmondana $P$ maximalitásának).
-   Ezért $v_1$ minden szomszédja szükségképpen a $P$ út csúcsai közül kerül ki:
-   $$N(v_1) \subseteq \{v_2, v_3, \dots, v_m\}.$$
-
-2. **Legalább három szomszéd az úton:**
-   Mivel $G$ egyszerű gráf és minden pont foka legalább $3$, a $v_1$ csúcsnak legalább 3 szomszédja van $P$-n. A közvetlen szomszédja $v_2$, így létezik még legalább két további szomszédja a $P$ úton.
-   Jelölje e két szomszédot $v_i$ és $v_j$, ahol indexeikre:
-   $$2 < i < j \le m.$$
-
-3. **Három egyszerű kör képzése:**
-   A $v_1 v_i$ és $v_1 v_j$ élek a $P$ út szakaszaival három egyszerű kört határoznak meg:
-   - $C_1 = v_1 v_2 \dots v_i v_1$, melynek hossza $i$;
-   - $C_2 = v_1 v_2 \dots v_j v_1$, melynek hossza $j$;
-   - $C_3 = v_1 v_i v_{i+1} \dots v_j v_1$, amely a $v_1 v_i$ élből, a $P$ út $v_i$-től $v_j$-ig tartó szakaszából ($j - i$ darab él) és a $v_j v_1$ élből áll. Ennek hossza:
-     $$|C_3| = 1 + (j - i) + 1 = j - i + 2.$$
-
-\begin{center}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tikzpicture}[
-  scale=1.1,
-  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
-]
-  % P ut csucsai
-  \node[v, fill=yellow!20] (v1) at (0, 0) {$v_1$};
-  \node[v] (v2) at (1.2, 0) {$v_2$};
-  \node[font=\small] (dots1) at (2.2, 0) {$\dots$};
-  \node[v, fill=blue!15] (vi) at (3.2, 0) {$v_i$};
-  \node[font=\small] (dots2) at (4.2, 0) {$\dots$};
-  \node[v, fill=green!15] (vj) at (5.2, 0) {$v_j$};
-  \node[font=\small] (dots3) at (6.2, 0) {$\dots$};
-  \node[v] (vm) at (7.2, 0) {$v_m$};
-
-  % P ut szakaszai
-  \draw[very thick] (v1) -- (v2) -- (dots1) -- (vi) -- (dots2) -- (vj) -- (dots3) -- (vm);
-
-  % Hurkok (v1-bol vi-be es vj-be)
-  \draw[thick, blue!80!black] (v1) to[bend left=42] node[above, font=\scriptsize] {$v_1 v_i \text{ húr}$} (vi);
-  \draw[thick, red!80!black] (v1) to[bend left=50] node[above, font=\scriptsize] {$v_1 v_j \text{ húr}$} (vj);
-
-  % Feliratok a harom korre
-  \node[font=\footnotesize, blue!80!black] at (1.6, 0.42) {$C_1 \ (h=i)$};
-  \node[font=\footnotesize, red!80!black] at (3.2, 0.72) {$C_2 \ (h=j)$};
-  \node[font=\footnotesize, green!50!black] at (4.2, -0.5) {$C_3 \ (h=j-i+2)$};
-\end{tikzpicture}
-\end{adjustbox}
-\end{center}
-
-4. **Paritásvizsgálat:**
-   - Ha $i$ páros, akkor $C_1$ egy **páros hosszúságú kör**.
-   - Ha $j$ páros, akkor $C_2$ egy **páros hosszúságú kör**.
-   - Ha mind $i$, mind $j$ páratlan szám, akkor a különbségük $j - i$ páros szám (két páratlan szám különbsége páros). Ekkor
-     $$|C_3| = j - i + 2$$
-     szintén **páros szám**, tehát $C_3$ egy **páros hosszúságú kör**.
-
-Mivel minden esetben találunk páros hosszúságú kört, a gráfban **biztosan van páros hosszúságú kör**. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — leghosszabb út technika és körparitás.** Az extremális gráfelmélet egyik legerősebb módszere a leghosszabb út vizsgálata: ha egy $P$ egyszerű út maximális hosszúságú, akkor végpontjaiból nem indulhat él a $P$-n kívüli csúcsokba, így minden szomszédjuk magán a $P$ úton helyezkedik el. Ha a minimális fokszám $\delta(G) \ge 3$, akkor a kezdőpontnak a közvetlen szomszédján kívül még legalább két éle (húrja) vezet az út későbbi pontjaiba, melyek három különböző kört határoznak meg. A három kör hosszai ($i$, $j$ és $j - i + 2$) közül a paritási összefüggések miatt legalább az egyik szükségszerűen páros.
-:::
-
----
-
-## 78. feladat
-
-Adott $n \ge 5$ valós szám. Minden lehetséges módon számpárokat képeztünk belőlük, és vettük minden számpárban a számok összegét. Az így kapott $\binom{n}{2}$ összeg közül legalább $(n^2 - 3n + 4)/2$ racionális. Bizonyítsuk be, hogy akkor az összes összeg racionális. Következik-e a feltételből az is, hogy minden megadott szám racionális?
-
-**Megoldás.**
-
-Jelölje a megadott valós számokat $x_1, x_2, \dots, x_n$. Tekintsük azt az $n$ csúcsú $G$ egyszerű gráfot, amelynek csúcsai az indexek, és az $\{i, j\}$ él pontosan akkor van behúzva, ha az $x_i + x_j$ összeg racionális ($x_i + x_j \in \mathbb{Q}$).
-
-A komplementer gráf, $\overline{G}$ élei a nem racionális (irracionális) összegeknek felelnek meg.
-A racionális összegek száma legalább:
-$$|E(G)| \ge \frac{n^2 - 3n + 4}{2} = \binom{n-1}{2} + 1.$$
-Így a komplementer gráf élszáma legfeljebb:
-$$|E(\overline{G})| = \binom{n}{2} - |E(G)| \le \frac{n(n-1)}{2} - \frac{n^2 - 3n + 4}{2} = \frac{2n - 4}{2} = n - 2.$$
-
-1. **A $G$ gráf összefüggő:**
-   Ha $G$ nem volna összefüggő, akkor legalább 2 komponensre esne. Ha ezen komponensek csúcsszáma $k$ és $n - k$ ($1 \le k \le n - 1$), akkor $\overline{G}$-ban az összes komponensek közötti élnek szerepelnie kellene. Így
-   $$|E(\overline{G})| \ge k(n - k) \ge 1 \cdot (n - 1) = n - 1.$$
-   Ez ellentmond annak, hogy $|E(\overline{G})| \le n - 2$. Tehát $G$ összefüggő.
-
-2. **$G$-ben van háromszög (páratlan kör):**
-   Mantel tétele (illetve Turán tétele) szerint egy $n$ csúcsú háromszögmentes (speciálisan páros) egyszerű gráfban legfeljebb $\lfloor n^2/4 \rfloor$ él lehet. Hasonlítsuk össze $|E(G)|$ minimális értékét $\frac{n^2}{4}$-gyel $n \ge 5$ esetén:
-   $$|E(G)| - \frac{n^2}{4} \ge \frac{n^2 - 3n + 4}{2} - \frac{n^2}{4} = \frac{n^2 - 6n + 8}{4} = \frac{(n-2)(n-4)}{4}.$$
-   Mivel $n \ge 5$, $n - 2 \ge 3$ és $n - 4 \ge 1$, tehát $\frac{(n-2)(n-4)}{4} \ge \frac{3}{4} > 0$.
-   Mivel $|E(G)| > \lfloor n^2/4 \rfloor$, a $G$ gráf nem lehet páros, azaz **$G$-ben biztosan van háromszög** (páratlan kör).
-
-3. **A háromszög csúcsai racionálisak:**
-   Legyen a háromszög három csúcsa $a, b, c$. Ekkor:
-   $$x_a + x_b = q_1 \in \mathbb{Q}, \quad x_b + x_c = q_2 \in \mathbb{Q}, \quad x_c + x_a = q_3 \in \mathbb{Q}.$$
-   Összeadva és kivonva:
-   $$2x_a = (x_a + x_b) - (x_b + x_c) + (x_c + x_a) = q_1 - q_2 + q_3 \in \mathbb{Q} \implies x_a \in \mathbb{Q}.$$
-   Hasonlóan $x_b = \frac{q_1 + q_2 - q_3}{2} \in \mathbb{Q}$ és $x_c = \frac{-q_1 + q_2 + q_3}{2} \in \mathbb{Q}$.
-
-4. **Minden szám és minden összeg racionális:**
-   Mivel $x_a \in \mathbb{Q}$, és $G$ összefüggő, bármely $i$ csúcshoz vezet út $a$-ból $G$-ben: $a = v_0, v_1, \dots, v_m = i$.
-   Ha $x_{v_k} \in \mathbb{Q}$, és $v_k v_{k+1} \in E(G)$ (azaz $x_{v_k} + x_{v_{k+1}} \in \mathbb{Q}$), akkor
-   $$x_{v_{k+1}} = (x_{v_k} + x_{v_{k+1}}) - x_{v_k} \in \mathbb{Q}.$$
-   Indukcióval a komponens minden csúcsára, vagyis **minden $x_i$ szám racionális** ($x_i \in \mathbb{Q}$ minden $i = 1, \dots, n$-re).
-
-Mivel minden megadott szám racionális, bármely két szám összege $x_i + x_j$ is két racionális szám összege, tehát **az összes összeg racionális**.
-
-**Válasz a kérdésre:** Igen, a feltételből az is következik, hogy **mind az $n$ megadott szám racionális**. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — Mantel-tétel és algebrai összefüggőség.** Ha egy gráf éleinek száma meghaladja a $\lfloor n^2/4 \rfloor$ Turán-korlátot, a gráfban garantáltan van háromszög ($K_3$). Egy háromszög három élének összegeiből a csúcsok értékei lineárisan kifejezhetők (egy páratlan körön a váltakozó összeg a csúcs kétszeresét adja). Ha egy csúcs racionális, az összefüggőség révén az egész komponens összes csúcsa racionálissá válik.
-
-*A Mantel-tétel bizonyítása.* Legyen $H$ egy $n$ csúcsú, $e$ élű háromszögmentes gráf. Ha $xy$ él, akkor $x$-nek és $y$-nak nincs közös szomszédja (különben háromszög volna), így $\deg(x) + \deg(y) \le n$. Ezt minden élre összeadva a bal oldalon minden $v$ csúcs $\deg(v)$-szer szerepel ($\deg(v)$ élnek végpontja), tehát
-$$\sum_{v} \deg(v)^2 \le n\,e.$$
-A számtani és négyzetes közép közti egyenlőtlenség (Cauchy–Schwarz) szerint $\sum_v \deg(v)^2 \ge \frac{1}{n}\Big(\sum_v \deg(v)\Big)^2 = \frac{(2e)^2}{n}$. A kettőt összevetve $\frac{4e^2}{n} \le ne$, azaz $e \le \frac{n^2}{4}$. (A korlát éles: a $K_{\lfloor n/2\rfloor, \lceil n/2\rceil}$ teljes páros gráf háromszögmentes, és $\lfloor n^2/4 \rfloor$ éle van.)
-:::
-
----
-
-## 79. feladat
-
-Bizonyítsd be, hogy minden pozitív egész szám felírható különböző Fibonacci számok összegeként.
-
-**Megoldás.**
-
-A Fibonacci-sorozat elemei: $F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, F_6 = 8, F_7 = 13, \dots$
-A kétértelműség elkerülése végett tekintsük a szigorúan növekvő sorozatot a 2. tagtól:
-$$f_1 = F_2 = 1, \quad f_2 = F_3 = 2, \quad f_3 = F_4 = 3, \quad f_4 = F_5 = 5, \quad f_5 = F_6 = 8, \quad \dots$$
-ahol $f_k = F_{k+1}$ ($k \ge 1$).
-
-Az állítást $N$ szerinti teljes indukcióval bizonyítjuk a **mohó algoritmus** segítségével:
-- **Bázis:** $N = 1 = f_1 = F_2$ (vagy $F_1$), az állítás igaz.
-- **Indukciós feltevés:** Tegyük fel, hogy minden $1 \le k < N$ egész szám felírható az $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként.
-- **Indukciós lépés:** Tekintsük az $N$ számot. Válasszuk ki a legnagyobb olyan $F_m$ Fibonacci-számot ($m \ge 2$), amely még nem haladja meg $N$-et:
-  $$F_m \le N < F_{m+1}.$$
-  - Ha $N = F_m$, akkor $N$ maga egy Fibonacci-szám, a felírás készen van.
-  - Ha $N > F_m$, akkor szükségképpen $N \ge 4$ és $m \ge 4$ (hiszen $1 = F_2, 2 = F_3, 3 = F_4$), így képezve az $N' = N - F_m$ maradékot világos, hogy $1 \le N' < N$ és $F_{m-1} \ge F_3 = 2$.
-    Az indukciós feltevés szerint $N'$ felírható a $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként:
-    $$N' = F_{i_1} + F_{i_2} + \dots + F_{i_r}, \quad \text{ahol } 2 \le i_1 < i_2 < \dots < i_r.$$
-    Megmutatjuk, hogy a legnagyobb felhasznált indexre $i_r < m$, azaz $F_m$ biztosan nem szerepel $N'$ felbontásában.
-    Mivel $F_{m+1} = F_m + F_{m-1}$, a definícióból:
-    $$N' = N - F_m < F_{m+1} - F_m = F_{m-1}.$$
-    Mivel $N' < F_{m-1}$, a felbontásban szereplő minden tagra $F_{i_j} \le N' < F_{m-1} < F_m$.
-    Ezért $i_r \le m - 2 < m$.
-
-Így $N = F_m + N' = F_m + F_{i_1} + \dots + F_{i_r}$ csupa különböző Fibonacci-szám összege. $\blacksquare$
-
-*(Megjegyzés: ez a bizonyítás azt is mutatja, hogy $N$ felírható olyan különböző Fibonacci-számok összegeként, amelyek között nincsenek szomszédosak — ez a híres Zeckendorf-tétel.)*
-
-::: elmelet
-**Elméleti háttér — Zeckendorf-tétel és mohó felbontás.** A Fibonacci-számok rekurziójából ($F_{m+1} - F_m = F_{m-1}$) következik, hogy a legnagyobb $\le N$ Fibonacci-szám levonása után maradó rész szigorúan kisebb, mint az azt megelőző $F_{m-1}$. Emiatt a mohó algoritmus nemcsak különböző, hanem nem szomszédos Fibonacci-számok összegére bontja fel a számot, és ez az előállítás egyértelmű (Zeckendorf-tétel).
-:::
-
----
-
-## 80. feladat
-
-Hozd zárt alakra a következő kifejezést és igazold az egyenlőséget a kettős leszámlálás módszerével:
-$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}$$
-
-**Megoldás.**
-
-**A zárt alak: $\mathbf{\binom{n}{m} 2^{n-m}}$.**
-
-**Bizonyítás kettős leszámlálással:**
-
-Tekintsünk egy $n$ fős társaságot. A célunk megszámolni, hogy hányféleképpen lehet kiválasztani a társaságból egy tetszőleges $k$ fős bizottságot, és a bizottság tagjai közül egy $m$ fős elnökséget ($m \le k \le n$).
-
-- **1. számlálás (előbb a bizottság, majd az elnökség):**
-  Rögzítsük a bizottság létszámát: legyen ez $k$ ($m \le k \le n$).
-  1. Az $n$ emberből a $k$ fős bizottságot $\binom{n}{k}$ módon választhatjuk ki.
-  2. A kiválasztott $k$ tag közül az $m$ fős elnökséget $\binom{k}{m}$ módon jelölhetjük ki.
-  Mivel a bizottság mérete $k = m, m+1, \dots, n$ lehet, az összes lehetőség száma az esetek összege:
-  $$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}.$$
-
-- **2. számlálás (előbb az elnökség, majd a többi bizottsági tag):**
-  1. Először közvetlenül az egész $n$ fős társaságból válasszuk ki az $m$ fős elnökséget: erre $\binom{n}{m}$ lehetőség van.
-  2. A maradék $n - m$ ember mindegyikéről függetlenül döntsük el, hogy tagja legyen-e a bizottságnak (mint sima bizottsági tag) vagy sem. Mivel minden személyre 2 lehetőség van (bekerül / nem kerül be), a maradék emberekből a bizottságot $2^{n-m}$ féleképpen egészíthetjük ki.
-  Így a lehetőségek száma:
-  $$\binom{n}{m} 2^{n-m}.$$
-
-Mivel mindkét eljárás ugyanazokat a struktúrákat (elnökség $\subseteq$ bizottság $\subseteq$ társaság) számolja meg, a két kifejezés egyenlő:
-$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m} = \binom{n}{m} 2^{n-m}. \quad \blacksquare$$
-
-*(Algebrai ellenőrzés: $\binom{n}{k}\binom{k}{m} = \frac{n!}{k!(n-k)!}\frac{k!}{m!(k-m)!} = \frac{n!}{m!(n-m)!}\frac{(n-m)!}{(k-m)!(n-k)!} = \binom{n}{m}\binom{n-m}{k-m}$. Összegezve $j = k - m$-re: $\binom{n}{m} \sum_{j=0}^{n-m}\binom{n-m}{j} = \binom{n}{m}2^{n-m}$.)*
-
-::: elmelet
-**Elméleti háttér — kettős leszámlálás részhalmazpárokra.** Részhalmazpárok $\{(A, B) : B \subseteq A \subseteq S, |B| = m\}$ megszámlálásakor a sorrend felcserélhető: $A$ választása után $B$ kijelölése a $\sum \binom{n}{k}\binom{k}{m}$ összeget adja, míg $B$ azonnali rögzítése után $A \setminus B$ az $S \setminus B$ tetszőleges részhalmaza lehet, ami $\binom{n}{m}2^{n-m}$ lehetőséget ad.
-:::
-
----
-
-## 81. feladat
-
-17 doboz mindegyikében piros, kék, sárga és zöld golyók vannak. Bizonyítsuk be, hogy található két olyan doboz, amelyekben együttvéve mind a négyféle golyóból páros sok van!
-
-**Megoldás.**
-
-Jellemezzünk minden dobozt a benne található négyféle golyó számának paritásával! Rendeljünk a dobozhoz egy $(p_1, p_2, p_3, p_4) \in \{0, 1\}^4$ paritásvektort, ahol a koordináták értéke $0$, ha a megfelelő színű golyóból páros sok van a dobozban, és $1$, ha páratlan sok:
-- $p_1$: piros golyók paritása,
-- $p_2$: kék golyók paritása,
-- $p_3$: sárga golyók paritása,
-- $p_4$: zöld golyók paritása.
-
-Két dobozban egy adott színű golyók összege pontosan akkor páros, ha a két dobozban az adott szín paritása megegyezik:
-- páros + páros = páros ($0 + 0 \equiv 0 \pmod 2$),
-- páratlan + páratlan = páros ($1 + 1 \equiv 0 \pmod 2$),
-- páros + páratlan = páratlan ($0 + 1 \equiv 1 \pmod 2$).
-
-Tehát két dobozban együttvéve **mind a négyféle golyóból pontosan akkor van páros sok**, ha a hozzájuk tartozó paritásvektor mind a 4 koordinátában megegyezik, azaz **a két dobozhoz pontosan ugyanaz a paritásvektor tartozik**.
-
-Hány különböző paritásvektor létezik?
-Mivel mind a 4 koordináta 2 lehetséges értéket vehet fel ($0$ vagy $1$), a lehetséges paritásvektorok száma:
-$$2^4 = 16.$$
-Mivel 17 dobozunk van, de csak 16 különböző paritásvektor, a **skatulya-elv** szerint létezik legalább két olyan doboz, amelyhez ugyanaz a paritásvektor tartozik.
-
-Ebben a két dobozban mind a négyféle golyó összege páros. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — skatulyaelv $\mathbb{Z}_2^d$ felett.** Ha $d$ darab független paritási feltételt vizsgálunk, az állapotok a $d$ dimenziós bináris tér elemei, melynek mérete $2^d$. Ha több mint $2^d$ objektumunk van, a skatulyaelv miatt legalább kettő azonos állapotú lesz. Mivel modulo $2$ a különbség megegyezik az összeggel ($x + y \equiv 0 \iff x \equiv y$), az azonos állapotú párok összege minden koordinátában páros.
-:::
-
----
-
-## 82. feladat
-
-Hány olyan egymilliónál kisebb pozitív egész szám van, melyben a számjegyek összege 25?
-
-**Megoldás.**
-
-**53 262 ilyen szám van.**
-
-Egy egymilliónál kisebb pozitív egész szám legfeljebb 6 számjegyből áll. Írjuk fel a számokat 6 jegyű formában, szükség esetén balról vezető nullákkal kiegészítve:
-$$d_1 d_2 d_3 d_4 d_5 d_6, \quad \text{ahol } 0 \le d_i \le 9 \text{ minden } i \in \{1, \dots, 6\}\text{-ra}.$$
-A feladat feltétele:
-$$d_1 + d_2 + d_3 + d_4 + d_5 + d_6 = 25.$$
-*(Mivel a számjegyek összege $25 > 0$, a csupa 0 számjegyű $0$ nem adódhat, így minden megoldás automatikusan egy pozitív egész számnak felel meg.)*
-
-Ez egy diofantikus egyenlet nemnegatív egész megoldásainak száma a $d_i \le 9$ felső korláttal. Használjuk a **logikai szita formulát**!
-
-1. **Alaphalmaz korlát nélkül:**
-   A $d_1 + \dots + d_6 = 25$ egyenlet nemnegatív egész ($d_i \ge 0$) megoldásainak száma (25 golyó szétosztása 6 dobozba):
-   $$|S| = \binom{25 + 6 - 1}{6 - 1} = \binom{30}{5} = \frac{30 \cdot 29 \cdot 28 \cdot 27 \cdot 26}{120} = 142\,506.$$
-
-2. **Rossz tulajdonságok ($A_i$: $d_i \ge 10$):**
-   - **Egy feltétel sérül:** Ha $d_i \ge 10$, legyen $d_i' = d_i - 10 \ge 0$. Ekkor az új változók összege $25 - 10 = 15$:
-     $$|A_i| = \binom{15 + 6 - 1}{5} = \binom{20}{5} = \frac{20 \cdot 19 \cdot 18 \cdot 17 \cdot 16}{120} = 15\,504.$$
-     Mivel 6 számjegy van, $\binom{6}{1} = 6$ ilyen eset van.
-   - **Két feltétel sérül:** Ha $d_i \ge 10$ és $d_j \ge 10$ ($i \ne j$), akkor az összegből $20$-at levonva az új változók összege $25 - 20 = 5$:
-     $$|A_i \cap A_j| = \binom{5 + 6 - 1}{5} = \binom{10}{5} = \frac{10 \cdot 9 \cdot 8 \cdot 7 \cdot 6}{120} = 252.$$
-     Ilyen párból $\binom{6}{2} = 15$ van.
-   - **Három vagy több feltétel sérül:** Három számjegy összege már legalább $3 \cdot 10 = 30 > 25$ lenne, így nem sérülhet 3 vagy több feltétel: $|A_i \cap A_j \cap A_k| = 0$.
-
-A szitaformula szerint a jó megoldások száma:
-$$N = |S| - \binom{6}{1}|A_1| + \binom{6}{2}|A_1 \cap A_2| = \binom{30}{5} - 6 \binom{20}{5} + 15 \binom{10}{5}$$
-$$N = 142\,506 - 6 \cdot 15\,504 + 15 \cdot 252 = 142\,506 - 93\,024 + 3\,780 = \mathbf{53\,262}.$$
-
-::: elmelet
-**Elméleti háttér — szitaformula számjegyösszegre.** Felső korláttal terhelt összegek számlálásánál ($x_1 + \dots + x_n = K$, $0 \le x_i \le M$) a standard módszer a logikai szita: a komplementer feltételek ($x_i \ge M + 1$) változócserével ($x_i' = x_i - (M+1)$) sima nemnegatív diofantikus egyenletekre vezetnek, melyek megoldásszáma az $\binom{K' + n - 1}{n - 1}$ képlettel adódik.
-:::
-
----
-
-## 83. feladat
-
-Hány anagrammája van a KRASZNAHORKAI szónak, amelyben
-
-a) nem követi egymást közvetlenül három A betű?
-
-b) semelyik két A nincs egymás mellett?
-
-**Megoldás.**
-
-Számoljuk meg a KRASZNAHORKAI szó betűit:
-- K: 2 db,
-- R: 2 db,
-- A: 3 db,
-- S: 1 db,
-- Z: 1 db,
-- N: 1 db,
-- H: 1 db,
-- O: 1 db,
-- I: 1 db.
-
-Összesen: $2 + 2 + 3 + 1 + 1 + 1 + 1 + 1 + 1 = 13$ betű.
-Az összes lehetséges anagramma száma (ismétléses permutáció):
-$$N_{\text{összes}} = \frac{13!}{2! \, 2! \, 3! \, 1! \, 1! \, 1! \, 1! \, 1! \, 1!} = \frac{13!}{24} = 259\,459\,200.$$
-
-**a) Nem követi egymást közvetlenül három A betű:**
-
-Számoljuk ki a komplementer esetet: hány olyan anagramma van, ahol a három A egymás mellett áll, vagyis tartalmazza az „AAA” blokkot.
-
-Kössük össze a három A betűt egyetlen szimbólummá: $[AAA]$.
-Ekkor a felhasznált elemek:
-$$\{[AAA], K, K, R, R, S, Z, N, H, O, I\},$$
-ez összesen $13 - 3 + 1 = 11$ elem, melyek között 2 darab K és 2 darab R van.
-Ezek sorrendjeinek száma:
-$$\frac{11!}{2! \, 2!} = \frac{11!}{4} = 9\,979\,200.$$
-
-A keresett anagrammák száma tehát az összes esetből a komplementer levonásával:
-$$N_{\text{összes}} - \frac{11!}{4} = \frac{13!}{24} - \frac{11!}{4} = \frac{11!}{4} \left(\frac{13 \cdot 12}{6} - 1\right) = \frac{11!}{4} (26 - 1) = 25 \cdot 9\,979\,200 = \mathbf{249\,480\,000}.$$
-
-**b) Semelyik két A nincs egymás mellett:**
-
-Először helyezzük el a többi $13 - 3 = 10$ darab betűt: $\{K, K, R, R, S, Z, N, H, O, I\}$.
-Ezek száma:
-$$\frac{10!}{2! \, 2!} = \frac{10!}{4} = 907\,200.$$
-
-A 10 lehelyezett betű között és a két végén összesen $10 + 1 = 11$ lehetséges hely van:
-$$\_ \, B_1 \, \_ \, B_2 \, \_ \, B_3 \, \_ \, \dots \, \_ \, B_{10} \, \_$$
-Ahhoz, hogy semelyik két A ne kerüljön egymás mellé, ezen 11 hely közül kell kiválasztanunk 3-at, mindegyikbe pontosan egy A betűt téve. Erre $\binom{11}{3}$ lehetőség van:
-$$\binom{11}{3} = \frac{11 \cdot 10 \cdot 9}{6} = 165.$$
-
-A kedvező anagrammák száma a szorzási szabály szerint:
-$$\frac{10!}{4} \cdot \binom{11}{3} = 907\,200 \cdot 165 = \mathbf{149\,688\,000}.$$
-
-::: elmelet
-**Elméleti háttér — anagrammák és tiltott szomszédságok.** Ismétléses permutációnál az azonos betűk megkülönböztethetetlenek. (a) Egymás melletti betűknél a betűcsoportot egyetlen új szimbólumként kezeljük („összeragasztás”), majd a komplementer elvvel vonjuk le az összesből. (b) Ha semelyik két azonos betű nem lehet szomszédos, a többi betűt rendezzük el először, és a köztük keletkező résekbe skatulyázzuk be az azonos betűket kombinációval ($\binom{m+1}{k}$).
-:::
-
----
-
-## 84. feladat
-
-Egy trafikban $k$ fajta képeslap kapható. Hányféleképpen küldhetünk belőlük $n$ barátunknak 2–2 különbözőt úgy, hogy egy fajta képeslapot több barátunknak is elküldhetünk, de azt szeretnénk, hogy ne legyen olyan, amit mindegyiküknek elküldtünk?
-
-**Megoldás.**
-
-**$\mathbf{\binom{k}{2}^n - k(k - 1)^n + \binom{k}{2}}$ féleképpen.**
-
-Egy barátnak a $k$ fajta képeslapból 2 különbözőt küldünk, erre $\binom{k}{2}$ lehetőség van.
-Ha semmilyen megkötés nincs, az $n$ barátnak összesen
-$$\binom{k}{2}^n$$
-féleképpen küldhetünk képeslapokat.
-
-Azt szeretnénk kizárni, hogy legyen olyan képeslapfajta, amelyet **mind az $n$ barát megkap**.
-Használjuk a **logikai szita formulát**!
-Jelölje $A_i$ ($i = 1, \dots, k$) azon választások halmazát, ahol az $i$-edik fajta képeslapot mind az $n$ barát megkapta.
-
-- **Egy rögzített képeslapot ($i$) mindenki megkapott ($|A_i|$):**
-  Ekkor az $i$-edik képeslapot minden barát megkapta, így minden barát számára a második képeslapot a maradék $k - 1$ képeslap közül kell kiválasztani: erre barátonként $k - 1$ lehetőség van.
-  Az $n$ barátra függetlenül: $(k - 1)^n$.
-  Ilyen képeslapból $\binom{k}{1} = k$ darab van.
-
-- **Két rögzített képeslapot ($i$ és $j$) mindenki megkapott ($|A_i \cap A_j|$):**
-  Mivel minden barát pontosan 2 képeslapot kap, ha az $i$-ediket és a $j$-ediket is mindenki megkapta, akkor minden barát pontosan ezt a $\{i, j\}$ párt kapta meg! Erre barátonként csak 1 lehetőség van, így $n$ barátra: $1^n = 1$.
-  Ilyen párból $\binom{k}{2}$ darab van.
-
-- **Három vagy több rögzített képeslapot mindenki megkapott:**
-  Mivel minden barát legfeljebb 2 képeslapot kap, lehetetlen, hogy 3 vagy több különböző képeslapot mindenki megkapjon:
-  $$|A_{i_1} \cap A_{i_2} \cap A_{i_3}| = 0.$$
-
-A szitaformula szerint a jó elrendezések száma:
-$$N = \binom{k}{2}^n - \sum_{i=1}^k |A_i| + \sum_{1 \le i < j \le k} |A_i \cap A_j| = \binom{k}{2}^n - k(k - 1)^n + \binom{k}{2}.$$
-
-*(Ellenőrzés kis értékekre: $k = 3, n = 2$ esetén minden barát $2$-t kap $3$ képeslapból, így skatulyaelv szerint biztosan lesz közös lapjuk — és valóban $\binom{3}{2}^2 - 3 \cdot 2^2 + \binom{3}{2} = 9 - 12 + 3 = 0$. Ha viszont $k = 3, n = 3$, akkor a három barátnak a $\{1,2\}, \{2,3\}, \{1,3\}$ párokat oszthatjuk ki tetszőleges $3! = 6$ sorrendben, és a képletből is $3^3 - 3 \cdot 2^3 + 3 = 27 - 24 + 3 = 6$ adódik!)*
-
-::: elmelet
-**Elméleti háttér — szitaformula és metszetek leállása.** A szitaformula alkalmazásakor a magasabb rendű metszetek gyakran strukturális okokból üressé válnak: mivel egy személy kapacitása $2$ képeslap, semelyik személy nem kaphat $3$ közös képeslapot, így a háromszoros és magasabb metszetek mind $0$-k. A formula emiatt mindössze három tagból áll.
-:::
-
-# Kombinatorika 1 – 1. ZH (régi) – megoldások
-
-### Kombinatorika 1 normál · 2023. október 21.
-
-Alapfogalmak és tételek a feladatsorhoz:
-
-- **Fibonacci-sorozat és Zeckendorf-felbontás.** $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$; a mohó algoritmus $F_2 = 1$-től induló különböző (sőt nem szomszédos) Fibonacci-számok összegére bont minden pozitív egészet.
-- **Ismétléses permutáció és rések módszere.** Tiltott szomszédos blokkokat összevonással és komplementer elvvel, általános nem-szomszédságot a többi betű közti résekbe helyezéssel számolunk.
-- **Logikai szita (részletesen korlátos változókra).** Ha több változón van felső korlát, a túlcsorduló változók halmazain alkalmazzuk a szitaformulát.
-- **Skatulyaelv maradékosztály-láncokon és párosított paritás.** Párhuzamosan párosítható számláncokon a párok képezik a skatulyákat; páratlan számú és értékű paritásvektoroknál a $2^4 = 16$ osztály kényszerít ismétlődést.
-- **Kettős leszámlálás, irányított gráfok és komplementer-érvelés.** Félkifokos/kifok-összeg ($\sum d^+ = \sum d^-$), komplementer gráf élszámkorlátai ($|E(\overline{G})| \le n - 2 \implies G$ összefüggő) és háromszög-kényszer ($\lfloor n^2/4 \rfloor$ felett van $K_3$).
-
----
-
-## 1. feladat
-
-Bizonyítsd be, hogy minden pozitív egész szám felírható különböző Fibonacci számok összegeként.
-
-**Megoldás.**
-
-A Fibonacci-sorozat: $F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, F_6 = 8, F_7 = 13, \dots$
-A szigorúan növekvő tagokat $F_2 = 1$-től kezdve indexeljük, hogy ne használjunk két azonos értékű 1-est:
-$$f_1 = F_2 = 1, \quad f_2 = F_3 = 2, \quad f_3 = F_4 = 3, \quad f_4 = F_5 = 5, \quad \dots$$
-
-Az állítást $N$ szerinti teljes indukcióval igazoljuk:
-- **Bázis:** $N = 1 = F_2$, kész.
-- **Indukciós lépés:** Tegyük fel, hogy minden $k < N$ pozitív egész szám felírható az $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként.
-  Válasszuk ki a legnagyobb olyan $F_m$ Fibonacci-számot ($m \ge 2$), amelyre $F_m \le N$.
-  - Ha $N = F_m$, akkor $N$ maga egy Fibonacci-szám.
-  - Ha $N > F_m$, akkor szükségképpen $N \ge 4$ és $m \ge 4$ (hiszen $1 = F_2, 2 = F_3, 3 = F_4$), így az $N' = N - F_m$ maradékra $1 \le N' < N$ és $F_{m-1} \ge F_3 = 2$.
-    Az indukciós feltevés szerint $N'$ felírható a $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként:
-    $$N' = F_{i_1} + F_{i_2} + \dots + F_{i_r}, \quad \text{ahol } 2 \le i_1 < i_2 < \dots < i_r.$$
-    Mivel $F_m$ a maximális Fibonacci-szám $\le N$, a rákövetkező $F_{m+1} > N$. A Fibonacci-rekurzió miatt:
-    $$N' = N - F_m < F_{m+1} - F_m = F_{m-1}.$$
-    Mivel $N' < F_{m-1}$, a felbontásában szereplő minden tagra $F_{i_j} \le N' < F_{m-1} < F_m$.
-    Ezért $i_r \le m - 2 < m$, tehát $F_m$ nem szerepelhet $N'$ felírásában.
-
-Ezzel $N = F_m + F_{i_1} + \dots + F_{i_r}$ csupa különböző Fibonacci-szám összege. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — Zeckendorf-tétel és mohó felbontás.** A Fibonacci-sorozat rekurziója ($F_{m+1} - F_m = F_{m-1}$) biztosítja, hogy a mohó algoritmussal levont legnagyobb tag után maradó rész szigorúan kisebb, mint az azt megelőző Fibonacci-szám. Ez garantálja, hogy a felhasznált számok mind különbözők, sőt nem szomszédosak a Fibonacci-sorozatban (Zeckendorf-tétel).
-:::
-
----
-
-## 2. feladat
-
-Hány anagrammája van a KRASZNAHORKAI szónak, amelyben
-
-a) nem követi egymást közvetlenül három A betű?
-
-b) semelyik két A nincs egymás mellett?
-
-**Megoldás.**
-
-A betűk száma: K: 2, R: 2, A: 3, S: 1, Z: 1, N: 1, H: 1, O: 1, I: 1; összesen 13 betű.
-Az összes anagramma száma:
-$$N_{\text{összes}} = \frac{13!}{2! \, 2! \, 3!} = \frac{13!}{24} = 259\,459\,200.$$
-
-**a) Nem követi egymást közvetlenül 3 db A:**
-A komplementer eset: a 3 db A egymás mellett áll ($[AAA]$ blokk).
-Ekkor 11 szimbólum van ($[AAA]$, 2 db K, 2 db R és az 5 egyszeri betű), ezek száma:
-$$\frac{11!}{2! \, 2!} = \frac{11!}{4} = 9\,979\,200.$$
-A jó esetek száma:
-$$N_{\text{összes}} - \frac{11!}{4} = \frac{13!}{24} - \frac{11!}{4} = \frac{11!}{4}(26 - 1) = 25 \cdot 9\,979\,200 = \mathbf{249\,480\,000}.$$
-
-**b) Semelyik két A nincs egymás mellett:**
-A 10 egyéb betűt elrendezzük: $\frac{10!}{2! \, 2!} = 907\,200$ módon.
-A betűk között és a széleken keletkező 11 helyre tesszük a 3 db A betűt: $\binom{11}{3} = 165$ módon.
-A kedvező anagrammák száma:
-$$\frac{10!}{4} \cdot \binom{11}{3} = 907\,200 \cdot 165 = \mathbf{149\,688\,000}.$$
-
-::: elmelet
-**Elméleti háttér — szomszédsági feltételek permutációkban.** Tiltott szomszédságoknál a közvetlen egymás mellettiséget blokk-képzéssel (szuperbetű) és komplementer leszámlálással számoljuk. Ha semelyik két elem nem lehet szomszédos, a többi elemet helyezzük le előbb, és a köztük lévő résekbe választunk helyet kombinációval.
-:::
-
----
-
-## 3. feladat
-
-Hány olyan egymilliónál kisebb pozitív egész szám van, melyben a számjegyek összege 25?
-
-**Megoldás.**
-
-**53 262 ilyen szám van.**
-
-A számokat 6 jegyű formában írjuk fel: $d_1 d_2 d_3 d_4 d_5 d_6$, ahol $0 \le d_i \le 9$ és $\sum_{i=1}^6 d_i = 25$.
-Logikai szita formulával:
-- Korlátozás nélküli nemnegatív egész megoldások: $|S| = \binom{25 + 6 - 1}{5} = \binom{30}{5} = 142\,506$.
-- Legalább egy számjegy $\ge 10$ ($A_i$): $25 - 10 = 15$ marad az összegre, $|A_i| = \binom{15 + 6 - 1}{5} = \binom{20}{5} = 15\,504$.
-- Legalább két számjegy $\ge 10$ ($A_i \cap A_j$): $25 - 20 = 5$ marad, $|A_i \cap A_j| = \binom{5 + 6 - 1}{5} = \binom{10}{5} = 252$.
-- Három számjegy $\ge 10$ összege legalább $30 > 25$, így a háromszoros metszet üres.
-
-A megoldásszám:
-$$N = \binom{30}{5} - \binom{6}{1}\binom{20}{5} + \binom{6}{2}\binom{10}{5} = 142\,506 - 6 \cdot 15\,504 + 15 \cdot 252 = \mathbf{53\,262}.$$
-
-::: elmelet
-**Elméleti háttér — korlátozott diofantikus egyenletek szitával.** Ha $x_1 + \dots + x_n = K$ egyenletet oldunk meg $0 \le x_i \le 9$ feltétellel, az $x_i \ge 10$ tulajdonságok szitálásával kapjuk meg a megoldást.
-:::
-
----
-
-## 4. feladat
-
-Az első 100 pozitív egész számot felírtuk egy-egy cédulára, és beletettük egy kalapba. Bekötött szemmel, visszatevés nélkül kihúzunk 55 számot. Igaz-e, hogy a kihúzott számok között biztosan van két olyan szám, melyek különbsége éppen 10?
-
-**Megoldás.**
-
-**Igaz.**
-
-Bontsuk az $\{1, 2, \dots, 100\}$ halmazt 10 darab, modulo 10 maradékosztály szerinti láncra:
-$$C_r = \{r, r + 10, r + 20, \dots, r + 90\}, \quad \text{ahol } r \in \{1, 2, \dots, 10\}.$$
-Minden $C_r$ halmaz pontosan 10 darab számot tartalmaz:
-$$C_r = \{a_0, a_1, \dots, a_9\}, \quad \text{ahol } a_t = r + 10t \ (0 \le t \le 9).$$
-
-Két szám különbsége egy $C_r$ osztályon belül pontosan akkor 10, ha szomszédosak a láncban ($|t_1 - t_2| = 1$).
-Párosítsuk össze a $C_r$-beli számokat diszjunkt párokba:
-$$\{a_0, a_1\}, \ \{a_2, a_3\}, \ \{a_4, a_5\}, \ \{a_6, a_7\}, \ \{a_8, a_9\}.$$
-Ez $C_r$-enként 5 pár. A 10 darab osztályban összesen
-$$10 \cdot 5 = 50 \text{ darab diszjunkt pár}$$
-keletkezik, és ezek a párok együttesen lefedik mind a 100 számot.
-
-Minden ilyen párban a két szám különbsége pontosan 10:
-$$(r + 10(2k + 1)) - (r + 10(2k)) = 10.$$
-
-Tekintsük ezt az 50 párt mint 50 „skatulyát”.
-Amikor kihúzunk 55 számot a kalapból, a **skatulya-elv** szerint az 50 skatulya közül legalább egybe legalább $\lceil 55/50 \rceil = 2$ szám fog esni.
-Mivel minden skatulya egyetlen 10 különbségű számpárból áll, ez a két szám pontosan a skatulya mindkét elemét jelenti.
-
-Így a kihúzott 55 szám között **biztosan van két olyan szám, amelyek különbsége pontosan 10**. $\blacksquare$
-
-*(Megjegyzés: legfeljebb 50 számot lehetne úgy kihúzni, hogy ne legyen köztük 10 különbségű pár: például minden láncból a páros indexűeket választva: $\{r, r + 20, r + 40, r + 60, r + 80\}$, ami $10 \cdot 5 = 50$ szám. 55 számnál ez már lehetetlen.)*
-
-::: elmelet
-**Elméleti háttér — skatulyaelv particionálással.** Ha azt akarjuk igazolni, hogy egy részhalmazban biztosan van egy tiltott relációt (itt $|x - y| = 10$) teljesítő pár, az alaphalmazt olyan diszjunkt párokra bontjuk, melyek mindegyike teljesíti a relációt. Ha a kiválasztott elemek száma meghaladja a párok számát, a skatulyaelv miatt legalább egy teljes pár bekerül a kiválasztottak közé.
-:::
-
----
-
-## 5. feladat
-
-Hozd zárt alakra a következő kifejezést és igazold az egyenlőséget a kettős leszámlálás módszerével:
-$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}$$
-
-[2 pontért megmondjuk, mi a zárt alak]
-
-**Megoldás.**
-
-**A zárt alak: $\mathbf{\binom{n}{m} 2^{n-m}}$.**
-
-**Bizonyítás kettős leszámlálással:**
-
-Tekintsünk egy $n$ elemű társaságot. Azt számoljuk meg kétféleképpen, hogy hányféleképpen választhatunk ki egy tetszőleges méretű $k$ fős bizottságot és azon belül egy $m$ fős elnökséget ($m \le k \le n$).
-
-- **1. számlálás:** Először a $k$ fős bizottságot választjuk ki az $n$ emberből $\binom{n}{k}$ módon, majd a bizottság $k$ tagja közül az $m$ fős elnökséget $\binom{k}{m}$ módon. Összegezve a lehetséges $k = m, \dots, n$ értékekre:
-  $$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}.$$
-- **2. számlálás:** Először közvetlenül az $n$ ember közül választjuk ki az $m$ fős elnökséget $\binom{n}{m}$ módon. Ezután a megmaradt $n - m$ ember mindegyikéről függetlenül eldöntjük, hogy a bizottság sima tagja legyen-e vagy sem ($2^{n-m}$ lehetőség). Így a lehetőségek száma:
-  $$\binom{n}{m} 2^{n-m}.$$
-
-Mivel mindkét módszer ugyanazt a halmazt számlálja meg:
-$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m} = \binom{n}{m} 2^{n-m}. \quad \blacksquare$$
-
-::: elmelet
-**Elméleti háttér — beágyazott részhalmazok kettős leszámlálása.** A kettős leszámlálás lényege a kiválasztási lépések sorrendjének felcserélése: az elnökség kijelölése a bizottság előtt lényegesen egyszerűbb, közvetlen szorzatalakot ad.
-:::
-
----
-
-## 6. feladat
-
-Egy paintball meccsen mindenki hat másik embert talált el és a meccs után nincs két olyan ember, akit ugyanannyi találat ért. Hány fős társaság paintballozott egymással?
-
-**Megoldás.**
-
-**A társaság 13 fős volt.**
-
-Legyen a résztvevők száma $n$. Tekintsük a játékot irányított gráfként ($u \to v$ él jelzi, ha $u$ eltalálta $v$-t).
-- Mindenki kimenő foka $d^+(v) = 6$, így az élek száma $|E| = 6n$.
-- A bejövő fokok $d^-(v)$ adják a kapott találatokat. Mivel mindenkit más számú találat ért, a bejövő fokok különböző nemnegatív egészek.
-- Senkit sem érhetett több találat, mint ahány másik ember van a pályán, így $0 \le d^-(v) \le n - 1$.
-- $n$ darab csúcsra $n$ darab különböző érték jut $\{0, 1, \dots, n - 1\}$-ből, tehát a bejövő fokok pontosan a $0, 1, \dots, n - 1$ számok.
-
-A bejövő fokok összege:
-$$\sum_{v \in V} d^-(v) = \frac{(n-1)n}{2}.$$
-Mivel $\sum d^+(v) = \sum d^-(v)$:
-$$6n = \frac{n(n-1)}{2} \implies 12 = n - 1 \implies n = 13.$$
-
-*Létezik is ilyen 13 fős játék.* Az eddigiek csak azt mutatták meg, hogy más létszám nem lehetséges; azt is ellenőrizni kell, hogy $13$ fővel a feltételek teljesíthetők. Legyenek a játékosok $E_0, E_1, \dots, E_{12}$, és $E_j$-t érje pontosan $j$ találat. Az alábbi táblázat egy megfelelő meccset ad meg (minden sorban hat név áll, és az $E_j$ név pontosan $j$ sorban fordul elő — ez oszloponként megszámolva könnyen ellenőrizhető):
-
-| játékos | akiket eltalált |
-|:-:|:--|
-| $E_0$ | $E_5, E_8, E_9, E_{10}, E_{11}, E_{12}$ |
-| $E_1$ | $E_5, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
-| $E_2$ | $E_5, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
-| $E_3$ | $E_4, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
-| $E_4$ | $E_3, E_7, E_9, E_{10}, E_{11}, E_{12}$ |
-| $E_5$ | $E_4, E_6, E_8, E_{10}, E_{11}, E_{12}$ |
-| $E_6$ | $E_4, E_5, E_8, E_{10}, E_{11}, E_{12}$ |
-| $E_7$ | $E_4, E_6, E_8, E_{10}, E_{11}, E_{12}$ |
-| $E_8$ | $E_3, E_6, E_7, E_9, E_{11}, E_{12}$ |
-| $E_9$ | $E_3, E_6, E_7, E_8, E_{11}, E_{12}$ |
-| $E_{10}$ | $E_2, E_6, E_7, E_8, E_9, E_{12}$ |
-| $E_{11}$ | $E_2, E_6, E_8, E_9, E_{10}, E_{12}$ |
-| $E_{12}$ | $E_1, E_5, E_8, E_9, E_{10}, E_{11}$ |
-
-(Senki sem lőtte önmagát. A táblázatot mohón készítettük: a legtöbb találatot igénylő $E_{12}$-től lefelé haladva minden $E_j$-hez azt a $j$ játékost választottuk lövőnek, akinek a legtöbb lövése maradt még.)
-
-::: elmelet
-**Elméleti háttér — fokszámösszeg irányított gráfban.** Irányított gráfban az élek száma a kimenő fokok és a bejövő fokok összegeként is megkapható. A skatulyaelv miatt $n$ darab különböző, legfeljebb $n-1$ értékű nemnegatív egész összege szükségszerűen $\binom{n}{2}$.
-:::
-
----
-
-## 7. feladat
-
-Adott $n \ge 5$ valós szám. Minden lehetséges módon számpárokat képeztünk belőlük, és vettük minden számpárban a számok összegét. Az így kapott $\binom{n}{2}$ összeg közül legalább $(n^2 - 3n + 4)/2$ racionális. Bizonyítsuk be, hogy akkor az összes összeg racionális. Következik-e a feltételből az is, hogy minden megadott szám racionális?
-
-**Megoldás.**
-
-Jelölje a számokat $x_1, \dots, x_n$. Legyen $G$ az a gráf, melyben $\{i, j\}$ él, ha $x_i + x_j \in \mathbb{Q}$.
-A komplementer élhalmaza:
-$$|E(\overline{G})| = \binom{n}{2} - |E(G)| \le \frac{n(n-1)}{2} - \frac{n^2 - 3n + 4}{2} = n - 2.$$
-
-1. **$G$ összefüggő:** Ha $G$-nek legalább 2 komponense volna ($k$ és $n - k$ méretűek), akkor $|E(\overline{G})| \ge k(n - k) \ge n - 1$ volna, ami ellentmondás.
-2. **$G$-ben van háromszög ($K_3$):** Mantel tétele szerint egy háromszögmentes gráf élszáma legfeljebb $\lfloor n^2/4 \rfloor$. Mivel $n \ge 5$-re
-   $$|E(G)| - \frac{n^2}{4} \ge \frac{(n-2)(n-4)}{4} > 0,$$
-   $G$-ben biztosan van háromszög, csúcsai legyenek $a, b, c$.
-3. **Minden szám racionális:** A háromszög éleiből $x_a + x_b = q_1, x_b + x_c = q_2, x_c + x_a = q_3 \in \mathbb{Q}$, amiből
-   $$x_a = \frac{q_1 - q_2 + q_3}{2} \in \mathbb{Q}.$$
-   Mivel $G$ összefüggő, bármely más csúcsra $x_j \in \mathbb{Q}$, mert az élek mentén $x_j = (x_i + x_j) - x_i$.
-
-Mivel **mind az $n$ megadott szám racionális**, bármely két szám összege $x_i + x_j$ is racionális, tehát **az összes összeg racionális**.
-
-**Válasz:** Igen, következik, hogy mindegyik megadott szám racionális. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — Mantel-tétel és gráf-összefüggőség.** Az élek nagy száma ($> n^2/4$) kikényszeríti a háromszöget. A háromszög három egyenletéből a három ismeretlen egyértelműen kiszámolható és racionálisnak adódik. Az összefüggőség ezután a racionális tulajdonságot az egész gráfra kiterjeszti.
-
-*A Mantel-tétel bizonyítása.* Legyen $H$ egy $n$ csúcsú, $e$ élű háromszögmentes gráf. Ha $xy$ él, akkor $x$-nek és $y$-nak nincs közös szomszédja (különben háromszög volna), így $\deg(x) + \deg(y) \le n$. Ezt minden élre összeadva a bal oldalon minden $v$ csúcs $\deg(v)$-szer szerepel ($\deg(v)$ élnek végpontja), tehát
-$$\sum_{v} \deg(v)^2 \le n\,e.$$
-A számtani és négyzetes közép közti egyenlőtlenség (Cauchy–Schwarz) szerint $\sum_v \deg(v)^2 \ge \frac{1}{n}\Big(\sum_v \deg(v)\Big)^2 = \frac{(2e)^2}{n}$. A kettőt összevetve $\frac{4e^2}{n} \le ne$, azaz $e \le \frac{n^2}{4}$. (A korlát éles: a $K_{\lfloor n/2\rfloor, \lceil n/2\rceil}$ teljes páros gráf háromszögmentes, és $\lfloor n^2/4 \rfloor$ éle van.)
-:::
-
-# Kombinatorika 1 – 1. javító ZH (régi) – megoldások
-
-### Kombinatorika 1 normál · 2023. november 25.
-
-Alapfogalmak és tételek a feladatsorhoz:
-
-- **Fibonacci-sorozat.** $F_0 = 0$, $F_1 = 1$, és $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
-- **Kompozíciók (rendezett felbontások) és ismétléses kombináció.** Az $N$ szám $k$ pozitív összeadandóra való bontásainak száma $\binom{N-1}{k-1}$, tetszőleges számú tagra bontva $2^{N-1}$.
-- **Skatulyaelv paritási és prefixösszeg-érveléssel.** Táblázatösszegeknél a kétszeres leszámlálás paritása ellentmondást adhat a teljes értéktartomány összegének paritásával; prefixösszegeknél ($s_0 = 0, s_1, \dots$) két azonos $\bmod\ m$ maradék ad $m$-mel osztható részösszeget.
-- **Logikai szita (derangement) és kettős leszámlálás.** Fixpontmentes permutációk száma $D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}$; a $\sum k^2 \binom{n}{k} = n(n+1)2^{n-2}$ azonosság „bizottság + elnök + titkár (akik egybeeshetnek)” leszámlálásával igazolható.
-- **Leghosszabb út módszere ($\delta(G) \ge 3$).** Maximális egyszerű út végpontjának minden szomszédja az úton van, így három belső kör keletkezik, amelyek közül legalább egy páros hosszúságú.
-
----
-
-## 1. feladat
-
-a) Hányféleképpen írhatjuk fel a 25-öt pontosan 5 darab pozitív egész szám összegeként, ha figyelembe vesszük az összeadandók sorrendjét is? (Tehát az $1+1+1+1+21$ és az $1+1+21+1+1$ felírásokat különbözőnek tekintjük.)
-
-b) Hányféleképpen írhatjuk fel a 25-öt legalább két darab pozitív egész szám összegeként, ha figyelembe vesszük az összeadandók sorrendjét is?
-
-**Megoldás.**
-
-**a) $\mathbf{\binom{24}{4} = 10\,626}$ féleképpen.**
-
-A feladat az $x_1 + x_2 + x_3 + x_4 + x_5 = 25$ egyenlet pozitív egész ($x_i \ge 1$) megoldásainak száma.
-Képzeljünk el 25 darab 1-est egy sorban. Közöttük $25 - 1 = 24$ lehetséges hely van. Ezen 24 hely közül $5 - 1 = 4$ helyre teszünk elválasztójelet:
-$$\binom{25 - 1}{5 - 1} = \binom{24}{4} = \frac{24 \cdot 23 \cdot 22 \cdot 21}{24} = 23 \cdot 22 \cdot 21 = \mathbf{10\,626}.$$
-
-*(Vagy új változókkal: $y_i = x_i - 1 \ge 0$, ekkor $y_1 + \dots + y_5 = 20$, megoldásszám $\binom{20 + 5 - 1}{5 - 1} = \binom{24}{4}$.)*
-
-**b) $\mathbf{2^{24} - 1 = 16\,777\,215}$ féleképpen.**
-
-A 25 szám összes lehetséges rendezett felbontásában (kompozíciójában) a 25 darab 1-es közötti 24 hely mindegyikén vagy teszünk vágást, vagy nem. Mivel mind a 24 helyen egymástól függetlenül dönthetünk (2 lehetőség helyenként), az összes kompozíciók száma:
-$$2^{24} = 16\,777\,216.$$
-Ezek közül pontosan egyetlen olyan felírás van, amelyben a tagok száma nem legalább 2: az 1 tagú felírás, azaz maga a $25$ (ahol egyetlen helyre sem tettünk vágást).
-Tehát a legalább két tagú felírások száma:
-$$2^{24} - 1 = 16\,777\,216 - 1 = \mathbf{16\,777\,215}.$$
-
-::: elmelet
-**Elméleti háttér — kompozíciók és pálcika-golyó módszer.** Egy $n$ szám $k$ darab pozitív egész tag összegére való felbontásainak száma a sorrend figyelembevételével $\binom{n-1}{k-1}$. Az összes pozitív tagú kompozíciók száma tetszőleges tagszám mellett $\sum_{k=1}^n \binom{n-1}{k-1} = 2^{n-1}$.
-:::
-
----
-
-## 2. feladat
-
-Egy polcon lévő $n$ könyv közül hányféleképpen vehetünk le néhányat, ha nem szeretnénk szomszédos könyveket levenni?
-
-**Megoldás.**
-
-**$\mathbf{F_{n+2}}$ féleképpen (ha a 0 könyv levétele is megengedett), illetve $\mathbf{F_{n+2} - 1}$ féleképpen (ha legalább 1 könyvet le kell venni).**
-
-Jelölje $a_n$ az $\{1, 2, \dots, n\}$ sorozat olyan részhalmazainak számát, amelyek nem tartalmaznak két szomszédos számot.
-
-Bontsuk az eseteket az $n$-edik könyv állapota szerint:
-- **Ha az $n$-edik könyvet NEM vesszük le:** ekkor az első $n - 1$ könyv közül kell szomszédmentes részhalmazt választanunk, erre a definíció szerint $a_{n-1}$ lehetőség van.
-- **Ha az $n$-edik könyvet LEVESSZÜK:** ekkor az $(n-1)$-edik könyvet a feltétel miatt nem vehetjük le, a maradék első $n - 2$ könyv közül választhatunk szomszédmentesen, erre $a_{n-2}$ lehetőség van.
-
-Ez a két eset egymást kizárja és lefedi az összes esetet, így:
-$$a_n = a_{n-1} + a_{n-2}.$$
-
-Nézzük a kezdőértékeket:
-- $n = 0$: $a_0 = 1$ (az üres választás: 0 könyv levétele),
-- $n = 1$: $a_1 = 2$ (nem veszünk le semmit, vagy levesszük az 1-es könyvet),
-- $n = 2$: $a_2 = 3$ ($\emptyset, \{1\}, \{2\}$),
-- $n = 3$: $a_3 = 5$ ($\emptyset, \{1\}, \{2\}, \{3\}, \{1, 3\}$).
-
-A Fibonacci-sorozat definíciója szerint $F_0 = 0, F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, \dots$
-Látható, hogy $a_n = F_{n+2}$.
-- Ha a „néhány” könyv megengedi a 0 könyv levételét is (üres halmaz), akkor az eredmény: **$F_{n+2}$**.
-- Ha legalább egy könyvet le kell venni (nem üres halmaz), akkor az eredmény: **$F_{n+2} - 1$**.
-
-::: elmelet
-**Elméleti háttér — szomszédmentes részhalmazok és Fibonacci-rekurzió.** Az utolsó elem szerinti esetszétválasztás közvetlenül a Fibonacci-rekurzióra ($a_n = a_{n-1} + a_{n-2}$) vezet. Ismert összefüggés a binomiális együtthatókkal is: $a_n = \sum_{k \ge 0} \binom{n - k + 1}{k} = F_{n+2}$.
-:::
-
----
-
-## 3. feladat
-
-Egy $2025 \times 2025$-ös táblázat mezőibe tetszőlegesen beírjuk az 1, 2, 3 számok valamelyikét és kiszámítjuk a 2025 darab sorban, a 2025 darab oszlopban és a főátlóban (mely a bal felső saroktól a jobb alsó sarokig húzódik) az ott lévő számok összegét. Tudjuk, hogy a főátlóban páros sok 2-es szerepel, igaz-e, hogy a kapott összegek között lesz két azonos?
-
-**Megoldás.**
-
-**Igaz, biztosan lesz két azonos összeg.**
-
-A kiszámított összegek száma:
-$$2025 \text{ (sorösszeg)} + 2025 \text{ (oszlopösszeg)} + 1 \text{ (főátló összege)} = 4051 \text{ darab összeg}.$$
-
-1. **A lehetséges összegek tartománya:**
-   Minden sorban, oszlopban és a főátlóban pontosan 2025 darab szám van, és mindegyik szám az $\{1, 2, 3\}$ halmazból való.
-   - A legkisebb lehetséges összeg: $2025 \cdot 1 = 2025$ (ha csupa 1-es van).
-   - A legnagyobb lehetséges összeg: $2025 \cdot 3 = 6075$ (ha csupa 3-as van).
-   A lehetséges összegek száma:
-   $$6075 - 2025 + 1 = 4051 \text{ darab lehetséges egész érték}.$$
-
-2. **Indirekt feltevés:**
-   Tegyük fel indirekt, hogy a 4051 összeg **mind különböző**.
-   Mivel pontosan 4051 összegünk van és pontosan 4051 lehetséges érték a $[2025, 6075]$ intervallumban, a kapott összegeknek a $\{2025, 2026, \dots, 6075\}$ halmaz **minden egyes elemét pontosan egyszer** fel kell venniük!
-
-3. **Paritásvizsgálat:**
-   - **A 4051 összeg teljes összege a táblázat mezői alapján:**
-     Legyen $S = \sum_{i,j} a_{i,j}$ a táblázat összes mezőjében lévő számok összege.
-     Minden mező pontosan egy sorban és egy oszlopban szerepel. Így a 2025 sorösszeg összege $S$, a 2025 oszlopösszeg összege szintén $S$.
-     A 4051 összeg összege tehát:
-     $$\Sigma_{\text{összes}} = \sum_{i=1}^{2025} (\text{sor}_i) + \sum_{j=1}^{2025} (\text{oszlop}_j) + (\text{főátló}) = S + S + (\text{főátló}) = 2S + (\text{főátló}).$$
-     Mivel $2S$ páros egész szám, a teljes összeg paritása **megegyezik a főátló összegének paritásával**:
-     $$\Sigma_{\text{összes}} \equiv (\text{főátló}) \pmod 2.$$
-
-   - **A főátló összegének paritása:**
-     A főátlóban 2025 darab szám áll az $\{1, 2, 3\}$ halmazból. Modulo 2 vizsgálva:
-     $$1 \equiv 1, \quad 3 \equiv 1, \quad 2 \equiv 0 \pmod 2.$$
-     Tehát a főátló összege páros $\iff$ páros sok páratlan szám (1-es és 3-as) van benne.
-     A feltétel szerint a főátlóban **páros sok 2-es** szerepel.
-     Mivel a főátlóban a számok teljes száma 2025 (páratlan), az 1-esek és 3-asok száma:
-     $$2025 - (\text{páros}) = \text{PÁRATLAN}.$$
-     Mivel páratlan sok páratlan szám van a főátlóban, **a főátló összege PÁRATLAN**:
-     $$(\text{főátló}) \equiv 1 \pmod 2 \implies \Sigma_{\text{összes}} \equiv 1 \pmod 2.$$
-
-   - **A $\{2025, \dots, 6075\}$ halmaz elemeinek összege:**
-     Ha mind a 4051 szám megjelenne egyszer, az összegük:
-     $$\sum_{k=2025}^{6075} k = \frac{2025 + 6075}{2} \cdot 4051 = 4050 \cdot 4051 = 16\,406\,550,$$
-     ami **PÁROS** szám (hiszen a $4050$ páros)!
-     *(Vagy paritással: az intervallum első száma 2025 (páratlan), utolsó száma 6075 (páratlan). A páratlan számok száma $\frac{6075 - 2025}{2} + 1 = 2026$, ami páros, így a páratlan számok összege páros, a párosaké páros, a teljes összeg páros.)*
-
-4. **Ellentmondás:**
-   A táblázat mezőinek összeadásából $\Sigma_{\text{összes}}$ páratlan, míg a feltételezett 4051 különböző érték összege páros.
-   Ez lehetetlen, tehát az indirekt feltevés hamis: **nem lehet mind a 4051 összeg különböző**, vagyis biztosan van legalább két azonos összeg. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — kettős összegzés és paritási invariáns.** Amikor az értékek elméleti tartománya méretében megegyezik a minták számával, az injektivitás (különbözőség) szürjektivitást kényszerít ki: minden lehetséges értéknek pontosan egyszer kell előfordulnia. Ezt gyakran paritási ellentmondással cáfoljuk: a rendszert leíró összesített invariáns (itt $2S + \text{átló}$) paritása összevethető a teljes értékkészlet összegének paritásával.
-:::
-
----
-
-## 4. feladat
-
-Adott 6 levél és minden levélhez egy megcímkézett boríték. Hányféleképpen helyezhetjük el a leveleket a megcímkézett borítékokba úgy, hogy semelyik levél se kerüljön a hozzá tartozó borítékba, ha
-
-a) minden borítékba pontosan egy levél kerül?
-
-b) egy borítékba több levél is kerülhet?
-
-**Megoldás.**
-
-**a) Minden borítékba pontosan egy levél kerül:**
-
-**265 féleképpen.**
-
-Ez a klasszikus derangement (fixpontmentes permutáció) feladat 6 elemre ($D_6$).
-Jelölje $A_i$ ($i = 1, \dots, 6$) azon bijekciókat, ahol az $i$-edik levél a saját borítékjába kerül.
-A logikai szita formula szerint:
-$$D_6 = 6! \sum_{k=0}^6 \frac{(-1)^k}{k!} = 720 \left(1 - 1 + \frac{1}{2!} - \frac{1}{3!} + \frac{1}{4!} - \frac{1}{5!} + \frac{1}{6!}\right)$$
-$$D_6 = 720 \left(\frac{1}{2} - \frac{1}{6} + \frac{1}{24} - \frac{1}{120} + \frac{1}{720}\right) = 360 - 120 + 30 - 6 + 1 = \mathbf{265}.$$
-
-**b) Egy borítékba több levél is kerülhet:**
-
-**$\mathbf{5^6 = 15\,625}$ féleképpen.**
-
-Mivel egy borítékba tetszőlegesen több levél is kerülhet (és boríték üresen is maradhat), a levelek elhelyezése egymástól teljesen független.
-Az $i$-edik levél tetszőleges borítékba tehető, kivéve az $i$-edik borítékot.
-Mivel 6 boríték van, minden levél számára pontosan $6 - 1 = 5$ megengedett boríték áll rendelkezésre.
-A 6 levélre a független döntések száma a szorzási szabály szerint:
-$$5^6 = \mathbf{15\,625}.$$
-
-::: elmelet
-**Elméleti háttér — derangement és független függvények.** (a) Bijekciók esetén (minden dobozba 1 golyó) a feltételek erősen csatoltak, a megoldást a szitaformula általános derangement-képlete ($n! \sum \frac{(-1)^k}{k!} = [\frac{n!}{e}]$) adja. (b) Általános leképezéseknél a kapacitáskorlát nélkül a komponensek szétesnek független választások szorzatára: minden elem a sajátján kívüli $n - 1$ dobozba mehet, így a válasz $(n - 1)^n$.
-:::
-
----
-
-## 5. feladat
-
-Keressünk zárt formulát az alábbi kifejezésre és igazoljuk az egyenlőséget a kettős leszámlálás módszerével!
-$$\sum_{k=0}^n k^2 \binom{n}{k}$$
-
-[2 pontért megmondjuk, mi a zárt alak]
-
-**Megoldás.**
-
-**A zárt alak: $\mathbf{n(n+1) 2^{n-2}}$ (vagy $n 2^{n-1} + n(n-1)2^{n-2}$).**
-
-**Bizonyítás kettős leszámlálással:**
-
-Tekintsünk egy $n$ fős társaságot. Azt számoljuk meg kétféleképpen, hogy hányféleképpen választhatunk ki a társaságból egy tetszőleges méretű bizottságot, és a bizottság tagjai közül egy **elnököt** és egy **titkárt**, ha az elnök és a titkár **lehet ugyanaz a személy is**.
-
-- **1. számlálás (előbb a bizottság, majd a tisztviselők):**
-  Rögzítsük a bizottság létszámát: legyen ez $k$ ($1 \le k \le n$).
-  1. A $k$ fős bizottságot $\binom{n}{k}$ módon választhatjuk ki.
-  2. A kiválasztott $k$ ember közül az elnököt $k$ módon választhatjuk ki.
-  3. A titkárt szintén a bizottság tagjai közül $k$ módon választhatjuk ki (mivel megengedett, hogy ugyanaz a személy töltse be mindkét posztot).
-  Ez a bizottság kijelölése után $k \cdot k = k^2$ lehetőség.
-  Összegezve az összes $k = 0, 1, \dots, n$ értékre (a $k = 0$ eset 0-t ad):
-  $$\sum_{k=0}^n k^2 \binom{n}{k}.$$
-
-- **2. számlálás (előbb a tisztviselők, majd a többi bizottsági tag):**
-  Bontsuk a lehetőségeket két diszjunkt esetre:
-  1. **Az elnök és a titkár ugyanaz a személy:**
-     Ezt a közös tisztséget viselő embert $n$ féleképpen választhatjuk ki az $n$ főből.
-     A megmaradt $n - 1$ ember mindegyikéről függetlenül eldöntjük, hogy tagja legyen-e a bizottságnak vagy sem: erre $2^{n-1}$ lehetőség van.
-     Ebben az esetben a lehetőségek száma:
-     $$n 2^{n-1}.$$
-  2. **Az elnök és a titkár két különböző személy:**
-     Az elnököt $n$ féleképpen, a titkárt tőle különbözően $n - 1$ féleképpen választhatjuk ki: ez $n(n - 1)$ lehetőség.
-     A maradék $n - 2$ ember mindegyikéről függetlenül döntünk a bizottsági tagságról: erre $2^{n-2}$ lehetőség van.
-     Ebben az esetben a lehetőségek száma:
-     $$n(n - 1) 2^{n-2}.$$
-
-  A két diszjunkt eset összege:
-  $$n 2^{n-1} + n(n - 1) 2^{n-2} = n 2^{n-2} \cdot 2 + n(n - 1) 2^{n-2} = n 2^{n-2} (2 + n - 1) = \mathbf{n(n+1) 2^{n-2}}.$$
-
-Mivel mindkét számolás ugyanannak a struktúrának a száma:
-$$\sum_{k=0}^n k^2 \binom{n}{k} = n(n+1) 2^{n-2}. \quad \blacksquare$$
-
-*(Algebrai levezetés deriválással: $(1 + x)^n = \sum \binom{n}{k} x^k$. Deriválva: $n(1+x)^{n-1} = \sum k \binom{n}{k} x^{k-1}$. Megszorozva $x$-szel: $nx(1+x)^{n-1} = \sum k \binom{n}{k} x^k$. Újra deriválva: $n(1+x)^{n-1} + n(n-1)x(1+x)^{n-2} = \sum k^2 \binom{n}{k} x^{k-1}$. Behelyettesítve $x = 1$-et: $n 2^{n-1} + n(n-1)2^{n-2} = n(n+1)2^{n-2}$.)*
-
-::: elmelet
-**Elméleti háttér — tisztviselő-választás modell és generátorfüggvények.** A $k^2$ szorzó kombinatorikusan egy rendezett pár kiválasztását jelenti a $k$ elemű halmazból. Mivel a pár két eleme lehet azonos vagy különböző, az esetbontás a $k^2 = k(k-1) + k$ azonosság kombinatorikus megfelelője (ahol $\binom{k}{2} = \frac{k(k-1)}{2}$ két különböző elem kiválasztása).
-:::
-
----
-
-## 6. feladat
-
-Mutasd meg, hogy ha egy egyszerű gráfban minden pont foka legalább három, akkor a gráfban van páros hosszúságú kör!
-
-**Megoldás.**
-
-Tekintsük a gráf egy **leghosszabb egyszerű útját**:
-$$P = v_1 v_2 \dots v_m.$$
-
-1. **A kezdőpont szomszédai mind a pályára illeszkednek:**
-   Mivel $P$ maximális hosszúságú egyszerű út a gráfban, a $v_1$ végpont nem köthető össze egyetlen olyan csúccsal sem, amely nem szerepel a $P$ úton (ellenkező esetben a sétát az új csúccsal meghosszabbítva egy $m+1$ csúcsú egyszerű utat kapnánk, ami ellentmondana $P$ maximalitásának).
-   Ezért $v_1$ minden szomszédja szükségképpen a $P$ út csúcsai közül kerül ki:
-   $$N(v_1) \subseteq \{v_2, v_3, \dots, v_m\}.$$
-
-2. **Legalább három szomszéd az úton:**
-   Mivel $G$ egyszerű gráf és minden pont foka legalább $3$, a $v_1$ csúcsnak legalább 3 szomszédja van $P$-n. A közvetlen szomszédja $v_2$, így létezik még legalább két további szomszédja a $P$ úton.
-   Jelölje e két szomszédot $v_i$ és $v_j$, ahol indexeikre:
-   $$2 < i < j \le m.$$
-
-3. **Három egyszerű kör képzése:**
-   A $v_1 v_i$ és $v_1 v_j$ élek a $P$ út szakaszaival három egyszerű kört határoznak meg:
-   - $C_1 = v_1 v_2 \dots v_i v_1$, melynek hossza $i$;
-   - $C_2 = v_1 v_2 \dots v_j v_1$, melynek hossza $j$;
-   - $C_3 = v_1 v_i v_{i+1} \dots v_j v_1$, amely a $v_1 v_i$ élből, a $P$ út $v_i$-től $v_j$-ig tartó szakaszából ($j - i$ darab él) és a $v_j v_1$ élből áll. Ennek hossza:
-     $$|C_3| = 1 + (j - i) + 1 = j - i + 2.$$
-
-\begin{center}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tikzpicture}[
-  scale=1.1,
-  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
-]
-  % P ut csucsai
-  \node[v, fill=yellow!20] (v1) at (0, 0) {$v_1$};
-  \node[v] (v2) at (1.2, 0) {$v_2$};
-  \node[font=\small] (dots1) at (2.2, 0) {$\dots$};
-  \node[v, fill=blue!15] (vi) at (3.2, 0) {$v_i$};
-  \node[font=\small] (dots2) at (4.2, 0) {$\dots$};
-  \node[v, fill=green!15] (vj) at (5.2, 0) {$v_j$};
-  \node[font=\small] (dots3) at (6.2, 0) {$\dots$};
-  \node[v] (vm) at (7.2, 0) {$v_m$};
-
-  % P ut szakaszai
-  \draw[very thick] (v1) -- (v2) -- (dots1) -- (vi) -- (dots2) -- (vj) -- (dots3) -- (vm);
-
-  % Hurkok (v1-bol vi-be es vj-be)
-  \draw[thick, blue!80!black] (v1) to[bend left=42] node[above, font=\scriptsize] {$v_1 v_i \text{ húr}$} (vi);
-  \draw[thick, red!80!black] (v1) to[bend left=50] node[above, font=\scriptsize] {$v_1 v_j \text{ húr}$} (vj);
-
-  % Feliratok a harom korre
-  \node[font=\footnotesize, blue!80!black] at (1.6, 0.42) {$C_1 \ (h=i)$};
-  \node[font=\footnotesize, red!80!black] at (3.2, 0.72) {$C_2 \ (h=j)$};
-  \node[font=\footnotesize, green!50!black] at (4.2, -0.5) {$C_3 \ (h=j-i+2)$};
-\end{tikzpicture}
-\end{adjustbox}
-\end{center}
-
-4. **Paritásvizsgálat:**
-   - Ha $i$ páros, akkor $C_1$ egy **páros hosszúságú kör**.
-   - Ha $j$ páros, akkor $C_2$ egy **páros hosszúságú kör**.
-   - Ha mind $i$, mind $j$ páratlan szám, akkor a különbségük $j - i$ páros szám (két páratlan szám különbsége páros). Ekkor
-     $$|C_3| = j - i + 2$$
-     szintén **páros szám**, tehát $C_3$ egy **páros hosszúságú kör**.
-
-Mivel minden esetben találunk páros hosszúságú kört, a gráfban **biztosan van páros hosszúságú kör**. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — leghosszabb út technika és körparitás.** Az extremális gráfelmélet egyik legerősebb módszere a leghosszabb út vizsgálata: ha egy $P$ egyszerű út maximális hosszúságú, akkor végpontjaiból nem indulhat él a $P$-n kívüli csúcsokba, így minden szomszédjuk magán a $P$ úton helyezkedik el. Ha a minimális fokszám $\delta(G) \ge 3$, akkor a kezdőpontnak a közvetlen szomszédján kívül még legalább két éle (húrja) vezet az út későbbi pontjaiba, melyek három különböző kört határoznak meg. A három kör hosszai ($i$, $j$ és $j - i + 2$) közül a paritási összefüggések miatt legalább az egyik szükségszerűen páros.
-:::
-
----
-
-## 7. feladat
-
-Mutasd meg, hogy ha 51 db pozitív egész összege 100, akkor két csoportba oszthatóak úgy, hogy a számok összege mindkét csoportban 50.
-
-**Megoldás.**
-
-Jelölje a megadott számokat $a_1, a_2, \dots, a_{51} \in \mathbb{Z}^+$, összegük $\sum_{i=1}^{51} a_i = 100$.
-
-Rendezzük a számokat tetszőleges rögzített sorrendbe, és tekintsük az első 51 darab részletösszeget (prefixösszeget):
-$$s_0 = 0, \quad s_1 = a_1, \quad s_2 = a_1 + a_2, \quad \dots, \quad s_m = \sum_{k=1}^m a_k, \quad \dots, \quad s_{50} = \sum_{k=1}^{50} a_k.$$
-
-Mivel mindegyik $a_i$ pozitív egész ($a_i \ge 1$), a részletösszegek sorozata szigorúan monoton növekvő:
-$$0 = s_0 < s_1 < s_2 < \dots < s_{50}.$$
-Mivel az összes 51 szám összege 100, és az utolsó szám $a_{51} \ge 1$, az $s_{50}$ összegre:
-$$s_{50} = 100 - a_{51} \le 100 - 1 = 99 < 100.$$
-Ez a sorozat tehát összesen **51 darab különböző egész számot** tartalmaz, melyek mind a $[0, 99]$ tartományba esnek ($0 \le s_m < 100$).
-
-Tekintsük ezen 51 szám **modulo 50 vett maradékait**:
-$$r_m = s_m \bmod 50 \in \{0, 1, 2, \dots, 49\} \quad (m = 0, 1, \dots, 50).$$
-A lehetséges maradékosztályok száma pontosan **50**.
-
-Mivel 51 darab számunk van, de csak 50 lehetséges maradékosztály létezik, a **skatulya-elv** szerint van legalább két olyan index, $0 \le i < j \le 50$, amelyekhez azonos maradék tartozik:
-$$s_j \equiv s_i \pmod{50} \implies 50 \mid (s_j - s_i).$$
-
-Mivel $s_j > s_i$, a különbségük pozitív, továbbá $s_j < 100$ és $s_i \ge 0$ miatt:
-$$0 < s_j - s_i \le s_{50} < 100.$$
-
-A 0 és 100 nyílt intervallumba eső egészek között egyetlenegy 50-nel osztható szám létezik: maga az **50**. Szükségképpen tehát:
-$$s_j - s_i = 50.$$
-
-Mivel $s_j - s_i = \sum_{k=i+1}^j a_k = 50$, az $\{a_{i+1}, a_{i+2}, \dots, a_j\}$ számok összege **pontosan 50**.
-A megmaradt számok összege szintén:
-$$\sum_{k=1}^{51} a_k - 50 = 100 - 50 = \mathbf{50}.$$
-
-Ez a kiválasztás a megadott 51 darab számot pontosan két olyan csoportra osztja, amelyekben az elemek összege 50. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — prefixösszegek és skatulyaelv részösszegekre.** A prefixösszegek módszere a részösszegek keresésének leghatékonyabb eszköze: egymást követő tagok összege két prefixösszeg különbségeként ($s_j - s_i = \sum_{k=i+1}^j a_k$) fejezhető ki. Ha csupán az első 51 prefixösszeget vizsgáljuk ($s_0, s_1, \dots, s_{50}$), akkor a skatulyaelv miatt azonnal kapunk két mod 50 kongruens összeget, miközben $s_{50} < 100$ miatt a különbségük szigorúan 0 és 100 közé esik — így a 100-as határeset vizsgálata nélkül, közvetlenül az 50 adódik.
-:::
-
-# Kombinatorika 1 – 1. ZH (2026) – megoldások
-
-### Kombinatorika 1 normál · 2026. október 19.
+# 2026 - normál - ZH 1 megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 
@@ -10923,9 +11219,7 @@ Ez egy nem üres ($k + 1 \le j$), egymást követő számokból álló szakasz �
 **Elméleti háttér — skatulyaelv részletösszegekre.** Egymást követő tagokból álló szakasz összege két részletösszeg különbsége: $a_{k+1} + \dots + a_j = s_j - s_k$. Ezért a „van-e osztható összegű szakasz” kérdés azzal egyenértékű, hogy van-e két azonos maradékú részletösszeg. A kulcs az $s_0 = 0$ (üres összeg) felvétele: így $m$ számhoz $m + 1$ részletösszeg tartozik, ami már több, mint a maradékok száma. Ha valamelyik $s_j$ maga osztható $m$-mel, az az $s_0$-val alkotott párnak felel meg (az $a_1, \dots, a_j$ szakasz).
 :::
 
-# Kombinatorika 1 – 1. javító ZH (2026) – megoldások
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - ZH 1 pótZH megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 
@@ -11234,339 +11528,7 @@ Ez a színezés igazolja, hogy 6 oszlopra az állítás nem feltétlenül igaz. 
 **Elméleti háttér — Zarankiewicz-probléma és skatulyaelv kettős alkalmazása.** Egy $3 \times c$-es kétféle színnel színezett rácsban egyszínű $2 \times 2$-es részháló (kék vagy piros $K_{2,2}$ a kétszínű teljes páros gráfban) elkerülhetetlenségét az oszloponként kötelező azonos színű párok (belső skatulyaelv: $3 > 2$) és az összes lehetséges $(\text{sorpár}, \text{szín})$ típus száma ($\binom{3}{2} \cdot 2 = 6$) közötti skatulyaelv dönti el. Ha $c = 6$, minden konfigurációt pontosan egyszer megvalósítva éles ellenpéldát kapunk.
 :::
 
-# Kombinatorika 1 – 2. ZH (2025) – megoldások
-
-### Kombinatorika 1 normál · 2025. december 12.
-
-Alapfogalmak és tételek a feladatsorhoz:
-
-- **Euler-formula és nagy bőségű síkgráfok.** Összefüggő síkgráfra $n - e + t = 2$; ha a gráf tartalmaz kört és minden körének hossza legalább $p \ge 3$, akkor $pt \le 2e$, ahonnan $e \le \frac{p}{p-2}(n - 2)$.
-- **Gráfparaméterek és Gallai-tételek.** Minden $n$ csúcsú gráfra $\alpha(G) + \tau(G) = n$, és izolált csúcsok nélkül $\nu(G) + \varrho(G) = n$; felső korlát $\alpha$-ra a klikk-partíció, teljes párosítással $\nu = \varrho = n/2$.
-- **Dirac-tétel.** Ha egy $n \ge 3$ csúcsú egyszerű gráfban minden csúcs foka legalább $n/2$, akkor van benne Hamilton-kör.
-- **Euler-séták és ceruzafelemelések.** Egy izolált csúcs nélküli összefüggő gráf $2k$ ($k \ge 1$) páratlan fokú csúccsal minimálisan $k$ élidegen vonallal rajzolható le ($k - 1$ ceruzafelemeléssel).
-- **Turán-gráf és $k$-kromatikus gráfok élszáma.** Az $n$ csúcsú, $\chi(G) = k$ ($1 \le k \le n$) kromatikus számú egyszerű gráfok közül a kiegyensúlyozott osztályméretű teljes $k$ osztályú $T(n, k)$ Turán-gráfnak van a legtöbb éle.
-- **Hall- és Frobenius-tétel.** Az $(A, B)$ osztályú páros gráfban pontosan akkor van teljes párosítás, ha $|A| = |B|$ és minden $X \subseteq A$-ra $|N(X)| \ge |X|$.
-- **Petersen $2$-faktor-tétele.** Minden $2k$-reguláris ($k \ge 1$) egyszerű gráfban létezik feszítő $2$-reguláris részgráf ($2$-faktor), amely diszjunkt körök uniójára esik szét.
-
----
-
-## 1. feladat
-
-Milyen $n$-re létezik olyan $n$ csúcsú egyszerű síkgráf, amelyben minden kör hossza legalább 6, az élek száma legalább $\frac{3}{2}n$?
-
-**Megoldás.**
-
-**Egyetlen $n \ge 1$ értékre sem létezik ilyen gráf.** *(Természetesen nemüres gráfokat tekintünk, tehát $n \ge 1$.)*
-
-Legyen $G$ egy $n \ge 1$ csúcsú, $e$ élű egyszerű síkgráf, amelyben minden kör hossza legalább $6$. Megmutatjuk, hogy ekkor szükségszerűen $e < \frac{3}{2}n$.
-
-**1. eset: $G$ összefüggő.**
-
-- Ha $G$ **körmentes**, akkor fa, így $e = n - 1$. Mivel $n \ge 1$, fennáll az
-  $$e = n - 1 < \frac{3}{2}n$$
-  egyenlőtlenség (hiszen $\frac{3}{2}n - (n - 1) = \frac{n}{2} + 1 > 0$).
-- Ha $G$ **tartalmaz kört**, akkor egy síkbeli lerajzolásában legyen $t$ a tartományok száma. Mivel $G$ összefüggő és tartalmaz kört, minden egyes $T$ tartomány határvonala tartalmaz legalább egy kört. *(Valóban: ha valamely $T$ tartomány határán nem lenne kör, akkor minden határéle csak híd lehetne, így $T$ körbeérne mindegyikük két oldalán; ekkor az összefüggőség miatt $G$ minden éle ehhez a fához tartozna, ami ellentmond annak, hogy $G$-ben van kör.)* Mivel $G$-ben minden kör hossza legalább $6$, minden tartomány határának hossza (azaz a határán végigjárható zárt séta élszáma, a hidakat kétszer számolva) legalább $6$.
-
-  Számoljuk össze kétféleképpen az illeszkedő $(\text{él}, \text{tartomány})$ párokat (minden hidat kétszer számolva annak a tartománynak a határán, amelyikbe benyúlik):
-  - Tartományonként legalább $6$ határél van, így a párok száma legalább $6t$.
-  - Minden él két oldalán egy-egy (esetleg azonos) tartomány fekszik, így minden él legfeljebb $2$-szer szerepel, vagyis a párok száma legfeljebb $2e$.
-
-  Ebből:
-  $$6t \le 2e \implies t \le \frac{e}{3}.$$
-  Az összefüggő síkgráfokra érvényes **Euler-formula** szerint $n - e + t = 2$. Behelyettesítve a $t$-re kapott felső becslést:
-  $$2 = n - e + t \le n - e + \frac{e}{3} = n - \frac{2}{3}e \implies \frac{2}{3}e \le n - 2 \implies e \le \frac{3}{2}n - 3 < \frac{3}{2}n.$$
-
-**2. eset: $G$ nem összefüggő.**
-
-Legyenek $G$ összefüggő komponensei $G_1, \dots, G_c$ ($c \ge 2$), amelyek csúcsszáma $n_1, \dots, n_c \ge 1$ és élszáma $e_1, \dots, e_c$ ($\sum_{i=1}^c n_i = n$, $\sum_{i=1}^c e_i = e$). Minden egyes $G_i$ komponens maga is összefüggő egyszerű síkgráf, amelyben minden kör hossza legalább $6$, így az 1. eset alapján minden $i = 1, \dots, c$-re $e_i < \frac{3}{2}n_i$. Ezeket összegezve:
-$$e = \sum_{i=1}^{c} e_i < \sum_{i=1}^{c} \frac{3}{2}n_i = \frac{3}{2}n.$$
-*(Alternatív indoklás: a $c$ komponenst a külső tartományon keresztül $c - 1$ új éllel összeköthetjük egyetlen összefüggő egyszerű síkgráffá $n$ csúccsal és $e' = e + c - 1 \ge e$ éllel úgy, hogy nem keletkezik új kör; így az 1. esetből $e \le e' < \frac{3}{2}n$.)*
-
-Minden $n \ge 1$-re tehát $e < \frac{3}{2}n$, ami ellentmond az $e \ge \frac{3}{2}n$ feltételnek. Így egyetlen $n$-re sem létezik ilyen gráf. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — adott bőségű síkgráfok élszáma és kis fokú csúcs.** Ha egy összefüggő síkgráf tartalmaz kört, és legrövidebb körének hossza (a **bősége**) legalább $p \ge 3$, akkor a $pt \le 2e$ és az $n - e + t = 2$ Euler-formula együttesen adja az
-$$e \le \frac{p}{p-2}(n - 2)$$
-korlátot ($p = 3$-ra $e \le 3n - 6$, $p = 4$-re $e \le 2n - 4$, $p = 6$-ra $e \le \frac{3}{2}n - 3$). Ebből a kézfogási lemmával azonnal következik, hogy minden legalább $6$ bőségű egyszerű síkgráfban $\sum \deg(v) = 2e < 3n$, vagyis **mindig van legfeljebb $2$-edfokú csúcs** ($\delta(G) \le 2$, így a gráf $3$ színnel is mindig színezhető).
-:::
-
----
-
-## 2. feladat
-
-Legyen a $G$ gráf csúcshalmaza a $8 \times 8$-as sakktábla mezőinek halmaza, és két mező között pontosan akkor legyen él, ha át lehet lépni egyikről a másikra futóval (a futó átlósan tud lépni, ÉNY, ÉK, DNY, DK irányokba, akármekkora távolságra). Mennyi $\alpha(G)$, $\tau(G)$, $\varrho(G)$, $\nu(G)$?
-
-**Megoldás.**
-
-**$\alpha(G) = 14$, $\tau(G) = 50$, $\nu(G) = 32$, $\varrho(G) = 32$.**
-
-Indexeljük a sakktábla mezőit $(r, c)$ párokkal ($1 \le r, c \le 8$), ahol $r$ a sor, $c$ az oszlop sorszáma. A gráf csúcsszáma $|V(G)| = 64$. Két különböző $(r_1, c_1)$ és $(r_2, c_2)$ mező között pontosan akkor van él, ha ugyanazon az átlón fekszenek, azaz $r_1 + c_1 = r_2 + c_2$ (ÉK–DNY átló) vagy $r_1 - c_1 = r_2 - c_2$ (ÉNY–DK átló). Megjegyezzük, hogy $G$-ben nincs izolált csúcs (minden mezőnek legalább $7$ szomszédja van), így $\varrho(G)$ is értelmezett.
-
-\begin{center}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tikzpicture}[scale=0.45]
-  % Bal abra: 14 fuggetlen futo
-  \begin{scope}[xshift=0cm]
-    \foreach \r in {0,2,4,6} {
-      \foreach \c in {0,2,4,6} {
-        \fill[black!12] (\c, \r) rectangle (\c+1, \r+1);
-        \fill[black!12] (\c+1, \r+1) rectangle (\c+2, \r+2);
-      }
-    }
-    \draw[thick] (0,0) rectangle (8,8);
-    \foreach \k in {1,...,7} {
-      \draw[black!30, thin] (\k, 0) -- (\k, 8);
-      \draw[black!30, thin] (0, \k) -- (8, \k);
-    }
-    \foreach \c in {1,...,8} {
-      \node[circle, draw=red!80!black, fill=red!25, inner sep=1.7pt, thick] at (\c-0.5, 0.5) {};
-    }
-    \foreach \c in {2,...,7} {
-      \node[circle, draw=red!80!black, fill=red!25, inner sep=1.7pt, thick] at (\c-0.5, 7.5) {};
-    }
-    \node at (4, -0.75) {\footnotesize $\alpha(G) = 14$ független futó};
-  \end{scope}
-
-  % Jobb abra: teljes parositas 2x2-es blokkokban
-  \begin{scope}[xshift=10.2cm]
-    \foreach \r in {0,2,4,6} {
-      \foreach \c in {0,2,4,6} {
-        \fill[black!12] (\c, \r) rectangle (\c+1, \r+1);
-        \fill[black!12] (\c+1, \r+1) rectangle (\c+2, \r+2);
-      }
-    }
-    \draw[thick] (0,0) rectangle (8,8);
-    \foreach \k in {1,3,5,7} {
-      \draw[black!25, thin] (\k, 0) -- (\k, 8);
-      \draw[black!25, thin] (0, \k) -- (8, \k);
-    }
-    \foreach \k in {2,4,6} {
-      \draw[black!65, thick] (\k, 0) -- (\k, 8);
-      \draw[black!65, thick] (0, \k) -- (8, \k);
-    }
-    \foreach \a in {0,1,2,3} {
-      \foreach \b in {0,1,2,3} {
-        \draw[blue!80!black, thick] (2*\b+0.5, 2*\a+0.5) -- (2*\b+1.5, 2*\a+1.5);
-        \draw[red!80!black, thick] (2*\b+0.5, 2*\a+1.5) -- (2*\b+1.5, 2*\a+0.5);
-        \fill[blue!80!black] (2*\b+0.5, 2*\a+0.5) circle (2.2pt);
-        \fill[blue!80!black] (2*\b+1.5, 2*\a+1.5) circle (2.2pt);
-        \fill[red!80!black] (2*\b+0.5, 2*\a+1.5) circle (2.2pt);
-        \fill[red!80!black] (2*\b+1.5, 2*\a+0.5) circle (2.2pt);
-      }
-    }
-    \node at (4, -0.75) {\footnotesize $\nu(G) = 32$ élű teljes párosítás};
-  \end{scope}
-\end{tikzpicture}
-\end{adjustbox}
-\end{center}
-
-1. **Függetlenségi szám ($\alpha(G) = 14$):**
-   - *Felső becslés ($\alpha(G) \le 14$):* Osszuk fel a $64$ mezőt a $15$ darab ÉK–DNY irányú átlóra:
-     $$D_k = \{(r, c) : r + c = k\} \qquad (k = 2, 3, \dots, 16).$$
-     Mindegyik $D_k$ klikket alkot $G$-ben, tehát egy $I$ független csúcshalmaz mindegyikből legfeljebb $1$ mezőt tartalmazhat. Továbbá a két sarokátló egy-egy mezője, $D_2 = \{(1, 1)\}$ és $D_{16} = \{(8, 8)\}$ ugyanazon az ÉNY–DK főátlón ($r - c = 0$) fekszik, vagyis éllel vannak összekötve. Így $|I \cap (D_2 \cup D_{16})| \le 1$, és a maradék $13$ átlóból ($D_3, \dots, D_{15}$) legfeljebb $1$-$1$ mező választható:
-     $$|I| \le 1 + 13 = 14.$$
-   - *Konstrukció ($14$ független futó):* Helyezzünk $8$ futót az első sor összes mezőjére: $(1, 1), (1, 2), \dots, (1, 8)$, és $6$ futót a nyolcadik sor belső mezőire: $(8, 2), (8, 3), \dots, (8, 7)$. Ellenőrizzük, hogy semelyik kettő nem üti egymást:
-     - az első sor mezőin $r + c \in \{2, 3, \dots, 9\}$ és $r - c \in \{0, -1, \dots, -7\}$;
-     - a nyolcadik sor kiválasztott mezőin $r + c \in \{10, 11, \dots, 15\}$ és $r - c \in \{6, 5, \dots, 1\}$.
-     Mind a $14$ összeg ($r + c$) és mind a $14$ különbség ($r - c$) páronként különböző, tehát ez a $14$ mező független csúcshalmazt alkot. Így **$\alpha(G) = 14$**.
-
-2. **Lefogó csúcsok minimális száma ($\tau(G) = 50$):**
-   Az első **Gallai-tétel** szerint minden $n$ csúcsú gráfra $\alpha(G) + \tau(G) = n$, tehát:
-   $$\tau(G) = 64 - 14 = \mathbf{50}.$$
-   *(Közvetlenül is: a $D_2 \cup D_{16}, D_3, D_4, \dots, D_{15}$ halmazok $14$ páronként diszjunkt klikkre bontják $V(G)$-t, így egy lefogó csúcshalmaz mindegyikből legfeljebb egyetlen csúcsot hagyhat ki, vagyis $\tau(G) \ge 64 - 14 = 50$; a fenti $14$-elemű $I$ független halmaz komplementere, $V(G) \setminus I$ eléri ezt.)*
-
-3. **Független élek maximális száma ($\nu(G) = 32$):**
-   - *Felső becslés:* Mivel $64$ csúcs van, bármely párosítás legfeljebb $\frac{64}{2} = 32$ élt tartalmazhat ($\nu(G) \le 32$).
-   - *Teljes párosítás konstrukciója:* Osszuk a $8 \times 8$-as sakktáblát $16$ darab diszjunkt $2 \times 2$-es négyzetre: az $(a, b)$ blokk ($1 \le a, b \le 4$) mezői $(2a-1, 2b-1)$, $(2a-1, 2b)$, $(2a, 2b-1)$, $(2a, 2b)$. Minden $2 \times 2$-es blokkban kössük párba a két-két átlósan szemközti mezőt:
-     $$e_{a,b}^{(1)} = \big\{(2a-1, 2b-1),\, (2a, 2b)\big\}, \qquad e_{a,b}^{(2)} = \big\{(2a-1, 2b),\, (2a, 2b-1)\big\}.$$
-     Mindkét pár egy-egy szabályos ($1$ hosszúságú átlós) futólépés, tehát valódi él $G$-ben. A $16 \cdot 2 = 32$ él páronként csúcsdiszjunkt és lefedi a sakktábla mind a $64$ mezőjét, azaz **teljes párosítás** $G$-ben. Így **$\nu(G) = 32$**.
-
-4. **Lefedő élek minimális száma ($\varrho(G) = 32$):**
-   Mivel $G$-ben nincs izolált csúcs, a második **Gallai-tétel** ($\nu(G) + \varrho(G) = |V(G)|$) szerint:
-   $$\varrho(G) = 64 - 32 = \mathbf{32}.$$
-   *(Ugyanez közvetlenül is nyilvánvaló: egy él legfeljebb $2$ csúcsot fed le, így $\varrho(G) \ge 64/2 = 32$, és a fenti $32$ élű teljes párosítás minden csúcsot lefed.)* $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — sakkgráfok és blokkos párosítások.** Az $N \times N$-es sakktáblán ($N \ge 2$) a futógráf két izomorf komponensre esik (világos és sötét mezők). A fenti gondolatmenettel általánosan $\alpha = 2N - 2$ ($N \ge 2$), $\tau = N^2 - 2N + 2$, és páros $N$ esetén a $2 \times 2$-es blokkos felbontás azonnal $\nu = \varrho = N^2/2$-t ad. (Páratlan $N$-re mindkét színosztály páratlan méretű — $\frac{N^2+1}{2}$ és $\frac{N^2-1}{2}$ —, ezért teljes párosítás nem létezhet, hanem mindkét komponensből $1$-$1$ csúcs kimarad.)
-:::
-
----
-
-## 3. feladat
-
-A boltban színes gyöngyöket vásároltunk, mégpedig úgy, hogy minden színből a vásárolt gyöngyöknek kevesebb, mint a fele készült ugyanabból a színből. Bizonyítsuk be, hogy lehet olyan nyakláncot készíteni az összes gyöngy felhasználásával, amelyben azonos színű gyöngyök nem kerülnek egymás mellé!
-
-**Megoldás.**
-
-Jelölje $n$ a vásárolt gyöngyök összes számát. Először ellenőrizzük, hogy szükségképpen $n \ge 3$ (ha egyáltalán vásároltunk gyöngyöt):
-- $n = 1$ esetén az egyetlen gyöngy színéből $1 > \frac{1}{2}$ darab van, ami ellentmond a feltételnek;
-- $n = 2$ esetén az előforduló színek mindegyikéből legalább $1 = \frac{2}{2}$ darab van, ami szintén nem szigorúan kevesebb a felénél.
-
-Tehát $n \ge 3$.
-
-Készítsük el a következő $G = (V, E)$ egyszerű gráfot:
-- a csúcshalmaz $V$ legyen a $n$ darab megvásárolt gyöngy (minden gyöngy egy-egy megkülönböztetett csúcs);
-- két különböző csúcsot (gyöngyöt) pontosan akkor kössünk össze éllel, ha **különböző színűek**.
-
-Egy az összes gyöngyből álló olyan nyaklánc, amelyben semelyik két szomszédos gyöngy nem azonos színű, pontosan a $G$ gráf egy **Hamilton-körének** felel meg (a nyaklánc zárt körében minden gyöngy a két szomszédjával van összekötve).
-
-Becsüljük meg egy tetszőleges $v \in V$ csúcs fokszámát! Ha $v$ színe a $c$ szín, és ebből a színből összesen $k_c$ gyöngy van, akkor $v$ pontosan az összes többi színű gyönggyel szomszédos:
-$$\deg(v) = n - k_c.$$
-A feladat feltétele szerint minden színre $k_c < \frac{n}{2}$, így minden $v \in V$ csúcsra
-$$\deg(v) = n - k_c > n - \frac{n}{2} = \frac{n}{2}.$$
-
-Alkalmazzuk a **Dirac-tételt**, amely kimondja: *ha egy $n \ge 3$ csúcsú egyszerű gráfban minden csúcs foka legalább $\frac{n}{2}$, akkor a gráfban létezik Hamilton-kör.*
-
-Mivel $G$ egyszerű gráf, csúcsszáma $n \ge 3$, és minden csúcsára $\deg(v) > \frac{n}{2}$ (speciálisan $\deg(v) \ge \frac{n}{2}$), a Dirac-tétel feltételei teljesülnek. Tehát $G$-ben létezik Hamilton-kör, vagyis a gyöngyök felfűzhetők egy olyan nyakláncra, amelyben szomszédos gyöngyök különböző színűek. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — Dirac tétele és a feltétel élessége.** A feladat modelljében $G$ valójában egy teljes többrészes gráf ($K_{k_1, k_2, \dots, k_m}$). Érdekesség, hogy a feltétel valójában gyengíthető $k_c \le \lfloor n/2 \rfloor$-re is $n \ge 3$ mellett: páros $n = 2m$ és $k_c = m$ esetén még mindig igaz marad $\deg(v) \ge n/2$, így Dirac tétele továbbra is biztosítja a Hamilton-kört (pl. $m$ piros és $m$ kék gyöngy váltakozva felfűzhető). Páratlan $n = 2m + 1$ esetén viszont $k_c = m + 1$ mellett a skatulyaelv miatt a körön már biztosan lenne két szomszédos azonos színű gyöngy. A szigorú $k_c < n/2$ feltétel automatikusan kizárja az $n = 2$ (1 piros, 1 kék) esetet is, ahol $2$ hosszú kör nem létezik.
-:::
-
----
-
-## 4. feladat
-
-Legalább hányszor kell felemelni a ceruzát a $K_{29,60}$ teljes páros gráf lerajzolása közben? (Egy megrajzolt vonalat keresztezhetünk, de nem haladhatunk rajta.)
-
-**Megoldás.**
-
-**Legalább $29$-szer kell felemelni a ceruzát.**
-
-A $K_{29,60}$ gráf összefüggő (és nincs izolált csúcsa), két csúcsosztályában $29$, illetve $60$ csúcs van:
-- a $29$ elemű osztály minden csúcsának foka $60$ (**páros**);
-- a $60$ elemű osztály minden csúcsának foka $29$ (**páratlan**).
-
-A gráfban tehát pontosan $60$ darab páratlan fokú csúcs található.
-
-1. **Alsó becslés ($\ge 29$ felemelés):**
-   A feladat feltétele szerint egyetlen megrajzolt élen sem haladhatunk végig többször, ezért minden ceruzafelemelés nélküli folytonos szakasz a gráf egy **vonala** (élismétlés nélküli sétája). Ha a ceruzát rajzolás közben $m$-szer emeljük fel, akkor a gráf összes élét $m + 1$ darab élidegen vonallal fedjük le.
-
-   Tekintsünk egy tetszőleges vonalat e fedésből: bármely közbülső csúcson áthaladva a vonal $2$-vel (páros számmal) járul hozzá a csúcs fokszámához, így egy csúcson páratlan számú élt csak a vonal két végpontja (ha a vonal nyílt, azaz a kezdő- és végpont különböző) kaphat belőle. Egy vonal tehát legfeljebb $2$ páratlan fokú csúcs fokparitását teheti páratlanná. Mivel $60$ páratlan fokú csúcs van, és minden él pontosan egy vonalhoz tartozik, legalább $\frac{60}{2} = 30$ vonal szükséges:
-   $$m + 1 \ge 30 \implies m \ge 29.$$
-
-2. **Megvalósíthatóság ($29$ felemeléssel):**
-   Párosítsuk össze a $60$ páratlan fokú csúcsot $30$ diszjunkt párba, és kössük össze mindegyik párt egy-egy új, „fiktív” éllel. Az így kapott $G'$ gráf továbbra is összefüggő, és minden csúcsának foka páros ($60$, illetve $30$), ezért **Euler tétele** szerint létezik benne **zárt Euler-vonal** (zárt Euler-séta).
-
-   Ha ebből a körbejárásból elhagyjuk a $30$ fiktív élt, a körséta pontosan $30$ darab élidegen vonalra szakad szét, amelyek együttesen lefedik $K_{29,60}$ minden élét (a lerajzolást az egyik fiktív él utáni csúcsnál kezdjük el). Ezt a $30$ vonalat egymás után megrajzolva pontosan $30 - 1 = 29$-szer kell felemelnünk a ceruzát. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — minimális vonalfedés és ceruzafelemelés.** Ha egy izolált csúcsok nélküli összefüggő gráfban $2k$ ($k \ge 1$) páratlan fokú csúcs van, akkor élei minimálisan $k$ élidegen vonalra bonthatók fel, ami $k - 1$ ceruzafelemelésnek felel meg. ($k = 0$ vagy $k = 1$ esetén $1$ zárt, illetve nyílt Euler-vonal elegendő, $0$ felemeléssel.)
-:::
-
----
-
-## 5. feladat
-
-Legfeljebb hány éle lehet egy $n$ csúcsú 2 kromatikus számú gráfnak? És egy $n$ csúcsú $k$ kromatikus számú gráfnak?
-
-**Megoldás.**
-
-Egyszerű gráfokról van szó (ha többszörös élek megengedettek lennének, két különböző színű csúcs között végtelen sok él futhatna a kromatikus szám megváltozása nélkül).
-
-- **2 kromatikus számú $n$ csúcsú gráf ($n \ge 2$):** legfeljebb **$\left\lfloor \dfrac{n^2}{4} \right\rfloor = \left\lfloor \dfrac{n}{2} \right\rfloor \cdot \left\lceil \dfrac{n}{2} \right\rceil$** éle lehet. *(Az $n = 1$ esetben nem létezik $2$ kromatikus számú gráf, mert $\chi(K_1) = 1$.)*
-- **$k$ kromatikus számú $n$ csúcsú gráf ($1 \le k \le n$):** legfeljebb
-  $$e\big(T(n, k)\big) = \binom{n}{2} - r\binom{q + 1}{2} - (k - r)\binom{q}{2} = \frac{n^2 - r(q+1)^2 - (k - r)q^2}{2}$$
-  éle lehet, ahol $n = qk + r$ ($q = \lfloor n/k \rfloor$, $0 \le r < k$), vagyis a $T(n, k)$ **Turán-gráf** élszáma a maximum. *(Ha $k > n$, nincs $n$ csúcsú $k$ kromatikus számú gráf.)*
-
-**Bizonyítás.**
-
-1. **A $\chi(G) = 2$ eset ($n \ge 2$):**
-   Mivel $\chi(G) = 2$, a gráf csúcshalmaza felbontható két diszjunkt független színosztályra: $V(G) = A \cup B$, $|A| = a$, $|B| = b$, ahol $a + b = n$ ($a, b \ge 1$). Mivel sem $A$-n, sem $B$-n belül nem fut él, és az egyszerűség miatt két különböző osztálybeli csúcs között legfeljebb egy él lehet,
-   $$e(G) \le a \cdot b.$$
-   A számtani és mértani közép közötti egyenlőtlenség alapján:
-   $$a \cdot b \le \left(\frac{a + b}{2}\right)^2 = \frac{n^2}{4}.$$
-   Mivel $e(G)$ egész szám, $e(G) \le \left\lfloor \frac{n^2}{4} \right\rfloor$.
-
-   *Elérhetőség:* Válasszuk a $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$ teljes páros gráfot. Ennek élszáma $\lfloor n/2 \rfloor \cdot \lceil n/2 \rceil$: páros $n = 2m$-re $m^2 = \frac{n^2}{4}$, páratlan $n = 2m+1$-re $m(m+1) = \frac{n^2 - 1}{4} = \left\lfloor \frac{n^2}{4} \right\rfloor$. Mivel $n \ge 2$, mindkét osztály nemüres, így van benne él, tehát $\chi(K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}) = 2$.
-
-2. **Az általános $\chi(G) = k$ eset ($1 \le k \le n$):**
-   Ha $k = 1$, a gráfban egyáltalán nincs él, így a maximum $0 = e(T(n, 1))$. Legyen most $2 \le k \le n$.
-
-   Mivel $\chi(G) = k$, a csúcshalmaz felbontható $k$ darab nemüres, diszjunkt, független színosztályra: $V(G) = V_1 \cup \dots \cup V_k$, méreteik legyenek $n_1, \dots, n_k \ge 1$ ($\sum_{i=1}^k n_i = n$). (Ha valamelyik osztály üres lenne, $\chi(G) \le k - 1$ volna.) Az osztályokon belül nincs él, így a $K_n$ összes $\binom{n}{2}$ éléből legalább az osztályokon belüli élek hiányoznak:
-   $$e(G) \le \binom{n}{2} - \sum_{i=1}^{k} \binom{n_i}{2}.$$
-   Rögzített $(n_1, \dots, n_k)$ mellett az egyenlőséget a teljes $k$ osztályú gráf éri el.
-
-   Belátjuk, hogy a $k$ osztályú $n$ csúcsú gráfok közül a kiegyensúlyozott osztályméretű **Turán-gráfnak**, $T(n, k)$-nak van a legtöbb éle: tegyük fel, hogy egy maximális élszámú $k$ osztályú gráfban van két osztály $a$ és $b$ mérettel, amelyekre $a \ge b + 2$. Ha a nagyobb osztályból átteszünk egy $x$ csúcsot a kisebbikbe (és összekötjük a régi osztálytársaival, míg az új osztálytársaival való éleit töröljük), akkor $x$ elveszít $b$ élt és nyer $a - 1$ élt, a többi él nem változik. Az élszám így $(a - 1) - b \ge 1$-gyel nő, ami ellentmond a maximalitásnak.
-
-   Tehát a maximumot adó osztályméretek legfeljebb $1$-gyel térhetnek el egymástól: $n = qk + r$ ($0 \le r < k$) esetén pontosan $r$ osztály mérete $q + 1 = \lceil n/k \rceil$, és $k - r$ osztály mérete $q = \lfloor n/k \rfloor$. Ez éppen a $T(n, k)$ Turán-gráf, amelynek élszáma:
-   $$e\big(T(n, k)\big) = \binom{n}{2} - r\binom{q + 1}{2} - (k - r)\binom{q}{2} = \frac{n^2 - r(q+1)^2 - (k - r)q^2}{2}.$$
-   *(Az utolsó alak az $\binom{n}{2} - \sum \binom{n_i}{2} = \frac{n(n-1) - \sum (n_i^2 - n_i)}{2} = \frac{n^2 - \sum n_i^2}{2}$ azonosságból adódik, hiszen $\sum n_i = n$.)*
-
-   *Ellenőrzés, hogy $\chi(T(n, k)) = k$:* Mivel $k \le n$, teljesül, hogy $q = \lfloor n/k \rfloor \ge 1$, tehát mind a $k$ színosztály nemüres. Mivel $T(n, k)$ teljes $k$ osztályú, minden osztályból egy-egy csúcsot választva egy $K_k$ klikket kapunk, így $\chi(T(n, k)) \ge \omega(T(n, k)) = k$, másrészt $k$-színezhető, tehát valóban $\chi(T(n, k)) = k$. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — Turán-gráf és a gyengébb felső korlát.** A Cauchy–Schwarz-egyenlőtlenség szerint $\sum_{i=1}^k n_i^2 \ge \frac{1}{k}\big(\sum_{i=1}^k n_i\big)^2 = \frac{n^2}{k}$, amiből adódik a jól ismert zárt felső becslés:
-$$e\big(T(n, k)\big) \le \frac{n^2}{2}\left(1 - \frac{1}{k}\right).$$
-Fontos megjegyezni, hogy ez a felső becslés $k \mid n$ esetén pontos, és $k = 2$-re az egészrésze is mindig pontos ($\lfloor n^2/4 \rfloor$), azonban nagyobb $k$-ra az egészrész már eltérhet $e(T(n, k))$-tól! Például $n = 12, k = 8$ esetén a osztályméretek $2,2,2,2,1,1,1,1$, így $e(T(12,8)) = \frac{144 - 20}{2} = 62$, miközben $\lfloor (1 - 1/8)\cdot 72 \rfloor = 63$. Ezért $k$ kromatikus számú gráfra a pontos válasz a $T(n, k)$ élszáma. Turán tétele ennél is erősebb: $e(T(n, k))$ még az összes $K_{k+1}$-mentes gráf között is a maximum.
-:::
-
----
-
-## 6. feladat
-
-A 100 hektáros Margit-sziget 100 db egyenként 1 hektáros parcellából áll. A nyulak pártja 10 db, egyenként 10 parcellából álló nyúl kerületre osztja a szigetet, és hasonlóan jár el a vadkacsák pártja is, mely a nyulak akciójáról mit sem sejtve, 10 db, egyenként 10 parcellából álló vadkacsa kerületet hoz létre. A Bölcs Vezető feladata, hogy a 10 tagú kutyák pártja minden tagjának kiutaljon egy-egy különböző nyúl kerületet, illetve egy-egy különböző vadkacsa kerületet, vadászterületként. Szét tudja-e osztani Bölcs Vezető úgy a kerületeket, hogy minden kutya olyan parcellára tudja állítani az ólját, mely egyszerre tartozik a neki kiosztott nyúl és a neki kiosztott vadkacsa kerülethez?
-
-**Megoldás.**
-
-**Igen, a Bölcs Vezető mindig szét tudja osztani a kerületeket a kívánt módon.**
-
-Jelölje $A = \{R_1, R_2, \dots, R_{10}\}$ a $10$ nyúl kerület, $B = \{D_1, D_2, \dots, D_{10}\}$ pedig a $10$ vadkacsa kerület halmazát. Mind az $A$-beli, mind a $B$-beli kerületek páronként diszjunktak, mindegyik $10$ parcellából áll, és együtt lefedik a sziget mind a $100$ parcelláját.
-
-Tekintsük azt a $G = (A, B, E)$ egyszerű páros gráfot, amelyben egy $R_i \in A$ nyúl kerületet és egy $D_j \in B$ vadkacsa kerületet pontosan akkor kötünk össze éllel, ha van közös parcellájuk, azaz $R_i \cap D_j \ne \emptyset$.
-
-A Bölcs Vezető pontosan akkor tudja a $10$ kutyának kiutalni az $(R_i, D_{\pi(i)})$ kerületpárokat úgy, hogy mindegyik kutya kapjon egy-egy különböző nyúl és egy-egy különböző vadkacsa kerületet, és minden kijelölt párnak legyen közös parcellája, ha $G$-ben létezik **teljes párosítás**.
-
-Ellenőrizzük a **Frobenius-tétel** (a teljes párosításokra vonatkozó **Hall-tétel**) feltételeit:
-1. $|A| = |B| = 10$.
-2. **Hall-feltétel:** Legyen $X \subseteq A$ tetszőleges részhalmaz, mérete legyen $|X| = m$ ($0 \le m \le 10$), és jelölje $N(X) \subseteq B$ az $X$ szomszédainak halmazát $G$-ben (vagyis azon vadkacsa kerületeket, amelyek metszenek legalább egy $X$-beli nyúl kerületet).
-   - Mivel a nyúl kerületek páronként diszjunktak és mindegyik $10$ parcellából áll, az $X$-beli kerületek uniójában, $\bigcup_{R \in X} R$-ben pontosan **$10m$** parcella található.
-   - E $10m$ parcella mindegyike tartozik valamelyik vadkacsa kerülethez is; ha egy $p \in R$ ($R \in X$) parcella a $D \in B$ vadkacsa kerületben van, akkor $p \in R \cap D \ne \emptyset$, tehát $D \in N(X)$. Így
-     $$\bigcup_{R \in X} R \subseteq \bigcup_{D \in N(X)} D.$$
-   - Mivel a vadkacsa kerületek is páronként diszjunktak és egyenként $10$ parcellásak, a jobb oldalon legfeljebb $10|N(X)|$ parcella van. Összevetve:
-     $$10m = \left|\bigcup_{R \in X} R\right| \le \left|\bigcup_{D \in N(X)} D\right| = 10|N(X)| \implies |N(X)| \ge m = |X|.$$
-
-A Hall-feltétel tehát minden $X \subseteq A$-ra teljesül, így a **Frobenius-tétel** szerint $G$-ben létezik teljes párosítás. Ha a párosítás $10$ éléhez tartozó $(R_i, D_j)$ kerületpárokat kiosztjuk a $10$ kutya között, minden kutya az $R_i \cap D_j \ne \emptyset$ metszet valamely parcellájára állíthatja az ólját. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — a multigráfos nézőpont és Kőnig tétele.** Ha az $A$ és $B$ osztályok között **minden egyes parcella** helyett egy-egy élt húzunk (az őt tartalmazó nyúl és vadkacsa kerület közé), egy $100$ élű, **$10$-reguláris páros multigráfot** kapunk (mert minden kerület $10$ parcellás). Egy $r$-reguláris ($r \ge 1$) páros multigráfban is mindig teljesül a Hall-feltétel ($r|X| = e(X, N(X)) \le r|N(X)| \implies |N(X)| \ge |X|$), sőt Kőnig élszínezési tétele alapján az élek $10$ darab diszjunkt teljes párosításra oszthatók — vagyis ha $10$ egymást követő napon akarnának új területpárokat kiosztani úgy, hogy minden parcellát pontosan egyszer használjanak, az is lehetséges volna!
-:::
-
----
-
-## 7. feladat
-
-Egy társaságban mindenki 4 másik embert ismer (az ismeretség kölcsönös). Bizonyítsd be, hogy leültethetők néhány körasztal köré úgy, hogy mindenki ismerje mindkét szomszédját (minden asztal körül legalább három ember üljön)!
-
-**Megoldás.**
-
-Tekintsük az ismeretségi gráfot, $G$-t: ez egy véges, egyszerű, **$4$-reguláris** gráf. A feladat feltétele azt jelenti, hogy létezik $G$-ben egy olyan feszítő részgráf $H$, amelynek minden csúcsa $2$-edfokú (egy ún. **$2$-faktor**), hiszen egy véges, egyszerű, $2$-reguláris gráf minden összefüggő komponense egy legalább $3$ hosszú kör — ezek mentén ültetjük le a társaságot az egyes körasztalok köré.
-
-*1. bizonyítás (Petersen $2$-faktor-tétele, csúcsszétvágással).*
-
-1. **Euler-körséta és irányítás.** Mivel $G$ minden csúcsának foka $4$, vagyis **páros**, ezért $G$ minden összefüggő komponensében létezik zárt Euler-séta. Válasszunk minden komponensben egyet, és irányítsuk meg $G$ éleit a séta bejárási irányának megfelelően. Mivel a zárt Euler-séta minden $v$ csúcsba pontosan annyiszor lép be, ahányszor kilép onnan, és $v$ összes $4$ élén egyszer halad át, az irányított gráfban minden $v \in V(G)$ csúcsra
-   $$d^+(v) = d^-(v) = 2.$$
-2. **Páros gráf készítése.** Készítsünk egy $B$ páros gráfot, amelynek két csúcsosztálya $V^+ = \{v^+ : v \in V(G)\}$ és $V^- = \{v^- : v \in V(G)\}$. Minden irányított $u \to v$ élhez vegyünk fel egy $\{u^+, v^-\}$ élt $B$-ben. Ekkor $B$ egy **$2$-reguláris egyszerű páros gráf** (egyszerű, mert $G$ is egyszerű, így minden $\{u, v\}$ él csak egyetlen irányban szerepelt az irányítás után).
-3. **Teljes párosítás és visszaalakítás.** A reguláris páros gráfokra vonatkozó tétel (Frobenius-tétel) szerint minden $r$-reguláris ($r \ge 1$) páros gráfban létezik **teljes párosítás** $M$. Húzzuk össze újra a $v^+$ és $v^-$ csúcsokat $v$-vé, és tartsuk meg $G$-ben az $M$ éleinek megfelelő éleket; jelölje ezt a feszítő részgráfot $H$.
-   - Minden $v \in V(G)$ csúcsból pontosan egy $M$-beli él indul ki ($v^+$ párja) és pontosan egy $M$-beli él érkezik bele ($v^-$ párja), tehát $\deg_H(v) = 2$.
-   - Nem keletkezhet kétszeres él (vagy $2$-hosszú kör): mivel $G$ egyszerű, az $\{u, v\}$ élnek csak egyetlen iránya létezik az irányítás után, így $\{u^+, v^-\}$ és $\{v^+, u^-\}$ közül legfeljebb az egyik szerepelhet $B$-ben.
-4. **Körökre bontás.** Így $H$ egy véges, egyszerű, $2$-reguláris gráf, amely tehát diszjunkt, legalább $3$ csúcsú körök uniója. Minden kört egy-egy körasztal köré ültetve mindenki ismeri mindkét szomszédját, és minden asztalnál legalább $3$-an ülnek. $\blacksquare$
-
-*2. bizonyítás (közvetlenül, a zárt Euler-séta éleinek váltakozó színezésével).*
-
-Mivel $G$ $4$-reguláris, minden $C$ összefüggő komponensében a csúcsszám $n_C$-re a kézfogási lemma alapján
-$$2|E(C)| = 4n_C \implies |E(C)| = 2n_C,$$
-ami **páros szám**. Mivel $C$ minden foka páros ($4$), létezik benne $e_1, e_2, \dots, e_{2n_C}$ zárt Euler-séta. Színezzük a páratlan indexű éleket ($e_1, e_3, \dots, e_{2n_C-1}$) **pirosra**, a páros indexűeket ($e_2, e_4, \dots, e_{2n_C}$) **kékre**.
-
-Mivel $2n_C$ páros, a séta záródásánál ($e_{2n_C}$ után $e_1$) is különböző színű élek találkoznak: bármely csúcson áthaladva a séta egy bizonyos színű élen érkezik és a másik színű élen távozik. Mivel minden $v \in V(C)$ foka $4$, a séta pontosan kétszer halad át $v$-n, minden áthaladásnál $1$ piros és $1$ kék élt érintve — így összességében minden $v$ csúcsra pontosan **$2$ piros** és **$2$ kék** él illeszkedik. A piros élek tehát minden komponensben (így az egész $G$-ben is) egy egyszerű, $2$-reguláris feszítő részgráfot alkotnak, amely diszjunkt, legalább $3$ hosszú körökre bomlik szét. $\blacksquare$
-
-::: elmelet
-**Elméleti háttér — a két bizonyítás hatóköre.** A 2. bizonyítás azért működik ilyen elemi módon $4$-reguláris gráfra, mert minden komponens élszáma $2n_C$ (mindig páros!), és minden csúcs foka kettéosztva éppen $2$-t ad ($4 / 2 = 2$). Ha azonban mindenki $6$ másik embert ismerne, a 2. bizonyítás már nem alkalmazható (az élszám $3n_C$ páratlan is lehet, felezve pedig $3$-reguláris részgráfot adna, nem $2$-regulárist), míg az 1. bizonyítás (Petersen $2$-faktor-tétele) tetszőleges $2k$-reguláris gráfra ($k \ge 1$) változatlanul működik!
-:::
-
-# Kombinatorika 1 – 2. ZH (2026) – megoldások
-
-### Kombinatorika 1 normál · 2026. december 7.
+# 2026 - normál - ZH 2 megoldások
 
 Alapfogalmak és tételek a feladatsorhoz:
 
@@ -11950,4 +11912,546 @@ Mivel $G$ egyszerű gráf, $n = 30 \ge 3$, és minden csúcs foka legalább $\fr
 
 ::: elmelet
 **Elméleti háttér — miért éppen a Dirac-tétel?** Ha $k$ mezőt jelölünk meg egy $m \times m$-es táblán, akkor a „másik sor és másik oszlop” gráfban minden csúcs nem-szomszédainak száma legfeljebb $2(m - 1)$, tehát $\deg(v) \ge (k - 1) - 2(m - 1)$. A Dirac-feltétel ($\deg(v) \ge k/2$) akkor teljesül automatikusan, ha $(k - 1) - 2(m - 1) \ge k/2$, azaz $k \ge 4m - 2$. Az $m = 8$ esetben ez $k \ge 4 \cdot 8 - 2 = 30$ — pontosan a feladatbeli $30$-as érték! (Ha ennél kevesebb mező lenne, például $15$ mező két oszlopban elosztva, már nem is mindig létezne ilyen kör, hiszen $K_{8, 7}$ vagy $2$-es oszlopelosztások korlátoznák.)
+:::
+
+# 2026 - normál - ZH 2 pótZH megoldások
+
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Konvex poliéderek és kettős leszámlálás:** egy konvex poliéder minden éle pontosan két különböző lap határán fekszik, ezért az $(\text{él}, \text{lap})$ illeszkedések száma $\sum_f o(f) = 2e$ (a duális gráf kézfogási lemmája), ahonnan a páratlan oldalú lapok száma páros.
+- **Gráfparaméterek és Gallai-tételek:** minden $n$ csúcsú gráfra $\alpha(G) + \tau(G) = n$, izolált csúcsok nélkül $\nu(G) + \varrho(G) = n$, továbbá $\omega(G) \le \chi(G)$.
+- **Csúcsszínezés és komplementer élek:** egy $K_n - F$ gráf $k$-színezésében az azonos színű csúcspároknak mind az elhagyott $F$ élhalmazban kell lenniük, így $\sum_{i=1}^k \binom{s_i}{2} \le |F|$.
+- **Euler-körséta:** egy élmentes csúcsoktól eltekintve összefüggő gráfban pontosan akkor van zárt Euler-séta, ha minden csúcs foka páros.
+- **Dirac-tétel és Hamilton-út:** ha egy $N \ge 3$ csúcsú egyszerű gráfban minden csúcs foka legalább $N/2$, akkor van benne Hamilton-kör; egy univerzális csúcs hozzáadásával ez Hamilton-út létezésére alkalmazható.
+- **Minimális feszítőfa és Cayley-tétel:** egy $k$ csúcsú teljes gráf feszítőfáinak száma $k^{k-2}$; a Kruskal-algoritmus elve szerint a minimális feszítőfák minden súlyszinten maximálisan sok legolcsóbb élet tartalmaznak körmentesen.
+- **Síkgráfok, Euler-formula és Kuratowski-tétel:** minden $n \ge 3$ csúcsú egyszerű síkgráfra $e \le 3n - 6$ (így létezik legfeljebb $5$-ödfokú csúcs), és egyetlen síkgráf sem tartalmazza sem a $K_5$, sem a $K_{3,3}$ gráfot.
+
+---
+
+## 1. feladat
+
+Egy konvex poliéder minden lapja háromszög, négyszög vagy hatszög. Bizonyítsuk be, hogy a poliédernek páros sok olyan éle van, amely pontosan egy háromszöglaphoz tartozik.
+
+**Megoldás.**
+
+Jelölje $f_3$, $f_4$, illetve $f_6$ a poliéder háromszög-, négyszög-, illetve hatszöglapjainak számát, $e$ pedig az összes él számát.
+
+### 1. A háromszöglapok száma páros
+
+Számoljuk össze kétféleképpen a poliéder $(\text{él}, \text{lap})$ illeszkedéseit (azokat a párokat, amelyekben az él határolja a lapot):
+
+- **Laponként számolva:** minden háromszöglaphoz $3$, minden négyszöglaphoz $4$, minden hatszöglaphoz $6$ él tartozik, így az illeszkedések száma $3f_3 + 4f_4 + 6f_6$.
+- **Élenként számolva:** egy konvex poliéderben minden él pontosan két (egymástól különböző) lap közös határéle, így az illeszkedések száma $2e$.
+
+A kettőt egyenlővé téve:
+$$3f_3 + 4f_4 + 6f_6 = 2e.$$
+Rendezzük át $3f_3$-ra:
+$$3f_3 = 2e - 4f_4 - 6f_6 = 2(e - 2f_4 - 3f_6).$$
+A jobb oldal páros, ezért $3f_3$ is páros; mivel $3$ páratlan, ebből következik, hogy **$f_3$ páros**.
+
+### 2. A pontosan egy háromszöglaphoz tartozó élek száma páros
+
+Minden él pontosan két laphoz tartozik, így a háromszöglapok szempontjából az élek három típusba sorolhatók:
+
+- $e_2$ darab él két háromszöglap közös éle,
+- $e_1$ darab él **pontosan egy** háromszöglaphoz tartozik (a másik oldalon négyszög vagy hatszög van),
+- $e_0$ darab él egyetlen háromszöglaphoz sem tartozik.
+
+Most számoljuk össze kétféleképpen csak az $(\text{él}, \text{háromszöglap})$ illeszkedéseket:
+
+- **Háromszöglaponként számolva:** mind a $f_3$ darab háromszöglapnak $3$ határéle van, így az illeszkedések száma $3f_3$.
+- **Élenként számolva:** az $e_2$ típusú élek $2$, az $e_1$ típusú élek $1$, az $e_0$ típusú élek $0$ háromszöglaphoz tartoznak, tehát az illeszkedések száma $2e_2 + e_1$.
+
+Innen:
+$$2e_2 + e_1 = 3f_3 \implies e_1 = 3f_3 - 2e_2.$$
+Mivel az 1. lépésben igazoltuk, hogy $f_3$ páros, a $3f_3$ és a $2e_2$ is páros szám, így a különbségük, $e_1$ is **páros**. Tehát a poliédernek valóban páros sok olyan éle van, amely pontosan egy háromszöglaphoz tartozik. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — vágás paritása a duális gráfban.** Tekintsük a poliéder $G^*$ duális gráfját (amelynek csúcsai a lapok, élei a közös élen érintkező lappárok). A $G^*$ gráfban a csúcsok foka $3$, $4$ vagy $6$, így a páratlan fokú csúcsok éppen a háromszöglapok $T$ halmazát alkotják — a kézfogási lemma miatt $|T| = f_3$ páros. A pontosan egy háromszöglaphoz tartozó élek $G^*$-ban pontosan a $T$ és $V(G^*) \setminus T$ közötti vágás élei. Egy csúcshalmazon belüli fokszámösszeg és a belőle kilépő élek száma mindig azonos paritású ($\sum_{u \in T} \deg_{G^*}(u) = 2|E(G^*[T])| + |\delta(T)|$), itt pedig $\sum_{u \in T} \deg_{G^*}(u) = 3|T|$ páros, ezért $|\delta(T)| = e_1$ is páros.
+:::
+
+---
+
+## 2. feladat
+
+A $G$ gráfot három diszjunkt, egyenként $5$ csúcsú körből kapjuk úgy, hogy felveszünk egy új $v$ csúcsot, és összekötjük mind a $15$ eredeti csúccsal. Határozzuk meg az $\alpha(G)$, $\nu(G)$, $\tau(G)$, $\varrho(G)$, $\omega(G)$ és $\chi(G)$ értékét.
+
+**Megoldás.**
+
+**A hat gráfparaméter értéke:**
+$$\alpha(G) = 6, \qquad \nu(G) = 7, \qquad \tau(G) = 10, \qquad \varrho(G) = 9, \qquad \omega(G) = 3, \qquad \chi(G) = 4.$$
+
+Jelöljük a három diszjunkt $5$-csúcsú kört $C^{(1)}, C^{(2)}, C^{(3)}$-mal, csúcsaikat pedig rendre ciklikus sorrendben $a_1, \dots, a_5$, $b_1, \dots, b_5$, illetve $c_1, \dots, c_5$-tel. A gráf csúcsszáma $n = 3 \cdot 5 + 1 = 16$, és nincs izolált csúcsa (a körök csúcsai $3$-adfokúak, míg $\deg(v) = 15$), így mindkét Gallai-tétel alkalmazható.
+
+### 1. Független csúcsok maximális száma: $\alpha(G) = 6$
+
+Legyen $I \subseteq V(G)$ egy tetszőleges független csúcshalmaz. Két eset van:
+
+- Ha $v \in I$, akkor mivel $v$ mind a $15$ másik csúccsal össze van kötve, más csúcs nem kerülhet $I$-be, így $|I| = 1$.
+- Ha $v \notin I$, akkor $I$ három diszjunkt részre bomlik: $I_j = I \cap V(C^{(j)})$ ($j = 1, 2, 3$). Egy $5$-csúcsú körben nem választható $3$ független csúcs (ha $3$ csúcsot választunk egy $5$-ös körből, a skatulyaelv szerint biztosan lesz két szomszédos), tehát $\alpha(C_5) = 2$, azaz $|I_j| \le 2$ minden $j$-re. Így
+  $$|I| = |I_1| + |I_2| + |I_3| \le 2 + 2 + 2 = 6.$$
+
+Ez a $6$ el is érhető: például $I = \{a_1, a_3, b_1, b_3, c_1, c_3\}$ egy $6$ elemű független csúcshalmaz (a különböző körök között nincsenek élek, körön belül pedig az $1$-es és $3$-as csúcs nem szomszédos). Tehát **$\alpha(G) = 6$**.
+
+### 2. Lefogó csúcsok minimális száma: $\tau(G) = 10$
+
+Az első **Gallai-tétel** szerint minden $n$ csúcsú gráfban $\alpha(G) + \tau(G) = n$, így
+$$\tau(G) = 16 - \alpha(G) = 16 - 6 = 10.$$
+*(Konkrét $10$-elemű lefogó csúcshalmaz: $V(G) \setminus I = \{v, a_2, a_4, a_5, b_2, b_4, b_5, c_2, c_4, c_5\}$.)*
+
+### 3. Független élek maximális száma: $\nu(G) = 7$
+
+Legyen $M \subseteq E(G)$ egy tetszőleges párosítás (független élhalmaz). Bontsuk fel $G$ éleit négy diszjunkt halmazra: a három kör éleire ($E(C^{(1)}), E(C^{(2)}), E(C^{(3)})$) és a $v$-re illeszkedő élekre ($E_v$).
+
+- Egy $C^{(j)}$ körnek $5$ csúcsa van, és minden $M \cap E(C^{(j)})$-beli él $2$ különböző csúcsot használ fel belőle, ezért $|M \cap E(C^{(j)})| \le \lfloor 5/2 \rfloor = 2$ minden $j \in \{1, 2, 3\}$-ra.
+- A $v$ csúcsra legfeljebb egy párosításbeli él illeszkedhet, így $|M \cap E_v| \le 1$.
+
+Összeadva:
+$$|M| = |M \cap E(C^{(1)})| + |M \cap E(C^{(2)})| + |M \cap E(C^{(3)})| + |M \cap E_v| \le 2 + 2 + 2 + 1 = 7.$$
+*(Megjegyzés: ugyanez a felső korlát azonnal adódik a Tutte–Berge-formulából is: $S = \{v\}$ törlésével $3$ páratlan komponens keletkezik, így minden párosítás legalább $3 - 1 = 2$ csúcsot párosítatlanul hagy, tehát $\nu(G) \le \frac{16 - 2}{2} = 7$.)*
+
+A $7$ el is érhető, például az
+$$M = \{v a_1,\; a_2 a_3,\; a_4 a_5,\; b_1 b_2,\; b_3 b_4,\; c_1 c_2,\; c_3 c_4\}$$
+párosítással (a $b_5$ és $c_5$ csúcs marad kimaradva). Tehát **$\nu(G) = 7$**.
+
+### 4. Lefedő élek minimális száma: $\varrho(G) = 9$
+
+Mivel $G$-ben nincs izolált csúcs, a második **Gallai-tétel** szerint $\nu(G) + \varrho(G) = n$, ahonnan
+$$\varrho(G) = 16 - \nu(G) = 16 - 7 = 9.$$
+*(Konkrét $9$-elemű éllefedés: a fenti $7$-elemű $M$ párosításhoz hozzávesszük a $v b_5$ és $v c_5$ éleket.)*
+
+### 5. Legnagyobb klikk mérete: $\omega(G) = 3$
+
+A $G - v$ gráf három diszjunkt $C_5$-ből áll, amely nem tartalmaz háromszöget ($K_3$-at), így $\omega(G - v) = 2$. Mivel $v$ az összes többi csúccsal össze van kötve, $G$ legnagyobb klikkjei éppen a $G - v$-beli legnagyobb klikkek $v$-vel kiegészítve:
+$$\omega(G) = \omega(G - v) + 1 = 2 + 1 = 3.$$
+Példa $3$-klikkre: $\{v, a_1, a_2\}$.
+
+### 6. Kromatikus szám: $\chi(G) = 4$
+
+A $G - v$ gráf tartalmaz páratlan kört ($C_5$), ezért nem páros, tehát $\chi(G - v) \ge 3$. Mivel $v$ minden $G - v$-beli csúcsnak szomszédja, a $v$-hez rendelt szín nem szerepelhet a $G - v$ részgráf egyetlen csúcsán sem, ezért
+$$\chi(G) \ge \chi(G - v) + 1 \ge 3 + 1 = 4.$$
+Másrészt $4$ szín elegendő is: adjuk $v$-nek a $4$-es színt, és mindhárom $5$-csúcsú kört színezzük ki sorban az $(1, 2, 1, 2, 3)$ színekkel (a körön szomszédos csúcsok különböző színűek, különböző körök között pedig nincs él). Tehát **$\chi(G) = 4$**. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — univerzális csúcs (kúpgráf) hatása a gráfparaméterekre.** Ha egy $H$ gráfhoz felveszünk egy univerzális $v$ csúcsot (jelölése $H + K_1$, itt $H = 3 C_5$), akkor mindig teljesül:
+$$\alpha(H + K_1) = \max\bigl(1,\, \alpha(H)\bigr), \qquad \omega(H + K_1) = \omega(H) + 1, \qquad \chi(H + K_1) = \chi(H) + 1.$$
+Érdekes mellékmegfigyelés, hogy $G$-ben $\omega(G) = 3 < 4 = \chi(G)$ (mert már $C_5$-ben is $\omega(C_5) = 2 < 3 = \chi(C_5)$), illetve hogy bár $G$ páros csúcsszámú ($16$), mégsem létezik benne teljes párosítás, mert a $v$ csúcs elhagyása $3$ páratlan komponenst hagy hátra (Tutte-feltétel megsértése).
+:::
+
+---
+
+## 3. feladat
+
+A $K_7$ teljes gráfból törlünk pontosan négy élt.
+
+a) Mennyi lehet a kapott gráf kromatikus számának legkisebb értéke?
+
+b) Mennyi lehet a kapott gráf kromatikus számának legnagyobb értéke?
+
+Mindkét esetben indokoljunk és adjunk példát négy olyan élre, amelyek törlésével a megfelelő szélsőérték elérhető.
+
+**Megoldás.**
+
+**a) A kromatikus szám legkisebb lehetséges értéke $4$.**  
+**b) A kromatikus szám legnagyobb lehetséges értéke $6$.**
+
+Jelölje $V = \{1, 2, 3, 4, 5, 6, 7\}$ a $K_7$ csúcshalmazát, $F \subseteq E(K_7)$ a törölt $4$ él halmazát ($|F| = 4$), és $G = K_7 - F$ a kapott gráfot.
+
+Figyeljük meg a kulcsösszefüggést: ha $G$-nek van egy jó $k$-színezése, amelynek színosztályai $V_1, V_2, \dots, V_k$ ($|V_i| = s_i \ge 1$, $\sum_{i=1}^k s_i = 7$), akkor két azonos színű csúcs között nem futhat él $G$-ben — vagyis az őket összekötő élnek **szükségképpen szerepelnie kell a törölt $F$ élhalmazban**. Mivel a különböző színosztályokon belüli csúcspárok diszjunktak:
+$$\sum_{i=1}^{k} \binom{s_i}{2} \le |F| = 4.$$
+
+### a) A legkisebb érték meghatározása ($\min \chi(G) = 4$)
+
+1. **Alsó korlát ($\chi(G) \ge 4$):**
+   Tegyük fel indirekt, hogy $\chi(G) \le 3$, vagyis $G$ kiszínezhető $3$ színnel (esetleg üres színosztályokat is megengedve: $s_1 + s_2 + s_3 = 7$, $s_i \ge 0$). Nézzük meg $\binom{s_1}{2} + \binom{s_2}{2} + \binom{s_3}{2}$ legkisebb lehetséges értékét: ha két osztály mérete legalább $2$-vel eltér ($s_i \ge s_j + 2$), akkor az egyiket $1$-gyel csökkentve, a másikat $1$-gyel növelve az összeg szigorúan csökken, hiszen
+   $$\binom{s_i - 1}{2} + \binom{s_j + 1}{2} - \binom{s_i}{2} - \binom{s_j}{2} = -(s_i - 1) + s_j = s_j - s_i + 1 \le -1 < 0.$$
+   A minimum tehát a lehető legkiegyenlítettebb $(3, 2, 2)$ felosztásnál áll elő, ahol:
+   $$\binom{3}{2} + \binom{2}{2} + \binom{2}{2} = 3 + 1 + 1 = 5 > 4 = |F|.$$
+   *(Közvetlen esetszétválasztással is: a $7$ legfeljebb $3$ nemnegatív részre bontásai közül a $(3,2,2)$ esetén $5$, a $(3,3,1)$ esetén $6$, a $(4,2,1)$ esetén $7$, a $(4,3,0)$ esetén $9$, az $(5,1,1)$ esetén $10$ stb. törölt élre volna szükség.)*
+   Mivel csak $4$ élet töröltünk, $G$ nem színezhető $3$ színnel, tehát **$\chi(G) \ge 4$**.
+
+   *(Alternatív indoklás Turán tételével: ha $\chi(G) \le 3$, akkor $G$ egy $3$-részes gráf részgráfja, amelynek legfeljebb annyi éle lehet, mint a $T(7, 3) = K_{3,2,2}$ Turán-gráfnak: $3\cdot 2 + 3\cdot 2 + 2\cdot 2 = 16$. A mi $G$ gráfunknak viszont $\binom{7}{2} - 4 = 21 - 4 = 17 > 16$ éle van, ellentmondás.)*
+
+2. **Konstrukció ($\chi(G) = 4$):**
+   Töröljük a következő négy élet (egy háromszög éleit és egy tőle diszjunkt élet):
+   $$F = \{12,\; 23,\; 13,\; 45\}.$$
+   Ekkor az $1, 2, 3$ csúcsok páronként nem szomszédosak (kaphatják az $1$-es színt), a $4, 5$ csúcsok nem szomszédosak (kaphatják a $2$-es színt), a $6$-os csúcs kapja a $3$-as, a $7$-es pedig a $4$-es színt:
+   $$V_1 = \{1, 2, 3\}, \qquad V_2 = \{4, 5\}, \qquad V_3 = \{6\}, \qquad V_4 = \{7\}.$$
+   Ez szabályos $4$-színezése $G$-nek, így $\chi(G) \le 4$. Az alsó korláttal együtt **$\chi(G) = 4$** (ráadásul $\{1, 4, 6, 7\}$ egy $K_4$-et alkot $G$-ben).
+
+   *(Megjegyzés: más $4$-élű törlés is jó, például egy $3$-elemű párosítás és egy tetszőleges negyedik él, $F = \{12, 34, 56, 17\}$, amelynél $\{1,2\}, \{3,4\}, \{5,6\}, \{7\}$ ad $4$-színezést.)*
+
+### b) A legnagyobb érték meghatározása ($\max \chi(G) = 6$)
+
+1. **Felső korlát ($\chi(G) \le 6$):**
+   Mivel $F \neq \emptyset$, van legalább egy törölt $uv \in F$ él. Ekkor $u$ és $v$ nem szomszédosak $G$-ben, tehát kaphatják ugyanazt a színt, a fennmaradó $5$ csúcsnak pedig adhatunk $5$ különböző új színt. Ez mindig szabályos $6$-színezés, vagyis **$\chi(G) \le 6$** (a $\chi(G) = 7$ érték $7$ csúcson csak a teljes $K_7$ gráfnál lehetséges).
+
+2. **Konstrukció ($\chi(G) = 6$):**
+   Töröljünk négy olyan élet, amelyek mind ugyanarra a csúcsra — mondjuk a $7$-es csúcsra — illeszkednek (egy $K_{1,4}$ csillagot):
+   $$F = \{17,\; 27,\; 37,\; 47\}.$$
+   Ekkor az $\{1, 2, 3, 4, 5, 6\}$ csúcsok között egyetlen élet sem töröltünk, így ezek egy $K_6$ klikket alkotnak $G$-ben. Következésképpen
+   $$\chi(G) \ge \omega(G) \ge 6.$$
+   A felső korláttal együtt **$\chi(G) = 6$**. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — a $K_7 - F$ gráfok kromatikus számának teljes jellemzése.** Ha $|F| = 4$, akkor $\chi(K_7 - F) \in \{4, 5, 6\}$. Érdemes megfigyelni, mikor lesz $\chi(G) = 6$: pontosan akkor, ha nem lehet két független színpárt vagy egy $3$-as független halmazt képezni — azaz a törölt $F$ gráfban nincs sem két csúcsdiszjunkt él ($\nu(F) = 1$), sem háromszög ($K_3$). Egy $4$-élű egyszerű gráfban ez pontosan akkor teljesül, ha $F \cong K_{1,4}$ (csillag)!
+:::
+
+---
+
+## 4. feladat
+
+Legyen $n \ge 3$ egész szám. Az $1, 2, \dots, n$ számok közül minden lehetséges módon kiválasztunk két különbözőt, és készítünk egy dominót, amelynek két felére a kiválasztott számokat írjuk. Így összesen $\binom{n}{2}$ dominót kapunk.
+
+A dominókat úgy szeretnénk körbe rendezni, hogy az egymáshoz érő feleiken azonos számok szerepeljenek. A dominók tetszőlegesen megfordíthatók.
+
+a) Mely $n$ értékek esetén lehetséges ez az összes dominó felhasználásával?
+
+b) Amennyiben valamely $n$-re ez nem lehetséges, legkevesebb hány dominót kell elhagynunk ahhoz, hogy a megmaradt dominókat a kívánt módon körbe tudjuk rendezni?
+
+**Megoldás.**
+
+**a) Pontosan akkor lehetséges, ha $n \ge 3$ páratlan.**  
+**b) Páros $n \ge 4$ esetén legkevesebb $\dfrac{n}{2}$ dominót kell elhagynunk.**
+
+Modellezzük a dominókészletet a $K_n$ teljes gráffal! A gráf csúcsai az $1, 2, \dots, n$ számok, az élei pedig a $\binom{n}{2}$ darab dominónak felelnek meg (az $\{i, j\}$ dominó az $ij$ él). A dominók körbe rendezése — úgy, hogy az egymáshoz érő feleken azonos számok álljanak, és minden felhasznált dominó pontosan egyszer szerepeljen — pontosan annak felel meg, hogy a felhasznált élek $H \subseteq E(K_n)$ részgráfjában létezik **zárt Euler-séta** (Euler-körséta), amely $H$ minden élén pontosan egyszer halad át.
+
+Euler tétele szerint egy legalább egy élt tartalmazó $H$ gráfban pontosan akkor van zárt Euler-séta, ha:
+
+1. minden csúcs foka **páros** $H$-ban, és
+2. $H$ (az esetleges $0$-adfokú, izolált csúcsait elhagyva) **összefüggő**.
+
+### a) Az összes dominó felhasználása ($H = K_n$)
+
+A $K_n$ teljes gráf összefüggő, és minden csúcsának foka $n - 1$. Euler tétele alapján $K_n$-ben pontosan akkor létezik zárt Euler-séta, ha minden csúcs foka páros, vagyis:
+$$2 \mid (n - 1) \iff n \text{ páratlan}.$$
+Tehát $n \ge 3$ esetén a körbe rendezés az összes dominóval pontosan a **páratlan $n = 3, 5, 7, \dots$** értékekre lehetséges.
+
+### b) Minimális elhagyandó dominószám páros $n \ge 4$ esetén
+
+Legyen $n \ge 4$ páros, és jelölje $F \subseteq E(K_n)$ az elhagyott dominók (élek) halmazát, $H = K_n - F$ pedig a megmaradt élek gráfját.
+
+1. **Alsó korlát ($|F| \ge n/2$):**
+   A $K_n$ teljes gráfban **mind az $n$ csúcs** foka páratlan ($n - 1$). Ahhoz, hogy $H = K_n - F$ minden csúcsának foka páros legyen (beleértve azt az esetet is, ha egy csúcs izolálttá válik, hiszen a $0$ is páros), minden $v \in V$ csúcsnál a belőle elhagyott élek száma,
+   $$\deg_F(v) = (n - 1) - \deg_H(v),$$
+   szükségképpen **páratlan**, így különösen $\deg_F(v) \ge 1$ minden $v \in V$-re!
+   Az $F$ részgráfra felírva a kézfogási lemmát:
+   $$2|F| = \sum_{v \in V} \deg_F(v) \ge \sum_{v \in V} 1 = n \implies |F| \ge \frac{n}{2}.$$
+   Tehát legalább $\frac{n}{2}$ dominót biztosan el kell hagynunk.
+
+2. **A korlát elérhetősége ($|F| = n/2$):**
+   Mivel $n$ páros, hagyjunk el egy **teljes párosítást** $K_n$-ből, vagyis az alábbi $\frac{n}{2}$ darab, csúcsdiszjunkt dominót:
+   $$F = \bigl\{\{1, 2\},\; \{3, 4\},\; \dots,\; \{n - 1, n\}\bigr\}.$$
+   Ellenőrizzük, hogy $H = K_n - F$ teljesíti-e Euler tételének mindkét feltételét:
+
+   - **Fokszámok paritása:** minden csúcsból pontosan $1$ élet töröltünk, így minden $v \in V$-re $\deg_H(v) = (n - 1) - 1 = n - 2$, ami **páros** (és $n \ge 4$ miatt $\ge 2$, tehát nincs izolált csúcs).
+   - **Összefüggőség:** vegyünk két tetszőleges különböző $u, w \in V$ csúcsot!
+
+     - Ha $uw \notin F$, akkor az $uw$ él szerepel $H$-ban, így $u$ és $w$ közvetlenül össze van kötve.
+     - Ha $uw \in F$, akkor mivel $n \ge 4$, létezik legalább egy harmadik $z \in V \setminus \{u, w\}$ csúcs. Mivel $F$ párosítás (minden csúcsra pontosan egy $F$-beli él illeszkedik, és $u$-t meg $w$-t már az $uw$ él párosítja), sem az $uz$, sem a $wz$ él nem eleme $F$-nek. Így $u - z - w$ egy út $H$-ban!
+     Tehát $H$ összefüggő!
+
+   Euler tétele szerint $H = K_n - F$-ben létezik zárt Euler-séta, vagyis a megmaradt $\binom{n}{2} - \frac{n}{2}$ dominó valóban körbe rendezhető. *(Például $n = 4$-re az $\{1, 2\}$ és $\{3, 4\}$ dominók elhagyásával a megmaradt $4$ dominó egyetlen kört alkot: $(1, 3) - (3, 2) - (2, 4) - (4, 1)$.)*
+
+Tehát páros $n \ge 4$ esetén legkevesebb **$\dfrac{n}{2}$** dominót kell elhagynunk. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — dominókör és a kínai postásprobléma ellentettje.** A klasszikus dominójátékban a dupla dominók ($\{i, i\}$ hurokélek) is szerepelnek, amelyek a fokszámokat $2$-vel növelik, így a paritást nem változtatják meg (egy hurokél bármelyik $i$-es találkozásnál tetszőlegesen beszúrható a körbe). Itt csak a különböző számokból álló dominókat vettük, ami pontosan a $K_n$ teljes gráfnak felel meg. Páros $n$-nél a $K_n - M$ gráf az úgynevezett **koktélparti-gráf** ($K_{2, 2, \dots, 2}$), amely $n \ge 4$ esetén mindig összefüggő és $(n - 2)$-reguláris, így Euler-gráf.
+:::
+
+---
+
+## 5. feladat
+
+a) Bizonyítsuk be, hogy bármely $2n + 1$ csúcsú egyszerű gráfban, melyben minden pont foka legalább $n$, van Hamilton-út!
+
+b) Mutassunk példát minden pozitív egész $n$ esetén olyan $2n + 1$ csúcsú egyszerű gráfra, melyben minden pont foka legalább $n$ és nincs benne Hamilton-kör!
+
+c) Igazoljuk, hogy minden reguláris, önkomplementer gráfban van Hamilton-út!
+
+**Megoldás.**
+
+### a) Hamilton-út létezése ($|V| = 2n + 1$, $\delta(G) \ge n$)
+
+Legyen $G$ egy $2n + 1$ csúcsú egyszerű gráf, amelyben minden $v \in V(G)$ csúcsra $\deg_G(v) \ge n$.
+
+- Ha $n = 0$, akkor $G$ egyetlen csúcsból áll ($K_1$), amelyben maga az egyetlen csúcs (nulla hosszúságú) Hamilton-út.
+- Legyen most $n \ge 1$. Vegyünk fel egy új $w \notin V(G)$ csúcsot, és kössük össze $G$ mind a $2n + 1$ csúcsával! Jelölje $G'$ a kapott egyszerű gráfot. Ekkor:
+
+  - $G'$ csúcsainak száma $N = (2n + 1) + 1 = 2n + 2 \ge 4 \ge 3$.
+  - Minden $v \in V(G)$ eredeti csúcs foka eggyel nőtt:
+    $$\deg_{G'}(v) = \deg_G(v) + 1 \ge n + 1 = \frac{2n + 2}{2} = \frac{N}{2}.$$
+  - Az új $w$ csúcs foka:
+    $$\deg_{G'}(w) = 2n + 1 \ge n + 1 = \frac{N}{2}.$$
+
+Így $G'$ kielégíti **Dirac tételének** feltételeit (egyszerű, $N \ge 3$ csúcsú gráf, amelyben minden csúcs foka legalább $N/2$), ezért $G'$-ben létezik **Hamilton-kör**. Töröljük ebből a Hamilton-körből a $w$ csúcsot (és a rá illeszkedő két körélet): a megmaradó rész pontosan egy olyan út $G$-ben, amely $G$ mind a $2n + 1$ csúcsát pontosan egyszer tartalmazza — vagyis **Hamilton-út** $G$-ben! $\blacksquare$
+
+### b) Példa Hamilton-kör nélküli gráfra minden $n \ge 1$-re
+
+Legyen $G = K_{n, n+1}$, azaz az $n$ és $n + 1$ elemű osztályokkal rendelkező **teljes páros gráf** ($V(G) = A \cup B$, $|A| = n$, $|B| = n + 1$, és minden $A$-beli csúcs pontosan minden $B$-beli csúccsal van összekötve).
+
+Ellenőrizzük a feltételeket minden $n \ge 1$ pozitív egészre:
+
+1. **Csúcsszám:** $|V(G)| = n + (n + 1) = 2n + 1$, és $G$ egyszerű.
+2. **Fokszámok:** az $A$ osztály minden csúcsának foka $n + 1 \ge n$, a $B$ osztály minden csúcsának foka $n \ge n$, tehát minden pont foka legalább $n$.
+3. **Nincs benne Hamilton-kör:** $G$ páros gráf, így minden körében a csúcsok felváltva tartoznak $A$-ba és $B$-be, ezért $G$-ben minden kör **páros** hosszúságú. Egy Hamilton-kör hossza azonban $|V(G)| = 2n + 1$ (**páratlan**) lenne — ellentmondás! *(Más indoklás: az $n$ elemű $A$ halmaz törlésével $n + 1 > |A|$ komponensre — izolált csúcsra — esik szét a gráf, így a Hamilton-kör létezésének szükséges feltétele sérül.)*
+
+*(Megjegyzés: egy másik jó példa minden $n \ge 1$-re két $K_{n+1}$ teljes gráf egyetlen közös csúcsban összeragasztva. Ennek is $2(n+1) - 1 = 2n + 1$ csúcsa van, a fokszámok $n$ és $2n$, de a közös csúcs elvágó csúcs, ezért nem lehet benne Hamilton-kör.)*
+
+### c) Reguláris, önkomplementer gráfban van Hamilton-út
+
+Legyen $G$ egy $N$ csúcsú, $d$-reguláris, **önkomplementer** egyszerű gráf ($G \cong \overline{G}$).
+
+1. Mivel $G$ minden csúcsának foka $d$, a $\overline{G}$ komplementer gráfban minden csúcs foka $N - 1 - d$, azaz $\overline{G}$ egy $(N - 1 - d)$-reguláris gráf.
+2. Mivel $G \cong \overline{G}$, az izomorf gráfok fokszámsorozata megegyezik, tehát:
+   $$d = N - 1 - d \implies 2d = N - 1 \implies N = 2d + 1.$$
+3. Eszerint $G$ egy $2d + 1$ csúcsú egyszerű gráf, amelyben minden csúcs foka pontosan $d$ (különösen legalább $d$). Az **a)** rész állítását $n = d$-re alkalmazva azonnal következik, hogy $G$-ben van **Hamilton-út**! $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — Dirac-tétel élessége és önkomplementer gráfok.** Az **a)** és **b)** rész együtt megmutatja, hogy Dirac tételének $\delta(G) \ge |V(G)|/2$ korlátja éles: $2n + 1$ csúcson az $n + 1$ fokszámkorlát még garantálja a Hamilton-kört, de $n$ fokszámkorlát már csak Hamilton-utat biztosít. A **c)** részben szereplő önkomplementer gráfokra az élképletből ($2 \mid \binom{N}{2} = \frac{N(N-1)}{2}$) az is következik, hogy $N \equiv 0$ vagy $1 \pmod 4$; ha emellett $G$ reguláris is, akkor $N = 2d + 1$ páratlan, így szükségképpen $N = 4k + 1$ és $d = 2k$ (például $C_5$ vagy a Paley-gráfok). Megjegyezzük, hogy valójában *minden* önkomplementer gráfban (regularitás nélkül is!) van Hamilton-út — ez Clapham (1974) nehezebb tétele —, de a reguláris esetben az **a)** rész egyetlen csapással elintézi!
+:::
+
+---
+
+## 6. feladat
+
+Egy teljes gráf csúcsait az $1, 2, \dots, 3k$ számokkal jelöljük, ahol $k \ge 2$ egész szám. Egy él költsége $1$, ha a végpontjai $3$-mal osztva azonos maradékot adnak. A különböző maradékot adó csúcsokat összekötő élek költsége $2$, ha legalább az egyik végpontjuk az $1, 2, 3$ csúcsok valamelyike, egyébként $5$.
+
+Határozzuk meg a gráf legolcsóbb feszítőfájának költségét, valamint azt, hogy hány különböző feszítőfa éri el ezt a minimális költséget!
+
+**Megoldás.**
+
+**A legolcsóbb feszítőfa költsége $3k + 1$, és ezt pontosan $3(2k - 1)^2 \cdot k^{3k - 6}$ különböző feszítőfa éri el.**
+
+Osszuk fel a $3k$ csúcsot a $3$-as maradékosztályok szerint három diszjunkt, egyenként $k$ elemű halmazra:
+$$\begin{aligned}
+V_1 &= \{1, 4, 7, \dots, 3k - 2\} \quad (|V_1| = k,\; 1 \in V_1), \\
+V_2 &= \{2, 5, 8, \dots, 3k - 1\} \quad (|V_2| = k,\; 2 \in V_2), \\
+V_3 &= \{3, 6, 9, \dots, 3k\}     \quad (|V_3| = k,\; 3 \in V_3).
+\end{aligned}$$
+
+A teljes gráf éleinek költségei eszerint:
+
+- **$1$ költségű élek:** pontosan a $V_1$-en, $V_2$-n, illetve $V_3$-on belüli élek (három diszjunkt $K_k$ teljes gráf).
+- **$2$ költségű élek:** azok a különböző osztályok ($V_i$ és $V_j$, $i \neq j$) között futó élek, amelyek legalább egyik végpontja az $\{1, 2, 3\}$ halmazba esik.
+- **$5$ költségű élek:** a többi különböző osztályok közötti él (amelyek egyik végpontja sem $1, 2$ vagy $3$).
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.92,
+  pt/.style={circle, draw=black, fill=white, thick, minimum size=15pt, inner sep=0pt, font=\scriptsize},
+  sp/.style={circle, draw=red!75!black, fill=red!10, very thick, minimum size=15pt, inner sep=0pt, font=\scriptsize},
+  e1/.style={draw=blue!70!black, very thick},
+  e2/.style={draw=red!75!black, thick},
+  e5/.style={draw=black!25, thin, dashed}
+]
+  % Harom osztaly dobozai
+  \draw[draw=black!50, rounded corners=8pt] (-4.2, -1.5) rectangle (-2.1, 1.5);
+  \node at (-3.15, 1.85) {\footnotesize $V_1$ ($k$ csúcs)};
+
+  \draw[draw=black!50, rounded corners=8pt] (-1.05, -1.5) rectangle (1.05, 1.5);
+  \node at (0, 1.85) {\footnotesize $V_2$ ($k$ csúcs)};
+
+  \draw[draw=black!50, rounded corners=8pt] (2.1, -1.5) rectangle (4.2, 1.5);
+  \node at (3.15, 1.85) {\footnotesize $V_3$ ($k$ csúcs)};
+
+  % Csucsok
+  \node[sp] (v1) at (-3.15, 0.85) {$1$};
+  \node[pt] (v4) at (-3.65, -0.45) {$4$};
+  \node[pt] (v1k) at (-2.65, -0.95) {$\dots$};
+
+  \node[sp] (v2) at (0, 0.85) {$2$};
+  \node[pt] (v5) at (-0.5, -0.45) {$5$};
+  \node[pt] (v2k) at (0.5, -0.95) {$\dots$};
+
+  \node[sp] (v3) at (3.15, 0.85) {$3$};
+  \node[pt] (v6) at (2.65, -0.45) {$6$};
+  \node[pt] (v3k) at (3.65, -0.95) {$\dots$};
+
+  % Suly 1 (osztalyon belul)
+  \draw[e1] (v1) -- (v4) -- (v1k) -- (v1);
+  \draw[e1] (v2) -- (v5) -- (v2k) -- (v2);
+  \draw[e1] (v3) -- (v6) -- (v3k) -- (v3);
+
+  % Suly 2 (1, 2, 3 kulonbozo osztalyok kozott)
+  \draw[e2] (v1) -- (v2);
+  \draw[e2] (v2) -- (v3);
+  \draw[e2] (v1) to[bend left=24] (v3);
+  \draw[e2] (v1) -- (v5);
+  \draw[e2] (v2) -- (v4);
+  \draw[e2] (v2) -- (v6);
+  \draw[e2] (v3) -- (v5);
+
+  % Suly 5 (pelda)
+  \draw[e5] (v4) -- (v5);
+  \draw[e5] (v5) -- (v6);
+
+  \node[align=center] at (0, -2.2) {\footnotesize Kék: $1$ költségű élek ($V_i$-n belül); piros: $2$ költségű élek (minden $V_i$–$V_j$ pár között $2k - 1$ db); \\ \footnotesize szaggatott: $5$ költségű élek.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+### 1. A legolcsóbb feszítőfa költsége
+
+A gráf csúcsszáma $3k$, ezért minden $T$ feszítőfának pontosan $3k - 1$ éle van.
+
+- A $T$ feszítőfa körmentes, ezért az egyes $k$ elemű $V_i$ halmazokon belül legfeljebb $k - 1$ élet tartalmazhat ($i = 1, 2, 3$).
+- Így $T$ összesen legfeljebb $3(k - 1) = 3k - 3$ darab $1$ költségű élet tartalmazhat.
+- A fennmaradó $(3k - 1) - (3k - 3) = 2$ (vagy ennél is több) él különböző maradékosztályok között fut, így költségük legalább $2$.
+
+Következésképpen minden $T$ feszítőfa összköltsége legalább:
+$$c(T) \ge (3k - 3) \cdot 1 + 2 \cdot 2 = 3k + 1.$$
+
+Ez a költség el is érhető: ha mindhárom $V_i$ osztályon választunk egy-egy $K_k$-beli feszítőfát (összesen $3k - 3$ darab $1$ költségű él), és ezeket összekötjük például az $12$ és $23$ (egyenként $2$ költségű) élekkel, akkor $3k - 1$ élű, összefüggő feszítő részgráfot, vagyis feszítőfát kapunk, amelynek összköltsége pontosan **$3k + 1$**.
+
+### 2. A minimális feszítőfák száma
+
+Vizsgáljuk meg, mely $T$ feszítőfák érik el a $3k + 1$ összköltséget! Jelölje $m_1, m_2, m_5$ az $1$, $2$, illetve $5$ költségű élek számát $T$-ben. Ekkor:
+$$m_1 + m_2 + m_5 = 3k - 1, \qquad m_1 + 2m_2 + 5m_5 = 3k + 1.$$
+Vonjuk ki a második egyenletből az első kétszeresét:
+$$-m_1 + 3m_5 = (3k + 1) - 2(3k - 1) = 3 - 3k \implies (3k - 3 - m_1) + 3m_5 = 0.$$
+Mivel $m_1 \le 3k - 3$ (tehát $3k - 3 - m_1 \ge 0$) és $m_5 \ge 0$, az egyenlőség pontosan akkor áll fenn, ha
+$$m_1 = 3k - 3, \qquad m_5 = 0, \qquad m_2 = 2.$$
+
+Elemezzük, hogy ez milyen szerkezetet kényszerít $T$-re:
+
+1. **Az $1$ költségű élek kiválasztása:**
+   Mivel $T$ körmentes és mindhárom $V_i$-ben legfeljebb $k - 1$ éle lehet, az $m_1 = 3(k - 1)$ feltétel pontosan akkor teljesül, ha $T$ mindegyik $V_i$ ($i = 1, 2, 3$) halmazon pontosan $k - 1$ élet tartalmaz — vagyis $T[V_i]$ egy **feszítőfája** a $V_i$-n kifeszített $K_k$ teljes gráfnak!
+   A **Cayley-tétel** szerint a $k$ csúcsú teljes gráfnak $k^{k-2}$ feszítőfája van, így a három független feszítőfa $(T_1, T_2, T_3)$ kiválasztására
+   $$\bigl(k^{k-2}\bigr)^3 = k^{3k - 6}$$
+   lehetőség van.
+
+2. **A $2$ költségű élek kiválasztása:**
+   Ha az egyes $V_1, V_2, V_3$ halmazokat már összekötöttük a $T_1, T_2, T_3$ feszítőfákkal, akkor a fennmaradó $2$ darab, $2$ költségű élnek a három komponenst ($V_1, V_2, V_3$) kell fává összekapcsolnia (vagyis nem mehet mindkét él ugyanazon két osztály között, különben kör keletkezne, és a harmadik osztály izolált maradna).
+   Számoljuk meg, hány $2$ költségű él fut egy rögzített osztálypár — például $V_1$ és $V_2$ — között! Egy $u \in V_1$, $w \in V_2$ él pontosan akkor $2$ költségű, ha $u = 1$ vagy $w = 2$:
+
+   - $u = 1$ és $w \in V_2$: $k$ darab él,
+   - $w = 2$ és $u \in V_1$: $k$ darab él,
+   - az $12$ élt mindkettőben megszámoltuk, így egyszer le kell vonni.
+
+   Tehát $V_1$ és $V_2$ között pontosan $k + k - 1 = 2k - 1$ darab $2$ költségű él fut. Szimmetria miatt a $(V_2, V_3)$ és $(V_1, V_3)$ párok között is egyenként **$2k - 1$** darab $2$ költségű él van!
+
+   A három komponenst fává összekötő $2$ élhez először kiválaszthatjuk, melyik $2$ osztálypárt kötjük össze (a $3$ osztálypár közül bármelyik $2$-t: $\binom{3}{2} = 3$ lehetőség — egy $3$ csúcsú fa élei), majd mindkét kiválasztott osztálypár között tetszőlegesen választhatunk egy-egy $2$ költségű élet: erre $(2k - 1) \cdot (2k - 1) = (2k - 1)^2$ lehetőség van. Összesen tehát
+   $$3(2k - 1)^2$$
+   módon választhatjuk ki a két $2$ költségű élet.
+
+3. **Függetlenség és bijekció:**
+   A három osztályon belüli $(T_1, T_2, T_3)$ feszítőfák és a komponenseket összekötő két $2$ költségű él tetszőleges párosítása egy $3k - 1$ élű, összefüggő feszítő részgráfot, tehát feszítőfát ad (költsége $3k + 1$), és különböző választások különböző feszítőfákhoz vezetnek.
+
+A minimális költségű feszítőfák száma tehát:
+$$3(2k - 1)^2 \cdot k^{3k - 6}. \qquad \blacksquare$$
+
+*(Ellenőrzés $k = 2$-re: a költség $3\cdot 2 + 1 = 7$, a fák száma $3 \cdot 3^2 \cdot 2^0 = 27$ — valóban, a három $2$-elemű osztályban egyértelmű az $1$-es súlyú él, köztük pedig páronként $3$ darab $2$-es súlyú él van, így $3 \cdot 3^2 = 27$ minimális feszítőfa létezik ✓.)*
+
+::: elmelet
+**Elméleti háttér — komponensek összehúzása (kontrakció) minimális feszítőfák leszámlálásánál.** Általánosan, ha egy él-súlyozott gráfban az $1$-es súlyú élek $C_1, \dots, C_r$ összefüggő komponenseket alkotnak, akkor minden minimális feszítőfa az egyes $C_i$-ken egy-egy feszítőfát alkot, majd az $r$ komponenst egy-egy csúcsba összehúzva a következő legkisebb súlyú élekből kialakuló multigráf feszítőfáit kell megszámolni. Itt az összehúzott multigráf egy $3$-csúcsú háromszög, amelynek minden éle $(2k - 1)$-szeres multiplicitású — ennek feszítőfái száma $3(2k - 1)^2$.
+:::
+
+---
+
+## 7. feladat
+
+Legyen $G$ olyan egyszerű, összefüggő síkgráf, amelyben minden csúcs foka legalább $3$, továbbá a legfeljebb ötödfokú csúcsok független halmazt alkotnak.
+
+a) Bizonyítsuk be, hogy $G$-nek legalább $8$ csúcsa van!
+
+b) Adjunk példát egy ilyen $8$ csúcsú gráfra!
+
+**Megoldás.**
+
+### a) Bizonyítás, hogy $|V(G)| \ge 8$
+
+Jelölje $n = |V(G)|$ a gráf csúcsainak számát, és osszuk fel $V(G)$-t két diszjunkt halmazra:
+$$A = \{v \in V(G) : \deg(v) \le 5\}, \qquad B = \{v \in V(G) : \deg(v) \ge 6\}.$$
+Legyen $|A| = a$ és $|B| = b$, így $a + b = n$.
+
+1. **$A$ nem üres ($a \ge 1$):**
+   Mivel $G$ egyszerű és minden csúcs foka legalább $3$, biztosan $n \ge 4 \ge 3$. Az Euler-formula következménye szerint minden $n \ge 3$ csúcsú egyszerű síkgráfra $e \le 3n - 6$, így a csúcsok fokszámösszege
+   $$\sum_{v \in V(G)} \deg(v) = 2e \le 6n - 12 < 6n.$$
+   Tehát nem lehet minden csúcs foka legalább $6$, vagyis létezik legalább egy legfeljebb ötödfokú csúcs: **$a \ge 1$**.
+
+2. **$B$-ben legalább $3$ csúcs van ($b \ge 3$), és $n \ge 7$:**
+   Válasszunk egy $u \in A$ csúcsot! A feltétel szerint $\deg(u) \ge 3$, és mivel $A$ **független csúcshalmaz**, $u$-nak egyetlen szomszédja sem lehet $A$-ban — tehát $u$ mind a legalább $3$ szomszédja $B$-ben fekszik! Ebből azonnal következik, hogy **$b \ge 3$**.
+
+   Különösen $B$ nem üres: válasszunk egy $w \in B$ csúcsot! Ekkor $\deg(w) \ge 6$. Mivel $G$ egyszerű, egy csúcs foka legfeljebb $n - 1$ lehet, tehát
+   $$n - 1 \ge \deg(w) \ge 6 \implies n \ge 7.$$
+
+3. **A $n = 7$ eset kizárása:**
+   Tegyük fel indirekt, hogy $n = 7$! Ekkor minden $w \in B$ csúcsra $6 \le \deg(w) \le n - 1 = 6$, vagyis **$B$ minden csúcsa pontosan $6$-odfokú**, tehát össze van kötve $G$ **összes többi csúcsával** (mind $B$ többi csúcsával, mind $A$ összes csúcsával)!
+
+   Mivel $b \ge 3$ és $a = 7 - b \ge 1$, a lehetséges értékek $b \in \{3, 4, 5, 6\}$:
+
+   - **Ha $b \ge 5$:** ekkor $B$ csúcsai páronként össze vannak kötve, tehát $B$ feszít egy $K_b$ teljes gráfot, amely tartalmazza a **$K_5$** gráfot. Ez lehetetlen, mert $K_5$ nem síkbarajzolható (az $e \le 3n - 6$ korlátot sérti: $10 > 3\cdot 5 - 6 = 9$).
+   - **Ha $b = 3$ vagy $b = 4$:** ekkor $a = 7 - b \in \{4, 3\}$, vagyis mind $|B| \ge 3$, mind $|A| \ge 3$! Mivel $B$ minden csúcsa össze van kötve $A$ minden csúcsával, $G$ részgráfként tartalmazza a $K_{b, a}$ teljes páros gráfot, és ezáltal a **$K_{3,3}$** gráfot is! Ez azonban szintén lehetetlen, mert $K_{3,3}$ nem síkbarajzolható (háromszögmentes síkgráfra $e \le 2n - 4$, de $K_{3,3}$-ban $9 > 2\cdot 6 - 4 = 8$).
+
+Mindkét esetben ellentmondást kaptunk arra, hogy $G$ síkgráf. Tehát $n = 7$ nem lehetséges, következésképpen **$n \ge 8$**. $\blacksquare$
+
+### b) Példa egy $8$ csúcsú gráfra
+
+Tekintsük a **tetraéder csúcs-kiegészített (triakisz-tetraéder) gráfját**:
+
+- Induljunk ki egy $K_4$ teljes gráfból (a tetraéder élgráfja), amelynek csúcsai $B = \{b_1, b_2, b_3, b_4\}$. A $K_4$ síkrajza a síkot pontosan $4$ háromszögtartományra osztja: $(b_1 b_2 b_3)$, $(b_1 b_2 b_4)$, $(b_1 b_3 b_4)$ és $(b_2 b_3 b_4)$.
+- Helyezzünk el mind a $4$ háromszögtartomány belsejében egy-egy új csúcsot — ezek alkossák az $A = \{a_1, a_2, a_3, a_4\}$ halmazt —, és kössük össze minden $a_i$ csúcsot az őt határoló háromszög $3$ csúcsával!
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  bpt/.style={circle, draw=black, fill=black!12, very thick, minimum size=16pt, inner sep=0pt, font=\scriptsize},
+  apt/.style={circle, draw=blue!75!black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\scriptsize},
+  be/.style={draw=black, very thick},
+  ae/.style={draw=blue!75!black, thick}
+]
+  % K_4 csucsai (6-odfokuak) + a4 a kulso haromszog csucsakent, teljesen egyenes elekkel
+  \node[apt] (a4) at (0, 2.65) {$a_4$};
+  \node[bpt] (b1) at (-2.9, -1.65) {$b_1$};
+  \node[bpt] (b2) at (2.9, -1.65) {$b_2$};
+  \node[bpt] (b3) at (0, 1.2) {$b_3$};
+  \node[bpt] (b4) at (0, -0.35) {$b_4$};
+
+  \node[apt] (a1) at (-0.95, -0.25) {$a_1$};
+  \node[apt] (a2) at (0.95, -0.25) {$a_2$};
+  \node[apt] (a3) at (0, -1.2) {$a_3$};
+
+  % K_4 elei (6 db)
+  \draw[be] (b1) -- (b2) -- (b3) -- (b1);
+  \draw[be] (b4) -- (b1);
+  \draw[be] (b4) -- (b2);
+  \draw[be] (b4) -- (b3);
+
+  % A-beli csucsok elei (4 * 3 = 12 db)
+  \draw[ae] (a1) -- (b1);
+  \draw[ae] (a1) -- (b3);
+  \draw[ae] (a1) -- (b4);
+
+  \draw[ae] (a2) -- (b2);
+  \draw[ae] (a2) -- (b3);
+  \draw[ae] (a2) -- (b4);
+
+  \draw[ae] (a3) -- (b1);
+  \draw[ae] (a3) -- (b2);
+  \draw[ae] (a3) -- (b4);
+
+  \draw[ae] (a4) -- (b1);
+  \draw[ae] (a4) -- (b2);
+  \draw[ae] (a4) -- (b3);
+
+  \node[align=center] at (0, -2.3) {\footnotesize Szürke csúcsok ($b_1, b_2, b_3, b_4$): $6$-odfokúak (egy $K_4$-et alkotnak); \\ \footnotesize kék szegélyű csúcsok ($a_1, a_2, a_3, a_4$): $3$-adfokúak, független halmazt alkotnak.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+Ellenőrizzük, hogy ez a $G$ gráf minden feltételt teljesít:
+
+1. **Csúcsszám:** $|V(G)| = |B| + |A| = 4 + 4 = 8$.
+2. **Egyszerű, összefüggő síkgráf:** a fenti ábra közvetlen, metszésmentes, egyenes vonalú síkrajzot ad, többszörös élek és hurkok nélkül, és a gráf összefüggő (minden $a_i$ kapcsolódik az összefüggő $K_4$-hez).
+3. **Fokszámok:**
+
+   - Mind a négy $a_i \in A$ csúcs pontosan $3$ különböző $B$-beli csúccsal van összekötve, így $\deg(a_i) = 3 \ge 3$.
+   - Mind a négy $b_j \in B$ csúcsnak $3$ szomszédja van $B$-ben (a $K_4$ élei), továbbá a tetraéder $4$ lapja közül pontosan $3$-nak csúcsa, így $3$ szomszédja van $A$-ban is; tehát $\deg(b_j) = 3 + 3 = 6 \ge 3$.
+4. **A legfeljebb ötödfokú csúcsok független halmazt alkotnak:** a legfeljebb ötödfokú csúcsok pontosan az $A = \{a_1, a_2, a_3, a_4\}$ halmazt alkotják (a többi csúcs $6$-odfokú), és $A$-n belül egyetlen él sem fut! $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — az élszám-korlát élessége a $8$ csúcsú példán.** Érdemes észrevenni, miért vezet a fokszámszámolás azonnal a fenti példához: $n = 8$ esetén az $e \le 3n - 6 = 18$ korlátból
+$$36 \ge 2e = \sum_{v \in B} \deg(v) + \sum_{u \in A} \deg(u) \ge 6b + 3(8 - b) = 24 + 3b \implies b \le 4.$$
+Ha $b = 4$, akkor mindenhol egyenlőségnek kell állnia: $e = 18$ (maximális síkgráf, azaz háromszögelés), minden $B$-beli csúcs pontosan $6$-odfokú, és minden $A$-beli csúcs pontosan $3$-adfokú. Mivel $A$ független, a $3$-adfokú csúcsok elhagyásával maradó $G[B]$ gráfnak $18 - 4 \cdot 3 = 6$ éle van $4$ csúcson — vagyis $G[B]$ szükségképpen $K_4$! A triakisz-tetraéder tehát $b = 4$ mellett az egyetlen (izomorfiáig egyértelmű) ilyen $8$ csúcsú síkgráf.
 :::

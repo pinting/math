@@ -1,8 +1,97 @@
 <!-- Generated file, do not edit! Source: Analízis 1/Gyakorlat/Feladatlapok/, regenerate with: make concat -->
 
-# Analízis 1 – 1. feladatlap
+# 2022 - normál - ZH 1
 
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+*(az intenzív gyakorlatra járó hallgatók NEM ezt írják)*
+
+> Minden lapra kérjük, hogy mindenki írja rá a nevét és a gyakorlatvezetője nevét.
+> A feladatok nem nehézségi sorrendben következnek. A feladatok tetszőleges sorrendben kidolgozhatóak.
+> Minden feladat 1 pontot ér. Részpontszám is kapható. A dolgozat értéke osztályzatban körülbelül az összpontszámmal egyezik meg.
+> Végeredmény közlése önmagában nem elegendő, megfelelő indoklás szükséges.
+> Semmilyen segédeszköz sem használható. Számológép sem!
+> A megoldások során az előadáson szereplő tételeket, valamint a gyakorlaton megbeszélt feladatokat kellően pontos hivatkozással lehet használni. Későbbi egyetemi tananyagot pl. differenciálszámítás, L'Hospital-szabály nem szabad használni.
+
+## 1. feladat
+
+a) $\lim_{n \to +\infty} \left(\sqrt{n^2 + 2} - \sqrt{n^2 - 2}\right) = ?$
+
+b) $\lim_{n \to +\infty} \sqrt[n^2]{n^{3n} + n^{2022}} = ?$
+
+c) $\limsup_{n \to +\infty} \left\{ \frac{2n^2}{5} \right\} = ?$
+
+*(A c) kérdésben $\{\cdot\}$ törtrészt jelöl.)*
+
+## 2. feladat
+
+Adjuk meg a következő sorozat határértékét és a definíció alapján adott $\varepsilon > 0$-hoz keressünk $n_\varepsilon$-t:
+$$a_n = \frac{3n^3 - 2n^2}{4n^3 - 613}.$$
+
+## 3. feladat
+
+Mutassuk meg, hogy minden $n$-re $n^n \ge (n + 2)^{n - 2}$.
+
+## 4. feladat
+
+Legyen $a_0 = 4$ és $\forall n \in \mathbb{N}$-re $a_n = 1 + \sqrt{a_{n-1}}$. Vizsgáljuk meg az $(a_n)$ sorozatot korlátosság, monotonitás és konvergencia szempontjából. (Ha konvergens, akkor adjuk meg a határértékét is.)
+
+## 5. feladat
+
+Tegyük föl, hogy $\lim_{n \to +\infty} a_n = a < 0$ és $0 < \liminf_{n \to +\infty} b_n \le \limsup_{n \to +\infty} b_n < +\infty$. Mutassuk meg, hogy
+$$\liminf_{n \to +\infty} (a_n \cdot b_n) = a \cdot \limsup_{n \to +\infty} b_n.$$
+
+## 6. feladat
+
+Mutassuk meg, hogy az $f(x) = x^3 - x^2$ függvény szigorúan konvex az $[1, +\infty)$ intervallumon. Tudunk-e olyan intervallumot megadni, ahol a függvény szigorúan konkáv?
+
+*(Csak az ebben a félévben eddig tanult anyagot szabad használni, differenciálszámítást nem.)*
+
+## 7. feladat
+
+Tegyük föl, hogy $a_n > 0$ és $a_n \to 2022$. Konvergens-e $\sqrt[n]{a_1 \cdots a_n}$? Ha az, akkor mi a határértéke?
+
+# 2024 - intenzív - ZH 1 (B)
+
+*(a normál gyakorlatra járó hallgatók NEM ezt írják)*
+
+> Minden lapra kérjük, hogy mindenki írja rá a nevét és a gyakorlatvezetője nevét.
+> A feladatok nem nehézségi sorrendben következnek. A feladatok tetszőleges sorrendben kidolgozhatóak.
+> Minden feladat 1 pontot ér. Részpontszám is kapható. A dolgozat értéke osztályzatban körülbelül az összpontszámmal egyezik meg.
+> Végeredmény közlése önmagában nem elegendő, megfelelő indoklás szükséges.
+> Semmilyen segédeszköz sem használható. Számológép sem!
+
+## 1. feladat
+
+a) $\lim_{n \to +\infty} \frac{5n^2 + 8n + 2}{\sqrt[3]{n^6 + 2024n^2}} = ?$
+
+b) $\lim_{n \to \infty} \sqrt[n]{3n^2 + 5^n} = ?$
+
+c) $\lim_{x \to 3} \frac{x^2 - x - 6}{(x - 3)(x^2 + 5)} = ?$
+
+## 2. feladat
+
+Legyen $A \stackrel{\text{def}}{=} \{\sqrt{n^2 + \sqrt[3]{n}} - n : n \in \mathbb{N}\}$. Igazoljuk, hogy $A$ alulról korlátos és határozzuk meg $\inf A$-t. Létezik-e $\min A$?
+
+## 3. feladat
+
+Igazoljuk, hogy $a, b, c \ge 0$-ra $4abc \le a^2 + 2ab + b^2 c^4$.
+
+## 4. feladat
+
+Bizonyítsuk be, hogy az $x_1 = 1$, $x_{n+1} = 3 \cdot \sqrt{x_n} + 4$ rekurzióval definiált sorozat monoton növekedő és felülről korlátos. Konvergens-e a sorozat? Ha az, adjuk meg a határértékét.
+
+## 5. feladat
+
+Legyen $a_n$ és $b_n$ pozitív tagú sorozat. Igaz-e, hogy ha $\frac{a_n}{b_n}$ monoton, akkor $\frac{a_1 + \dots + a_n}{b_1 + \dots + b_n}$ is monoton?
+
+## 6. feladat
+
+Tegyük föl, hogy $1 < a_n < 10$ minden $n$-re. Mutassuk meg, hogy $\liminf (a_n \cdot b_n) = (\liminf a_n) \cdot (\liminf b_n)$ akkor és csak akkor teljesül minden $1 < b_n < 10$ sorozatra, ha $a_n$ konvergens.
+
+## 7. feladat
+
+Legyen $(b_n)$ pozitív számokból álló sorozat. Legyen továbbá $a_1 = 1$, és $a_{n+1} = a_n + \frac{b_n}{a_n}$ minden $n \ge 1$ esetén. Mutassuk meg, hogy $a_n$ pontosan akkor konvergál, ha a $\sum_{i=1}^{\infty} b_i$ sor konvergál.
+
+# 2026 - normál - 1. feladatlap
 
 > **Osztályozás:** 2 db. zh (várható időpontok: 1. ZH. évfolyam vagy csoportzh (a tanteremhelyzet függvényében): november 3-a kedd, 14:00–16:00 (vagy 3-a kedd 16:15–18:00), 2. ZH. csoportzh: december 9-e szerda, 10:15–12:00), $6 \le$ röpzh $\le 10$, a legrosszabb kettő eredményét eldobom, gyakorlati jegy = 40% 1.zh + 40% 2.zh + 20% rzh ± (órai munka).
 >
@@ -72,9 +161,7 @@ A derékszögű koordinátarendszerben bizonyos rácspontokat megmérgeztek úgy
 
 Háromszög-egyenlőtlenség, felső/alsó korlát, korlátos halmaz, min, max, teljességi tulajdonság/axióma, Arkhimédész-féle tulajdonság/axióma.
 
-# Analízis 1 – 2. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 2. feladatlap
 
 > **Osztályozás:** 2 db. zh (várható időpontok: 1. ZH. évfolyam vagy csoportzh (a tanteremhelyzet függvényében): november 3-a kedd, 14:00–16:00 (vagy 3-a kedd 16:15–18:00), 2. ZH. csoportzh: december 9-e szerda, 10:15–12:00), $6 \le$ röpzh $\le 10$, a legrosszabb kettő eredményét eldobom, gyakorlati jegy = 40% 1.zh + 40% 2.zh + 20% rzh ± (órai munka).
 >
@@ -138,9 +225,7 @@ a) $\left(1 + \frac{1}{n}\right)^n \ge 2$, b) $\sqrt[n]{2} < 1{,}01$.
 
 Cantor-féle tulajdonság/axióma, számtani/mértani/harmonikus közepek definíciója és a köztük fennálló egyenlőtlenségek, Bernoulli-egyenlőtlenség.
 
-# Analízis 1 – 3. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 3. feladatlap
 
 > *Kézírásos megjegyzések a feladatlapon:*
 > - **HF:** Teljes indukció: 23., 24., 25. feladat
@@ -214,9 +299,7 @@ Létezik-e $(0, 1]$ és $[0, 1]$ között bijekció?
 
 Függvények, injektív/szürjektív/bijektív fv., $f^{-1}$, $g \circ f$, $\mathrm{id}_A$, $n$-tagú sorozat, rendezett pár, $A \times A$, $A \times B$, végtelen sorozat, reláció. Monoton növ., korl. sorozat.
 
-# Analízis 1 – 4. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 4. feladatlap
 
 ## 34. feladat
 
@@ -290,9 +373,7 @@ Adjunk meg olyan számsorozatot, melyben minden természetes szám végtelen sok
 
 **Tételek:** $a_n \to a$-val ekvivalens tulajdonság $B(a, \varepsilon)$-beli tagokkal, $a_n \to a$ és korlátosság, monoton növő sorozatok és konvergencia, rendőrelv.
 
-# Analízis 1 – 5. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 5. feladatlap
 
 ## 44. feladat
 
@@ -352,9 +433,7 @@ Bizonyítsuk be, hogy ha $|a_{n+1} - a_n| \le 2^{-n}$ minden $n$-re, akkor $(a_n
 
 **Tételek:** határérték és alapműveletek, Bolzano–Weierstrass-tétel és a hozzá szükséges lemma, Cauchy-kritérium.
 
-# Analízis 1 – 6. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 6. feladatlap
 
 ## 55. feladat
 
@@ -410,9 +489,7 @@ Bizonyítsuk be, hogy $\mathbb{N}$ összes részhalmazainak halmaza kontinuum sz
 
 **Tételek:** $\lim\limits_{n\to\infty} a_n = a \in \mathbb{R}$ karakterizálása $\limsup$-pal és $\liminf$-fel, $\limsup\limits_{n\to\infty} a_n = a \in \mathbb{R}$ és sűrűsödési értékek.
 
-# Analízis 1 – 7. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 7. feladatlap
 
 > **Évfolyamzh:** november 3-a kedd, 10:00–12:00, helyszín: Északi Tömb 0.83 Eötvös terem (keddi előadás helyszíne).
 
@@ -504,9 +581,7 @@ c) Létezik-e olyan $f : \mathbb{R} \to \mathbb{R}$ függvény, ami minden $(a, 
 
 **Tételek:** Cauchy-kritérium sorokra.
 
-# Analízis 1 – 8. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 8. feladatlap
 
 > **Évfolyamzh:** november 3-a kedd, 10:00–12:00, helyszín: Északi Tömb 0.83 Eötvös terem (keddi előadás helyszíne).
 
@@ -577,9 +652,7 @@ Legyen $R(x)$ a Riemann-függvény, azaz $R(0) = 1$, $R(p/q) = 1/q$, ha $x = p/q
 
 **Tételek:** konvexitás karakterizálása $m_a(x)$-szel, Jensen-egyenlőtlenség (két változat), számtani és négyzetes közép közötti egyenlőtlenség.
 
-# Analízis 1 – 9. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 9. feladatlap
 
 > **Évfolyamzh:** november 3-a kedd, 10:00–12:00, helyszín: Északi Tömb 0.83 Eötvös terem (keddi előadás helyszíne).
 
@@ -645,9 +718,7 @@ Bizonyítsuk be, hogy ha $f : [a, b] \to \mathbb{R}$ szigorúan monoton növekv�
 
 *(Ábra a lap alján: három függvénygrafikon, amelyek a $0$ körül egyre sűrűbben oszcillálnak – $|\sin(1/x)|$ vagy $\sin^2(1/x)$, $\sin(1/x)$ és $x\sin(1/x)$ jellegű görbék.)*
 
-# Analízis 1 – 10. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 10. feladatlap
 
 > **Évfolyamzh:** november 3-a kedd, 10:00–12:00, helyszín: Északi Tömb 0.83 Eötvös terem (keddi előadás helyszíne).
 
@@ -719,9 +790,7 @@ c\*) Adjunk példát olyan függvényre, ami rendelkezik a Darboux tulajdonságg
 
 **Tételek:** határérték és alapműveletek, határérték és kompozíció, egyenlőtlenségek és határérték (két tétel), átviteli elv folytonos függvényekre.
 
-# Analízis 1 – 11. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 11. feladatlap
 
 ## 111. feladat
 
@@ -765,9 +834,7 @@ Mutassuk meg, hogy ha $f \in C(\mathbb{R})$ és $\lim\limits_{x \to \infty} f(x)
 
 **Tételek:** folytonosság/határérték és kompozíció, folytonosság és korlátosság, Weierstrass és Bolzano–Darboux tétel, folytonos függvények értékkészlete, inverz függvény folytonossága, monoton függvények féloldali határértékei és szakadási helyei, konvexitás és folytonosság ($h_{a,b}$-s lemma is).
 
-# Analízis 1 – 12. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 12. feladatlap
 
 ## 118. feladat
 
@@ -815,9 +882,7 @@ Mutassuk meg, hogy $\operatorname{arsh}(x) = \log\left(x + \sqrt{x^2 + 1}\right)
 
 **Tételek:** addíciós képletek, $\sin x$ becslése, megváltozása/folytonossága, hatványozás azonosságai, $a^x$ monotonitása, folytonossága, határértékei, $x^b$ monotonitása, folytonossága, határértékei.
 
-# Analízis 1 – 13. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 13. feladatlap
 
 > **Házi feladat (a 12. feladatlapról):** 122. a), 123., 125., 126.
 
@@ -885,9 +950,7 @@ Legyen $f(x) = x^2\left\{\frac1x\right\}$, ha $x \ne 0$ és $f(0) = 0$. Hol diff
 
 **Tételek:** $\log_a x$ tulajdonságai, a logaritmus azonosságai, differenciálási szabályok, $f^*(x)$-es ekvivalencia a differenciálhatósággal, Láncszabály.
 
-# Analízis 1 – 14. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 14. feladatlap
 
 > **Házi feladat (a 13. feladatlapról):** 132., 134., 135., 136., 138. **Gyakorlásként:** 141. a).
 
@@ -949,9 +1012,7 @@ Az $f(x) = x^3 + px + q$ függvény a $p$ és $q$ paraméterek milyen értékei 
 
 **Tételek:** Inverz függvény differenciálási szabálya, $\lim_{x \to 0} \frac{\sin x}{x} = ?$, trigonometrikus függvények differenciálási szabályai.
 
-# Analízis 1 – 15. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 15. feladatlap
 
 ## 152. feladat
 
@@ -1003,9 +1064,7 @@ Mutassuk meg, hogy ha $f$ és $g$ differenciálható $[a, b]$-ben. $f(a) \ge g(a
 
 *(Ábrák a lap alján: balra a parabola fókuszáló tulajdonsága – függőleges beeső sugár visszaverődése a $(0, c)$ fókuszponton keresztül; jobbra az $x^2\{1/x\}$ függvény grafikonja.)*
 
-# Analízis 1 – 16. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 16. feladatlap
 
 > **Házi feladat (a 15. feladatlapról):** 155.
 
@@ -1067,9 +1126,7 @@ Milyen hosszú létrát vihetünk be egy toronyba a $h$ magasságú ajtón, ha a
 
 *(Ábrák a lap alján: balra létra bevitele $h$ magasságú ajtón a faltól $d$ távolságra [172. feladat]; középen $3-4-5$ derékszögű háromszög átfogójára támaszkodó beírt téglalap [171. feladat]; jobbra a $\sin x$ függvény és Taylor-polinomjai: $x - x^3/3!$ és $x - x^3/3! + x^5/5!$ [162. b) feladat].)*
 
-# Analízis 1 – 17. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 17. feladatlap
 
 ## 173. feladat
 
@@ -1137,9 +1194,7 @@ $$\sum_{k=1}^{n} a_k b_k c_k \le \left(\sum_{k=1}^{n} a_k^2\right)^{1/2} \left(\
 
 *(Ábrák a lap alján: balra ortogonális hiperbolacsalád [$x^2 - y^2 = c$ és $xy = k$ szintvonalak]; középen az $y = x^2 \log(x)$ függvény grafikonja; jobbra az $y = x^2 \exp(-x)$ függvény grafikonja.)*
 
-# Analízis 1 – 18. feladatlap
-
-### I. Mat. BSc Analízis 1 · 2026/27 első félév
+# 2026 - normál - 18. feladatlap
 
 ## 187. feladat
 
@@ -1232,9 +1287,7 @@ Egy radioaktív anyag $30\%$-a bomlik el $15$ év alatt. Mennyi a felezési idej
 
 Az újszülöttek testsúlynövekedési sebessége kezdetben arányos a súlyukkal. Ha egy újszülött $4\text{ kg}$ súllyal születik és két hét múlva $4{,}4$ kilogrammot nyom, akkor mennyi volt a súlya öt nappal a születése után?
 
-# Analízis 1 – Gyakorló feladatsor: Deriválási szabályok
-
-### I. Mat. BSc Analízis 1 · Gyakorló feladatsor
+# 2026 - normál - Gyakorló (Deriválási szabályok)
 
 Határozza meg az alábbi függvények első deriváltját ($f'(x)$) a megadott értelmezési tartományon! *(A feladatsorban $\log$ a természetes alapú logaritmust jelöli.)*
 
@@ -1318,9 +1371,7 @@ Legyen $y = g(x) = x^5 + 2x^3 + x - 4$. Határozza meg a $g^{-1}$ inverz függv�
 
 Legyen $y = h(x) = e^{2x} + 3x + \sin x$. Határozza meg a $h^{-1}$ inverz függvény deriváltját az $y_0 = 1$ pontban, azaz számítsa ki a $(h^{-1})'(1)$ értéket! *(Az $x_0$ pontot, melyre $h(x_0) = y_0$, próbálgatással lehet meghatározni.)*
 
-# Analízis 1 – Gyakorló feladatsor: Teljes függvényvizsgálat
-
-### I. Mat. BSc Analízis 1 · Gyakorló feladatsor
+# 2026 - normál - Gyakorló (Függvényvizsgálat)
 
 Végezze el az alábbi függvények teljes vizsgálatát (értelmezési tartomány, tengelymetszetek, paritás, határértékek és aszimptoták, első derivált szerinti vizsgálat, második derivált szerinti vizsgálat, összefoglaló táblázat és grafikon)!
 
@@ -1356,9 +1407,7 @@ $$f(x) = x - \ln(x^2 + 1)$$
 
 $$f(x) = \frac{x^3}{x^2 - 1}$$
 
-# Analízis 1 – Gyakorló feladatsor: Határérték-számítási feladatok L'Hospital-szabállyal
-
-### I. Mat. BSc Analízis 1 · Gyakorló feladatsor
+# 2026 - normál - Gyakorló (L'Hospital-szabály)
 
 Számítsa ki az alábbi határértékeket a L'Hospital-szabály (és szükség esetén algebrai vagy logaritmikus átalakítások) segítségével! *(A feladatsorban $\log$ a természetes alapú logaritmust jelöli.)*
 
@@ -1398,9 +1447,7 @@ $$\lim_{x \to 0^+} x^{\sin x}$$
 
 $$\lim_{x \to +\infty} \left(x^2 + e^x\right)^{\frac{1}{x}}$$
 
-# Analízis 1 – Gyakorló feladatsor: Szélsőérték-számítási feladatok
-
-### I. Mat. BSc Analízis 1 · Gyakorló feladatsor
+# 2026 - normál - Gyakorló (Szélsőérték-feladatok)
 
 ## 1. feladat
 
@@ -1436,104 +1483,7 @@ Egy $1\text{ m}$ széles és $2\text{ m}$ magas ablakot egy téglalapból és a 
 
 Egy megfigyelő egy $h = 3$ méter magas talapzaton álló, $m = 5$ méter magas szobrot néz. A megfigyelő szeme pontosan a talapzat aljával van egy magasságban. Milyen távol álljon meg a talapzat függőleges tengelyétől, hogy a szobor látószöge ($\alpha$) a lehető legnagyobb legyen?
 
-# Analízis 1 – 1. ZH (2022 normál)
-
-### B. Sc. I. Mat. Haladó analízis · Első ZH · Normál verzió (2022/23-I. félév)
-
-*(az intenzív gyakorlatra járó hallgatók NEM ezt írják)*
-
-> Minden lapra kérjük, hogy mindenki írja rá a nevét és a gyakorlatvezetője nevét.
-> A feladatok nem nehézségi sorrendben következnek. A feladatok tetszőleges sorrendben kidolgozhatóak.
-> Minden feladat 1 pontot ér. Részpontszám is kapható. A dolgozat értéke osztályzatban körülbelül az összpontszámmal egyezik meg.
-> Végeredmény közlése önmagában nem elegendő, megfelelő indoklás szükséges.
-> Semmilyen segédeszköz sem használható. Számológép sem!
-> A megoldások során az előadáson szereplő tételeket, valamint a gyakorlaton megbeszélt feladatokat kellően pontos hivatkozással lehet használni. Későbbi egyetemi tananyagot pl. differenciálszámítás, L'Hospital-szabály nem szabad használni.
-
-## 1. feladat
-
-a) $\lim_{n \to +\infty} \left(\sqrt{n^2 + 2} - \sqrt{n^2 - 2}\right) = ?$
-
-b) $\lim_{n \to +\infty} \sqrt[n^2]{n^{3n} + n^{2022}} = ?$
-
-c) $\limsup_{n \to +\infty} \left\{ \frac{2n^2}{5} \right\} = ?$
-
-*(A c) kérdésben $\{\cdot\}$ törtrészt jelöl.)*
-
-## 2. feladat
-
-Adjuk meg a következő sorozat határértékét és a definíció alapján adott $\varepsilon > 0$-hoz keressünk $n_\varepsilon$-t:
-$$a_n = \frac{3n^3 - 2n^2}{4n^3 - 613}.$$
-
-## 3. feladat
-
-Mutassuk meg, hogy minden $n$-re $n^n \ge (n + 2)^{n - 2}$.
-
-## 4. feladat
-
-Legyen $a_0 = 4$ és $\forall n \in \mathbb{N}$-re $a_n = 1 + \sqrt{a_{n-1}}$. Vizsgáljuk meg az $(a_n)$ sorozatot korlátosság, monotonitás és konvergencia szempontjából. (Ha konvergens, akkor adjuk meg a határértékét is.)
-
-## 5. feladat
-
-Tegyük föl, hogy $\lim_{n \to +\infty} a_n = a < 0$ és $0 < \liminf_{n \to +\infty} b_n \le \limsup_{n \to +\infty} b_n < +\infty$. Mutassuk meg, hogy
-$$\liminf_{n \to +\infty} (a_n \cdot b_n) = a \cdot \limsup_{n \to +\infty} b_n.$$
-
-## 6. feladat
-
-Mutassuk meg, hogy az $f(x) = x^3 - x^2$ függvény szigorúan konvex az $[1, +\infty)$ intervallumon. Tudunk-e olyan intervallumot megadni, ahol a függvény szigorúan konkáv?
-
-*(Csak az ebben a félévben eddig tanult anyagot szabad használni, differenciálszámítást nem.)*
-
-## 7. feladat
-
-Tegyük föl, hogy $a_n > 0$ és $a_n \to 2022$. Konvergens-e $\sqrt[n]{a_1 \cdots a_n}$? Ha az, akkor mi a határértéke?
-
-# Analízis 1 – 1. ZH (2024 intenzív B)
-
-### B. Sc. I. Mat. Analízis 1 · Első ZH · Intenzív B verzió (2024/25-I. félév)
-
-*(a normál gyakorlatra járó hallgatók NEM ezt írják)*
-
-> Minden lapra kérjük, hogy mindenki írja rá a nevét és a gyakorlatvezetője nevét.
-> A feladatok nem nehézségi sorrendben következnek. A feladatok tetszőleges sorrendben kidolgozhatóak.
-> Minden feladat 1 pontot ér. Részpontszám is kapható. A dolgozat értéke osztályzatban körülbelül az összpontszámmal egyezik meg.
-> Végeredmény közlése önmagában nem elegendő, megfelelő indoklás szükséges.
-> Semmilyen segédeszköz sem használható. Számológép sem!
-
-## 1. feladat
-
-a) $\lim_{n \to +\infty} \frac{5n^2 + 8n + 2}{\sqrt[3]{n^6 + 2024n^2}} = ?$
-
-b) $\lim_{n \to \infty} \sqrt[n]{3n^2 + 5^n} = ?$
-
-c) $\lim_{x \to 3} \frac{x^2 - x - 6}{(x - 3)(x^2 + 5)} = ?$
-
-## 2. feladat
-
-Legyen $A \stackrel{\text{def}}{=} \{\sqrt{n^2 + \sqrt[3]{n}} - n : n \in \mathbb{N}\}$. Igazoljuk, hogy $A$ alulról korlátos és határozzuk meg $\inf A$-t. Létezik-e $\min A$?
-
-## 3. feladat
-
-Igazoljuk, hogy $a, b, c \ge 0$-ra $4abc \le a^2 + 2ab + b^2 c^4$.
-
-## 4. feladat
-
-Bizonyítsuk be, hogy az $x_1 = 1$, $x_{n+1} = 3 \cdot \sqrt{x_n} + 4$ rekurzióval definiált sorozat monoton növekedő és felülről korlátos. Konvergens-e a sorozat? Ha az, adjuk meg a határértékét.
-
-## 5. feladat
-
-Legyen $a_n$ és $b_n$ pozitív tagú sorozat. Igaz-e, hogy ha $\frac{a_n}{b_n}$ monoton, akkor $\frac{a_1 + \dots + a_n}{b_1 + \dots + b_n}$ is monoton?
-
-## 6. feladat
-
-Tegyük föl, hogy $1 < a_n < 10$ minden $n$-re. Mutassuk meg, hogy $\liminf (a_n \cdot b_n) = (\liminf a_n) \cdot (\liminf b_n)$ akkor és csak akkor teljesül minden $1 < b_n < 10$ sorozatra, ha $a_n$ konvergens.
-
-## 7. feladat
-
-Legyen $(b_n)$ pozitív számokból álló sorozat. Legyen továbbá $a_1 = 1$, és $a_{n+1} = a_n + \frac{b_n}{a_n}$ minden $n \ge 1$ esetén. Mutassuk meg, hogy $a_n$ pontosan akkor konvergál, ha a $\sum_{i=1}^{\infty} b_i$ sor konvergál.
-
-# Analízis 1 – 1. ZH (2026)
-
-### B. Sc. I. Mat. Analízis 1 · Első ZH (2026/27-I. félév)
+# 2026 - normál - ZH 1
 
 > Minden lapra kérjük, hogy mindenki írja rá a nevét és a gyakorlatvezetője nevét.
 > A feladatok nem nehézségi sorrendben következnek. A feladatok tetszőleges sorrendben kidolgozhatóak.
@@ -1582,9 +1532,7 @@ Legyen $f : [a, b] \to \mathbb{R}$ egy olyan folytonos függvény, hogy minden $
 
 Tegyük fel, hogy $f$ folytonos és szigorúan konvex $(-\infty, 0]$-n és $[0, +\infty)$-en, továbbá a következő véges határértékek léteznek: $A = \lim_{x \to 0-0} \frac{f(x)}{x}$ és $B = \lim_{x \to 0+0} \frac{f(x)}{x}$. Mutassuk meg, hogy $f$ akkor és csak akkor szigorúan konvex $(-\infty, +\infty)$-en, ha $A \le B$. (A feladat megoldása során csak ebben a félévben tanult anyagot szabad használni, pl. differenciálszámítást nem lehet.)
 
-# Analízis 1 – 2. ZH (2026)
-
-### B. Sc. I. Mat. Analízis 1 · Második ZH (2026/27-I. félév)
+# 2026 - normál - ZH 2
 
 > Minden lapra kérjük, hogy mindenki írja rá a nevét és a gyakorlatvezetője nevét.
 > A feladatok nem nehézségi sorrendben következnek. A feladatok tetszőleges sorrendben kidolgozhatóak.

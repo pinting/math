@@ -1,6 +1,86 @@
 <!-- Generated file, do not edit! Source: Algebra és számelmélet/Gyakorlat/Feladatsorok/, regenerate with: make concat -->
 
-# Algebra és számelmélet – 1. feladatsor
+# 2023 - normál - ZH 1
+
+Mindegyik feladatban indoklás szükséges (a számolás részletei), a puszta eredményért nem jár pont. A feladatok 6 pontosak. A dolgozatban 12 pontot el kell érni az elégségeshez, ha ez megvan, akkor a ZH jegye az összpontszám hatoda. Használni semmilyen segédeszközt nem szabad, kalkulátort, mobiltelefont sem. Minden feladat új oldalon kezdődjön. A név és a NEPTUN-kód minden lapon szerepeljen.
+
+## 1. feladat
+
+a) (3 pont) Adjuk meg a $19x + 35y = 149$ egyenlet összes megoldását, majd azokat, ahol $x$ és $y$ is pozitív egész.
+
+b) (3 pont) Számítsuk ki $16^{123456789123}$ osztási maradékát 36-tal osztva.
+
+## 2. feladat
+
+a) (2 pont) Számítsuk ki (trigonometrikus alakban) és ábrázoljuk a $-32$ komplex szám összes ötödik gyökét.
+
+b) (4 pont) Ábrázoljuk azoknak a $z$ komplex számoknak a halmazát a síkon, melyekre $|z + 1| \le |\overline{z} - 1 - i|$.
+
+## 3. feladat
+
+a) (3 pont) Ha $a$ és $b$ relatív prímek, akkor mik $7a + 5b$ és $5a + 3b$ legnagyobb közös osztójának lehetséges (pozitív) értékei? Mindegyikhez adjunk is meg egy-egy konkrét $a$ és $b$ egész számot, ami megvalósítja.
+
+b) (3 pont) Mely $n \ge 0$ egészekre lesz $(n^7 - n + 5)^6 + 6$ prímszám?
+
+## 4. feladat
+
+Adjuk meg Gauss-eliminációval az
+$$\begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} x & y \\ u & v \end{pmatrix} = \begin{pmatrix} x & y \\ u & v \end{pmatrix} \begin{pmatrix} 1 & 2 \\ 1 & 2 \end{pmatrix}$$
+lineáris egyenletrendszer általános megoldását. Jelezzük is, melyek a szabad változók.
+
+## 5. feladat
+
+Határozzuk meg $9x^4 + 15x^3 + 16x^2 + 7x + 1$ racionális, majd az összes komplex gyökeit is, és ezek multiplicitását.
+
+## 6. feladat
+
+Oldjuk meg az $x^2 + 5xy + 6y^2 = 3$ diofantikus egyenletet.
+
+# 2025 - intenzív - ZH 2
+
+Mindegyik feladat 10 pontot ér. Az elégségeshez legalább 20 pontot kell szerezni. Egy darab, **kézzel írott A4-es lapot** szabad használni, más segédeszközt (pl. kalkulátort, mobiltelefont) nem. **Tiltott segédeszköz használata vagy együttműködés esetén a dolgozat pontszáma 0.**
+
+## 1. feladat
+
+**(5+5 pont)**
+
+a) Legyenek az $x^3 + px + q$ polinom gyökei $\alpha_1, \alpha_2, \alpha_3$. Számítsuk ki az $\alpha_1^3 + \alpha_2^3 + \alpha_3^3$ összeget.
+
+b) Legyen $p$ és $q$ két különböző prímszám. Igazoljuk, hogy az $x^4 + x^3 + p^2 q^2$ polinom irreducibilis $\mathbb{Q}$ fölött.
+
+## 2. feladat
+
+Határozzuk meg $614^{4302}$ utolsó három számjegyét (tízes számrendszerben).
+
+## 3. feladat
+
+**(5+5 pont)**
+
+a) Hány olyan eleme van az $S_{100}$ permutációcsoportnak, ami felcserélhető az $(12)$ permutációval?
+
+b) Tegyük fel, hogy $c^{16} \not\equiv \pm 1 \pmod{97}$ és $c^{24} \not\equiv \pm 1 \pmod{97}$, de $c \not\equiv 0 \pmod{97}$. Lássuk be, hogy $c$ primitív gyök modulo $97$.
+
+## 4. feladat
+
+Hány háromjegyű $n$ pozitív egészre teljesül, hogy $3d(3n) = 4d(n)$? Itt $d$ az osztók számát jelöli.
+
+## 5. feladat
+
+Számítsuk ki az alábbi determinánst:
+$$\begin{vmatrix}
+x & -1 & 0 & \cdots & 0 \\
+0 & x & -1 & \ddots & \vdots \\
+\vdots & \ddots & \ddots & \ddots & 0 \\
+0 & \cdots & 0 & x & -1 \\
+a_n & a_{n-1} & \cdots & a_2 & x + a_1
+\end{vmatrix}.$$
+
+## 6. feladat
+
+Legyen $n > 1$ páratlan szám és $\Phi_n$ az $n$-edik körosztási polinom. Bizonyítsuk be, hogy
+$$\Phi_n(x)\Phi_n(-x) = \Phi_n(x^2).$$
+
+# 2026 - normál - 1. feladatsor
 
 ## 1. feladat
 
@@ -106,7 +186,7 @@ Döntsük el, melyek igazak az alábbi következtetések közül.
 
 (d) Ha $A \in \mathbb{R}^{6 \times 5}$, $\mathbf{b} \in \mathbb{R}^6$, és az $A\mathbf{x} = \mathbf{b}$ egyenletrendszernek egyértelmű a megoldása, akkor bármely $\mathbf{c} \in \mathbb{R}^6$-ra létezik megoldása az $A\mathbf{x} = \mathbf{c}$ egyenletrendszernek is.
 
-# Algebra és számelmélet – 2. feladatsor
+# 2026 - normál - 2. feladatsor
 
 ## 1. feladat
 
@@ -210,7 +290,7 @@ Oldjuk meg a prímszámok körében a $p^2 - 6q^2 = 1$ egyenletet.
 
 Adjunk meg végtelen sok olyan $n$-et, amelyre $17 \mid 3^n + 5^n$.
 
-# Algebra és számelmélet – 3. feladatsor
+# 2026 - normál - 3. feladatsor
 
 ## 1. feladat
 
@@ -303,7 +383,7 @@ Igazoljuk, hogy az $x^2 + bx + c$-nek pontosan akkor van kétszeres gyöke, ha $
 
 A racionális gyökteszt segítségével soroljuk fel a lehetséges racionális gyököket, majd határozzuk meg az $f(x) = 2x^3 - 3x^2 - 11x + 6$ polinom összes racionális gyökét.
 
-# Algebra és számelmélet – 4. feladatsor
+# 2026 - normál - 4. feladatsor
 
 ## 1. feladat
 
@@ -385,7 +465,7 @@ Lássuk be, hogy minden $x \ge 1$ valós számra fennáll a
 $$\sum_{n \le x} \frac{1}{n} < \prod_{p \le x} \left(1 - \frac{1}{p}\right)^{-1}$$
 egyenlőtlenség, ahol a szorzat az $x$-nél nem nagyobb prímszámokon fut végig.
 
-# Algebra és számelmélet – 5. feladatsor
+# 2026 - normál - 5. feladatsor
 
 ## 1. feladat
 
@@ -485,7 +565,7 @@ A sík mely geometriai transzformációinak felelnek meg a komplex számok halma
 
 Igazoljuk, hogy egy paralelogramma oldalai hosszának négyzetösszege ugyanaz, mint az átlói hosszának négyzetösszege, és fogalmazzuk meg a megfelelő komplex azonosságot.
 
-# Algebra és számelmélet – 6. feladatsor
+# 2026 - normál - 6. feladatsor
 
 ## 1. feladat
 
@@ -585,7 +665,7 @@ Egy kalózhajón a legénység aranypénzeket zsákmányolt. Ha 11 egyenlő rés
 Oldjuk meg az $x^3 + x + 57 \equiv 0 \pmod{27}$ kongruenciát.
 
 
-# Algebra és számelmélet – 7. feladatsor
+# 2026 - normál - 7. feladatsor
 
 ## 1. feladat
 
@@ -644,7 +724,7 @@ Mutassuk meg, hogy $f \circ (x_1 \dots x_k) \circ f^{-1} = (f(x_1) \dots f(x_k))
 
 Adott a $\pi = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 1 & 3 \end{pmatrix}$ permutáció. Írjuk fel a hozzá tartozó $P_\pi$ permutációs mátrixot (amelynek az $i$-edik sorában a $\pi(i)$-edik oszlopban áll 1-es, máshol 0), majd számítsuk ki a determinánsát. Hogyan kapcsolódik a kapott determináns a permutáció inverziószámához?
 
-# Algebra és számelmélet – 8. feladatsor
+# 2026 - normál - 8. feladatsor
 
 *Házi feladat (a gyakorlaton kiadva, határidő: a szünet utáni péntek):* az 1. feladatsor 13. feladatának 4. mátrixára számítsuk ki a determinánst a definíció szerint (ez $3 \times 3$-as mátrixra ugyanaz, mint a Sarrus-szabály) és a kifejtési tétellel, majd írjuk fel az inverzet a ferde kifejtési tételből kapott képlettel; továbbá a 8. feladatsor 13. feladata.
 
@@ -706,7 +786,7 @@ Egy $n \times n$-es determináns kiszámításakor a mátrix minden sorát megfo
 Bizonyítsuk be a kifejtési tétel segítségével, hogy az alábbi $n \times n$-es úgynevezett tridiagonális determináns értéke éppen $F_{n+1}$, az $(n+1)$-edik Fibonacci-szám.
 $$\begin{vmatrix} 1 & 1 & 0 & \dots & 0 \\ -1 & 1 & 1 & \dots & 0 \\ 0 & -1 & 1 & \dots & 0 \\ \vdots & \vdots & \vdots & \ddots & 1 \\ 0 & 0 & 0 & -1 & 1 \end{vmatrix}$$
 
-# Algebra és számelmélet – 9. feladatsor
+# 2026 - normál - 9. feladatsor
 
 ## 1. feladat
 
@@ -775,7 +855,7 @@ Legyen $A \in \mathbb{R}^{n \times n}$ egy négyzetes mátrix. Mely állítások
 
 (4) $\det(A) = 0$.
 
-# Algebra és számelmélet – 10. feladatsor
+# 2026 - normál - 10. feladatsor
 
 ## 1. feladat (házi feladat)
 
@@ -885,7 +965,7 @@ Az euklideszi algoritmussal határozzuk meg az $f(x) = x^4 - 4x^3 + 5x^2 - 4x + 
 
 Mi lesz az $x^{12} - 1$ és az $x^{18} - 1$ polinomok legnagyobb közös osztója? Igazoljuk az eredményt, és fogalmazzunk meg egy általános sejtést az $x^n - 1$ és $x^m - 1$ polinomok közös osztójára.
 
-# Algebra és számelmélet – 11. feladatsor
+# 2026 - normál - 11. feladatsor
 
 ## 1. feladat
 
@@ -998,7 +1078,7 @@ $$G(x) = \sum_{n \le x} \alpha(n) F\left(\frac{x}{n}\right) \quad \text{minden }
 akkor és csak akkor teljesül, ha
 $$F(x) = \sum_{n \le x} \mu(n)\alpha(n) G\left(\frac{x}{n}\right) \quad \text{minden } x \in (0, \infty) \text{ esetén}.$$
 
-# Algebra és számelmélet – 12. feladatsor
+# 2026 - normál - 12. feladatsor
 
 ## 1. feladat
 
@@ -1077,7 +1157,7 @@ Számítsuk ki az
 $$\left(\frac{1}{p}\right), \ \left(\frac{2}{p}\right), \ \dots, \ \left(\frac{p-1}{p}\right)$$
 Legendre-szimbólumok összegét és szorzatát.
 
-# Algebra és számelmélet – 13. feladatsor
+# 2026 - normál - 13. feladatsor
 
 ## 1. feladat
 
@@ -1157,45 +1237,43 @@ A körosztási polinomok együtthatóinak segítségével határozzuk meg a $10$
 
 Igazoljuk, hogy ha $p$ egy prímszám és $k \ge 1$ egész, akkor $\Phi_{p^k}(x) = \Phi_p(x^{p^{k-1}})$.
 
-# Algebra és számelmélet – 1. ZH (2023)
+# 2026 - normál - ZH 1
 
-### Bsc algebra és számelmélet normál gyakorlat · Első zárthelyi (2023. október 20.)
-
-Mindegyik feladatban indoklás szükséges (a számolás részletei), a puszta eredményért nem jár pont. A feladatok 6 pontosak. A dolgozatban 12 pontot el kell érni az elégségeshez, ha ez megvan, akkor a ZH jegye az összpontszám hatoda. Használni semmilyen segédeszközt nem szabad, kalkulátort, mobiltelefont sem. Minden feladat új oldalon kezdődjön. A név és a NEPTUN-kód minden lapon szerepeljen.
+Mindegyik feladatban indoklás szükséges (a számolás részletei), a puszta eredményért nem jár pont. A feladatok 6 pontosak. Az első három feladatból 12 pontot el kell érni az elégségeshez, ha ez megvan, akkor a ZH jegye az összpontszám hatoda. Használni semmilyen segédeszközt nem szabad, kalkulátort, mobiltelefont sem. Minden feladat új oldalon kezdődjön. A név és a NEPTUN-kód minden lapon szerepeljen.
 
 ## 1. feladat
 
-a) (3 pont) Adjuk meg a $19x + 35y = 149$ egyenlet összes megoldását, majd azokat, ahol $x$ és $y$ is pozitív egész.
+a) (3 pont) Adjuk meg a $15x + 21y = 360$ diofantikus egyenlet általános megoldását, valamint az összes olyan megoldását, ahol $x$ és $y$ is pozitív egész.
 
-b) (3 pont) Számítsuk ki $16^{123456789123}$ osztási maradékát 36-tal osztva.
+b) (3 pont) Számítsuk ki $78^{123456783}$ utolsó két számjegyét a tízes számrendszerben.
 
 ## 2. feladat
 
-a) (2 pont) Számítsuk ki (trigonometrikus alakban) és ábrázoljuk a $-32$ komplex szám összes ötödik gyökét.
+a) (2 pont) Számítsuk ki és ábrázoljuk $\sqrt{3} - \sqrt{3}i$ három köbgyökét.
 
-b) (4 pont) Ábrázoljuk azoknak a $z$ komplex számoknak a halmazát a síkon, melyekre $|z + 1| \le |\overline{z} - 1 - i|$.
+b) (4 pont) Ábrázoljuk azoknak a $z$ komplex számoknak a halmazát a síkon, melyekre $|4\overline{z} - 4 + i| = \operatorname{Im}(4z + i)$.
 
 ## 3. feladat
 
-a) (3 pont) Ha $a$ és $b$ relatív prímek, akkor mik $7a + 5b$ és $5a + 3b$ legnagyobb közös osztójának lehetséges (pozitív) értékei? Mindegyikhez adjunk is meg egy-egy konkrét $a$ és $b$ egész számot, ami megvalósítja.
+a) (4 pont) Mik $m^2 + m + 4$ és $m^2 + 2$ legnagyobb közös osztójának lehetséges (pozitív) értékei? Mindegyikhez adjunk is meg egy-egy konkrét $m$ egész számot, ami megvalósítja.
 
-b) (3 pont) Mely $n \ge 0$ egészekre lesz $(n^7 - n + 5)^6 + 6$ prímszám?
+b) (2 pont) Mely $n \ge 0$ egészekre lesz $n^3 - 8$ pozitív vagy negatív prímszám?
 
 ## 4. feladat
 
 Adjuk meg Gauss-eliminációval az
-$$\begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} x & y \\ u & v \end{pmatrix} = \begin{pmatrix} x & y \\ u & v \end{pmatrix} \begin{pmatrix} 1 & 2 \\ 1 & 2 \end{pmatrix}$$
-lineáris egyenletrendszer általános megoldását. Jelezzük is, melyek a szabad változók.
+$$\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix} \begin{pmatrix} x & y \\ u & v \end{pmatrix} = \begin{pmatrix} x & y \\ u & v \end{pmatrix} \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$$
+lineáris egyenletrendszer általános megoldását.
 
 ## 5. feladat
 
-Határozzuk meg $9x^4 + 15x^3 + 16x^2 + 7x + 1$ racionális, majd az összes komplex gyökeit is, és ezek multiplicitását.
+Határozzuk meg $4x^4 + 12x^3 + 17x^2 + 10x + 2$ racionális, majd az összes komplex gyökeit is, és ezek multiplicitását.
 
 ## 6. feladat
 
-Oldjuk meg az $x^2 + 5xy + 6y^2 = 3$ diofantikus egyenletet.
+Adjuk meg az $x^2 - y^2 = 32$ diofantikus egyenlet összes pozitív egész megoldását.
 
-# Algebra és számelmélet – 1. ZH (2026 minta)
+# 2026 - normál - ZH 1 (minta)
 
 ## 1. feladat
 
@@ -1248,47 +1326,53 @@ e) (2 pont) ha $A$ invertálható, akkor $A^*$ is invertálható és $(A^*)^{-1}
 
 f) (2 pont) $\det(A^*) = \overline{\det(A)}$.
 
-# Algebra és számelmélet – 1. ZH (2026)
-
-### Bsc algebra és számelmélet normál gyakorlat · Első zárthelyi (2026. október 21.)
-
-Mindegyik feladatban indoklás szükséges (a számolás részletei), a puszta eredményért nem jár pont. A feladatok 6 pontosak. Az első három feladatból 12 pontot el kell érni az elégségeshez, ha ez megvan, akkor a ZH jegye az összpontszám hatoda. Használni semmilyen segédeszközt nem szabad, kalkulátort, mobiltelefont sem. Minden feladat új oldalon kezdődjön. A név és a NEPTUN-kód minden lapon szerepeljen.
+# 2026 - normál - ZH 2
 
 ## 1. feladat
 
-a) (3 pont) Adjuk meg a $15x + 21y = 360$ diofantikus egyenlet általános megoldását, valamint az összes olyan megoldását, ahol $x$ és $y$ is pozitív egész.
-
-b) (3 pont) Számítsuk ki $78^{123456783}$ utolsó két számjegyét a tízes számrendszerben.
+A Mikulás szaloncukrokat tesz a gyerekek cipőjébe, ha ötösével osztja szét $2$ marad ki, hatosával $3$, hetesével pedig $4$. Legalább hány szaloncukor van a Mikulás puttonyában?
 
 ## 2. feladat
 
-a) (2 pont) Számítsuk ki és ábrázoljuk $\sqrt{3} - \sqrt{3}i$ három köbgyökét.
-
-b) (4 pont) Ábrázoljuk azoknak a $z$ komplex számoknak a halmazát a síkon, melyekre $|4\overline{z} - 4 + i| = \operatorname{Im}(4z + i)$.
+Legyenek $R \neq \{0\}$ és $S \neq \{0\}$ tetszőleges gyűrűk. Az $R \times S = \{(r, s) : r \in R,\, s \in S\}$ halmazon a műveleteket pontonként végezzük, azaz tetszőleges $r_0, r_1 \in R$ és $s_0, s_1 \in S$-re
+$$(r_0, s_0) + (r_1, s_1) \stackrel{\text{def.}}{=} (r_0 + r_1,\, s_0 + s_1), \qquad (r_0, s_0) \cdot (r_1, s_1) \stackrel{\text{def.}}{=} (r_0 r_1,\, s_0 s_1).$$
+Igazoljuk, hogy $(R \times S, +, \cdot)$ nem nullosztómentes gyűrű, pontosan akkor egységelemes, illetve kommutatív, ha megfelelően $R$ és $S$ egységelemes, kommutatív.
 
 ## 3. feladat
 
-a) (4 pont) Mik $m^2 + m + 4$ és $m^2 + 2$ legnagyobb közös osztójának lehetséges (pozitív) értékei? Mindegyikhez adjunk is meg egy-egy konkrét $m$ egész számot, ami megvalósítja.
+a) (6 pont) Számoljuk ki az alábbi determináns értékét:
+$$\begin{vmatrix}
+i & 1 + 2i & 0 & 0 \\
+2 & 1 + i & 0 & 1 + 3i \\
+0 & 3 & 2 + i & 0 \\
+0 & 0 & i & 3 + i
+\end{vmatrix}.$$
 
-b) (2 pont) Mely $n \ge 0$ egészekre lesz $n^3 - 8$ pozitív vagy negatív prímszám?
+b) (4 pont) Függetlenek-e az oszlopok?
 
 ## 4. feladat
 
-Adjuk meg Gauss-eliminációval az
-$$\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix} \begin{pmatrix} x & y \\ u & v \end{pmatrix} = \begin{pmatrix} x & y \\ u & v \end{pmatrix} \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$$
-lineáris egyenletrendszer általános megoldását.
+a) (5 pont) Mi a $13x + 21y = 50$ diofantikus egyenlet összes megoldása?
+
+b) (5 pont) Igazoljuk a következő azonosságot:
+$$\Lambda(n) = -\sum_{d \mid n} \mu(d) \log d.$$
 
 ## 5. feladat
 
-Határozzuk meg $4x^4 + 12x^3 + 17x^2 + 10x + 2$ racionális, majd az összes komplex gyökeit is, és ezek multiplicitását.
+a) (6 pont) Bizonyítsuk, hogy az $f(x) = x^4 + 4x^3 - 4x^2 - x + 11$ polinom irreducibilis $\mathbb{Q}$ fölött.
+
+b) (4 pont) Milyen maradékot ad $f(x)$ az $x^2 + 4$ polinommal osztva $\mathbb{Q}$ fölött?
 
 ## 6. feladat
 
-Adjuk meg az $x^2 - y^2 = 32$ diofantikus egyenlet összes pozitív egész megoldását.
+Adjuk meg a $-8x^{25} \equiv 5 \pmod{17}$ kongruencia megoldását.
 
-# Algebra és számelmélet – 2. ZH konzultáció
+## 7. feladat
 
-### Algebra és számelmélet · Második ZH előtti konzultáció (2026)
+Legyenek $f, g : \mathbb{N} \to \mathbb{C}$ számelméleti függvények, $f(n), g(n) > 0$ minden $n$ természetes számra. Lássuk be, hogy
+$$g(n) = \prod_{d \mid n} f(d) \iff f(n) = \prod_{d \mid n} g(d)^{\mu(n/d)}.$$
+
+# 2026 - normál - ZH 2 konzultáció
 
 Az alábbi feladatlap a második zárthelyi előtti konzultáció anyagát dolgozza fel (kínai maradéktétel, Euler–Fermat-tétel és $\varphi$-függvény, prímhatvány modulusú kongruenciák, permutációk és determinánsok, számelméleti függvények és Möbius-inverzió, valamint a prímszámok eloszlása).
 
@@ -1376,96 +1460,43 @@ b) Hogyan definiáljuk a **Riemann-féle zéta-függvényt** ($\zeta(s) = \sum_{
 
 c) Mit állít **Dirichlet tétele** az $a + d, a + 2d, a + 3d, \dots$ ($(a, d) = 1$) számtani sorozat prímjeiről, és mit mond ki **Linnik tétele** (valamint az általánosított Riemann-sejtés) a sorozat legkisebb $\Pi(a, d)$ prímjéről?
 
-# Algebra és számelmélet – 2. ZH (2025 intenzív)
-
-### Bsc Algebra és Számelmélet gyakorlat (intenzív) · Második zárthelyi dolgozat (2025. december 5.)
-
-Mindegyik feladat 10 pontot ér. Az elégségeshez legalább 20 pontot kell szerezni. Egy darab, **kézzel írott A4-es lapot** szabad használni, más segédeszközt (pl. kalkulátort, mobiltelefont) nem. **Tiltott segédeszköz használata vagy együttműködés esetén a dolgozat pontszáma 0.**
+# 2026 - normál - ZH javító
 
 ## 1. feladat
 
-**(5+5 pont)**
-
-a) Legyenek az $x^3 + px + q$ polinom gyökei $\alpha_1, \alpha_2, \alpha_3$. Számítsuk ki az $\alpha_1^3 + \alpha_2^3 + \alpha_3^3$ összeget.
-
-b) Legyen $p$ és $q$ két különböző prímszám. Igazoljuk, hogy az $x^4 + x^3 + p^2 q^2$ polinom irreducibilis $\mathbb{Q}$ fölött.
+Igazoljuk, hogy minden $n \ge 1$ természetes számra
+$$133 \mid 11^{n+1} + 12^{2n-1}.$$
 
 ## 2. feladat
 
-Határozzuk meg $614^{4302}$ utolsó három számjegyét (tízes számrendszerben).
+Mi a következő mátrix determinánsa, illetve inverze?
+$$\begin{pmatrix}
+1 & i & -1 \\
+-i & 2 & i \\
+1 & -i & 0
+\end{pmatrix}$$
 
 ## 3. feladat
 
-**(5+5 pont)**
-
-a) Hány olyan eleme van az $S_{100}$ permutációcsoportnak, ami felcserélhető az $(12)$ permutációval?
-
-b) Tegyük fel, hogy $c^{16} \not\equiv \pm 1 \pmod{97}$ és $c^{24} \not\equiv \pm 1 \pmod{97}$, de $c \not\equiv 0 \pmod{97}$. Lássuk be, hogy $c$ primitív gyök modulo $97$.
+A $20$-adik egységgyökök közül melyeknek lesz pontosan $5$ a rendje? Bizonyítsuk be, hogy ezek halmaza és az $1$ komplex szorzásra nézve csoportot alkot.
 
 ## 4. feladat
 
-Hány háromjegyű $n$ pozitív egészre teljesül, hogy $3d(3n) = 4d(n)$? Itt $d$ az osztók számát jelöli.
+Lássuk be, hogy ha $p, q$ két különböző páratlan prímszám, akkor az $x(x - 1) \equiv 0 \pmod{pq}$ kongruenciának pontosan négy különböző maradékosztály a megoldása modulo $pq$.
 
 ## 5. feladat
 
-Számítsuk ki az alábbi determinánst:
-$$\begin{vmatrix}
-x & -1 & 0 & \cdots & 0 \\
-0 & x & -1 & \ddots & \vdots \\
-\vdots & \ddots & \ddots & \ddots & 0 \\
-0 & \cdots & 0 & x & -1 \\
-a_n & a_{n-1} & \cdots & a_2 & x + a_1
-\end{vmatrix}.$$
+(5 pont) Hányszoros gyöke az $f(x) = x^5 + 5x^4 + 4x^3 - 16x^2 - 32x - 16$ polinomnak a $-2$?
+
+(5 pont) Határozzuk meg $f(x)$ gyökeinek négyzet- és reciprokösszegét.
 
 ## 6. feladat
 
-Legyen $n > 1$ páratlan szám és $\Phi_n$ az $n$-edik körosztási polinom. Bizonyítsuk be, hogy
-$$\Phi_n(x)\Phi_n(-x) = \Phi_n(x^2).$$
+Milyen $p$ prímekre lesz $3$ kvadratikus maradék?
 
-# Algebra és számelmélet – 2. ZH (2026)
-
-### Algebra és számelmélet · Második zárthelyi (2026)
-
-## 1. feladat
-
-A Mikulás szaloncukrokat tesz a gyerekek cipőjébe, ha ötösével osztja szét $2$ marad ki, hatosával $3$, hetesével pedig $4$. Legalább hány szaloncukor van a Mikulás puttonyában?
-
-## 2. feladat
-
-Legyenek $R \neq \{0\}$ és $S \neq \{0\}$ tetszőleges gyűrűk. Az $R \times S = \{(r, s) : r \in R,\, s \in S\}$ halmazon a műveleteket pontonként végezzük, azaz tetszőleges $r_0, r_1 \in R$ és $s_0, s_1 \in S$-re
-$$(r_0, s_0) + (r_1, s_1) \stackrel{\text{def.}}{=} (r_0 + r_1,\, s_0 + s_1), \qquad (r_0, s_0) \cdot (r_1, s_1) \stackrel{\text{def.}}{=} (r_0 r_1,\, s_0 s_1).$$
-Igazoljuk, hogy $(R \times S, +, \cdot)$ nem nullosztómentes gyűrű, pontosan akkor egységelemes, illetve kommutatív, ha megfelelően $R$ és $S$ egységelemes, kommutatív.
-
-## 3. feladat
-
-a) (6 pont) Számoljuk ki az alábbi determináns értékét:
-$$\begin{vmatrix}
-i & 1 + 2i & 0 & 0 \\
-2 & 1 + i & 0 & 1 + 3i \\
-0 & 3 & 2 + i & 0 \\
-0 & 0 & i & 3 + i
-\end{vmatrix}.$$
-
-b) (4 pont) Függetlenek-e az oszlopok?
-
-## 4. feladat
-
-a) (5 pont) Mi a $13x + 21y = 50$ diofantikus egyenlet összes megoldása?
-
-b) (5 pont) Igazoljuk a következő azonosságot:
-$$\Lambda(n) = -\sum_{d \mid n} \mu(d) \log d.$$
-
-## 5. feladat
-
-a) (6 pont) Bizonyítsuk, hogy az $f(x) = x^4 + 4x^3 - 4x^2 - x + 11$ polinom irreducibilis $\mathbb{Q}$ fölött.
-
-b) (4 pont) Milyen maradékot ad $f(x)$ az $x^2 + 4$ polinommal osztva $\mathbb{Q}$ fölött?
-
-## 6. feladat
-
-Adjuk meg a $-8x^{25} \equiv 5 \pmod{17}$ kongruencia megoldását.
+*Segítség.* Vizsgáljuk meg, hogy $p$ milyen maradékot ad $12$-vel osztva.
 
 ## 7. feladat
 
-Legyenek $f, g : \mathbb{N} \to \mathbb{C}$ számelméleti függvények, $f(n), g(n) > 0$ minden $n$ természetes számra. Lássuk be, hogy
-$$g(n) = \prod_{d \mid n} f(d) \iff f(n) = \prod_{d \mid n} g(d)^{\mu(n/d)}.$$
+Bizonyítsuk, hogy ha $f : \mathbb{N} \to \mathbb{C}$ számelméleti függvény teljesen multiplikatív és $f(1) = 1$, akkor $f$ inverze a Dirichlet konvolúcióra ($*$), mint szorzásra
+$$f^{-1}(n) = \mu(n) f(n).$$

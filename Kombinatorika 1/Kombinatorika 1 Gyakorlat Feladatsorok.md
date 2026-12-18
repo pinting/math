@@ -1,8 +1,177 @@
 <!-- Generated file, do not edit! Source: Kombinatorika 1/Gyakorlat/Feladatsorok/, regenerate with: make concat -->
 
-# Kombinatorika 1 – 1. feladatsor
+# 2023 - normál - ZH 1
 
-### Kombinatorika 1 normál · 2026.
+Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni.
+
+A feladatok megoldása során törekedjünk arra, hogy konkrét végeredményt kapjunk. Nem kell kiszámolni, ha egy számológéppel gyorsan számolható képletet kapunk, az már teljesen jó, de egy sok tagú szumma például ne maradjon a válaszban, az akkor még nincs teljesen kész. Ez alól kivételt képez, ha egy feladatot a logikai szita formulával kell megoldani, abban az esetben elképzelhető, hogy a felírt szummának nincs könnyen megtalálható zárt alakja, szóval az elfogadható végeredménynek. (Természetesen – szokás szerint – alapos indoklás ahhoz is kell!)
+
+Emlékeztetőül, a Fibonacci-sorozat definíciója: $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
+
+## 1. feladat
+
+Bizonyítsd be, hogy minden pozitív egész szám felírható különböző Fibonacci számok összegeként.
+
+## 2. feladat
+
+Hány anagrammája van a KRASZNAHORKAI szónak, amelyben
+
+a) nem követi egymást közvetlenül három A betű?
+
+b) semelyik két A nincs egymás mellett?
+
+## 3. feladat
+
+Hány olyan egymilliónál kisebb pozitív egész szám van, melyben a számjegyek összege 25?
+
+## 4. feladat
+
+Az első 100 pozitív egész számot felírtuk egy-egy cédulára, és beletettük egy kalapba. Bekötött szemmel, visszatevés nélkül kihúzunk 55 számot. Igaz-e, hogy a kihúzott számok között biztosan van két olyan szám, melyek különbsége éppen 10?
+
+## 5. feladat
+
+Hozd zárt alakra a következő kifejezést és igazold az egyenlőséget a kettős leszámlálás módszerével:
+$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}$$
+
+[2 pontért megmondjuk, mi a zárt alak]
+
+## 6. feladat
+
+Egy paintball meccsen mindenki hat másik embert talált el és a meccs után nincs két olyan ember, akit ugyanannyi találat ért. Hány fős társaság paintballozott egymással?
+
+## 7. feladat
+
+Adott $n \ge 5$ valós szám. Minden lehetséges módon számpárokat képeztünk belőlük, és vettük minden számpárban a számok összegét. Az így kapott $\binom{n}{2}$ összeg közül legalább $(n^2 - 3n + 4)/2$ racionális. Bizonyítsuk be, hogy akkor az összes összeg racionális. Következik-e a feltételből az is, hogy minden megadott szám racionális?
+
+# 2023 - normál - ZH 1 pótZH
+
+Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni.
+
+A feladatok megoldása során törekedjünk arra, hogy konkrét végeredményt kapjunk. Nem kell kiszámolni, ha egy számológéppel gyorsan számolható képletet kapunk, az már teljesen jó, de egy sok tagú szumma például ne maradjon a válaszban, az akkor még nincs teljesen kész. Ez alól kivételt képez, ha egy feladatot a logikai szita formulával kell megoldani, abban az esetben elképzelhető, hogy a felírt szummának nincs könnyen megtalálható zárt alakja, szóval az elfogadható végeredménynek. (Természetesen – szokás szerint – alapos indoklás ahhoz is kell!)
+
+Emlékeztetőül, a Fibonacci-sorozat definíciója: $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
+
+## 1. feladat
+
+a) Hányféleképpen írhatjuk fel a 25-öt pontosan 5 darab pozitív egész szám összegeként, ha figyelembe vesszük az összeadandók sorrendjét is? (Tehát az $1+1+1+1+21$ és az $1+1+21+1+1$ felírásokat különbözőnek tekintjük.)
+
+b) Hányféleképpen írhatjuk fel a 25-öt legalább két darab pozitív egész szám összegeként, ha figyelembe vesszük az összeadandók sorrendjét is?
+
+## 2. feladat
+
+Egy polcon lévő $n$ könyv közül hányféleképpen vehetünk le néhányat, ha nem szeretnénk szomszédos könyveket levenni?
+
+## 3. feladat
+
+Egy $2025 \times 2025$-ös táblázat mezőibe tetszőlegesen beírjuk az 1, 2, 3 számok valamelyikét és kiszámítjuk a 2025 darab sorban, a 2025 darab oszlopban és a főátlóban (mely a bal felső saroktól a jobb alsó sarokig húzódik) az ott lévő számok összegét. Tudjuk, hogy a főátlóban páros sok 2-es szerepel, igaz-e, hogy a kapott összegek között lesz két azonos?
+
+## 4. feladat
+
+Adott 6 levél és minden levélhez egy megcímkézett boríték. Hányféleképpen helyezhetjük el a leveleket a megcímkézett borítékokba úgy, hogy semelyik levél se kerüljön a hozzá tartozó borítékba, ha
+
+a) minden borítékba pontosan egy levél kerül?
+
+b) egy borítékba több levél is kerülhet?
+
+## 5. feladat
+
+Keressünk zárt formulát az alábbi kifejezésre és igazoljuk az egyenlőséget a kettős leszámlálás módszerével!
+$$\sum_{k=0}^n k^2 \binom{n}{k}$$
+
+[2 pontért megmondjuk, mi a zárt alak]
+
+## 6. feladat
+
+Mutasd meg, hogy ha egy egyszerű gráfban minden pont foka legalább három, akkor a gráfban van páros hosszúságú kör!
+
+## 7. feladat
+
+Mutasd meg, hogy ha 51 db pozitív egész összege 100, akkor két csoportba oszthatóak úgy, hogy a számok összege mindkét csoportban 50.
+
+# 2024 - normál - Régi ZH feladatok
+
+Emlékeztetőül, a Fibonacci-sorozat definíciója: $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
+
+## 75. feladat
+
+Egy 13 csúcsú fában van két 6 fokú csúcs. Mutassuk meg, hogy a fában nincs 3 fokú csúcs!
+
+## 76. feladat
+
+Egy paintball meccsen mindenki hat másik embert talált el és a meccs után nincs két olyan ember, akit ugyanannyi találat ért. Hány fős társaság paintballozott egymással?
+
+## 77. feladat
+
+Mutasd meg, hogy ha egy egyszerű gráfban minden pont foka legalább három, akkor a gráfban van páros hosszúságú kör!
+
+## 78. feladat
+
+Adott $n \ge 5$ valós szám. Minden lehetséges módon számpárokat képeztünk belőlük, és vettük minden számpárban a számok összegét. Az így kapott $\binom{n}{2}$ összeg közül legalább $(n^2 - 3n + 4)/2$ racionális. Bizonyítsuk be, hogy akkor az összes összeg racionális. Következik-e a feltételből az is, hogy minden megadott szám racionális?
+
+## 79. feladat
+
+Bizonyítsd be, hogy minden pozitív egész szám felírható különböző Fibonacci számok összegeként.
+
+## 80. feladat
+
+Hozd zárt alakra a következő kifejezést és igazold az egyenlőséget a kettős leszámlálás módszerével:
+$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}$$
+
+## 81. feladat
+
+17 doboz mindegyikében piros, kék, sárga és zöld golyók vannak. Bizonyítsuk be, hogy található két olyan doboz, amelyekben együttvéve mind a négyféle golyóból páros sok van!
+
+## 82. feladat
+
+Hány olyan egymilliónál kisebb pozitív egész szám van, melyben a számjegyek összege 25?
+
+## 83. feladat
+
+Hány anagrammája van a KRASZNAHORKAI szónak, amelyben
+
+a) nem követi egymást közvetlenül három A betű?
+
+b) semelyik két A nincs egymás mellett?
+
+## 84. feladat
+
+Egy trafikban $k$ fajta képeslap kapható. Hányféleképpen küldhetünk belőlük $n$ barátunknak 2–2 különbözőt úgy, hogy egy fajta képeslapot több barátunknak is elküldhetünk, de azt szeretnénk, hogy ne legyen olyan, amit mindegyiküknek elküldtünk?
+
+# 2025 - normál - ZH 2
+
+Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni.
+
+Emlékeztetőül: $\alpha(G)$ a független csúcsok maximális száma, $\nu(G)$ a független élek maximális száma, $\tau(G)$ a lefogó csúcsok minimális száma, $\varrho(G)$ a lefedő élek minimális száma, $\omega(G)$ a legnagyobb klikk mérete, $\chi(G)$ a kromatikus szám, $\chi'(G)$ pedig az élkromatikus szám.
+
+## 1. feladat
+
+Milyen $n$-re létezik olyan $n$ csúcsú egyszerű síkgráf, amelyben minden kör hossza legalább 6, az élek száma legalább $\frac{3}{2}n$?
+
+## 2. feladat
+
+Legyen a $G$ gráf csúcshalmaza a $8 \times 8$-as sakktábla mezőinek halmaza, és két mező között pontosan akkor legyen él, ha át lehet lépni egyikről a másikra futóval (a futó átlósan tud lépni, ÉNY, ÉK, DNY, DK irányokba, akármekkora távolságra). Mennyi $\alpha(G)$, $\tau(G)$, $\varrho(G)$, $\nu(G)$?
+
+## 3. feladat
+
+A boltban színes gyöngyöket vásároltunk, mégpedig úgy, hogy minden színből a vásárolt gyöngyöknek kevesebb, mint a fele készült ugyanabból a színből. Bizonyítsuk be, hogy lehet olyan nyakláncot készíteni az összes gyöngy felhasználásával, amelyben azonos színű gyöngyök nem kerülnek egymás mellé!
+
+## 4. feladat
+
+Legalább hányszor kell felemelni a ceruzát a $K_{29,60}$ teljes páros gráf lerajzolása közben? (Egy megrajzolt vonalat keresztezhetünk, de nem haladhatunk rajta.)
+
+## 5. feladat
+
+Legfeljebb hány éle lehet egy $n$ csúcsú 2 kromatikus számú gráfnak? És egy $n$ csúcsú $k$ kromatikus számú gráfnak?
+
+## 6. feladat
+
+A 100 hektáros Margit-sziget 100 db egyenként 1 hektáros parcellából áll. A nyulak pártja 10 db, egyenként 10 parcellából álló nyúl kerületre osztja a szigetet, és hasonlóan jár el a vadkacsák pártja is, mely a nyulak akciójáról mit sem sejtve, 10 db, egyenként 10 parcellából álló vadkacsa kerületet hoz létre. A Bölcs Vezető feladata, hogy a 10 tagú kutyák pártja minden tagjának kiutaljon egy-egy különböző nyúl kerületet, illetve egy-egy különböző vadkacsa kerületet, vadászterületként. Szét tudja-e osztani Bölcs Vezető úgy a kerületeket, hogy minden kutya olyan parcellára tudja állítani az ólját, mely egyszerre tartozik a neki kiosztott nyúl és a neki kiosztott vadkacsa kerülethez?
+
+## 7. feladat
+
+Egy társaságban mindenki 4 másik embert ismer (az ismeretség kölcsönös). Bizonyítsd be, hogy leültethetők néhány körasztal köré úgy, hogy mindenki ismerje mindkét szomszédját (minden asztal körül legalább három ember üljön)!
+
+# 2026 - normál - 1. feladatsor
 
 ## 1. feladat
 
@@ -93,9 +262,7 @@ Egy boltban 7 féle sört árulnak. Hányféleképpen vásárolhatunk, ha **a)**
 
 Egy 12-szögnek hányféleképpen tudjuk 4 csúcsát kiválasztani, ha nem választhatunk szomszédos csúcsokat?
 
-# Kombinatorika 1 – 2. feladatsor
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 2. feladatsor
 
 ## 23. feladat
 
@@ -186,9 +353,7 @@ $$\binom{n-1}{k-2} + 2 \cdot \binom{n-1}{k-1} + \binom{n-1}{k} = \ ?$$
 
 Egy szabályos húszszög csúcsai mind kékre vagy pirosra vannak festve. A piros csúcsok száma 9, a kék csúcsok száma 11. Bizonyítsuk be, hogy találhatunk három kék csúcsot úgy, hogy azok derékszögű háromszöget alkotnak!
 
-# Kombinatorika 1 – 3. feladatsor
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 3. feladatsor
 
 ## 38. feladat
 
@@ -270,9 +435,7 @@ Hányféleképpen ülhet le egy kerek asztal köré 5 házaspár, ha senki sem a
 
 Mennyi $F_0 + F_2 + \dots + F_{2n}$?
 
-# Kombinatorika 1 – 4. feladatsor
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 4. feladatsor
 
 ## 56. feladat
 
@@ -388,9 +551,7 @@ Legyen $k \ge 2$. Az $n$ csúcsú $G$ egyszerű gráfnak legalább $(k - 1)n$ é
 
 Egy összefüggő gráfban minden fokszám páros. Bizonyítsd be, hogy ha kitöröljük egy élét, továbbra is összefüggő marad.
 
-# Kombinatorika 1 – 5. feladatsor
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 5. feladatsor
 
 ## 75. feladat
 
@@ -527,9 +688,7 @@ a) Mi lehet az $x$ értéke, ha a $2, 10, 4, 6, 10, 1, 3, x$ Prüfer-kódhoz tar
 
 b) Válasszuk meg $x$ értékét úgy, hogy az alábbi sorozat olyan fát kódoljon, melynek minden foka páratlan: $2, 3, x, 3, 2, 4, 4, 3$. Rajzold is fel a kapott fát!
 
-# Kombinatorika 1 – 6. feladatsor
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 6. feladatsor
 
 ## 89. feladat
 
@@ -883,9 +1042,7 @@ b) Van-e benne nyílt vagy zárt Euler-vonal?
 
 c) És Hamilton-kör?
 
-# Kombinatorika 1 – 7. feladatsor
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 7. feladatsor
 
 **Kuratowski tétele.** Egy véges gráf pontosan akkor nem síkbarajzolható, ha valamelyik részgráfja a $K_5$ vagy a $K_{3,3}$ *soros bővítése (felosztása)*. Soros bővítéskor minden élbe tetszőleges számú (akár nulla) új, másodfokú csúcsot hozunk létre.
 
@@ -1135,9 +1292,7 @@ Egy egyszerű gráf tartalmaz három különböző, páronként éldiszjunkt fes
 
 Egy egyszerű, $n$ csúcsú síkgráf valamennyi csúcsa egy közös tartomány határán fekszik. Legfeljebb hány éle, illetve hány tartománya lehet a gráfnak?
 
-# Kombinatorika 1 – 8. feladatsor
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - 8. feladatsor
 
 ## 127. feladat
 
@@ -1262,9 +1417,7 @@ a) $\omega(G) = \alpha(\overline{G})$, \qquad b) $\nu(G) \le \tau(G)$, \qquad c)
 
 Mutasd meg, hogy egy $n$ csúcsú $G$ páros gráfban akkor és csak akkor van teljes párosítás, ha $\alpha(G) = n/2$.
 
-# Kombinatorika 1 – Gyakorló feladatok (2. ZH előtt)
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - Gyakorló (2. ZH előtt)
 
 *Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni.*
 
@@ -1292,9 +1445,7 @@ Legalább hányszor kell felemelni a ceruzát a $K_{29,60}$ teljes páros gráf 
 
 Egy egyszerű gráf minden élét pirosra vagy kékre színeztük úgy, hogy nincs egyszínű kör. Bizonyítsuk be, hogy a gráf csúcsai négy színnel jól színezhetők (vagyis úgy, hogy azonos színű csúcsok között nem fut él).
 
-# Kombinatorika 1 – Gyakorló feladatsor: Lineáris rekurziók
-
-### Kombinatorika 1 normál · Gyakorló feladatsor
+# 2026 - normál - Gyakorló (Lineáris rekurziók)
 
 ## 1. feladat
 
@@ -1332,9 +1483,7 @@ b) $a_n = n \cdot \pi^n$!
 
 Jelölje $a_n$ azt, hogy hányféleképpen költhet el egy gyerek $n$ eurót, ha minden nap egy vagy két gombóc fagyit vesz a hatféléből, gombóconként $2$ euróért (a két gombóc sorrendje nem számít, és egyforma ízek is választhatók). Add meg $a_n$-et rekurzióval! *(Megoldani nem kell.)*
 
-# Kombinatorika 1 – Gyakorló feladatsor: Skatulyaelv
-
-### Kombinatorika 1 normál · Gyakorló feladatsor *(Gondolkodási módszerek, 24–26. o.)*
+# 2026 - normál - Gyakorló (Skatulyaelv)
 
 ## 1. feladat
 
@@ -1500,9 +1649,7 @@ Van-e olyan csupa $1$ és $0$ számjegyekből álló természetes szám, amely o
 
 *(Az [1. ZH (2023), 4. feladat]-ban szereplő $10$-es különbségű probléma továbbgondolása:)* Az első $100$ pozitív egész számot ráírtuk egy-egy cédulára, és beletettük egy kalapba. Bekötött szemmel, visszatevés nélkül kihúzunk $55$ számot. Az említett feladatban láttuk, hogy biztosan lesz köztük két szám, amelyek különbsége éppen $10$. Vizsgáljuk a problémát $10$ helyett **$11$-re**, majd **$12$-re** is!
 
-# Kombinatorika 1 – Házi feladat (2026.11.20-ra)
-
-### Kombinatorika 1 normál · Házi feladat (a következő röpZH anyaga) · 2026.11.20.
+# 2026 - normál - Házi feladat (11.20)
 
 *(Megjegyzés: Az eredeti feladatlapon szereplő 1. feladat szó szerint megegyezik az [5. feladatsor] 86. feladatával, ezért a duplikáció elkerülése végett itt csak a 2. feladat szerepel.)*
 
@@ -1516,152 +1663,7 @@ A $G$ egyszerű, élsúlyozott gráfban legyen $T_1$ és $T_2$ két különböz�
 
 *Ez nem jó megoldás*, nem nehéz ugyanis olyan $G$ gráfot konstruálni, melyben van $2 + 2 + 2$ és $1 + 2 + 3$ élsúlyú feszítőfa is. Az összeg és az összeadandók száma tehát általában nem határozza meg a súlyok eloszlását. A feladat pont azt megmutatni, hogy minimális súlyú feszítőfánál viszont egyértelmű a súlyok eloszlása (tehát a bekezdés eleji $G$ gráfban a $6$ súlyú feszítőfák nem minimális súlyúak).
 
-# Kombinatorika 1 – Régi ZH feladatok (2024)
-
-### Kombinatorika 1 normál · 2024.
-
-Emlékeztetőül, a Fibonacci-sorozat definíciója: $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
-
-## 75. feladat
-
-Egy 13 csúcsú fában van két 6 fokú csúcs. Mutassuk meg, hogy a fában nincs 3 fokú csúcs!
-
-## 76. feladat
-
-Egy paintball meccsen mindenki hat másik embert talált el és a meccs után nincs két olyan ember, akit ugyanannyi találat ért. Hány fős társaság paintballozott egymással?
-
-## 77. feladat
-
-Mutasd meg, hogy ha egy egyszerű gráfban minden pont foka legalább három, akkor a gráfban van páros hosszúságú kör!
-
-## 78. feladat
-
-Adott $n \ge 5$ valós szám. Minden lehetséges módon számpárokat képeztünk belőlük, és vettük minden számpárban a számok összegét. Az így kapott $\binom{n}{2}$ összeg közül legalább $(n^2 - 3n + 4)/2$ racionális. Bizonyítsuk be, hogy akkor az összes összeg racionális. Következik-e a feltételből az is, hogy minden megadott szám racionális?
-
-## 79. feladat
-
-Bizonyítsd be, hogy minden pozitív egész szám felírható különböző Fibonacci számok összegeként.
-
-## 80. feladat
-
-Hozd zárt alakra a következő kifejezést és igazold az egyenlőséget a kettős leszámlálás módszerével:
-$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}$$
-
-## 81. feladat
-
-17 doboz mindegyikében piros, kék, sárga és zöld golyók vannak. Bizonyítsuk be, hogy található két olyan doboz, amelyekben együttvéve mind a négyféle golyóból páros sok van!
-
-## 82. feladat
-
-Hány olyan egymilliónál kisebb pozitív egész szám van, melyben a számjegyek összege 25?
-
-## 83. feladat
-
-Hány anagrammája van a KRASZNAHORKAI szónak, amelyben
-
-a) nem követi egymást közvetlenül három A betű?
-
-b) semelyik két A nincs egymás mellett?
-
-## 84. feladat
-
-Egy trafikban $k$ fajta képeslap kapható. Hányféleképpen küldhetünk belőlük $n$ barátunknak 2–2 különbözőt úgy, hogy egy fajta képeslapot több barátunknak is elküldhetünk, de azt szeretnénk, hogy ne legyen olyan, amit mindegyiküknek elküldtünk?
-
-# Kombinatorika 1 – 1. ZH (régi)
-
-### Kombinatorika 1 normál · 2023. október 21.
-
-Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni.
-
-A feladatok megoldása során törekedjünk arra, hogy konkrét végeredményt kapjunk. Nem kell kiszámolni, ha egy számológéppel gyorsan számolható képletet kapunk, az már teljesen jó, de egy sok tagú szumma például ne maradjon a válaszban, az akkor még nincs teljesen kész. Ez alól kivételt képez, ha egy feladatot a logikai szita formulával kell megoldani, abban az esetben elképzelhető, hogy a felírt szummának nincs könnyen megtalálható zárt alakja, szóval az elfogadható végeredménynek. (Természetesen – szokás szerint – alapos indoklás ahhoz is kell!)
-
-Emlékeztetőül, a Fibonacci-sorozat definíciója: $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
-
-## 1. feladat
-
-Bizonyítsd be, hogy minden pozitív egész szám felírható különböző Fibonacci számok összegeként.
-
-## 2. feladat
-
-Hány anagrammája van a KRASZNAHORKAI szónak, amelyben
-
-a) nem követi egymást közvetlenül három A betű?
-
-b) semelyik két A nincs egymás mellett?
-
-## 3. feladat
-
-Hány olyan egymilliónál kisebb pozitív egész szám van, melyben a számjegyek összege 25?
-
-## 4. feladat
-
-Az első 100 pozitív egész számot felírtuk egy-egy cédulára, és beletettük egy kalapba. Bekötött szemmel, visszatevés nélkül kihúzunk 55 számot. Igaz-e, hogy a kihúzott számok között biztosan van két olyan szám, melyek különbsége éppen 10?
-
-## 5. feladat
-
-Hozd zárt alakra a következő kifejezést és igazold az egyenlőséget a kettős leszámlálás módszerével:
-$$\sum_{k=m}^n \binom{n}{k} \binom{k}{m}$$
-
-[2 pontért megmondjuk, mi a zárt alak]
-
-## 6. feladat
-
-Egy paintball meccsen mindenki hat másik embert talált el és a meccs után nincs két olyan ember, akit ugyanannyi találat ért. Hány fős társaság paintballozott egymással?
-
-## 7. feladat
-
-Adott $n \ge 5$ valós szám. Minden lehetséges módon számpárokat képeztünk belőlük, és vettük minden számpárban a számok összegét. Az így kapott $\binom{n}{2}$ összeg közül legalább $(n^2 - 3n + 4)/2$ racionális. Bizonyítsuk be, hogy akkor az összes összeg racionális. Következik-e a feltételből az is, hogy minden megadott szám racionális?
-
-# Kombinatorika 1 – 1. javító ZH (régi)
-
-### Kombinatorika 1 normál · 2023. november 25.
-
-Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni.
-
-A feladatok megoldása során törekedjünk arra, hogy konkrét végeredményt kapjunk. Nem kell kiszámolni, ha egy számológéppel gyorsan számolható képletet kapunk, az már teljesen jó, de egy sok tagú szumma például ne maradjon a válaszban, az akkor még nincs teljesen kész. Ez alól kivételt képez, ha egy feladatot a logikai szita formulával kell megoldani, abban az esetben elképzelhető, hogy a felírt szummának nincs könnyen megtalálható zárt alakja, szóval az elfogadható végeredménynek. (Természetesen – szokás szerint – alapos indoklás ahhoz is kell!)
-
-Emlékeztetőül, a Fibonacci-sorozat definíciója: $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
-
-## 1. feladat
-
-a) Hányféleképpen írhatjuk fel a 25-öt pontosan 5 darab pozitív egész szám összegeként, ha figyelembe vesszük az összeadandók sorrendjét is? (Tehát az $1+1+1+1+21$ és az $1+1+21+1+1$ felírásokat különbözőnek tekintjük.)
-
-b) Hányféleképpen írhatjuk fel a 25-öt legalább két darab pozitív egész szám összegeként, ha figyelembe vesszük az összeadandók sorrendjét is?
-
-## 2. feladat
-
-Egy polcon lévő $n$ könyv közül hányféleképpen vehetünk le néhányat, ha nem szeretnénk szomszédos könyveket levenni?
-
-## 3. feladat
-
-Egy $2025 \times 2025$-ös táblázat mezőibe tetszőlegesen beírjuk az 1, 2, 3 számok valamelyikét és kiszámítjuk a 2025 darab sorban, a 2025 darab oszlopban és a főátlóban (mely a bal felső saroktól a jobb alsó sarokig húzódik) az ott lévő számok összegét. Tudjuk, hogy a főátlóban páros sok 2-es szerepel, igaz-e, hogy a kapott összegek között lesz két azonos?
-
-## 4. feladat
-
-Adott 6 levél és minden levélhez egy megcímkézett boríték. Hányféleképpen helyezhetjük el a leveleket a megcímkézett borítékokba úgy, hogy semelyik levél se kerüljön a hozzá tartozó borítékba, ha
-
-a) minden borítékba pontosan egy levél kerül?
-
-b) egy borítékba több levél is kerülhet?
-
-## 5. feladat
-
-Keressünk zárt formulát az alábbi kifejezésre és igazoljuk az egyenlőséget a kettős leszámlálás módszerével!
-$$\sum_{k=0}^n k^2 \binom{n}{k}$$
-
-[2 pontért megmondjuk, mi a zárt alak]
-
-## 6. feladat
-
-Mutasd meg, hogy ha egy egyszerű gráfban minden pont foka legalább három, akkor a gráfban van páros hosszúságú kör!
-
-## 7. feladat
-
-Mutasd meg, hogy ha 51 db pozitív egész összege 100, akkor két csoportba oszthatóak úgy, hogy a számok összege mindkét csoportban 50.
-
-# Kombinatorika 1 – 1. ZH (2026)
-
-### Kombinatorika 1 normál · 2026. október 19.
+# 2026 - normál - ZH 1
 
 Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni.
 
@@ -1716,9 +1718,7 @@ Hány olyan hatjegyű szám van, amelynek minden számjegye az 1, 2, 3, 4, 5 sz�
 
 Egy sorban felírtunk 10 egész számot: $a_1, a_2, \dots, a_{10}$. Bizonyítsd be, hogy kiválasztható belőlük egy nem üres, egymást követő számokból álló szakasz, vagyis $a_i, a_{i+1}, \dots, a_j$ valamely $1 \le i \le j \le 10$ indexekre, amelyben a számok összege osztható 10-zel!
 
-# Kombinatorika 1 – 1. javító ZH (2026)
-
-### Kombinatorika 1 normál · 2026.
+# 2026 - normál - ZH 1 pótZH
 
 Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni.
 
@@ -1767,45 +1767,7 @@ a) Egy három sorból és hét oszlopból álló táblázat minden mezőjét pir
 
 b) Mutasd meg egy megfelelő színezéssel, hogy hat oszlop esetén az állítás már nem feltétlenül igaz!
 
-# Kombinatorika 1 – 2. ZH (2025)
-
-### Kombinatorika 1 normál · 2025. december 12.
-
-Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni.
-
-Emlékeztetőül: $\alpha(G)$ a független csúcsok maximális száma, $\nu(G)$ a független élek maximális száma, $\tau(G)$ a lefogó csúcsok minimális száma, $\varrho(G)$ a lefedő élek minimális száma, $\omega(G)$ a legnagyobb klikk mérete, $\chi(G)$ a kromatikus szám, $\chi'(G)$ pedig az élkromatikus szám.
-
-## 1. feladat
-
-Milyen $n$-re létezik olyan $n$ csúcsú egyszerű síkgráf, amelyben minden kör hossza legalább 6, az élek száma legalább $\frac{3}{2}n$?
-
-## 2. feladat
-
-Legyen a $G$ gráf csúcshalmaza a $8 \times 8$-as sakktábla mezőinek halmaza, és két mező között pontosan akkor legyen él, ha át lehet lépni egyikről a másikra futóval (a futó átlósan tud lépni, ÉNY, ÉK, DNY, DK irányokba, akármekkora távolságra). Mennyi $\alpha(G)$, $\tau(G)$, $\varrho(G)$, $\nu(G)$?
-
-## 3. feladat
-
-A boltban színes gyöngyöket vásároltunk, mégpedig úgy, hogy minden színből a vásárolt gyöngyöknek kevesebb, mint a fele készült ugyanabból a színből. Bizonyítsuk be, hogy lehet olyan nyakláncot készíteni az összes gyöngy felhasználásával, amelyben azonos színű gyöngyök nem kerülnek egymás mellé!
-
-## 4. feladat
-
-Legalább hányszor kell felemelni a ceruzát a $K_{29,60}$ teljes páros gráf lerajzolása közben? (Egy megrajzolt vonalat keresztezhetünk, de nem haladhatunk rajta.)
-
-## 5. feladat
-
-Legfeljebb hány éle lehet egy $n$ csúcsú 2 kromatikus számú gráfnak? És egy $n$ csúcsú $k$ kromatikus számú gráfnak?
-
-## 6. feladat
-
-A 100 hektáros Margit-sziget 100 db egyenként 1 hektáros parcellából áll. A nyulak pártja 10 db, egyenként 10 parcellából álló nyúl kerületre osztja a szigetet, és hasonlóan jár el a vadkacsák pártja is, mely a nyulak akciójáról mit sem sejtve, 10 db, egyenként 10 parcellából álló vadkacsa kerületet hoz létre. A Bölcs Vezető feladata, hogy a 10 tagú kutyák pártja minden tagjának kiutaljon egy-egy különböző nyúl kerületet, illetve egy-egy különböző vadkacsa kerületet, vadászterületként. Szét tudja-e osztani Bölcs Vezető úgy a kerületeket, hogy minden kutya olyan parcellára tudja állítani az ólját, mely egyszerre tartozik a neki kiosztott nyúl és a neki kiosztott vadkacsa kerülethez?
-
-## 7. feladat
-
-Egy társaságban mindenki 4 másik embert ismer (az ismeretség kölcsönös). Bizonyítsd be, hogy leültethetők néhány körasztal köré úgy, hogy mindenki ismerje mindkét szomszédját (minden asztal körül legalább három ember üljön)!
-
-# Kombinatorika 1 – 2. ZH (2026)
-
-### Kombinatorika 1 normál · 2026. december 7.
+# 2026 - normál - ZH 2
 
 Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni.
 
@@ -1843,3 +1805,59 @@ Igazold a négyszíntételre való hivatkozás nélkül, hogy ha egy síkbarajzo
 ## 7. feladat
 
 Egy $8 \times 8$-as táblán megjelöltünk $30$ mezőt. Bizonyítsuk be, hogy a megjelölt mezők megszámozhatók $1$-től $30$-ig úgy, hogy két egymást követő szám ne kerüljön sem azonos sorba, sem azonos oszlopba! Az $1$-et és a $30$-at is tekintsük egymást követőnek.
+
+# 2026 - normál - ZH 2 pótZH
+
+Teljes pontszámot csak részletesen indokolt megoldással lehet szerezni! Bizonyítás nélkül alkalmazható minden, a gyakorlaton vagy az előadáson bizonyított állítás, amennyiben azt pontosan kimondjátok (illetve az alkalmazhatóságát az adott helyen megindokoljátok). A jegyszerzéshez összesen legalább 20 pontot el kell érni, minden feladat 10 pontot ér.
+
+Emlékeztetőül: $\alpha(G)$ a független csúcsok maximális száma, $\nu(G)$ a független élek maximális száma, $\tau(G)$ a lefogó csúcsok minimális száma, $\varrho(G)$ a lefedő élek minimális száma, $\omega(G)$ a legnagyobb klikk mérete, $\chi(G)$ pedig a kromatikus szám.
+
+## 1. feladat
+
+Egy konvex poliéder minden lapja háromszög, négyszög vagy hatszög. Bizonyítsuk be, hogy a poliédernek páros sok olyan éle van, amely pontosan egy háromszöglaphoz tartozik.
+
+## 2. feladat
+
+A $G$ gráfot három diszjunkt, egyenként $5$ csúcsú körből kapjuk úgy, hogy felveszünk egy új $v$ csúcsot, és összekötjük mind a $15$ eredeti csúccsal. Határozzuk meg az $\alpha(G)$, $\nu(G)$, $\tau(G)$, $\varrho(G)$, $\omega(G)$ és $\chi(G)$ értékét.
+
+## 3. feladat
+
+A $K_7$ teljes gráfból törlünk pontosan négy élt.
+
+a) Mennyi lehet a kapott gráf kromatikus számának legkisebb értéke?
+
+b) Mennyi lehet a kapott gráf kromatikus számának legnagyobb értéke?
+
+Mindkét esetben indokoljunk és adjunk példát négy olyan élre, amelyek törlésével a megfelelő szélsőérték elérhető.
+
+## 4. feladat
+
+Legyen $n \ge 3$ egész szám. Az $1, 2, \dots, n$ számok közül minden lehetséges módon kiválasztunk két különbözőt, és készítünk egy dominót, amelynek két felére a kiválasztott számokat írjuk. Így összesen $\binom{n}{2}$ dominót kapunk.
+
+A dominókat úgy szeretnénk körbe rendezni, hogy az egymáshoz érő feleiken azonos számok szerepeljenek. A dominók tetszőlegesen megfordíthatók.
+
+a) Mely $n$ értékek esetén lehetséges ez az összes dominó felhasználásával?
+
+b) Amennyiben valamely $n$-re ez nem lehetséges, legkevesebb hány dominót kell elhagynunk ahhoz, hogy a megmaradt dominókat a kívánt módon körbe tudjuk rendezni?
+
+## 5. feladat
+
+a) Bizonyítsuk be, hogy bármely $2n + 1$ csúcsú egyszerű gráfban, melyben minden pont foka legalább $n$, van Hamilton-út!
+
+b) Mutassunk példát minden pozitív egész $n$ esetén olyan $2n + 1$ csúcsú egyszerű gráfra, melyben minden pont foka legalább $n$ és nincs benne Hamilton-kör!
+
+c) Igazoljuk, hogy minden reguláris, önkomplementer gráfban van Hamilton-út!
+
+## 6. feladat
+
+Egy teljes gráf csúcsait az $1, 2, \dots, 3k$ számokkal jelöljük, ahol $k \ge 2$ egész szám. Egy él költsége $1$, ha a végpontjai $3$-mal osztva azonos maradékot adnak. A különböző maradékot adó csúcsokat összekötő élek költsége $2$, ha legalább az egyik végpontjuk az $1, 2, 3$ csúcsok valamelyike, egyébként $5$.
+
+Határozzuk meg a gráf legolcsóbb feszítőfájának költségét, valamint azt, hogy hány különböző feszítőfa éri el ezt a minimális költséget!
+
+## 7. feladat
+
+Legyen $G$ olyan egyszerű, összefüggő síkgráf, amelyben minden csúcs foka legalább $3$, továbbá a legfeljebb ötödfokú csúcsok független halmazt alkotnak.
+
+a) Bizonyítsuk be, hogy $G$-nek legalább $8$ csúcsa van!
+
+b) Adjunk példát egy ilyen $8$ csúcsú gráfra!

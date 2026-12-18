@@ -6021,145 +6021,145 @@ Ez a fejezet a *Kombinatorika 1* vizsgakövetelmények alapján foglalja össze 
 ### 1. Bizonyítási módszerek és kombinatorikus alapötletek
 
 - **Kidolgozás a jegyzetben:**
-  - [1. A leszámlálás alapelvei](./Kombinatorika%201%20Jegyzet%20-%2001.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#1-a-leszamlalas-alapelvei)
-  - [2. Bizonyítási módszerek, a skatulyaelv és a bijekció-elv](./Kombinatorika%201%20Jegyzet%20-%2001.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#2-bizonyitasi-modszerek-a-skatulyaelv-es-a-bijekcio-elv)
+  - [1. A leszámlálás alapelvei](./01.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#1-a-leszamlalas-alapelvei)
+  - [2. Bizonyítási módszerek, a skatulyaelv és a bijekció-elv](./01.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#2-bizonyitasi-modszerek-a-skatulyaelv-es-a-bijekcio-elv)
 - **Követelmény:** Teljes (és erős) indukció, skatulyaelv (egyszerű és általános alak), indirekt bizonyítás, szükséges és elégséges feltételek (megfordítás vs. kontrapozíció); kombinatorikus alapötletek: esetszétválasztás ($+$), *Dobjuk ki a rosszat!* ($-$), egymás utáni független döntések ($\times$), többszöri megszámlálás korrekciója / tehénszabály ($/$), bijekció-elv.
 
 ### 2. Kombinatorikus alapfeladatok és kiválasztás ismétléssel
 
 - **Kidolgozás a jegyzetben:**
-  - [3. Permutációk és variációk](./Kombinatorika%201%20Jegyzet%20-%2001.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#3-permutaciok-es-variaciok)
-  - [4. Kombinációk és a binomiális együtthatók](./Kombinatorika%201%20Jegyzet%20-%2001.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#4-kombinaciok-es-a-binomialis-egyutthatok)
-  - [5. Ismétléses kombináció](./Kombinatorika%201%20Jegyzet%20-%2001.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#5-ismetleses-kombinacio) ([Pénzosztás](./Kombinatorika%201%20Jegyzet%20-%2001.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#penzosztas))
+  - [3. Permutációk és variációk](./01.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#3-permutaciok-es-variaciok)
+  - [4. Kombinációk és a binomiális együtthatók](./01.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#4-kombinaciok-es-a-binomialis-egyutthatok)
+  - [5. Ismétléses kombináció](./01.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#5-ismetleses-kombinacio) ([Pénzosztás](./01.01.%20I.%20R%C3%89SZ%20-%20Alapelvek%20%C3%A9s%20alapvet%C5%91%20lesz%C3%A1ml%C3%A1l%C3%A1sok.md#penzosztas))
 - **Követelmény:** Sorbarendezési és kiválasztási problémák (sorrenddel/anélkül, ismétlődéssel/anélkül): $n!$, $\frac{n!}{n_1!\cdots n_k!}$, $\frac{n!}{(n-k)!}$, $n^k$, $\binom{n}{k}$; ismétléses kombináció $\binom{n+k-1}{k}$ és a pénzosztási (gesztenyeosztási) feladat kapcsolata és levezetése pötty–elválasztó bijekcióval (0-t megengedve, illetve legalább 1-et adva: $\binom{k-1}{n-1}$).
 
 ### 3. A binomiális tétel, Pascal-háromszög és logikai szita
 
 - **Kidolgozás a jegyzetben:**
-  - [6. A Pascal-háromszög és a binomiális tétel](./Kombinatorika%201%20Jegyzet%20-%2001.02.%20I.%20R%C3%89SZ%20-%20Binomi%C3%A1lis%20t%C3%A9tel%20%C3%A9s%20logikai%20szita.md#6-a-pascal-haromszog-es-a-binomialis-tetel)
-  - [7. A logikai szita](./Kombinatorika%201%20Jegyzet%20-%2001.02.%20I.%20R%C3%89SZ%20-%20Binomi%C3%A1lis%20t%C3%A9tel%20%C3%A9s%20logikai%20szita.md#7-a-logikai-szita)
-  - [8. A logikai szita alkalmazásai](./Kombinatorika%201%20Jegyzet%20-%2001.02.%20I.%20R%C3%89SZ%20-%20Binomi%C3%A1lis%20t%C3%A9tel%20%C3%A9s%20logikai%20szita.md#8-a-logikai-szita-alkalmazasai)
+  - [6. A Pascal-háromszög és a binomiális tétel](./01.02.%20I.%20R%C3%89SZ%20-%20Binomi%C3%A1lis%20t%C3%A9tel%20%C3%A9s%20logikai%20szita.md#6-a-pascal-haromszog-es-a-binomialis-tetel)
+  - [7. A logikai szita](./01.02.%20I.%20R%C3%89SZ%20-%20Binomi%C3%A1lis%20t%C3%A9tel%20%C3%A9s%20logikai%20szita.md#7-a-logikai-szita)
+  - [8. A logikai szita alkalmazásai](./01.02.%20I.%20R%C3%89SZ%20-%20Binomi%C3%A1lis%20t%C3%A9tel%20%C3%A9s%20logikai%20szita.md#8-a-logikai-szita-alkalmazasai)
 - **Követelmény:** Binomiális tétel bizonyítása; Pascal-háromszög, Pascal-szabály, sorösszegek ($2^n$, váltakozó összeg $0$), különböző sorokat összekapcsoló azonosságok (hokiütő, Vandermonde, $\sum k\binom{n}{k} = n 2^{n-1}$) algebrai és kombinatorikus bizonyítása; logikai szita-formula (bizonyítással) és alkalmazásai (fixpontmentes permutációk, Euler-féle $\varphi$-függvény, $n!$-azonosság).
 
 ### 4. Barkochba
 
-- **Kidolgozás a jegyzetben:** [9. Keresési feladatok: a barkochba](./Kombinatorika%201%20Jegyzet%20-%2002.01.%20II.%20R%C3%89SZ%20-%20Keres%C3%A9s%20%C3%A9s%20line%C3%A1ris%20rekurzi%C3%B3k.md#9-keresesi-feladatok-a-barkochba)
+- **Kidolgozás a jegyzetben:** [9. Keresési feladatok: a barkochba](./02.01.%20II.%20R%C3%89SZ%20-%20Keres%C3%A9s%20%C3%A9s%20line%C3%A1ris%20rekurzi%C3%B3k.md#9-keresesi-feladatok-a-barkochba)
 - **Követelmény:** Adaptív barkochba és előre leírt (nem adaptív) kérdésekkel játszott barkochba: $2^n$ dologból $n$ kérdés elég (kettes számrendszerbeli kódolás / felezés), $n$-nél kevesebb kérdés nem elég (ellenfél-stratégia, illetve a $2^k$ válaszvektor skatulyaelve).
 
 ### 5. Gráfok, fokszámok, részgráfok, utak és összefüggőség
 
 - **Kidolgozás a jegyzetben:**
-  - [17. Gráfok, egyszerű gráfok, izomorfia](./Kombinatorika%201%20Jegyzet%20-%2003.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#17-grafok-egyszeru-grafok-izomorfia)
-  - [18. Fokszám és a kézfogási lemma](./Kombinatorika%201%20Jegyzet%20-%2003.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#18-fokszam-es-a-kezfogasi-lemma)
-  - [19. Séták, vonalak, utak, körök](./Kombinatorika%201%20Jegyzet%20-%2003.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#19-setak-vonalak-utak-korok)
-  - [20. Összefüggőség és komponensek](./Kombinatorika%201%20Jegyzet%20-%2003.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#20-osszefuggoseg-es-komponensek)
-  - [23. Részgráfok és feszítőfák](./Kombinatorika%201%20Jegyzet%20-%2003.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#23-reszgrafok-es-feszitofak)
-  - [27. Fokszámsorozatok realizálása](./Kombinatorika%201%20Jegyzet%20-%2003.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md#27-fokszamsorozatok-realizalasa) és [28. Egyszerű gráfok fokszámsorozatai](./Kombinatorika%201%20Jegyzet%20-%2003.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md#28-egyszeru-grafok-fokszamsorozatai)
+  - [17. Gráfok, egyszerű gráfok, izomorfia](./03.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#17-grafok-egyszeru-grafok-izomorfia)
+  - [18. Fokszám és a kézfogási lemma](./03.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#18-fokszam-es-a-kezfogasi-lemma)
+  - [19. Séták, vonalak, utak, körök](./03.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#19-setak-vonalak-utak-korok)
+  - [20. Összefüggőség és komponensek](./03.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#20-osszefuggoseg-es-komponensek)
+  - [23. Részgráfok és feszítőfák](./03.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#23-reszgrafok-es-feszitofak)
+  - [27. Fokszámsorozatok realizálása](./03.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md#27-fokszamsorozatok-realizalasa) és [28. Egyszerű gráfok fokszámsorozatai](./03.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md#28-egyszeru-grafok-fokszamsorozatai)
 - **Követelmény:** Kézfogási lemma ($\sum d(v) = 2e$, páratlan fokú csúcsok száma páros); részgráf, feszített részgráf, feszítő részgráf; fokszámsorozatok realizálása (I. többszörös hurokélekkel, II. többszörös élekkel — bizonyítással; III. egyszerű gráffal — Erdős–Gallai / Havel–Hakimi **bizonyítás nélkül**); séták, vonalak, utak, körök és kapcsolatuk; összefüggőség, komponensek, nem összefüggő gráfok.
 
 ### 6. Euler-vonalak és Hamilton-körök
 
 - **Kidolgozás a jegyzetben:**
-  - [30. Euler-séták és Euler-körséták](./Kombinatorika%201%20Jegyzet%20-%2003.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md#30-euler-setak-es-euler-korsetak)
-  - [31. Hamilton-utak és Hamilton-körök](./Kombinatorika%201%20Jegyzet%20-%2003.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md#31-hamilton-utak-es-hamilton-korok)
-  - [32. Elégséges feltétel: a Dirac- és az Ore-tétel](./Kombinatorika%201%20Jegyzet%20-%2003.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md#32-elegseges-feltetel-a-dirac-es-az-ore-tetel)
+  - [30. Euler-séták és Euler-körséták](./03.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md#30-euler-setak-es-euler-korsetak)
+  - [31. Hamilton-utak és Hamilton-körök](./03.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md#31-hamilton-utak-es-hamilton-korok)
+  - [32. Elégséges feltétel: a Dirac- és az Ore-tétel](./03.03.%20III.%20R%C3%89SZ%20-%20Euler-s%C3%A9t%C3%A1k%20%C3%A9s%20Hamilton-k%C3%B6r%C3%B6k.md#32-elegseges-feltetel-a-dirac-es-az-ore-tetel)
 - **Követelmény:** Euler-vonal (nyílt) és Euler-körvonal (zárt) definíciója; Euler tétele az Euler-körvonal létezéséről (és a nyílt esetről) — **bizonyítással**; Hamilton-út, Hamilton-kör, szükséges feltétel ($c(G - S) \le |S|$ minden $\emptyset \neq S \subsetneq V$-re); Dirac (és Ore) tétele — **bizonyítással**.
 
 ### 7. Fák, Prüfer-kód, Cayley-tétel és feszítőfák
 
 - **Kidolgozás a jegyzetben:**
-  - [21. Fák és levelek](./Kombinatorika%201%20Jegyzet%20-%2003.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#21-fak-es-levelek), [22. A fák élszáma](./Kombinatorika%201%20Jegyzet%20-%2003.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#22-a-fak-elszama), [23. Részgráfok és feszítőfák](./Kombinatorika%201%20Jegyzet%20-%2003.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#23-reszgrafok-es-feszitofak), [24. A fák ekvivalens jellemzései](./Kombinatorika%201%20Jegyzet%20-%2003.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#24-a-fak-ekvivalens-jellemzesei)
-  - [25. Minimális összsúlyú feszítőfa](./Kombinatorika%201%20Jegyzet%20-%2003.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md#25-minimalis-osszsulyu-feszitofa)
-  - [26. Címkézett fák: a Cayley-tétel és a Prüfer-kód](./Kombinatorika%201%20Jegyzet%20-%2003.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md#26-cimkezett-fak-a-cayley-tetel-es-a-prufer-kod)
+  - [21. Fák és levelek](./03.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#21-fak-es-levelek), [22. A fák élszáma](./03.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#22-a-fak-elszama), [23. Részgráfok és feszítőfák](./03.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#23-reszgrafok-es-feszitofak), [24. A fák ekvivalens jellemzései](./03.01.%20III.%20R%C3%89SZ%20-%20Alapfogalmak%2C%20f%C3%A1k%20%C3%A9s%20fesz%C3%ADt%C5%91f%C3%A1k.md#24-a-fak-ekvivalens-jellemzesei)
+  - [25. Minimális összsúlyú feszítőfa](./03.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md#25-minimalis-osszsulyu-feszitofa)
+  - [26. Címkézett fák: a Cayley-tétel és a Prüfer-kód](./03.02.%20III.%20R%C3%89SZ%20-%20Fesz%C3%ADt%C5%91f%C3%A1k%20%C3%A9s%20foksz%C3%A1msorozatok.md#26-cimkezett-fak-a-cayley-tetel-es-a-prufer-kod)
 - **Követelmény:** Fák ekvivalens definíciói, $n$ csúcsú fának $n - 1$ éle van (és legalább két levele $n \ge 2$-re); Prüfer-kód és Cayley tétele ($n^{n-2}$ címkézett fa) — **bizonyítással**; összefüggő gráfnak van feszítőfája; optimista (Kruskal) és pesszimista algoritmus minimális költségű feszítőfára (**bizonyítás nélkül**).
 
 ### 8. Síkbarajzolható gráfok, Euler-formula és Kuratowski-tétel
 
 - **Kidolgozás a jegyzetben:**
-  - [37. Síkbarajzolható gráfok és tartományaik](./Kombinatorika%201%20Jegyzet%20-%2003.06.%20III.%20R%C3%89SZ%20-%20S%C3%ADkbarajzolhat%C3%B3%20gr%C3%A1fok%20%C3%A9s%20az%20Euler-formula.md#37-sikbarajzolhato-grafok-es-tartomanyaik)
-  - [38. Az Euler-formula síkgráfokra](./Kombinatorika%201%20Jegyzet%20-%2003.06.%20III.%20R%C3%89SZ%20-%20S%C3%ADkbarajzolhat%C3%B3%20gr%C3%A1fok%20%C3%A9s%20az%20Euler-formula.md#38-az-euler-formula-sikgrafokra)
-  - [39. Élszám-korlátok síkbarajzolható gráfokban](./Kombinatorika%201%20Jegyzet%20-%2003.06.%20III.%20R%C3%89SZ%20-%20S%C3%ADkbarajzolhat%C3%B3%20gr%C3%A1fok%20%C3%A9s%20az%20Euler-formula.md#39-elszam-korlatok-sikbarajzolhato-grafokban)
-  - [40. Nem síkbarajzolható gráfok és a Kuratowski-tétel](./Kombinatorika%201%20Jegyzet%20-%2003.07.%20III.%20R%C3%89SZ%20-%20Kuratowski-t%C3%A9tel%2C%20fel%C3%BCletek%20%C3%A9s%20poli%C3%A9derek.md#40-nem-sikbarajzolhato-grafok-es-a-kuratowski-tetel)
-  - [41. Gráfok a gömbön és a tóruszon](./Kombinatorika%201%20Jegyzet%20-%2003.07.%20III.%20R%C3%89SZ%20-%20Kuratowski-t%C3%A9tel%2C%20fel%C3%BCletek%20%C3%A9s%20poli%C3%A9derek.md#41-grafok-a-gombon-es-a-toruszon) és [42. Az Euler-féle poliédertétel és a szabályos testek](./Kombinatorika%201%20Jegyzet%20-%2003.07.%20III.%20R%C3%89SZ%20-%20Kuratowski-t%C3%A9tel%2C%20fel%C3%BCletek%20%C3%A9s%20poli%C3%A9derek.md#42-az-euler-fele-poliedertetel-es-a-szabalyos-testek)
+  - [37. Síkbarajzolható gráfok és tartományaik](./03.06.%20III.%20R%C3%89SZ%20-%20S%C3%ADkbarajzolhat%C3%B3%20gr%C3%A1fok%20%C3%A9s%20az%20Euler-formula.md#37-sikbarajzolhato-grafok-es-tartomanyaik)
+  - [38. Az Euler-formula síkgráfokra](./03.06.%20III.%20R%C3%89SZ%20-%20S%C3%ADkbarajzolhat%C3%B3%20gr%C3%A1fok%20%C3%A9s%20az%20Euler-formula.md#38-az-euler-formula-sikgrafokra)
+  - [39. Élszám-korlátok síkbarajzolható gráfokban](./03.06.%20III.%20R%C3%89SZ%20-%20S%C3%ADkbarajzolhat%C3%B3%20gr%C3%A1fok%20%C3%A9s%20az%20Euler-formula.md#39-elszam-korlatok-sikbarajzolhato-grafokban)
+  - [40. Nem síkbarajzolható gráfok és a Kuratowski-tétel](./03.07.%20III.%20R%C3%89SZ%20-%20Kuratowski-t%C3%A9tel%2C%20fel%C3%BCletek%20%C3%A9s%20poli%C3%A9derek.md#40-nem-sikbarajzolhato-grafok-es-a-kuratowski-tetel)
+  - [41. Gráfok a gömbön és a tóruszon](./03.07.%20III.%20R%C3%89SZ%20-%20Kuratowski-t%C3%A9tel%2C%20fel%C3%BCletek%20%C3%A9s%20poli%C3%A9derek.md#41-grafok-a-gombon-es-a-toruszon) és [42. Az Euler-féle poliédertétel és a szabályos testek](./03.07.%20III.%20R%C3%89SZ%20-%20Kuratowski-t%C3%A9tel%2C%20fel%C3%BCletek%20%C3%A9s%20poli%C3%A9derek.md#42-az-euler-fele-poliedertetel-es-a-szabalyos-testek)
 - **Követelmény:** Euler-formula ($n - e + t = 2$, nem összefüggőre $c + 1$); $e \le 3n - 6$ (és háromszögmentesre $e \le 2n - 4$), $K_5$ és $K_{3,3}$ nem síkbarajzolható — **bizonyítással**; gömbre (sztereografikus projekció) és tóruszra rajzolás; Kuratowski tétele (**könnyű irány bizonyítással**, a másik irány bizonyítás nélkül).
 
 ### 9. Hatszíntétel, ötszíntétel, négyszíntétel és duális gráf
 
 - **Kidolgozás a jegyzetben:**
-  - [43. Tartományok színezése és a duális gráf](./Kombinatorika%201%20Jegyzet%20-%2003.08.%20III.%20R%C3%89SZ%20-%20Dualit%C3%A1s%2C%20s%C3%ADkgr%C3%A1fok%20sz%C3%ADnez%C3%A9se%20%C3%A9s%20F%C3%A1ry-t%C3%A9tel.md#43-tartomanyok-szinezese-es-a-dualis-graf)
-  - [44. Az öt- és a hatszíntétel, a Fáry-tétel](./Kombinatorika%201%20Jegyzet%20-%2003.08.%20III.%20R%C3%89SZ%20-%20Dualit%C3%A1s%2C%20s%C3%ADkgr%C3%A1fok%20sz%C3%ADnez%C3%A9se%20%C3%A9s%20F%C3%A1ry-t%C3%A9tel.md#44-az-ot-es-a-hatszintetel-a-fary-tetel)
-  - [45. A dualitás további kérdései](./Kombinatorika%201%20Jegyzet%20-%2003.08.%20III.%20R%C3%89SZ%20-%20Dualit%C3%A1s%2C%20s%C3%ADkgr%C3%A1fok%20sz%C3%ADnez%C3%A9se%20%C3%A9s%20F%C3%A1ry-t%C3%A9tel.md#45-a-dualitas-tovabbi-kerdesei)
+  - [43. Tartományok színezése és a duális gráf](./03.08.%20III.%20R%C3%89SZ%20-%20Dualit%C3%A1s%2C%20s%C3%ADkgr%C3%A1fok%20sz%C3%ADnez%C3%A9se%20%C3%A9s%20F%C3%A1ry-t%C3%A9tel.md#43-tartomanyok-szinezese-es-a-dualis-graf)
+  - [44. Az öt- és a hatszíntétel, a Fáry-tétel](./03.08.%20III.%20R%C3%89SZ%20-%20Dualit%C3%A1s%2C%20s%C3%ADkgr%C3%A1fok%20sz%C3%ADnez%C3%A9se%20%C3%A9s%20F%C3%A1ry-t%C3%A9tel.md#44-az-ot-es-a-hatszintetel-a-fary-tetel)
+  - [45. A dualitás további kérdései](./03.08.%20III.%20R%C3%89SZ%20-%20Dualit%C3%A1s%2C%20s%C3%ADkgr%C3%A1fok%20sz%C3%ADnez%C3%A9se%20%C3%A9s%20F%C3%A1ry-t%C3%A9tel.md#45-a-dualitas-tovabbi-kerdesei)
 - **Követelmény:** Síkbarajzolható gráf duálisa ($G^*$, térképszínezés $\leftrightarrow$ csúcsszínezés); minden síkgráfban van $\le 5$ fokú csúcs; hatszíntétel és ötszíntétel (**bizonyítással**, Kempe-lánccal); négyszíntétel (**bizonyítás nélkül**).
 
 ### 10. Gráfok színezése
 
 - **Kidolgozás a jegyzetben:**
-  - [33. Gráfszínezések: csúcsszínezés és kromatikus szám](./Kombinatorika%201%20Jegyzet%20-%2003.04.%20III.%20R%C3%89SZ%20-%20Cs%C3%BAcssz%C3%ADnez%C3%A9s%20%C3%A9s%20kromatikus%20sz%C3%A1m.md#33-grafszinezesek-csucsszinezes-es-kromatikus-szam)
-  - [34. A kromatikus szám becslései: klikkszám és mohó színezés](./Kombinatorika%201%20Jegyzet%20-%2003.04.%20III.%20R%C3%89SZ%20-%20Cs%C3%BAcssz%C3%ADnez%C3%A9s%20%C3%A9s%20kromatikus%20sz%C3%A1m.md#34-a-kromatikus-szam-becslesei-klikkszam-es-moho-szinezes)
-  - [35. Páros gráfok és a 2-színezhetőség](./Kombinatorika%201%20Jegyzet%20-%2003.05.%20III.%20R%C3%89SZ%20-%20P%C3%A1ros%20gr%C3%A1fok%2C%20bonyolults%C3%A1g%20%C3%A9s%20%C3%A9lsz%C3%ADnez%C3%A9s.md#35-paros-grafok-es-a-2-szinezhetoseg)
-  - [36. Számítási bonyolultság és élszínezés](./Kombinatorika%201%20Jegyzet%20-%2003.05.%20III.%20R%C3%89SZ%20-%20P%C3%A1ros%20gr%C3%A1fok%2C%20bonyolults%C3%A1g%20%C3%A9s%20%C3%A9lsz%C3%ADnez%C3%A9s.md#36-szamitasi-bonyolultsag-es-elszinezes)
+  - [33. Gráfszínezések: csúcsszínezés és kromatikus szám](./03.04.%20III.%20R%C3%89SZ%20-%20Cs%C3%BAcssz%C3%ADnez%C3%A9s%20%C3%A9s%20kromatikus%20sz%C3%A1m.md#33-grafszinezesek-csucsszinezes-es-kromatikus-szam)
+  - [34. A kromatikus szám becslései: klikkszám és mohó színezés](./03.04.%20III.%20R%C3%89SZ%20-%20Cs%C3%BAcssz%C3%ADnez%C3%A9s%20%C3%A9s%20kromatikus%20sz%C3%A1m.md#34-a-kromatikus-szam-becslesei-klikkszam-es-moho-szinezes)
+  - [35. Páros gráfok és a 2-színezhetőség](./03.05.%20III.%20R%C3%89SZ%20-%20P%C3%A1ros%20gr%C3%A1fok%2C%20bonyolults%C3%A1g%20%C3%A9s%20%C3%A9lsz%C3%ADnez%C3%A9s.md#35-paros-grafok-es-a-2-szinezhetoseg)
+  - [36. Számítási bonyolultság és élszínezés](./03.05.%20III.%20R%C3%89SZ%20-%20P%C3%A1ros%20gr%C3%A1fok%2C%20bonyolults%C3%A1g%20%C3%A9s%20%C3%A9lsz%C3%ADnez%C3%A9s.md#36-szamitasi-bonyolultsag-es-elszinezes)
 - **Követelmény:** Csúcs-, él- és tartományszínezés; páros gráfok jellemzése ($\chi(G) \le 2 \iff$ nincs páratlan kör — **bizonyítással**); kromatikus szám $\chi(G)$ és élkromatikus szám $\chi'(G)$; alsó korlátok ($\omega(G) \le \chi(G)$, $\Delta(G) \le \chi'(G)$), felső becslés mohó színezéssel ($\chi(G) \le \Delta(G) + 1$ — **bizonyítással**); Brooks és Vizing tételei (**bizonyítás nélkül**).
 
 ### 11. Párosítások
 
 - **Kidolgozás a jegyzetben:**
-  - [47. Párosítások: a Hall-, a Frobenius- és a Tutte-tétel](./Kombinatorika%201%20Jegyzet%20-%2003.09.%20III.%20R%C3%89SZ%20-%20Gr%C3%A1fparam%C3%A9terek%20%C3%A9s%20p%C3%A1ros%C3%ADt%C3%A1sok.md#47-parositasok-a-hall-a-frobenius-es-a-tutte-tetel)
-  - [48. A deficites Hall-tétel és a Kőnig-tétel](./Kombinatorika%201%20Jegyzet%20-%2003.10.%20III.%20R%C3%89SZ%20-%20Deficites%20Hall-t%C3%A9tel%2C%20K%C5%91nig-t%C3%A9tel%20%C3%A9s%20stabil%20p%C3%A1ros%C3%ADt%C3%A1sok.md#48-a-deficites-hall-tetel-es-a-konig-tetel)
-  - [49. Stabil párosítások](./Kombinatorika%201%20Jegyzet%20-%2003.10.%20III.%20R%C3%89SZ%20-%20Deficites%20Hall-t%C3%A9tel%2C%20K%C5%91nig-t%C3%A9tel%20%C3%A9s%20stabil%20p%C3%A1ros%C3%ADt%C3%A1sok.md#49-stabil-parositasok)
+  - [47. Párosítások: a Hall-, a Frobenius- és a Tutte-tétel](./03.09.%20III.%20R%C3%89SZ%20-%20Gr%C3%A1fparam%C3%A9terek%20%C3%A9s%20p%C3%A1ros%C3%ADt%C3%A1sok.md#47-parositasok-a-hall-a-frobenius-es-a-tutte-tetel)
+  - [48. A deficites Hall-tétel és a Kőnig-tétel](./03.10.%20III.%20R%C3%89SZ%20-%20Deficites%20Hall-t%C3%A9tel%2C%20K%C5%91nig-t%C3%A9tel%20%C3%A9s%20stabil%20p%C3%A1ros%C3%ADt%C3%A1sok.md#48-a-deficites-hall-tetel-es-a-konig-tetel)
+  - [49. Stabil párosítások](./03.10.%20III.%20R%C3%89SZ%20-%20Deficites%20Hall-t%C3%A9tel%2C%20K%C5%91nig-t%C3%A9tel%20%C3%A9s%20stabil%20p%C3%A1ros%C3%ADt%C3%A1sok.md#49-stabil-parositasok)
 - **Követelmény:** Teljes és részleges párosítás tetszőleges gráfban; páros gráf; Frobenius-tétel; Kőnig tétele $r$-reguláris páros gráfokról (és kapcsolata az élkromatikus számmal: $\chi'(G) = \Delta(G)$ páros gráfokban); Hall-feltétel és Hall-tétel — **bizonyítással**; javító utak, majdnem javító utak (= a jegyzetben *javító út kezdemények*), maximális párosítást kereső algoritmus; Tutte-tétel (**triviális irány bizonyítással, nemtriviális irány bizonyítás nélkül**); deficites Hall-tétel; stabil párosítások (Gale–Shapley-algoritmus).
 
 ### 12. Gráfparaméterek
 
 - **Kidolgozás a jegyzetben:**
-  - [46. Gráfparaméterek: független és lefogó halmazok](./Kombinatorika%201%20Jegyzet%20-%2003.09.%20III.%20R%C3%89SZ%20-%20Gr%C3%A1fparam%C3%A9terek%20%C3%A9s%20p%C3%A1ros%C3%ADt%C3%A1sok.md#46-grafparameterek-fuggetlen-es-lefogo-halmazok)
-  - [Kőnig tétele: $\nu = \tau$ páros gráfokban](./Kombinatorika%201%20Jegyzet%20-%2003.10.%20III.%20R%C3%89SZ%20-%20Deficites%20Hall-t%C3%A9tel%2C%20K%C5%91nig-t%C3%A9tel%20%C3%A9s%20stabil%20p%C3%A1ros%C3%ADt%C3%A1sok.md#konig-tetele-paros-grafokban)
+  - [46. Gráfparaméterek: független és lefogó halmazok](./03.09.%20III.%20R%C3%89SZ%20-%20Gr%C3%A1fparam%C3%A9terek%20%C3%A9s%20p%C3%A1ros%C3%ADt%C3%A1sok.md#46-grafparameterek-fuggetlen-es-lefogo-halmazok)
+  - [Kőnig tétele: $\nu = \tau$ páros gráfokban](./03.10.%20III.%20R%C3%89SZ%20-%20Deficites%20Hall-t%C3%A9tel%2C%20K%C5%91nig-t%C3%A9tel%20%C3%A9s%20stabil%20p%C3%A1ros%C3%ADt%C3%A1sok.md#konig-tetele-paros-grafokban)
 - **Követelmény:** Független ponthalmaz, éleket lefogó ponthalmaz (egymás komplementerei!), független élhalmaz (párosítás), pontokat lefedő élhalmaz (pontosan akkor létezik, ha nincs izolált csúcs); $\alpha, \tau, \nu, \rho$ definíciója és a köztük fennálló egyenlőtlenségek ($\nu \le \tau$, $\alpha \le \rho$); Gallai két tétele ($\alpha + \tau = n$, ill. izolált csúcs nélkül $\nu + \rho = n$) — **bizonyítással**; Kőnig tétele ($\nu = \tau$, és izolált csúcs nélkül $\alpha = \rho$ páros gráfokban) — **bizonyítással**.
 
 ### 13. Többszörös összefüggőség
 
 - **Kidolgozás a jegyzetben:**
-  - [50. Menger tételei](./Kombinatorika%201%20Jegyzet%20-%2004.01.%20IV.%20R%C3%89SZ%20-%20T%C3%B6bbsz%C3%B6r%C3%B6s%20%C3%B6sszef%C3%BCgg%C5%91s%C3%A9g%20%C3%A9s%20Menger%20t%C3%A9telei.md#50-menger-tetelei)
-  - [51. Többszörös összefüggőség](./Kombinatorika%201%20Jegyzet%20-%2004.01.%20IV.%20R%C3%89SZ%20-%20T%C3%B6bbsz%C3%B6r%C3%B6s%20%C3%B6sszef%C3%BCgg%C5%91s%C3%A9g%20%C3%A9s%20Menger%20t%C3%A9telei.md#51-tobbszoros-osszefuggoseg)
+  - [50. Menger tételei](./04.01.%20IV.%20R%C3%89SZ%20-%20T%C3%B6bbsz%C3%B6r%C3%B6s%20%C3%B6sszef%C3%BCgg%C5%91s%C3%A9g%20%C3%A9s%20Menger%20t%C3%A9telei.md#50-menger-tetelei)
+  - [51. Többszörös összefüggőség](./04.01.%20IV.%20R%C3%89SZ%20-%20T%C3%B6bbsz%C3%B6r%C3%B6s%20%C3%B6sszef%C3%BCgg%C5%91s%C3%A9g%20%C3%A9s%20Menger%20t%C3%A9telei.md#51-tobbszoros-osszefuggoseg)
 - **Követelmény:** Menger tétele két pont közötti éldiszjunkt, illetve belső pontjaikban diszjunkt utak maximális számáról (**bizonyítás nélkül**, pontos fogalmak és kimondás!); $k$-szoros csúcs- és élösszefüggőség vs. $\kappa(G)$ és $\kappa'(G)$ definíciója (mi a különbség: $K_n$ és az „legalább $k$” vs. „pontosan $\kappa$”); $\kappa(G) \le \kappa'(G) \le \delta(G)$; útjellemzés (Whitney-tétel Mengerből); kétszeres összefüggőség és bármely két ponton / élen átmenő kör létezése.
 
 ### 14. Lineáris rekurziók
 
 - **Kidolgozás a jegyzetben:**
-  - [10. A Fibonacci-sorozat](./Kombinatorika%201%20Jegyzet%20-%2002.01.%20II.%20R%C3%89SZ%20-%20Keres%C3%A9s%20%C3%A9s%20line%C3%A1ris%20rekurzi%C3%B3k.md#10-a-fibonacci-sorozat)
-  - [11. Lineáris rekurziók: a mértani sorozat ötlete](./Kombinatorika%201%20Jegyzet%20-%2002.01.%20II.%20R%C3%89SZ%20-%20Keres%C3%A9s%20%C3%A9s%20line%C3%A1ris%20rekurzi%C3%B3k.md#11-linearis-rekurziok-a-mertani-sorozat-otlete)
-  - [12. Az általános másodrendű lineáris rekurzió](./Kombinatorika%201%20Jegyzet%20-%2002.01.%20II.%20R%C3%89SZ%20-%20Keres%C3%A9s%20%C3%A9s%20line%C3%A1ris%20rekurzi%C3%B3k.md#12-az-altalanos-masodrendu-linearis-rekurzio)
-  - [13. A lépcsőmászás feladata](./Kombinatorika%201%20Jegyzet%20-%2002.01.%20II.%20R%C3%89SZ%20-%20Keres%C3%A9s%20%C3%A9s%20line%C3%A1ris%20rekurzi%C3%B3k.md#13-a-lepcsomaszas-feladata)
+  - [10. A Fibonacci-sorozat](./02.01.%20II.%20R%C3%89SZ%20-%20Keres%C3%A9s%20%C3%A9s%20line%C3%A1ris%20rekurzi%C3%B3k.md#10-a-fibonacci-sorozat)
+  - [11. Lineáris rekurziók: a mértani sorozat ötlete](./02.01.%20II.%20R%C3%89SZ%20-%20Keres%C3%A9s%20%C3%A9s%20line%C3%A1ris%20rekurzi%C3%B3k.md#11-linearis-rekurziok-a-mertani-sorozat-otlete)
+  - [12. Az általános másodrendű lineáris rekurzió](./02.01.%20II.%20R%C3%89SZ%20-%20Keres%C3%A9s%20%C3%A9s%20line%C3%A1ris%20rekurzi%C3%B3k.md#12-az-altalanos-masodrendu-linearis-rekurzio)
+  - [13. A lépcsőmászás feladata](./02.01.%20II.%20R%C3%89SZ%20-%20Keres%C3%A9s%20%C3%A9s%20line%C3%A1ris%20rekurzi%C3%B3k.md#13-a-lepcsomaszas-feladata)
 - **Követelmény:** Fibonacci-számok (rekurzió, Binet-féle explicit képlet, azonosságok); állandó együtthatós lineáris rekurziók megoldása mértani sorozatok lineáris kombinációjaként, karakterisztikus egyenlet, többszörös gyökök ($n q^n$, $n^2 q^n$, …); ötletek a rekurzió felállítására (első/utolsó lépés szerinti esetszétválasztás).
 
 ### 15. Catalan-számok
 
 - **Kidolgozás a jegyzetben:**
-  - [14. Rácsutak és a tükrözési elv](./Kombinatorika%201%20Jegyzet%20-%2002.02.%20II.%20R%C3%89SZ%20-%20R%C3%A1csutak%20%C3%A9s%20a%20Catalan-sz%C3%A1mok.md#14-racsutak-es-a-tukrozesi-elv)
-  - [15. A Catalan-számok](./Kombinatorika%201%20Jegyzet%20-%2002.02.%20II.%20R%C3%89SZ%20-%20R%C3%A1csutak%20%C3%A9s%20a%20Catalan-sz%C3%A1mok.md#15-a-catalan-szamok)
-  - [16. A Catalan-számok rekurziója és alkalmazásai](./Kombinatorika%201%20Jegyzet%20-%2002.03.%20II.%20R%C3%89SZ%20-%20A%20Catalan-sz%C3%A1mok%20alkalmaz%C3%A1sai%20%C3%A9s%20%C3%B6sszefoglal%C3%A1s.md#16-a-catalan-szamok-rekurzioja-es-alkalmazasai)
+  - [14. Rácsutak és a tükrözési elv](./02.02.%20II.%20R%C3%89SZ%20-%20R%C3%A1csutak%20%C3%A9s%20a%20Catalan-sz%C3%A1mok.md#14-racsutak-es-a-tukrozesi-elv)
+  - [15. A Catalan-számok](./02.02.%20II.%20R%C3%89SZ%20-%20R%C3%A1csutak%20%C3%A9s%20a%20Catalan-sz%C3%A1mok.md#15-a-catalan-szamok)
+  - [16. A Catalan-számok rekurziója és alkalmazásai](./02.03.%20II.%20R%C3%89SZ%20-%20A%20Catalan-sz%C3%A1mok%20alkalmaz%C3%A1sai%20%C3%A9s%20%C3%B6sszefoglal%C3%A1s.md#16-a-catalan-szamok-rekurzioja-es-alkalmazasai)
 - **Követelmény:** Tükrözési elv, „Sor a pénztárnál” kétféle grafikus szemléltetése (rácsút / ferde út), $+1/{-}1$ sorozatok; explicit képlet $C_n = \frac{1}{n+1}\binom{2n}{n}$ levezetése; rekurzió $C_{n+1} = \sum_{k=0}^n C_k C_{n-k}$; nevezetes feladatok (konvex $(n+2)$-szög háromszögelése, helyes zárójelezések, teljes bináris fák, nem metsző húrok — legalább egy példán a rekurzió felírásának bizonyítása).
 
 ### 16. Ramsey-tételkör
 
 - **Kidolgozás a jegyzetben:**
-  - [52. Ramsey tétele](./Kombinatorika%201%20Jegyzet%20-%2004.02.%20IV.%20R%C3%89SZ%20-%20Ramsey-t%C3%A9telek.md#52-ramsey-tetele)
-  - [53. Többszínű Ramsey-tételek és a Schur-tétel](./Kombinatorika%201%20Jegyzet%20-%2004.02.%20IV.%20R%C3%89SZ%20-%20Ramsey-t%C3%A9telek.md#53-tobbszinu-ramsey-tetelek-es-a-schur-tetel)
+  - [52. Ramsey tétele](./04.02.%20IV.%20R%C3%89SZ%20-%20Ramsey-t%C3%A9telek.md#52-ramsey-tetele)
+  - [53. Többszínű Ramsey-tételek és a Schur-tétel](./04.02.%20IV.%20R%C3%89SZ%20-%20Ramsey-t%C3%A9telek.md#53-tobbszinu-ramsey-tetelek-es-a-schur-tetel)
 - **Követelmény:** Ramsey tétele (teljes/üres részgráf és 2-élszínezés alakban); $R(k, \ell)$ definíciója; $R(3, 3) = 6$; $R(k, \ell) \le R(k - 1, \ell) + R(k, \ell - 1)$ és a $\binom{k+\ell-2}{k-1}$ felső becslés — **bizonyítással**; konkrét színezés mint alsó becslés (pl. $R(3, 4) = 9$, $R(4, 4) = 18$); többszínű Ramsey-tételek ($R(3, 3, 3) \le 17$, $R(3, \dots, 3)$ becslés, színösszevonás); Schur tétele ($x + y = z$ egyszínű megoldása) — **bizonyítással**.
 
 ### 17. Turán-tételkör
 
 - **Kidolgozás a jegyzetben:**
-  - [54. Extremális kérdések: a Mantel-tétel](./Kombinatorika%201%20Jegyzet%20-%2004.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#54-extremalis-kerdesek-a-mantel-tetel)
-  - [55. Turán tétele](./Kombinatorika%201%20Jegyzet%20-%2004.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#55-turan-tetele)
+  - [54. Extremális kérdések: a Mantel-tétel](./04.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#54-extremalis-kerdesek-a-mantel-tetel)
+  - [55. Turán tétele](./04.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#55-turan-tetele)
 - **Követelmény:** Mantel tétele ($e \le \lfloor n^2/4 \rfloor$) és az egyenlőség esete ($K_{\lfloor n/2\rfloor, \lceil n/2\rceil}$) — **bizonyítással**; felső becslés $C_4$-mentes gráfok élszámára; (teljes) $r$-osztályú gráf és a $T(n, r)$ Turán-gráf definíciója; az $r$-osztályú gráfok között $T(n, r)$ élszáma a legnagyobb; Turán tétele kizárt $K_{r+1}$ részgráfra (**bizonyítás nélkül**, bár a jegyzetben a bizonyítás is megtalálható).
 
 ### 18. Halmazrendszerek és lineáris algebrai módszer
 
 - **Kidolgozás a jegyzetben:**
-  - [56. Halmazrendszerek: a Sperner-tétel és az LYM-egyenlőtlenség](./Kombinatorika%201%20Jegyzet%20-%2004.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#56-halmazrendszerek-a-sperner-tetel-es-az-lym-egyenlotlenseg)
-  - [57. A Sperner-tétel második bizonyítása: láncok és párosítások](./Kombinatorika%201%20Jegyzet%20-%2004.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#57-a-sperner-tetel-masodik-bizonyitasa-lancok-es-parositasok)
-  - [58. Metsző halmazrendszerek: az Erdős–Ko–Rado-tétel](./Kombinatorika%201%20Jegyzet%20-%2004.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#58-metszo-halmazrendszerek-az-erdos-ko-rado-tetel)
-  - [60. Lineáris algebrai bizonyítások](./Kombinatorika%201%20Jegyzet%20-%2004.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#60-linearis-algebrai-bizonyitasok)
+  - [56. Halmazrendszerek: a Sperner-tétel és az LYM-egyenlőtlenség](./04.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#56-halmazrendszerek-a-sperner-tetel-es-az-lym-egyenlotlenseg)
+  - [57. A Sperner-tétel második bizonyítása: láncok és párosítások](./04.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#57-a-sperner-tetel-masodik-bizonyitasa-lancok-es-parositasok)
+  - [58. Metsző halmazrendszerek: az Erdős–Ko–Rado-tétel](./04.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#58-metszo-halmazrendszerek-az-erdos-ko-rado-tetel)
+  - [60. Lineáris algebrai bizonyítások](./04.03.%20IV.%20R%C3%89SZ%20-%20Extrem%C3%A1lis%20gr%C3%A1felm%C3%A9let%20%C3%A9s%20halmazrendszerek.md#60-linearis-algebrai-bizonyitasok)
 - **Követelmény:** Sperner-rendszer definíciója, LYM-egyenlőtlenség és Sperner tétele ($\le \binom{n}{\lfloor n/2 \rfloor}$) — **bizonyítással**; a Sperner-tétel 2. bizonyítása láncfelbontással / párosítással; metsző halmazrendszer és Erdős–Ko–Rado tétele ($k \le n/2 \implies |\mathcal{F}| \le \binom{n-1}{k-1}$, Katona ciklikus bizonyítása); lineáris algebrai bizonyítások kombinatorikus állításokra (pl. Fisher-egyenlőtlenség, páros/páratlan városok).
 
 ---

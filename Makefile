@@ -9,7 +9,7 @@
 PANDOC     ?= pandoc
 PDF_ENGINE ?= xelatex
 SIZES      ?= a4 a5 a6
-HASHES     := hashes
+HASHES     := hashes.csv
 
 GEOMETRY_a4 ?= a4paper,top=16mm,bottom=18mm,left=16mm,right=16mm,footskip=8mm
 GEOMETRY_a5 ?= a5paper,top=11mm,bottom=13mm,left=11mm,right=11mm,footskip=6mm
@@ -52,7 +52,7 @@ concat:
 	done
 
 render:
-	@touch "$(HASHES)"; \
+	@[ -s "$(HASHES)" ] || printf 'size,file,sha256\n' > "$(HASHES)"; \
 	for size in $(SIZES); do \
 	  case "$$size" in \
 	    a4) geom="$(GEOMETRY_a4)" ;; \
@@ -68,8 +68,7 @@ render:
 	    src="$${src#./}"; \
 	    dest="out/$$size/$${src%.md}.pdf"; \
 	    hash="$$(sha256sum "$$src" | awk '{print $$1}')"; \
-	    key="$$size:$$src"; \
-	    prev="$$(awk -F'\t' -v k="$$key" '$$1 == k {print $$2}' "$(HASHES)")"; \
+	    prev="$$(awk -F',' -v s="$$size" -v f="$$src" 'NR > 1 && $$1 == s && $$2 == f {print $$3}' "$(HASHES)")"; \
 	    if [ -z "$(FILE)" ] && [ -f "$$dest" ] && [ "$$prev" = "$$hash" ]; then \
 	      echo "==> SKIP (unchanged) $$dest"; \
 	      continue; \
@@ -81,8 +80,11 @@ render:
 	      -V title-meta="$$(basename "$$src" .md)" \
 	      -V geometry:"$$geom" \
 	      $(PANDOC_FLAGS) || exit 1; \
-	    awk -F'\t' -v k="$$key" '$$1 != k' "$(HASHES)" > "$(HASHES).tmp"; \
-	    printf '%s\t%s\n' "$$key" "$$hash" >> "$(HASHES).tmp"; \
+	    { printf 'size,file,sha256\n'; \
+	      { awk -F',' -v s="$$size" -v f="$$src" 'NR > 1 && !($$1 == s && $$2 == f)' "$(HASHES)"; \
+	        printf '%s,%s,%s\n' "$$size" "$$src" "$$hash"; \
+	      } | LC_ALL=C sort; \
+	    } > "$(HASHES).tmp"; \
 	    mv "$(HASHES).tmp" "$(HASHES)"; \
 	  done || exit 1; \
 	done
