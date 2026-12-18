@@ -482,7 +482,7 @@
         const resolved = resolveRelativePath(currentFile, pathPart);
         const hashSuffix = hashPart ? `#${hashPart}` : '';
         link.dataset.mdHref = href;
-        link.setAttribute('href', `index.html?uri=${encodeURIComponent(resolved)}${hashSuffix}`);
+        link.setAttribute('href', `index.html?uri=${encodeRepoPath(resolved)}${hashSuffix}`);
       }
     });
   }
@@ -718,6 +718,34 @@
     });
   }
 
+  function normalizeViewerUrl(params) {
+    if (typeof history.replaceState !== 'function') return;
+    const search = window.location.search;
+    if (!/%2f/i.test(search) || !params.has('uri')) return;
+
+    const cleanParts = [];
+    for (const [key, value] of params.entries()) {
+      if (key === 'uri') {
+        cleanParts.push(`uri=${encodeRepoPath(value)}`);
+      } else {
+        cleanParts.push(`${encodeURIComponent(key)}=${encodeURIComponent(value)}`);
+      }
+    }
+
+    const cleanSearch = `?${cleanParts.join('&')}`;
+    if (cleanSearch !== search) {
+      try {
+        history.replaceState(
+          history.state,
+          '',
+          `${window.location.pathname}${cleanSearch}${window.location.hash}`
+        );
+      } catch {
+        // Ignore SecurityError on restricted origins (e.g. file://).
+      }
+    }
+  }
+
   function init() {
     const crumbEl = document.getElementById('crumb');
     const statusEl = document.getElementById('status');
@@ -768,6 +796,7 @@
     }
 
     const params = new URLSearchParams(window.location.search);
+    normalizeViewerUrl(params);
     const currentFile = params.get('uri') || DEFAULT_DOCUMENT;
     loadDocument(currentFile);
   }
