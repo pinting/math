@@ -207,8 +207,10 @@ Email: [astameteo@posteo.net](mailto:astameteo@posteo.net)
 - [16. VIZSGATÉTELEK](Anal%C3%ADzis%201/Jegyzet/16.%20VIZSGAT%C3%89TELEK.md)
 
 ### Gyakorlatok és megoldások
+- [2022 - normál - Vizsga (minta)](Anal%C3%ADzis%201/Gyakorlat/Feladatlapok/2022%20-%20norm%C3%A1l%20-%20Vizsga%20%28minta%29.md) — [megoldások](Anal%C3%ADzis%201/Gyakorlat/Megold%C3%A1sok/2022%20-%20norm%C3%A1l%20-%20Vizsga%20%28minta%29%20megold%C3%A1sok.md)
 - [2022 - normál - ZH 1](Anal%C3%ADzis%201/Gyakorlat/Feladatlapok/2022%20-%20norm%C3%A1l%20-%20ZH%201.md) — [megoldások](Anal%C3%ADzis%201/Gyakorlat/Megold%C3%A1sok/2022%20-%20norm%C3%A1l%20-%20ZH%201%20megold%C3%A1sok.md)
 - [2024 - intenzív - ZH 1 (B)](Anal%C3%ADzis%201/Gyakorlat/Feladatlapok/2024%20-%20intenz%C3%ADv%20-%20ZH%201%20%28B%29.md) — [megoldások](Anal%C3%ADzis%201/Gyakorlat/Megold%C3%A1sok/2024%20-%20intenz%C3%ADv%20-%20ZH%201%20%28B%29%20megold%C3%A1sok.md)
+- [2024 - normál - Vizsga 2](Anal%C3%ADzis%201/Gyakorlat/Feladatlapok/2024%20-%20norm%C3%A1l%20-%20Vizsga%202.md) — [megoldások](Anal%C3%ADzis%201/Gyakorlat/Megold%C3%A1sok/2024%20-%20norm%C3%A1l%20-%20Vizsga%202%20megold%C3%A1sok.md)
 - [2026 - normál - 1. feladatlap](Anal%C3%ADzis%201/Gyakorlat/Feladatlapok/2026%20-%20norm%C3%A1l%20-%201.%20feladatlap.md) — [megoldások](Anal%C3%ADzis%201/Gyakorlat/Megold%C3%A1sok/2026%20-%20norm%C3%A1l%20-%201.%20megold%C3%A1sok.md)
 - [2026 - normál - 2. feladatlap](Anal%C3%ADzis%201/Gyakorlat/Feladatlapok/2026%20-%20norm%C3%A1l%20-%202.%20feladatlap.md) — [megoldások](Anal%C3%ADzis%201/Gyakorlat/Megold%C3%A1sok/2026%20-%20norm%C3%A1l%20-%202.%20megold%C3%A1sok.md)
 - [2026 - normál - 3. feladatlap](Anal%C3%ADzis%201/Gyakorlat/Feladatlapok/2026%20-%20norm%C3%A1l%20-%203.%20feladatlap.md) — [megoldások](Anal%C3%ADzis%201/Gyakorlat/Megold%C3%A1sok/2026%20-%20norm%C3%A1l%20-%203.%20megold%C3%A1sok.md)
