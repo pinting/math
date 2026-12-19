@@ -483,6 +483,11 @@
         const hashSuffix = hashPart ? `#${hashPart}` : '';
         link.dataset.mdHref = href;
         link.setAttribute('href', `index.html?uri=${encodeRepoPath(resolved)}${hashSuffix}`);
+      } else if (pathPart.startsWith('.')) {
+        const resolved = resolveRelativePath(currentFile, pathPart);
+        const hashSuffix = hashPart ? `#${hashPart}` : '';
+        link.dataset.mdHref = href;
+        link.setAttribute('href', `${encodeRepoPath(resolved)}${hashSuffix}`);
       }
     });
   }

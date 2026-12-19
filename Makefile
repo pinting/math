@@ -33,9 +33,10 @@ a4 a5 a6:
 concat:
 	@find . -mindepth 2 -maxdepth 3 \
 	  \( -path './*/Gyakorlat/*' -o -path './*/Jegyzet' -o -path './*/Jegyzet/*' \) \
+	  -not -path './experimental' -not -path './experimental/*' \
 	  -type d | LC_ALL=C sort -V | while IFS= read -r dir; do \
 	  dir="$${dir#./}"; \
-	  [ -n "$$(find "$$dir" -maxdepth 1 -name '*.md' 2>/dev/null)" ] || continue; \
+	  [ -n "$$(find "$$dir" -maxdepth 1 -name '*.md' -not -name 'index.md' 2>/dev/null)" ] || continue; \
 	  subj="$${dir%%/*}"; rest="$${dir#*/}"; kind="$${rest%%/*}"; folder="$${rest##*/}"; \
 	  if [ "$$rest" = "$$kind" ]; then \
 	    target="$$subj/$$subj $$kind.md"; \
@@ -46,7 +47,7 @@ concat:
 	  fi; \
 	  echo "==> $$target"; \
 	  { printf '<!-- Generated file, do not edit! Source: %s/, regenerate with: make concat -->\n\n' "$$dir"; \
-	    find "$$dir" -maxdepth 1 -name '*.md' -print0 | LC_ALL=C sort -zV \
+	    find "$$dir" -maxdepth 1 -name '*.md' -not -name 'index.md' -print0 | LC_ALL=C sort -zV \
 	    | xargs -0 awk 'FNR == 1 && NR != 1 { print "" } { print }'; \
 	  } > "$$target"; \
 	done
@@ -63,7 +64,7 @@ render:
 	  if [ -n "$(FILE)" ]; then \
 	    printf '%s\n' "$(FILE)"; \
 	  else \
-	    find . -mindepth 2 -maxdepth 2 -name '*.md' -not -path './.*' -not -path './out/*' | LC_ALL=C sort -V; \
+	    find . -mindepth 2 -maxdepth 2 -name '*.md' -not -name 'index.md' -not -path './.*' -not -path './out/*' -not -path './experimental/*' | LC_ALL=C sort -V; \
 	  fi | while IFS= read -r src; do \
 	    src="$${src#./}"; \
 	    dest="out/$$size/$${src%.md}.pdf"; \
