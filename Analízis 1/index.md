@@ -31,7 +31,7 @@
   - Algoritmikus példa: [Differenciálegyenletek: iránymező](../algorithms/differencialegyenletek-iranymezo.html)
 - [15. UTÓSZÓ](./Jegyzet/15.%20UT%C3%93SZ%C3%93.md)
 - [16. VIZSGATÉTELEK](./Jegyzet/16.%20VIZSGAT%C3%89TELEK.md)
-- [17. PUSKA](./Anal%C3%ADzis%201%20Puska.md)
+- [17. PUSKA](./Jegyzet/17.%20PUSKA.md)
 
 ## Gyakorlatok és megoldások
 - [2022 - normál - Vizsga (minta)](./Gyakorlat/Feladatlapok/2022%20-%20norm%C3%A1l%20-%20Vizsga%20%28minta%29.md) — [megoldások](./Gyakorlat/Megold%C3%A1sok/2022%20-%20norm%C3%A1l%20-%20Vizsga%20%28minta%29%20megold%C3%A1sok.md)
