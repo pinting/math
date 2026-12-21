@@ -206,7 +206,7 @@ c) Mutasson két különböző okból adódó példát arra, amikor a L'Hospital
    - *Miért nem alkalmazható a L'Hospital-szabály?*
      A tört $\left[\frac{0}{0}\right]$ alakú, és a $0$ egy pontozott környezetében $g'(x) = \cos x \neq 0$, azonban a deriváltak hányadosa:
      $$\frac{f'(x)}{g'(x)} = \frac{2x\sin\frac{1}{x} - \cos\frac{1}{x}}{\cos x}.$$
-     Mivel $x \to 0$ esetén $2x\sin\frac{1}{x} \to 0$ és $\cos x \to 1$, viszont $\cos\frac{1}{x}$ a $[-1, 1]$ intervallumban oszcillál (az $x_n = \frac{1}{2n\pi}$ sorozaton $-1$, az $y_n = \frac{1}{(2n+1)\pi}$ sorozaton $+1$ adódik), ezért **$\displaystyle\lim_{x \to 0} \frac{f'(x)}{g'(x)}$ nem létezik**. Így a L'Hospital-szabály alkalmazásának feltétele sérül.
+     Mivel $x \to 0$ esetén $2x\sin\frac{1}{x} \to 0$ és $\cos x \to 1$, viszont $-\cos\frac{1}{x}$ a $[-1, 1]$ intervallumban oszcillál (az $x_n = \frac{1}{2n\pi}$ sorozaton $\cos\frac{1}{x_n} = +1$, így $\frac{f'(x_n)}{g'(x_n)} \to -1$, míg az $y_n = \frac{1}{(2n+1)\pi}$ sorozaton $\cos\frac{1}{y_n} = -1$, így $\frac{f'(y_n)}{g'(y_n)} \to +1$ adódik), ezért **$\displaystyle\lim_{x \to 0} \frac{f'(x)}{g'(x)}$ nem létezik**. Így a L'Hospital-szabály alkalmazásának feltétele sérül.
    - *A határérték kiszámítása:*
      Írjuk át szorzat alakba ($x \neq 0$):
      $$\frac{x^2 \sin\frac{1}{x}}{\sin x} = \frac{x}{\sin x} \cdot x\sin\frac{1}{x}.$$
@@ -382,9 +382,9 @@ Mivel $f \in C[0, 1]$, $f(0) = 0$, $f(1) = 1$ és $f(x) \in [0, 1]$, a Bolzano�
 Legyen $[a, b] \subset [0, 1]$, $a < b$. Válasszunk $k$-t úgy, hogy $\frac{2}{6^k} \le b - a$; ekkor létezik egy $k$-adik szintű $T_k = [a_k, b_k] \times [c_k, d_k]$ téglalap, amelyre $[a_k, b_k] \subset [a, b]$. A $T_k$-n belüli $6$ altéglalap osztópontjait $a_k = t_0 < t_1 < \dots < t_6 = b_k$-val jelölve a megjelölt sarkok értékei vagy $f(t_0) = c_k < f(t_2) = d_k > f(t_4) = c_k$, vagy (tükrözött esetben) $f(t_0) = d_k > f(t_2) = c_k < f(t_4) = d_k$. Egyik esetben sem monoton $f$ az $[a_k, b_k]$-n, tehát $[a, b]$-n sem.
 
 **4. Sehol sem differenciálható:**
-Tegyük fel indirekt, hogy valamely $\xi \in (0, 1)$ pontban létezik a véges $f'(\xi)$ derivált. Ekkor $\varepsilon = 1$-hez létezik $\delta > 0$, hogy $|x - \xi| < \delta$ esetén
+Tegyük fel indirekt, hogy valamely $\xi \in (0, 1)$ pontban létezik a véges $f'(\xi)$ derivált. Ekkor $\varepsilon = 1$-hez létezik $\delta > 0$, hogy minden $x \in [0, 1]$, $0 < |x - \xi| < \delta$ esetén
 $$\left|\frac{f(x) - f(\xi)}{x - \xi} - f'(\xi)\right| < 1 \implies |f(x) - f(\xi)| \le M|x - \xi|,$$
-ahol $M := |f'(\xi)| + 1 > 0$. Válasszunk $k \in \mathbb{N}$-et úgy, hogy egyszerre teljesüljön $\frac{1}{6^k} < \delta$ és $2^k > M$ (azaz $M \cdot \frac{1}{4^k} < \frac{1}{2^k}$), és legyen $T_k = [a_k, b_k] \times [c_k, d_k]$ egy olyan $k$-adik szintű téglalap, amelyre $\xi \in [a_k, b_k]$. Mivel $b_k - a_k = \frac{1}{6^k} < \delta$, azért $a_k, b_k \in (\xi - \delta, \xi + \delta)$, és a háromszög-egyenlőtlenséggel:
+ahol $M := |f'(\xi)| + 1 > 0$ (és az $|f(x) - f(\xi)| \le M|x - \xi|$ egyenlőtlenség $x = \xi$-re is triviálisan teljesül). Válasszunk $k \in \mathbb{N}$-et úgy, hogy egyszerre teljesüljön $\frac{1}{6^k} < \delta$ és $2^k > M$ (azaz $M \cdot \frac{1}{4^k} < \frac{1}{2^k}$), és legyen $T_k = [a_k, b_k] \times [c_k, d_k]$ egy olyan $k$-adik szintű téglalap, amelyre $\xi \in [a_k, b_k]$. Mivel $b_k - a_k = \frac{1}{6^k} < \delta$, azért $a_k, b_k \in (\xi - \delta, \xi + \delta)$, és a háromszög-egyenlőtlenséggel:
 $$|f(b_k) - f(a_k)| \le |f(b_k) - f(\xi)| + |f(\xi) - f(a_k)| \le M(b_k - \xi) + M(\xi - a_k) = M(b_k - a_k) = \frac{M}{6^k} < \frac{M}{4^k} < \frac{1}{2^k}.$$
 Másrészt $T_k$ két átellenes megjelölt sarka rajta van $f$ grafikonján, így $|f(b_k) - f(a_k)| = d_k - c_k = \frac{1}{2^k}$, ami ellentmondás! (A $\xi = 0$ és $\xi = 1$ végpontokra a féloldali deriváltaknál ugyanígy ellentmondást kapunk a $[0, \frac{1}{6^k}]$ és $[\frac{6^k-1}{6^k}, 1]$ téglalapokkal.)
 
@@ -392,7 +392,7 @@ Másrészt $T_k$ két átellenes megjelölt sarka rajta van $f$ grafikonján, í
 Legyen $y_0 \in [0, 1]$. Az $1$-es szint téglalapjai közül:
 - ha $y_0 \in \left[0, \frac{1}{2}\right]$, akkor $R_1$ és $R_4$;
 - ha $y_0 \in \left(\frac{1}{2}, 1\right]$, akkor $R_2$ és $R_6$
-olyan két zárt téglalap, amelyek $y$-vetülete tartalmazza $y_0$-t, míg $x$-vetületeik **diszjunkt** zárt intervallumok! Ugyanez a kettéágazás minden $T_n = I_{y_0, \omega_n} \times [c_n, d_n]$ ($y_0 \in [c_n, d_n]$) téglalapon belül megismételhető (akár eredeti, akár tükrözött állású $T_n$ esetén az $1$-es és $4$-es, ill. a $2$-es és $6$-os altéglalapok diszjunkt $x$-vetületűek).
+olyan két zárt téglalap, amelyek $y$-vetülete tartalmazza $y_0$-t, míg $x$-vetületeik **diszjunkt** zárt intervallumok! Ugyanez a kettéágazás minden $T_n = I_{y_0, \omega|_n} \times [c_n, d_n]$ ($y_0 \in [c_n, d_n]$) téglalapon belül megismételhető (akár eredeti, akár tükrözött állású $T_n$ esetén az $1$-es és $4$-es, ill. a $2$-es és $6$-os altéglalapok diszjunkt $x$-vetületűek).
 
 Így minden végtelen $\omega = (\omega_1, \omega_2, \dots) \in \{0, 1\}^{\mathbb{N}}$ sorozathoz indukcióval kapunk egy $I_{y_0, \omega|_1} \supset I_{y_0, \omega|_2} \supset \dots$ egymásba skatulyázott zárt intervallumsorozatot, amelynek hossza $\frac{1}{6^n} \to 0$. A Cantor-tétel szerint metszetük egyetlen $\{x(\omega)\}$ pont, és mivel $(x(\omega), y_0) \in F_n$ minden $n$-re, ezért $f(x(\omega)) = y_0$. Ha $\omega \neq \omega'$, akkor az első eltérő $n$ indexnél $I_{y_0, \omega|_n} \cap I_{y_0, \omega'|_n} = \emptyset$, tehát $x(\omega) \neq x(\omega')$. Mivel $\omega \mapsto x(\omega)$ injektív leképezés a kontinuum számosságú $\{0, 1\}^{\mathbb{N}}$ halmazból $f^{-1}(y_0) \subseteq [0, 1]$-be, ezért $f^{-1}(y_0)$ kontinuum számosságú. $\blacksquare$
 

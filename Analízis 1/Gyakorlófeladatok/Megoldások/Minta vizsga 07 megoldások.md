@@ -142,13 +142,13 @@ Tehát $b_n = a_{\varphi(n)} \to a$. *(Ugyanez a gondolatmenet a $B(\pm\infty, K
   - Ha $a > 1$: **szigorúan monoton növekedő** $\mathbb{R}$-en ($x_1 < x_2 \implies a^{x_1} < a^{x_2}$; igazolás: válasszunk $x_1 < r_1 < r_2 < x_2$ racionális számokat, ekkor $a^{x_1} \le a^{r_1} < a^{r_2} \le a^{x_2}$).
   - Ha $0 < a < 1$: **szigorúan monoton csökkenő** $\mathbb{R}$-en (hiszen $a^x = (1/a)^{-x}$, ahol $1/a > 1$).
 - **Folytonosság bizonyításának gondolatmenete ($a > 1$):**
-  A valós kitevős hatvány definíciója szerint $a^x = \sup\{a^r : r \in \mathbb{Q}, r \le x\} = \inf\{a^s : s \in \mathbb{Q}, s \ge x\}$. Legyen $x_n \to x$ és $\varepsilon > 0$. A szuprémum és infimum $\varepsilon$-os jellemzése miatt léteznek $r < x < s$ racionális számok úgy, hogy
+  A valós kitevős hatvány definíciója szerint $a^x = \sup\{a^r : r \in \mathbb{Q},\ r < x\} = \inf\{a^s : s \in \mathbb{Q},\ s > x\}$ (szigorú egyenlőtlenségekkel!). Legyen $x_n \to x$ és $\varepsilon > 0$. A szuprémum és infimum $\varepsilon$-os jellemzése miatt léteznek $r < x < s$ racionális számok úgy, hogy
   $$a^x - \varepsilon < a^r \qquad \text{és} \qquad a^s < a^x + \varepsilon.$$
   Mivel $x_n \to x$, egy $n_0$ küszöbtől kezdve $r < x_n < s$, így a monotonitás miatt $a^x - \varepsilon < a^r < a^{x_n} < a^s < a^x + \varepsilon$, azaz $|a^{x_n} - a^x| < \varepsilon$. Az átviteli elv szerint $x \mapsto a^x$ folytonos $\mathbb{R}$-en. ($0 < a < 1$-re $a^x = 1/(1/a)^x$ miatt folytonos.)
 - **Határértékek $\pm\infty$-ben:**
   - $a > 1$: mivel $a^n \to +\infty$ ($n \in \mathbb{N}$) és $a^x$ növekedő, $\displaystyle\lim_{x \to +\infty} a^x = +\infty$; továbbá $a^x = \frac{1}{a^{-x}}$ miatt $\displaystyle\lim_{x \to -\infty} a^x = 0$.
   - $0 < a < 1$: $\displaystyle\lim_{x \to +\infty} a^x = 0$ és $\displaystyle\lim_{x \to -\infty} a^x = +\infty$.
-- **Értékkészlet:** Mivel $f$ folytonos a $\mathbb{R}$ intervallumon, képe a Bolzano–Darboux-tétel szerint intervallum; mivel $a^x > 0$ és határértékei $0$ és $+\infty$, az értékkészlet mindkét esetben $R(f) = (0, +\infty)$.
+- **Értékkészlet:** Mivel $f$ folytonos az $\mathbb{R}$ intervallumon, képe a Bolzano–Darboux-tétel szerint intervallum; mivel $a^x > 0$ és határértékei $0$ és $+\infty$, az értékkészlet mindkét esetben $R(f) = (0, +\infty)$.
 
 #### 2. A hatványfüggvény: $g(x) = x^\alpha$ ($x > 0$, $\alpha \in \mathbb{R}$, $D(g) = (0, +\infty)$)
 
@@ -157,9 +157,9 @@ Tehát $b_n = a_{\varphi(n)} \to a$. *(Ugyanez a gondolatmenet a $B(\pm\infty, K
   - Ha $\alpha > 0$: **szigorúan monoton növekedő** $(0, +\infty)$-en ($0 < x < y \implies \frac{y}{x} > 1 \implies \left(\frac{y}{x}\right)^\alpha > 1 \implies y^\alpha = \left(\frac{y}{x}\right)^\alpha x^\alpha > x^\alpha$).
   - Ha $\alpha < 0$: **szigorúan monoton csökkenő** $(0, +\infty)$-en (hiszen $x^\alpha = \frac{1}{x^{-\alpha}}$, ahol $-\alpha > 0$).
 - **Folytonosság bizonyításának gondolatmenete ($\alpha > 0$):**
-  Legyen $x_0 > 0$ és $0 < \varepsilon < x_0^\alpha$. Legyen $A = (x_0^\alpha - \varepsilon)^{1/\alpha}$ és $B = (x_0^\alpha + \varepsilon)^{1/\alpha}$. A szigorú monotonitás miatt $A < x_0 < B$, és minden $x \in (A, B)$ esetén $x_0^\alpha - \varepsilon = A^\alpha < x^\alpha < B^\alpha = x_0^\alpha + \varepsilon$. Tehát $\delta = \min\{x_0 - A, B - x_0\} > 0$ megfelel az $\varepsilon$–$\delta$ definíciónak. ($\alpha < 0$-ra $x^\alpha = 1/x^{-\alpha}$ folytonos; alternatívan a logaritmus bevezetése után $x^\alpha = e^{\alpha \log x}$ mint két folytonos függvény kompozíciója azonnal folytonos.)
+  Legyen $x_0 > 0$ és $\varepsilon > 0$; az általánosság megszorítása nélkül feltehető, hogy $0 < \varepsilon < x_0^\alpha$ (ellenkező esetben egy kisebb $\varepsilon' \in (0, x_0^\alpha)$-hoz talált $\delta$ is megfelelő). Legyen $A = (x_0^\alpha - \varepsilon)^{1/\alpha}$ és $B = (x_0^\alpha + \varepsilon)^{1/\alpha}$. A szigorú monotonitás miatt $A < x_0 < B$, és minden $x \in (A, B)$ esetén $x_0^\alpha - \varepsilon = A^\alpha < x^\alpha < B^\alpha = x_0^\alpha + \varepsilon$. Tehát $\delta = \min\{x_0 - A, B - x_0\} > 0$ megfelel az $\varepsilon$–$\delta$ definíciónak. ($\alpha < 0$-ra $x^\alpha = 1/x^{-\alpha}$ folytonos; alternatívan a logaritmus bevezetése után $x^\alpha = e^{\alpha \log x}$ mint két folytonos függvény kompozíciója azonnal folytonos.)
 - **Határértékek és értékkészlet:**
-  - $\alpha > 0$: $\displaystyle\lim_{x \to 0+0} x^\alpha = 0$ (mert $0 < x < \varepsilon^{1/\alpha} \implies x^\alpha < \varepsilon$) és $\displaystyle\lim_{x \to +\infty} x^\alpha = +\infty$ (mert $x > K^{1/\alpha} \implies x^\alpha > K$).
+  - $\alpha > 0$: $\displaystyle\lim_{x \to 0+0} x^\alpha = 0$ (mert $0 < x < \varepsilon^{1/\alpha} \implies x^\alpha < \varepsilon$) és $\displaystyle\lim_{x \to +\infty} x^\alpha = +\infty$ (mert minden $K > 0$-ra $x > K^{1/\alpha} \implies x^\alpha > K$, míg $K \le 0$-ra $x^\alpha > 0 \ge K$ triviális).
   - $\alpha < 0$: $\displaystyle\lim_{x \to 0+0} x^\alpha = +\infty$ és $\displaystyle\lim_{x \to +\infty} x^\alpha = 0$.
   - $\alpha \neq 0$ esetén a Bolzano–Darboux-tétel szerint az értékkészlet $R(g) = (0, +\infty)$. *(Ha $\alpha > 1$, szigorúan konvex; ha $0 < \alpha < 1$, szigorúan konkáv; ha $\alpha < 0$, szigorúan konvex.)*
 

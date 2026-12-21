@@ -344,8 +344,8 @@ S(x_2, x_3) - S(x_1, x_2) &= \left(x_2^2 + x_2 x_3 + x_3^2 - x_2 - x_3\right) - 
 
 1. **A $g(x) = x^k$ függvény konvexitása $[0, +\infty)$-en ($k > 1$ egész):**
    Rögzítsünk egy tetszőleges $a \in [0, +\infty)$ pontot. A differenciahányados ($x \in [0, +\infty) \setminus \{a\}$):
-   $$m_a(x) = \frac{x^k - a^k}{x - a} = \sum_{j=0}^{k-1} a^{k - 1 - j} x^j = x^{k - 1} + a x^{k - 2} + \dots + a^{k - 2} x + a^{k - 1}.$$
-   Mivel $a \ge 0$, $k - 1 \ge 1$, és minden $j \ge 1$-re $x \mapsto x^j$ szigorúan monoton nő $[0, +\infty)$-en, az $m_a(x)$ összeg szigorúan monoton nő $[0, +\infty) \setminus \{a\}$-n. Tehát $g(x) = x^k$ **szigorúan konvex** $[0, +\infty)$-en. *(Megjegyzés: differenciálszámítással $g''(x) = k(k - 1)x^{k - 2} \ge 0$ $[0, +\infty)$-en, amiből szintén adódik a konvexitás.)*
+   $$m_a(x) = \frac{x^k - a^k}{x - a} = x^{k - 1} + a x^{k - 2} + \dots + a^{k - 2} x + a^{k - 1}.$$
+   Mivel $k - 1 \ge 1$, az első tag, $x \mapsto x^{k - 1}$, **szigorúan** monoton nő $[0, +\infty)$-en, míg $a \ge 0$ miatt az összes többi tag (beleértve a konstans $a^{k - 1}$ tagot is) nemnegatív együtthatójú, monoton növekedő függvénye $x$-nek (ha $a = 0$, akkor egyszerűen $m_0(x) = x^{k-1}$). Összegük, $m_a(x)$ tehát szigorúan monoton nő $[0, +\infty) \setminus \{a\}$-n, vagyis $g(x) = x^k$ **szigorúan konvex** $[0, +\infty)$-en. *(Megjegyzés: differenciálszámítással $g''(x) = k(k - 1)x^{k - 2} \ge 0$ $[0, +\infty)$-en, amiből szintén adódik a konvexitás.)*
 
 2. **A Jensen-egyenlőtlenség alkalmazása:**
    Mivel $a_1, \dots, a_n \in [0, +\infty)$ és a $p_1 = p_2 = \dots = p_n = \frac{1}{n} > 0$ súlyok összege $\sum_{i=1}^n p_i = 1$, a többtagú Jensen-egyenlőtlenség szerint:

@@ -314,10 +314,10 @@ $$\frac{n}{\frac{1}{a_1} + \dots + \frac{1}{a_n}} \le \sqrt[n]{a_1 a_2 \cdots a_
 
 #### 2. A Bernoulli-egyenlőtlenség
 
-> **Tétel (Bernoulli-egyenlőtlenség).** Ha $x \ge -1$ valós szám, akkor minden $n \in \mathbb{N}^+$ (sőt $n = 0$) esetén
+> **Tétel (Bernoulli-egyenlőtlenség).** Ha $x \ge -1$ valós szám, akkor minden $n \in \mathbb{N}^+$ esetén (továbbá $x > -1$ esetén $n = 0$-ra is, ill. a $0^0 := 1$ megállapodással $x = -1$, $n = 0$-ra is)
 > $$(1 + x)^n \ge 1 + nx.$$
 
-*Bizonyítás (teljes indukcióval $n$-re):*
+*Bizonyítás (teljes indukcióval $n \in \mathbb{N}^+$-ra; $n = 0$, $x > -1$ esetén $(1 + x)^0 = 1 = 1 + 0 \cdot x$ közvetlenül teljesül):*
 - **Kezdőlépés ($n = 1$):** $(1 + x)^1 = 1 + x = 1 + 1 \cdot x$, egyenlőséggel teljesül.
 - **Indukciós feltevés:** Tegyük fel, hogy valamely $n \in \mathbb{N}^+$ esetén $(1 + x)^n \ge 1 + nx$.
 - **Indukciós lépés ($n \to n + 1$):** Mivel $x \ge -1$, ezért $1 + x \ge 0$. Az indukciós feltevés mindkét oldalát a nemnegatív $(1 + x)$-szel szorozva az egyenlőtlenség iránya megmarad:

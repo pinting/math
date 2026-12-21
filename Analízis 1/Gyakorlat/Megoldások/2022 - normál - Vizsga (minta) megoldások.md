@@ -44,7 +44,7 @@ Beugró teszt: az 1/a–1/d kérdések az ábrán megadott $f$ függvényre vona
   - ha $x > 1$ ($x \to 1 + 0$), akkor $f(x) \to 0$ felülről, tehát itt is $0 < f(x) < 1$.
   Ebből következik, hogy az $1$ pontozott környezetében minden $x$-re $g(f(x)) = [f(x)] = 0$ (azonosan nulla!), függetlenül attól, hogy $\lim_{x \to 1} f(x)$ nem létezik és $f(1) = 2$. Így $\lim_{x \to 1} g(f(x)) = 0$.
 
-- **1/e — I (igen).** Egy intervallumon monoton függvénynek legfeljebb megszámlálhatóan sok szakadási pontja lehet (minden szakadási helyén létezik és különbözik a bal és jobb oldali határérték, így minden szakadási ponthoz választható egy racionális szám a köztes nyílt értékkészlet-intervallumból, amelyek a monotonitás miatt páronként különbözők). Mivel a $(0, 1)$ intervallum nem megszámlálható, biztosan létezik (sőt kontinuum sok) olyan $x \in (0, 1)$, ahol $f$ folytonos.
+- **1/e — I (igen).** Egy intervallumon monoton függvénynek legfeljebb megszámlálhatóan sok szakadási pontja lehet (minden **belső** szakadási helyén létezik és különbözik a bal és jobb oldali határérték, így minden belső szakadási ponthoz választható egy racionális szám a köztes nyílt értékkészlet-intervallumból, amelyek a monotonitás miatt páronként különbözők). Mivel a $(0, 1)$ nyílt intervallum nem megszámlálható, biztosan létezik (sőt kontinuum sok) olyan $x \in (0, 1)$, ahol $f$ folytonos.
 
 - **1/f — D (N.L.).** Minden $n \in \mathbb{N}$ esetén $\frac{2^n + 1}{2^n} = 1 + \frac{1}{2^n} > 1$, és $\lim_{n \to \infty}\left(1 + \frac{1}{2^n}\right) = 1$. Így a halmaz infimuma $1$, de az $1$ nem eleme a halmaznak, ezért a minimum nem létezik.
 
@@ -95,11 +95,11 @@ c) Adja meg a $h'(t) = -gt$ differenciálegyenlet összes megoldását és bizon
 
 ### a) A Bernoulli-egyenlőtlenség
 
-> **Tétel (Bernoulli-egyenlőtlenség).** Ha $x \ge -1$ valós szám, akkor minden $n \in \mathbb{N}$ ($n \ge 1$; sőt $n = 0$-ra is) egész szám esetén
+> **Tétel (Bernoulli-egyenlőtlenség).** Ha $x \ge -1$ valós szám, akkor minden $n \in \mathbb{N}^+$ egész szám esetén (továbbá $x > -1$ esetén $n = 0$-ra is, ill. a $0^0 := 1$ megállapodással $x = -1$, $n = 0$-ra is)
 > $$(1 + x)^n \ge 1 + nx.$$
 
-*Bizonyítás (teljes indukcióval $n$-re):*
-- **Bázislépés ($n = 1$):** $(1 + x)^1 = 1 + x = 1 + 1 \cdot x$, az egyenlőtlenség (egyenlőséggel) teljesül. *(Megjegyzés: $n = 0$-ra is $(1 + x)^0 = 1 = 1 + 0 \cdot x$.)*
+*Bizonyítás (teljes indukcióval $n \in \mathbb{N}^+$-ra):*
+- **Bázislépés ($n = 1$):** $(1 + x)^1 = 1 + x = 1 + 1 \cdot x$, az egyenlőtlenség (egyenlőséggel) teljesül. *(Megjegyzés: $n = 0$, $x > -1$ esetén $(1 + x)^0 = 1 = 1 + 0 \cdot x$ közvetlenül teljesül.)*
 - **Indukciós feltevés:** Tegyük fel, hogy valamely $n \in \mathbb{N}$ esetén $(1 + x)^n \ge 1 + nx$.
 - **Indukciós lépés ($n \to n + 1$):** Mivel $x \ge -1$, ezért $1 + x \ge 0$. Szorozzuk meg az indukciós feltevés mindkét oldalát a nemnegatív $(1 + x)$ számmal (az egyenlőtlenség iránya megmarad):
   $$(1 + x)^{n+1} = (1 + x)(1 + x)^n \ge (1 + x)(1 + nx) = 1 + nx + x + nx^2 = 1 + (n + 1)x + nx^2.$$
@@ -229,22 +229,23 @@ b) Mondja ki és bizonyítsa azt a tételt, mely szükséges és elégséges fel
   A határérték definíciójának tagadása szerint létezik olyan $\varepsilon_0 > 0$, hogy minden $\delta > 0$-hoz található olyan $x \in \dot{B}(a, \delta) \cap \dot{U}$, amelyre $|f(x) - b| \ge \varepsilon_0$.
   Legyen $\dot{U} = \dot{B}(a, \delta_0)$. Minden $n \in \mathbb{N}^+$ számra alkalmazzuk a fentieket a $\delta_n = \min\left\{\delta_0, \frac{1}{n}\right\} > 0$ választással: kapunk egy $a_n \in \dot{U}$ pontot úgy, hogy
   $$0 < |a_n - a| < \frac{1}{n} \qquad \text{és} \qquad |f(a_n) - b| \ge \varepsilon_0.$$
-  Az $0 < |a_n - a| < \frac{1}{n}$ egyenlőtlenségből a rendőrelv miatt $a_n \to a$ (és $a_n \in \dot{U}$ minden $n$-re), ugyanakkor $|f(a_n) - b| \ge \varepsilon_0 > 0$ minden $n$-re, így az $\bigl(f(a_n)\bigr)$ sorozat nem konvergálhat $b$-hez. Ellentmondás. $\blacksquare$
+  Az $0 < |a_n - a| < \frac{1}{n}$ egyenlőtlenségből a rendőrelv miatt $a_n \to a$ (és $a_n \in \dot{U}$ minden $n$-re), ugyanakkor $|f(a_n) - b| \ge \varepsilon_0 > 0$ minden $n$-re, így az $\bigl(f(a_n)\bigr)$ sorozat nem konvergálhat $b$-hez — tehát a jobb oldali feltétel nem teljesül. $\blacksquare$
 
 ---
 
 #### 2. Függvényhatárérték és kompozíció
 
-> **Tétel (összetett függvény határértéke).** Legyenek $\alpha, \gamma, \beta \in \overline{\mathbb{R}}$ (beleértve a féloldali eseteket is). Tegyük fel, hogy:
+> **Tétel (összetett függvény határértéke).** Legyen $\alpha \in \{a - 0,\ a,\ a + 0,\ -\infty,\ +\infty\}$ ($a \in \mathbb{R}$), valamint $\gamma, \beta \in \overline{\mathbb{R}} = \mathbb{R} \cup \{-\infty, +\infty\}$. Tegyük fel, hogy:
 > 1. $\displaystyle\lim_{x \to \alpha} g(x) = \gamma$;
-> 2. $\alpha$ egy $\dot{U}$ pontozott környezetében $g(x) \neq \gamma$ (pontosabban $g(x)$ a $\gamma$ egy pontozott környezetébe esik, amelyen $f$ értelmezett);
+> 2. $\alpha$ egy $\dot{U}$ pontozott környezetében $g(x) \neq \gamma$ (amely $\gamma = \pm\infty$ esetén automatikusan teljesül);
 > 3. $\displaystyle\lim_{t \to \gamma} f(t) = \beta$.
 >
 > Ekkor létezik az $f \circ g$ kompozíció határértéke $\alpha$-ban, és
 > $$\lim_{x \to \alpha} f\bigl(g(x)\bigr) = \beta.$$
+> *(Megjegyzés: ha $f$-nek csak féloldali határértéke adott, pl. $\lim_{t \to c + 0} f(t) = \beta$, akkor a 2. feltétel helyett $g(x) > c$ szükséges $\alpha$ egy pontozott környezetében — általánosan az, hogy $g(x)$ beleessen $f$ értelmezési tartományának a $\gamma$-hoz tartozó $\dot{V}$ pontozott környezetébe.)*
 
 *Bizonyítás (az átviteli elv segítségével):*
-Mivel $\lim_{t \to \gamma} f(t) = \beta$, $f$ értelmezve van $\gamma$ egy $\dot{V}$ pontozott környezetében. Mivel $\lim_{x \to \alpha} g(x) = \gamma$ és a 2. feltétel szerint $g(x) \neq \gamma$ az $\alpha$ egy $\dot{U}$ pontozott környezetében, létezik olyan $\dot{U}_1 \subset \dot{U}$ pontozott környezete $\alpha$-nak, hogy minden $x \in \dot{U}_1$-re $g(x) \in \dot{V}$ (így $f(g(x))$ értelmezett $\dot{U}_1$-en).
+Mivel $\lim_{t \to \gamma} f(t) = \beta$, $f$ értelmezve van $\gamma$ egy $\dot{V}$ pontozott környezetében ($\gamma \in \mathbb{R}$ esetén $\dot{V} = \dot{B}(\gamma, \eta)$, $\gamma = \pm\infty$ esetén $(K, +\infty)$, ill. $(-\infty, K)$). Mivel $\lim_{x \to \alpha} g(x) = \gamma$ és a 2. feltétel szerint $g(x) \neq \gamma$ az $\alpha$ egy $\dot{U}$ pontozott környezetében, létezik olyan $\dot{U}_1 \subset \dot{U}$ pontozott környezete $\alpha$-nak, hogy minden $x \in \dot{U}_1$-re $g(x) \in \dot{V}$ (így $f(g(x))$ értelmezett $\dot{U}_1$-en).
 
 Legyen $(a_n)$ tetszőleges olyan sorozat, amelyre $a_n \in \dot{U}_1$ és $a_n \to \alpha$. Legyen $t_n := g(a_n)$.
 - Az átviteli elv ($\Rightarrow$ irány) és az 1. feltétel alapján $t_n = g(a_n) \to \gamma$.

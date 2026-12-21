@@ -133,7 +133,7 @@ Speciálisan $b_1$ felső korlátja $A$-nak, így a **teljességi axióma** szer
 ### b) Folytonosság, szakadási helyek osztályozása és kompozíció folytonossága
 
 #### 1. Folytonossági definíciók
-- **Pontbeli folytonosság:** Az $f$ függvény **folytonos** az $a \in \mathbb{R}$ pontban, ha értelmezve van $a$ egy környezetében és $\lim_{x \to a} f(x) = f(a)$, azaz $\forall \varepsilon > 0\ \exists \delta > 0\ \forall x \in B(a, \delta): |f(x) - f(a)| < \varepsilon$.
+- **Pontbeli folytonosság:** Az $f$ függvény **folytonos** az $a \in \mathbb{R}$ pontban, ha értelmezve van $a$ egy környezetében és $\lim_{x \to a} f(x) = f(a)$, azaz $\forall \varepsilon > 0\ \exists \delta > 0$ úgy, hogy $B(a, \delta) \subset D(f)$ és $\forall x \in B(a, \delta): |f(x) - f(a)| < \varepsilon$.
 - **Féloldali folytonosság:** Az $f$ **jobbról**, illetve **balról folytonos** $a$-ban, ha értelmezve van egy $[a, a + \delta_0)$, ill. $(a - \delta_0, a]$ intervallumon, és $\lim_{x \to a + 0} f(x) = f(a)$, ill. $\lim_{x \to a - 0} f(x) = f(a)$.
 - **Folytonosság $H \subset D(f)$ halmazon:** Az $f$ **folytonos $H$-n** ($f \in C(H)$), ha $H$ minden $a$ pontjában folytonos a $H$-ra szorítkozva, azaz:
   $$\forall a \in H\ \forall \varepsilon > 0\ \exists \delta > 0\ \forall x \in H : |x - a| < \delta \implies |f(x) - f(a)| < \varepsilon.$$
@@ -171,7 +171,7 @@ Tehát $f \circ g$ folytonos az $a$ pontban. $\blacksquare$
 *Bizonyítás:*
 Jelölje $\varphi := f^{-1}$. Mivel $f$ folytonos és szigorúan monoton $[a, b]$-n, az inverz függvény folytonosságáról szóló tétel szerint $\varphi$ értelmezett és folytonos az $f(a)$ és $f(b)$ által határolt zárt intervallumon, amelynek $d = f(c)$ belső pontja; így $\lim_{y \to d} \varphi(y) = \varphi(d) = c$.
 
-Továbbá $\varphi$ szigorúan monoton (injektív), tehát minden $y \neq d$ pontban $\varphi(y) \neq \varphi(d) = c$. Ezért $y \neq d$-re a $x := \varphi(y) \neq c$ (vagyis $y = f(x)$) jelöléssel a $\varphi$ differenciahányadosa felírható a következő alakban:
+Továbbá $\varphi$ szigorúan monoton (injektív), tehát minden $y \neq d$ pontban $\varphi(y) \neq \varphi(d) = c$. Ezért $y \neq d$-re az $y = f(\varphi(y))$ egyenlőséggel a $\varphi$ differenciahányadosa felírható a következő alakban:
 $$\frac{\varphi(y) - \varphi(d)}{y - d} = \frac{\varphi(y) - c}{f\bigl(\varphi(y)\bigr) - f(c)} = \frac{1}{\dfrac{f\bigl(\varphi(y)\bigr) - f(c)}{\varphi(y) - c}}.$$
 Definiáljuk a $h(x) := \frac{f(x) - f(c)}{x - c}$ függvényt $x \neq c$-re! Mivel $f$ differenciálható $c$-ben, $\lim_{x \to c} h(x) = f'(c) \neq 0$. Mivel $\lim_{y \to d} \varphi(y) = c$ és $\varphi(y) \neq c$ ($y \neq d$), az összetett függvény határértékére vonatkozó tétel szerint:
 $$\lim_{y \to d} h\bigl(\varphi(y)\bigr) = \lim_{x \to c} h(x) = f'(c) \neq 0.$$

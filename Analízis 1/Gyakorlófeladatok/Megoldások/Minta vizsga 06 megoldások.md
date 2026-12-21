@@ -205,11 +205,11 @@ Mindkét egyenlet egyértelműségének kulcsa a Lagrange-középértéktétel k
 
 Egy radioaktív izotóp (például a $^{14}\mathrm{C}$ szénizotóp) esetén az időegység alatt elbomló atommagok száma arányos a még jelen lévő atommagok $f(t)$ mennyiségével:
 $$f'(t) = k f(t), \qquad \text{ahol } k < 0 \text{ a bomlási állandó.}$$
-A fenti tétel szerint az $f(0) = m_0$ kezdeti mennyiséghez tartozó egyetlen megoldás:
+A fenti tétel szerint az $f(0) = m_0 > 0$ kezdeti mennyiséghez tartozó egyetlen megoldás:
 $$f(t) = m_0 e^{kt} \qquad (t \ge 0).$$
 A **felezési idő** az a $T > 0$ időtartam, amely alatt a mennyiség pontosan a felére csökken, azaz $f(t + T) = \frac{1}{2} f(t)$:
 $$m_0 e^{k(t + T)} = \frac{1}{2} m_0 e^{kt} \implies e^{kT} = \frac{1}{2} \implies k = -\frac{\log 2}{T}$$
-(ahol $\log$ a természetes logaritmus). Ezzel $f(t) = m_0 \cdot 2^{-t/T}$. A radiokarbonos kormeghatározásnál ($^{14}\mathrm{C}$ esetén $T \approx 5700$ év) a leletben mért $r = \frac{f(t)}{m_0} \in (0, 1)$ arányból a lelet kora egyértelműen kiszámítható:
+(ahol $\log$ a természetes logaritmus, és $m_0 > 0$ miatt egyszerűsíthettünk vele). Ezzel $f(t) = m_0 \cdot 2^{-t/T}$. A radiokarbonos kormeghatározásnál ($^{14}\mathrm{C}$ esetén $T \approx 5700$ év) a $t > 0$ korú leletben mért $r = \frac{f(t)}{m_0} \in (0, 1)$ arányból a lelet kora egyértelműen kiszámítható:
 $$e^{kt} = r \implies t = \frac{\log r}{k} = -T \cdot \frac{\log r}{\log 2}.$$
 
 *(Megjegyzés — Newton lehűlési törvénye röviden: állandó $T_\infty$ környezeti hőmérsékletben $T'(t) = k\bigl(T(t) - T_\infty\bigr)$ ($k < 0$), ami az $f(t) = T(t) - T_\infty$ eltolással $f'(t) = kf(t)$-re redukálódik, így az egyetlen megoldás $T(t) = T_\infty + (T_0 - T_\infty)e^{kt}$.)*
@@ -392,7 +392,7 @@ Mindkét eset ellentmondásra vezet ($a \in A \iff a \notin A$). Tehát nem lét
 
 #### 2. A láncszabály kimondása és szigorú bizonyítása
 
-> **Tétel (láncszabály).** Tegyük fel, hogy a $g$ függvény differenciálható az $a \in \mathbb{R}$ pontban, az $f$ függvény pedig differenciálható a $b := g(a)$ pontban. Ekkor az $h := f \circ g$ összetett függvény ($h(x) = f(g(x))$) értelmezve van $a$ egy környezetében, differenciálható az $a$ pontban, és
+> **Tétel (láncszabály).** Tegyük fel, hogy a $g$ függvény differenciálható az $a \in \mathbb{R}$ pontban, az $f$ függvény pedig differenciálható a $b := g(a)$ pontban. Ekkor a $h := f \circ g$ összetett függvény ($h(x) = f(g(x))$) értelmezve van $a$ egy környezetében, differenciálható az $a$ pontban, és
 > $$(f \circ g)'(a) = f'\bigl(g(a)\bigr) \cdot g'(a).$$
 
 *Megjegyzés a klasszikus hibáról:* A naiv $\frac{f(g(x)) - f(g(a))}{x - a} = \frac{f(g(x)) - f(g(a))}{g(x) - g(a)}\cdot\frac{g(x) - g(a)}{x - a}$ átalakítás **hibás**, ha $a$ minden pontozott környezetében létezik olyan $x \neq a$, amelyre $g(x) = g(a)$ (például ha $g$ konstans, vagy $g(x) = x^2 \sin(1/x)$ a $0$-ban), mert akkor $0$-val osztanánk! Az $f^*$ segédfüggvény ezt a problémát **osztás nélkül**, teljes általánosságban kezeli.
@@ -407,7 +407,7 @@ Mindkét eset ellentmondásra vezet ($a \in A \iff a \notin A$). Tehát nem lét
 2. **Közös környezet biztosítása:**
    Mivel $g$ differenciálható $a$-ban, $g$ **folytonos** is $a$-ban. Ezért a $b = g(a)$ pont $V$ környezetéhez létezik $a$-nak olyan $U \subset U_1$ környezete, hogy minden $x \in U$ esetén $g(x) \in V$. Így a $h(x) = f(g(x))$ és az $f^*(g(x))$ függvények is értelmezve vannak az $U$ környezeten.
 
-3. **Az $h^*$ segédfüggvény előállítása (osztás nélkül!):**
+3. **A $h^*$ segédfüggvény előállítása (osztás nélkül!):**
    Bármely $x \in U$ esetén $y := g(x) \in V$, így behelyettesíthető az $f$-re vonatkozó egyenlőségbe, majd alkalmazható a $g$-re vonatkozó egyenlőség (ez a $g(x) = g(a)$ pontokban is minden további nélkül igaz, hiszen ott $0 = f^*(g(a)) \cdot 0 = f^*(g(a)) g^*(x)(x - a)$!):
    $$\begin{aligned}
    h(x) - h(a) &= f\bigl(g(x)\bigr) - f\bigl(g(a)\bigr) \\

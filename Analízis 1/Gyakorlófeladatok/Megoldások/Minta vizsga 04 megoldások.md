@@ -130,7 +130,7 @@ Legyenek $A, B, C, D$ halmazok, és legyen $f : A \to B$ függvény (értelmezé
 - **($\Leftarrow$ irány):** Tegyük fel, hogy (I) és (II) is teljesül.
   - **$f$ injektív:** Ha $a_1, a_2 \in A$ és $f(a_1) = f(a_2)$, akkor mindkét oldalra $g$-t alkalmazva és (I)-et felhasználva:
     $$a_1 = (g \circ f)(a_1) = g\bigl(f(a_1)\bigr) = g\bigl(f(a_2)\bigr) = (g \circ f)(a_2) = a_2.$$
-  - **$f$ szürjektív:** Tetszőleges $b \in B$-re a $a := g(b) \in A$ elem kielégíti (II) alapján az $f(a) = f(g(b)) = (f \circ g)(b) = b$ egyenlőséget, tehát $R(f) = B$.
+  - **$f$ szürjektív:** Tetszőleges $b \in B$-re az $a := g(b) \in A$ elem kielégíti (II) alapján az $f(a) = f(g(b)) = (f \circ g)(b) = b$ egyenlőséget, tehát $R(f) = B$.
   - **$g = f^{-1}$:** Mivel $f$ bijektív, létezik $f^{-1} : B \to A$. Minden $b \in B$-re (II) miatt $f(g(b)) = b$, tehát az inverz definíciója szerint $g(b) = f^{-1}(b)$, azaz $g = f^{-1}$. $\blacksquare$
 
 #### Ellenpélda arra, hogy egyetlen feltétel önmagában nem elég
@@ -193,7 +193,7 @@ $$\operatorname{tg}(x + y) = \frac{\dfrac{\sin x \cos y}{\cos x \cos y} + \dfrac
    $$f^{(k+1)}(a) := \bigl(f^{(k)}\bigr)'(a).$$
    Ha $f^{(n)}(a)$ létezik és véges, $f$-et **$n$-szer differenciálhatónak** nevezzük az $a$ pontban.
 
-2. **$C^n$ és $C^\infty$ függvényosztályok:** Legyen $I \subset \mathbb{R}$ intervallum és $n \in \mathbb{N}$.
+2. **$C^n$ és $C^\infty$ függvényosztályok:** Legyen $I \subset \mathbb{R}$ nem elfajuló intervallum és $n \in \mathbb{N}$ *(esetleges zárt végpontokban a megfelelő féloldali deriváltat értve)*.
    - $C^0(I) = C(I)$ az $I$-n folytonos függvények osztálya.
    - **$C^n(I)$:** az $I$ intervallumon **$n$-szer folytonosan differenciálható** függvények osztálya, azaz azon $f : I \to \mathbb{R}$ függvények halmaza, amelyekre $f^{(n)}$ létezik $I$ minden pontjában és $f^{(n)}$ folytonos $I$-n (ebből automatikusan következik, hogy $f, f', \dots, f^{(n-1)}$ is folytonos $I$-n).
    - **$C^\infty(I)$:** az $I$-n **végtelenszer (akárhányszor) differenciálható** függvények osztálya:
@@ -400,9 +400,13 @@ Ezzel a Bolzano–Weierstrass-tételt bebizonyítottuk. $\blacksquare$
    $$\lim_{x \to a} \frac{r(x)}{(x - a)^n} = \lim_{x \to a} \frac{\bigl(f(x) - q(x)\bigr) - \bigl(f(x) - p(x)\bigr)}{(x - a)^n} = 0.$$
    Megmutatjuk indukcióval, hogy $d_0 = d_1 = \dots = d_n = 0$:
    - Ha $d_0 = \dots = d_{m - 1} = 0$ valamely $0 \le m \le n$-re, akkor $\frac{r(x)}{(x - a)^m} = d_m + d_{m+1}(x - a) + \dots + d_n(x - a)^{n-m}$.
-   - Másrészt $\frac{r(x)}{(x - a)^m} = \frac{r(x)}{(x - a)^n} \cdot (x - a)^{n - m} \xrightarrow{x \to a} 0 \cdot 0^{n - m} = 0$ (mert $n - m \ge 0$, speciálisan $m = n$-re is $\to 0$).
+   - Másrészt $x \neq a$-ra $\frac{r(x)}{(x - a)^m} = \frac{r(x)}{(x - a)^n} \cdot (x - a)^{n - m}$: ha $m < n$, akkor $(x - a)^{n - m} \to 0$, így a szorzat $0 \cdot 0 = 0$-hoz tart; ha $m = n$, akkor $(x - a)^{n - m} = 1$, így a szorzat $0 \cdot 1 = 0$-hoz tart.
    - Az $x \to a$ határérték a polinom-alakból $d_m$, tehát $d_m = 0$.
-   Így $r \equiv 0$, azaz $p = q$. Mivel $T_n$-re (a lenti Taylor-formulából, illetve $n$-szeri L'Hospital-szabállyal) teljesül a $\lim_{x\to a}\frac{f(x) - T_n(x)}{(x - a)^n} = 0$ tulajdonság, $T_n$ az **egyetlen** ilyen legfeljebb $n$-edfokú polinom.
+   Így $r \equiv 0$, azaz $p = q$.
+
+   Megmutatjuk, hogy $T_n$-re valóban teljesül a $\lim_{x \to a}\frac{f(x) - T_n(x)}{(x - a)^n} = 0$ Peano-tulajdonság (ha $n \ge 1$, és $f$ $n$-szer differenciálható $a$-ban; $n = 0$-ra ehhez $f$ $a$-beli folytonossága szükséges): mivel $f^{(k)}(a) = T_n^{(k)}(a)$ minden $0 \le k \le n$-re, $n \ge 1$ esetén **$(n - 1)$-szeri** L'Hospital-szabállyal (minden lépés „$0/0$” alakú, és $f^{(n-1)}$ létezik $a$ egy környezetében):
+   $$\lim_{x \to a}\frac{f(x) - T_n(x)}{(x - a)^n} \overset{(n-1)\times\text{L'H}}{=} \lim_{x \to a}\frac{f^{(n-1)}(x) - f^{(n-1)}(a) - f^{(n)}(a)(x - a)}{n!\,(x - a)} = \frac{1}{n!}\lim_{x \to a}\left(\frac{f^{(n-1)}(x) - f^{(n-1)}(a)}{x - a} - f^{(n)}(a)\right) = 0$$
+   az $f^{(n)}(a)$ derivált definíciója alapján. *(Az utolsó lépésre nem szabad L'Hospital-szabályt alkalmazni, mert $f^{(n)}$ csak az $a$ pontban létezik feltétlenül!)* Következésképpen $T_n$ az **egyetlen** ilyen legfeljebb $n$-edfokú polinom.
 
 ---
 

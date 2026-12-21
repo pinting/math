@@ -362,7 +362,7 @@ Először belátjuk a függvényhatárértékes általánosítást:
 - *$t \to +\infty$:* Legyen $t_n \to +\infty$ tetszőleges sorozat ($t_n \ge 1$), és $k_n := [t_n] \in \mathbb{N}^+$, tehát $k_n \le t_n < k_n + 1$ és $k_n \to +\infty$. A hatványozás monotonitása miatt:
   $$\left(1 + \frac{1}{k_n + 1}\right)^{k_n} < \left(1 + \frac{1}{t_n}\right)^{t_n} < \left(1 + \frac{1}{k_n}\right)^{k_n + 1}.$$
   A bal oldal $\left(1 + \frac{1}{k_n + 1}\right)^{k_n + 1}\left(1 + \frac{1}{k_n + 1}\right)^{-1} \to e \cdot 1 = e$, a jobb oldal $\left(1 + \frac{1}{k_n}\right)^{k_n}\left(1 + \frac{1}{k_n}\right) \to e \cdot 1 = e$. A rendőrelv és az átviteli elv alapján $\lim_{t \to +\infty}\left(1 + \frac{1}{t}\right)^t = e$.
-- *$t \to -\infty$:* Az $s = -t \to +\infty$ helyettesítéssel:
+- *$t \to -\infty$:* Az $s = -t \to +\infty$ ($s > 1$) helyettesítéssel:
   $$\left(1 - \frac{1}{s}\right)^{-s} = \left(\frac{s}{s - 1}\right)^s = \left(1 + \frac{1}{s - 1}\right)^{s - 1}\left(1 + \frac{1}{s - 1}\right) \xrightarrow{s \to +\infty} e \cdot 1 = e. \qquad \blacksquare$$
 
 > **Tétel.** Minden $x \in \mathbb{R}$ esetén $\displaystyle\lim_{n \to \infty}\left(1 + \frac{x}{n}\right)^n = e^x$.
@@ -375,10 +375,10 @@ A lemma alapján $\left(1 + \frac{1}{t_n}\right)^{t_n} \to e$, így az $u \mapst
 Tegyünk be $K_0 > 0$ kezdőtőkét egy évre $r > 0$ névleges éves kamatlábbal (pl. $r = 0{,}05$ az $5\%$-os kamat).
 - Ha évente $n$-szer tőkésítenek (vagyis minden $\frac{1}{n}$-ed év végén jóváírják a névleges kamat $\frac{1}{n}$-ed részét, és az új összeg kamatozik tovább), akkor $1$ év végén a tőke:
   $$K_n = K_0\left(1 + \frac{r}{n}\right)^n,$$
-  $t$ év végén pedig $K_n(t) = K_0\left(1 + \frac{r}{n}\right)^{nt} = K_0\left(1 + \frac{rt}{nt}\right)^{nt}$.
+  $t > 0$ év végén pedig $K_n(t) = K_0\left(1 + \frac{r}{n}\right)^{nt} = K_0\left[\left(1 + \frac{r}{n}\right)^n\right]^t$.
 - A tőkésítés gyakoriságát minden határon túl növelve ($n \to \infty$, azaz „minden pillanatban tőkésítő” **folytonos kamatozás** esetén) az $1$ év végi tőke az előző tétel szerint:
   $$K = \lim_{n \to \infty} K_0\left(1 + \frac{r}{n}\right)^n = K_0\,e^r$$
-  (általánosan $t$ év után $K(t) = K_0 e^{rt}$, ami egyben a $K'(t) = r\,K(t)$ differenciálegyenlet megoldása!). Az $e$ szám így annak a növekedési faktornak a határértéke, amelyet $100\%$-os ($r = 1$) folytonos kamatozás ad $1$ év alatt ($e \approx 2{,}71828$).
+  (általánosan $t > 0$ év után az $u \mapsto u^t$ hatványfüggvény folytonosságával $K(t) = \lim_{n \to \infty} K_n(t) = K_0 (e^r)^t = K_0 e^{rt}$, ami egyben a $K'(t) = r\,K(t)$ differenciálegyenlet megoldása!). Az $e$ szám így annak a növekedési faktornak a határértéke, amelyet $100\%$-os ($r = 1$) folytonos kamatozás ad $1$ év alatt ($e \approx 2{,}71828$).
 
 ---
 

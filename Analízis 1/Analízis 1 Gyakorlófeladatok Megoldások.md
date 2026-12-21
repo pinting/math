@@ -316,10 +316,10 @@ $$\frac{n}{\frac{1}{a_1} + \dots + \frac{1}{a_n}} \le \sqrt[n]{a_1 a_2 \cdots a_
 
 #### 2. A Bernoulli-egyenlőtlenség
 
-> **Tétel (Bernoulli-egyenlőtlenség).** Ha $x \ge -1$ valós szám, akkor minden $n \in \mathbb{N}^+$ (sőt $n = 0$) esetén
+> **Tétel (Bernoulli-egyenlőtlenség).** Ha $x \ge -1$ valós szám, akkor minden $n \in \mathbb{N}^+$ esetén (továbbá $x > -1$ esetén $n = 0$-ra is, ill. a $0^0 := 1$ megállapodással $x = -1$, $n = 0$-ra is)
 > $$(1 + x)^n \ge 1 + nx.$$
 
-*Bizonyítás (teljes indukcióval $n$-re):*
+*Bizonyítás (teljes indukcióval $n \in \mathbb{N}^+$-ra; $n = 0$, $x > -1$ esetén $(1 + x)^0 = 1 = 1 + 0 \cdot x$ közvetlenül teljesül):*
 - **Kezdőlépés ($n = 1$):** $(1 + x)^1 = 1 + x = 1 + 1 \cdot x$, egyenlőséggel teljesül.
 - **Indukciós feltevés:** Tegyük fel, hogy valamely $n \in \mathbb{N}^+$ esetén $(1 + x)^n \ge 1 + nx$.
 - **Indukciós lépés ($n \to n + 1$):** Mivel $x \ge -1$, ezért $1 + x \ge 0$. Az indukciós feltevés mindkét oldalát a nemnegatív $(1 + x)$-szel szorozva az egyenlőtlenség iránya megmarad:
@@ -677,14 +677,14 @@ Megmutatjuk, hogy $(e_n)$ szigorúan monoton növekedő és felülről korlátos
 
 ### b) Differenciálható és kétszer differenciálható függvények konvexitásának jellemzése
 
-Legyen $I \subset \mathbb{R}$ intervallum, és $f : I \to \mathbb{R}$ differenciálható az $I$-n *(esetleges zárt végpontban a megfelelő féloldali deriváltat értve)*.
+Legyen $I \subset \mathbb{R}$ nem elfajuló (legalább két pontú) intervallum, és $f : I \to \mathbb{R}$ differenciálható az $I$-n *(esetleges zárt végpontban a megfelelő féloldali deriváltat értve)*.
 
 #### 1. Jellemzés az első derivált monotonitásával
 
 > **Tétel.** Az $f$ függvény pontosan akkor **konvex** $I$-n, ha $f'$ **monoton növekedő** $I$-n (és pontosan akkor **szigorúan konvex**, ha $f'$ **szigorúan monoton növekedő** $I$-n).
 
 *Bizonyítás:*
-- **($\Rightarrow$):** Legyen $f$ konvex $I$-n, és $a < b$ ($a, b \in I$). A három húr lemma (a rögzített pontból induló differenciahányados monotonitása) szerint minden $x \in (a, b)$-re:
+- **($\Rightarrow$):** Legyen $f$ konvex $I$-n, és $a < b$ ($a, b \in I$). Minden $x \in (a, b)$-re a konvexitás definíciója szerint $f(x) \le f(a) + \frac{f(b) - f(a)}{b - a}(x - a) = f(b) + \frac{f(b) - f(a)}{b - a}(x - b)$, amiből átrendezéssel (és a pozitív $x - a$, ill. $b - x$ tényezőkkel való osztással) adódik a három húr lemma:
   $$\frac{f(x) - f(a)}{x - a} \le \frac{f(b) - f(a)}{b - a} \le \frac{f(b) - f(x)}{b - x}.$$
   A bal oldali egyenlőtlenségben $x \to a + 0$, a jobb oldaliban $x \to b - 0$ határátmenetet véve (a határérték rendezéstartása miatt):
   $$f'(a) \le \frac{f(b) - f(a)}{b - a} \le f'(b), \qquad (*)$$
@@ -868,7 +868,7 @@ Speciálisan $b_1$ felső korlátja $A$-nak, így a **teljességi axióma** szer
 ### b) Folytonosság, szakadási helyek osztályozása és kompozíció folytonossága
 
 #### 1. Folytonossági definíciók
-- **Pontbeli folytonosság:** Az $f$ függvény **folytonos** az $a \in \mathbb{R}$ pontban, ha értelmezve van $a$ egy környezetében és $\lim_{x \to a} f(x) = f(a)$, azaz $\forall \varepsilon > 0\ \exists \delta > 0\ \forall x \in B(a, \delta): |f(x) - f(a)| < \varepsilon$.
+- **Pontbeli folytonosság:** Az $f$ függvény **folytonos** az $a \in \mathbb{R}$ pontban, ha értelmezve van $a$ egy környezetében és $\lim_{x \to a} f(x) = f(a)$, azaz $\forall \varepsilon > 0\ \exists \delta > 0$ úgy, hogy $B(a, \delta) \subset D(f)$ és $\forall x \in B(a, \delta): |f(x) - f(a)| < \varepsilon$.
 - **Féloldali folytonosság:** Az $f$ **jobbról**, illetve **balról folytonos** $a$-ban, ha értelmezve van egy $[a, a + \delta_0)$, ill. $(a - \delta_0, a]$ intervallumon, és $\lim_{x \to a + 0} f(x) = f(a)$, ill. $\lim_{x \to a - 0} f(x) = f(a)$.
 - **Folytonosság $H \subset D(f)$ halmazon:** Az $f$ **folytonos $H$-n** ($f \in C(H)$), ha $H$ minden $a$ pontjában folytonos a $H$-ra szorítkozva, azaz:
   $$\forall a \in H\ \forall \varepsilon > 0\ \exists \delta > 0\ \forall x \in H : |x - a| < \delta \implies |f(x) - f(a)| < \varepsilon.$$
@@ -906,7 +906,7 @@ Tehát $f \circ g$ folytonos az $a$ pontban. $\blacksquare$
 *Bizonyítás:*
 Jelölje $\varphi := f^{-1}$. Mivel $f$ folytonos és szigorúan monoton $[a, b]$-n, az inverz függvény folytonosságáról szóló tétel szerint $\varphi$ értelmezett és folytonos az $f(a)$ és $f(b)$ által határolt zárt intervallumon, amelynek $d = f(c)$ belső pontja; így $\lim_{y \to d} \varphi(y) = \varphi(d) = c$.
 
-Továbbá $\varphi$ szigorúan monoton (injektív), tehát minden $y \neq d$ pontban $\varphi(y) \neq \varphi(d) = c$. Ezért $y \neq d$-re a $x := \varphi(y) \neq c$ (vagyis $y = f(x)$) jelöléssel a $\varphi$ differenciahányadosa felírható a következő alakban:
+Továbbá $\varphi$ szigorúan monoton (injektív), tehát minden $y \neq d$ pontban $\varphi(y) \neq \varphi(d) = c$. Ezért $y \neq d$-re az $y = f(\varphi(y))$ egyenlőséggel a $\varphi$ differenciahányadosa felírható a következő alakban:
 $$\frac{\varphi(y) - \varphi(d)}{y - d} = \frac{\varphi(y) - c}{f\bigl(\varphi(y)\bigr) - f(c)} = \frac{1}{\dfrac{f\bigl(\varphi(y)\bigr) - f(c)}{\varphi(y) - c}}.$$
 Definiáljuk a $h(x) := \frac{f(x) - f(c)}{x - c}$ függvényt $x \neq c$-re! Mivel $f$ differenciálható $c$-ben, $\lim_{x \to c} h(x) = f'(c) \neq 0$. Mivel $\lim_{y \to d} \varphi(y) = c$ és $\varphi(y) \neq c$ ($y \neq d$), az összetett függvény határértékére vonatkozó tétel szerint:
 $$\lim_{y \to d} h\bigl(\varphi(y)\bigr) = \lim_{x \to c} h(x) = f'(c) \neq 0.$$
@@ -1231,7 +1231,7 @@ Legyenek $A, B, C, D$ halmazok, és legyen $f : A \to B$ függvény (értelmezé
 - **($\Leftarrow$ irány):** Tegyük fel, hogy (I) és (II) is teljesül.
   - **$f$ injektív:** Ha $a_1, a_2 \in A$ és $f(a_1) = f(a_2)$, akkor mindkét oldalra $g$-t alkalmazva és (I)-et felhasználva:
     $$a_1 = (g \circ f)(a_1) = g\bigl(f(a_1)\bigr) = g\bigl(f(a_2)\bigr) = (g \circ f)(a_2) = a_2.$$
-  - **$f$ szürjektív:** Tetszőleges $b \in B$-re a $a := g(b) \in A$ elem kielégíti (II) alapján az $f(a) = f(g(b)) = (f \circ g)(b) = b$ egyenlőséget, tehát $R(f) = B$.
+  - **$f$ szürjektív:** Tetszőleges $b \in B$-re az $a := g(b) \in A$ elem kielégíti (II) alapján az $f(a) = f(g(b)) = (f \circ g)(b) = b$ egyenlőséget, tehát $R(f) = B$.
   - **$g = f^{-1}$:** Mivel $f$ bijektív, létezik $f^{-1} : B \to A$. Minden $b \in B$-re (II) miatt $f(g(b)) = b$, tehát az inverz definíciója szerint $g(b) = f^{-1}(b)$, azaz $g = f^{-1}$. $\blacksquare$
 
 #### Ellenpélda arra, hogy egyetlen feltétel önmagában nem elég
@@ -1294,7 +1294,7 @@ $$\operatorname{tg}(x + y) = \frac{\dfrac{\sin x \cos y}{\cos x \cos y} + \dfrac
    $$f^{(k+1)}(a) := \bigl(f^{(k)}\bigr)'(a).$$
    Ha $f^{(n)}(a)$ létezik és véges, $f$-et **$n$-szer differenciálhatónak** nevezzük az $a$ pontban.
 
-2. **$C^n$ és $C^\infty$ függvényosztályok:** Legyen $I \subset \mathbb{R}$ intervallum és $n \in \mathbb{N}$.
+2. **$C^n$ és $C^\infty$ függvényosztályok:** Legyen $I \subset \mathbb{R}$ nem elfajuló intervallum és $n \in \mathbb{N}$ *(esetleges zárt végpontokban a megfelelő féloldali deriváltat értve)*.
    - $C^0(I) = C(I)$ az $I$-n folytonos függvények osztálya.
    - **$C^n(I)$:** az $I$ intervallumon **$n$-szer folytonosan differenciálható** függvények osztálya, azaz azon $f : I \to \mathbb{R}$ függvények halmaza, amelyekre $f^{(n)}$ létezik $I$ minden pontjában és $f^{(n)}$ folytonos $I$-n (ebből automatikusan következik, hogy $f, f', \dots, f^{(n-1)}$ is folytonos $I$-n).
    - **$C^\infty(I)$:** az $I$-n **végtelenszer (akárhányszor) differenciálható** függvények osztálya:
@@ -1501,9 +1501,13 @@ Ezzel a Bolzano–Weierstrass-tételt bebizonyítottuk. $\blacksquare$
    $$\lim_{x \to a} \frac{r(x)}{(x - a)^n} = \lim_{x \to a} \frac{\bigl(f(x) - q(x)\bigr) - \bigl(f(x) - p(x)\bigr)}{(x - a)^n} = 0.$$
    Megmutatjuk indukcióval, hogy $d_0 = d_1 = \dots = d_n = 0$:
    - Ha $d_0 = \dots = d_{m - 1} = 0$ valamely $0 \le m \le n$-re, akkor $\frac{r(x)}{(x - a)^m} = d_m + d_{m+1}(x - a) + \dots + d_n(x - a)^{n-m}$.
-   - Másrészt $\frac{r(x)}{(x - a)^m} = \frac{r(x)}{(x - a)^n} \cdot (x - a)^{n - m} \xrightarrow{x \to a} 0 \cdot 0^{n - m} = 0$ (mert $n - m \ge 0$, speciálisan $m = n$-re is $\to 0$).
+   - Másrészt $x \neq a$-ra $\frac{r(x)}{(x - a)^m} = \frac{r(x)}{(x - a)^n} \cdot (x - a)^{n - m}$: ha $m < n$, akkor $(x - a)^{n - m} \to 0$, így a szorzat $0 \cdot 0 = 0$-hoz tart; ha $m = n$, akkor $(x - a)^{n - m} = 1$, így a szorzat $0 \cdot 1 = 0$-hoz tart.
    - Az $x \to a$ határérték a polinom-alakból $d_m$, tehát $d_m = 0$.
-   Így $r \equiv 0$, azaz $p = q$. Mivel $T_n$-re (a lenti Taylor-formulából, illetve $n$-szeri L'Hospital-szabállyal) teljesül a $\lim_{x\to a}\frac{f(x) - T_n(x)}{(x - a)^n} = 0$ tulajdonság, $T_n$ az **egyetlen** ilyen legfeljebb $n$-edfokú polinom.
+   Így $r \equiv 0$, azaz $p = q$.
+
+   Megmutatjuk, hogy $T_n$-re valóban teljesül a $\lim_{x \to a}\frac{f(x) - T_n(x)}{(x - a)^n} = 0$ Peano-tulajdonság (ha $n \ge 1$, és $f$ $n$-szer differenciálható $a$-ban; $n = 0$-ra ehhez $f$ $a$-beli folytonossága szükséges): mivel $f^{(k)}(a) = T_n^{(k)}(a)$ minden $0 \le k \le n$-re, $n \ge 1$ esetén **$(n - 1)$-szeri** L'Hospital-szabállyal (minden lépés „$0/0$” alakú, és $f^{(n-1)}$ létezik $a$ egy környezetében):
+   $$\lim_{x \to a}\frac{f(x) - T_n(x)}{(x - a)^n} \overset{(n-1)\times\text{L'H}}{=} \lim_{x \to a}\frac{f^{(n-1)}(x) - f^{(n-1)}(a) - f^{(n)}(a)(x - a)}{n!\,(x - a)} = \frac{1}{n!}\lim_{x \to a}\left(\frac{f^{(n-1)}(x) - f^{(n-1)}(a)}{x - a} - f^{(n)}(a)\right) = 0$$
+   az $f^{(n)}(a)$ derivált definíciója alapján. *(Az utolsó lépésre nem szabad L'Hospital-szabályt alkalmazni, mert $f^{(n)}$ csak az $a$ pontban létezik feltétlenül!)* Következésképpen $T_n$ az **egyetlen** ilyen legfeljebb $n$-edfokú polinom.
 
 ---
 
@@ -1899,8 +1903,8 @@ S(x_2, x_3) - S(x_1, x_2) &= \left(x_2^2 + x_2 x_3 + x_3^2 - x_2 - x_3\right) - 
 
 1. **A $g(x) = x^k$ függvény konvexitása $[0, +\infty)$-en ($k > 1$ egész):**
    Rögzítsünk egy tetszőleges $a \in [0, +\infty)$ pontot. A differenciahányados ($x \in [0, +\infty) \setminus \{a\}$):
-   $$m_a(x) = \frac{x^k - a^k}{x - a} = \sum_{j=0}^{k-1} a^{k - 1 - j} x^j = x^{k - 1} + a x^{k - 2} + \dots + a^{k - 2} x + a^{k - 1}.$$
-   Mivel $a \ge 0$, $k - 1 \ge 1$, és minden $j \ge 1$-re $x \mapsto x^j$ szigorúan monoton nő $[0, +\infty)$-en, az $m_a(x)$ összeg szigorúan monoton nő $[0, +\infty) \setminus \{a\}$-n. Tehát $g(x) = x^k$ **szigorúan konvex** $[0, +\infty)$-en. *(Megjegyzés: differenciálszámítással $g''(x) = k(k - 1)x^{k - 2} \ge 0$ $[0, +\infty)$-en, amiből szintén adódik a konvexitás.)*
+   $$m_a(x) = \frac{x^k - a^k}{x - a} = x^{k - 1} + a x^{k - 2} + \dots + a^{k - 2} x + a^{k - 1}.$$
+   Mivel $k - 1 \ge 1$, az első tag, $x \mapsto x^{k - 1}$, **szigorúan** monoton nő $[0, +\infty)$-en, míg $a \ge 0$ miatt az összes többi tag (beleértve a konstans $a^{k - 1}$ tagot is) nemnegatív együtthatójú, monoton növekedő függvénye $x$-nek (ha $a = 0$, akkor egyszerűen $m_0(x) = x^{k-1}$). Összegük, $m_a(x)$ tehát szigorúan monoton nő $[0, +\infty) \setminus \{a\}$-n, vagyis $g(x) = x^k$ **szigorúan konvex** $[0, +\infty)$-en. *(Megjegyzés: differenciálszámítással $g''(x) = k(k - 1)x^{k - 2} \ge 0$ $[0, +\infty)$-en, amiből szintén adódik a konvexitás.)*
 
 2. **A Jensen-egyenlőtlenség alkalmazása:**
    Mivel $a_1, \dots, a_n \in [0, +\infty)$ és a $p_1 = p_2 = \dots = p_n = \frac{1}{n} > 0$ súlyok összege $\sum_{i=1}^n p_i = 1$, a többtagú Jensen-egyenlőtlenség szerint:
@@ -2241,11 +2245,11 @@ Mindkét egyenlet egyértelműségének kulcsa a Lagrange-középértéktétel k
 
 Egy radioaktív izotóp (például a $^{14}\mathrm{C}$ szénizotóp) esetén az időegység alatt elbomló atommagok száma arányos a még jelen lévő atommagok $f(t)$ mennyiségével:
 $$f'(t) = k f(t), \qquad \text{ahol } k < 0 \text{ a bomlási állandó.}$$
-A fenti tétel szerint az $f(0) = m_0$ kezdeti mennyiséghez tartozó egyetlen megoldás:
+A fenti tétel szerint az $f(0) = m_0 > 0$ kezdeti mennyiséghez tartozó egyetlen megoldás:
 $$f(t) = m_0 e^{kt} \qquad (t \ge 0).$$
 A **felezési idő** az a $T > 0$ időtartam, amely alatt a mennyiség pontosan a felére csökken, azaz $f(t + T) = \frac{1}{2} f(t)$:
 $$m_0 e^{k(t + T)} = \frac{1}{2} m_0 e^{kt} \implies e^{kT} = \frac{1}{2} \implies k = -\frac{\log 2}{T}$$
-(ahol $\log$ a természetes logaritmus). Ezzel $f(t) = m_0 \cdot 2^{-t/T}$. A radiokarbonos kormeghatározásnál ($^{14}\mathrm{C}$ esetén $T \approx 5700$ év) a leletben mért $r = \frac{f(t)}{m_0} \in (0, 1)$ arányból a lelet kora egyértelműen kiszámítható:
+(ahol $\log$ a természetes logaritmus, és $m_0 > 0$ miatt egyszerűsíthettünk vele). Ezzel $f(t) = m_0 \cdot 2^{-t/T}$. A radiokarbonos kormeghatározásnál ($^{14}\mathrm{C}$ esetén $T \approx 5700$ év) a $t > 0$ korú leletben mért $r = \frac{f(t)}{m_0} \in (0, 1)$ arányból a lelet kora egyértelműen kiszámítható:
 $$e^{kt} = r \implies t = \frac{\log r}{k} = -T \cdot \frac{\log r}{\log 2}.$$
 
 *(Megjegyzés — Newton lehűlési törvénye röviden: állandó $T_\infty$ környezeti hőmérsékletben $T'(t) = k\bigl(T(t) - T_\infty\bigr)$ ($k < 0$), ami az $f(t) = T(t) - T_\infty$ eltolással $f'(t) = kf(t)$-re redukálódik, így az egyetlen megoldás $T(t) = T_\infty + (T_0 - T_\infty)e^{kt}$.)*
@@ -2428,7 +2432,7 @@ Mindkét eset ellentmondásra vezet ($a \in A \iff a \notin A$). Tehát nem lét
 
 #### 2. A láncszabály kimondása és szigorú bizonyítása
 
-> **Tétel (láncszabály).** Tegyük fel, hogy a $g$ függvény differenciálható az $a \in \mathbb{R}$ pontban, az $f$ függvény pedig differenciálható a $b := g(a)$ pontban. Ekkor az $h := f \circ g$ összetett függvény ($h(x) = f(g(x))$) értelmezve van $a$ egy környezetében, differenciálható az $a$ pontban, és
+> **Tétel (láncszabály).** Tegyük fel, hogy a $g$ függvény differenciálható az $a \in \mathbb{R}$ pontban, az $f$ függvény pedig differenciálható a $b := g(a)$ pontban. Ekkor a $h := f \circ g$ összetett függvény ($h(x) = f(g(x))$) értelmezve van $a$ egy környezetében, differenciálható az $a$ pontban, és
 > $$(f \circ g)'(a) = f'\bigl(g(a)\bigr) \cdot g'(a).$$
 
 *Megjegyzés a klasszikus hibáról:* A naiv $\frac{f(g(x)) - f(g(a))}{x - a} = \frac{f(g(x)) - f(g(a))}{g(x) - g(a)}\cdot\frac{g(x) - g(a)}{x - a}$ átalakítás **hibás**, ha $a$ minden pontozott környezetében létezik olyan $x \neq a$, amelyre $g(x) = g(a)$ (például ha $g$ konstans, vagy $g(x) = x^2 \sin(1/x)$ a $0$-ban), mert akkor $0$-val osztanánk! Az $f^*$ segédfüggvény ezt a problémát **osztás nélkül**, teljes általánosságban kezeli.
@@ -2443,7 +2447,7 @@ Mindkét eset ellentmondásra vezet ($a \in A \iff a \notin A$). Tehát nem lét
 2. **Közös környezet biztosítása:**
    Mivel $g$ differenciálható $a$-ban, $g$ **folytonos** is $a$-ban. Ezért a $b = g(a)$ pont $V$ környezetéhez létezik $a$-nak olyan $U \subset U_1$ környezete, hogy minden $x \in U$ esetén $g(x) \in V$. Így a $h(x) = f(g(x))$ és az $f^*(g(x))$ függvények is értelmezve vannak az $U$ környezeten.
 
-3. **Az $h^*$ segédfüggvény előállítása (osztás nélkül!):**
+3. **A $h^*$ segédfüggvény előállítása (osztás nélkül!):**
    Bármely $x \in U$ esetén $y := g(x) \in V$, így behelyettesíthető az $f$-re vonatkozó egyenlőségbe, majd alkalmazható a $g$-re vonatkozó egyenlőség (ez a $g(x) = g(a)$ pontokban is minden további nélkül igaz, hiszen ott $0 = f^*(g(a)) \cdot 0 = f^*(g(a)) g^*(x)(x - a)$!):
    $$\begin{aligned}
    h(x) - h(a) &= f\bigl(g(x)\bigr) - f\bigl(g(a)\bigr) \\
@@ -2608,13 +2612,13 @@ Tehát $b_n = a_{\varphi(n)} \to a$. *(Ugyanez a gondolatmenet a $B(\pm\infty, K
   - Ha $a > 1$: **szigorúan monoton növekedő** $\mathbb{R}$-en ($x_1 < x_2 \implies a^{x_1} < a^{x_2}$; igazolás: válasszunk $x_1 < r_1 < r_2 < x_2$ racionális számokat, ekkor $a^{x_1} \le a^{r_1} < a^{r_2} \le a^{x_2}$).
   - Ha $0 < a < 1$: **szigorúan monoton csökkenő** $\mathbb{R}$-en (hiszen $a^x = (1/a)^{-x}$, ahol $1/a > 1$).
 - **Folytonosság bizonyításának gondolatmenete ($a > 1$):**
-  A valós kitevős hatvány definíciója szerint $a^x = \sup\{a^r : r \in \mathbb{Q}, r \le x\} = \inf\{a^s : s \in \mathbb{Q}, s \ge x\}$. Legyen $x_n \to x$ és $\varepsilon > 0$. A szuprémum és infimum $\varepsilon$-os jellemzése miatt léteznek $r < x < s$ racionális számok úgy, hogy
+  A valós kitevős hatvány definíciója szerint $a^x = \sup\{a^r : r \in \mathbb{Q},\ r < x\} = \inf\{a^s : s \in \mathbb{Q},\ s > x\}$ (szigorú egyenlőtlenségekkel!). Legyen $x_n \to x$ és $\varepsilon > 0$. A szuprémum és infimum $\varepsilon$-os jellemzése miatt léteznek $r < x < s$ racionális számok úgy, hogy
   $$a^x - \varepsilon < a^r \qquad \text{és} \qquad a^s < a^x + \varepsilon.$$
   Mivel $x_n \to x$, egy $n_0$ küszöbtől kezdve $r < x_n < s$, így a monotonitás miatt $a^x - \varepsilon < a^r < a^{x_n} < a^s < a^x + \varepsilon$, azaz $|a^{x_n} - a^x| < \varepsilon$. Az átviteli elv szerint $x \mapsto a^x$ folytonos $\mathbb{R}$-en. ($0 < a < 1$-re $a^x = 1/(1/a)^x$ miatt folytonos.)
 - **Határértékek $\pm\infty$-ben:**
   - $a > 1$: mivel $a^n \to +\infty$ ($n \in \mathbb{N}$) és $a^x$ növekedő, $\displaystyle\lim_{x \to +\infty} a^x = +\infty$; továbbá $a^x = \frac{1}{a^{-x}}$ miatt $\displaystyle\lim_{x \to -\infty} a^x = 0$.
   - $0 < a < 1$: $\displaystyle\lim_{x \to +\infty} a^x = 0$ és $\displaystyle\lim_{x \to -\infty} a^x = +\infty$.
-- **Értékkészlet:** Mivel $f$ folytonos a $\mathbb{R}$ intervallumon, képe a Bolzano–Darboux-tétel szerint intervallum; mivel $a^x > 0$ és határértékei $0$ és $+\infty$, az értékkészlet mindkét esetben $R(f) = (0, +\infty)$.
+- **Értékkészlet:** Mivel $f$ folytonos az $\mathbb{R}$ intervallumon, képe a Bolzano–Darboux-tétel szerint intervallum; mivel $a^x > 0$ és határértékei $0$ és $+\infty$, az értékkészlet mindkét esetben $R(f) = (0, +\infty)$.
 
 #### 2. A hatványfüggvény: $g(x) = x^\alpha$ ($x > 0$, $\alpha \in \mathbb{R}$, $D(g) = (0, +\infty)$)
 
@@ -2623,9 +2627,9 @@ Tehát $b_n = a_{\varphi(n)} \to a$. *(Ugyanez a gondolatmenet a $B(\pm\infty, K
   - Ha $\alpha > 0$: **szigorúan monoton növekedő** $(0, +\infty)$-en ($0 < x < y \implies \frac{y}{x} > 1 \implies \left(\frac{y}{x}\right)^\alpha > 1 \implies y^\alpha = \left(\frac{y}{x}\right)^\alpha x^\alpha > x^\alpha$).
   - Ha $\alpha < 0$: **szigorúan monoton csökkenő** $(0, +\infty)$-en (hiszen $x^\alpha = \frac{1}{x^{-\alpha}}$, ahol $-\alpha > 0$).
 - **Folytonosság bizonyításának gondolatmenete ($\alpha > 0$):**
-  Legyen $x_0 > 0$ és $0 < \varepsilon < x_0^\alpha$. Legyen $A = (x_0^\alpha - \varepsilon)^{1/\alpha}$ és $B = (x_0^\alpha + \varepsilon)^{1/\alpha}$. A szigorú monotonitás miatt $A < x_0 < B$, és minden $x \in (A, B)$ esetén $x_0^\alpha - \varepsilon = A^\alpha < x^\alpha < B^\alpha = x_0^\alpha + \varepsilon$. Tehát $\delta = \min\{x_0 - A, B - x_0\} > 0$ megfelel az $\varepsilon$–$\delta$ definíciónak. ($\alpha < 0$-ra $x^\alpha = 1/x^{-\alpha}$ folytonos; alternatívan a logaritmus bevezetése után $x^\alpha = e^{\alpha \log x}$ mint két folytonos függvény kompozíciója azonnal folytonos.)
+  Legyen $x_0 > 0$ és $\varepsilon > 0$; az általánosság megszorítása nélkül feltehető, hogy $0 < \varepsilon < x_0^\alpha$ (ellenkező esetben egy kisebb $\varepsilon' \in (0, x_0^\alpha)$-hoz talált $\delta$ is megfelelő). Legyen $A = (x_0^\alpha - \varepsilon)^{1/\alpha}$ és $B = (x_0^\alpha + \varepsilon)^{1/\alpha}$. A szigorú monotonitás miatt $A < x_0 < B$, és minden $x \in (A, B)$ esetén $x_0^\alpha - \varepsilon = A^\alpha < x^\alpha < B^\alpha = x_0^\alpha + \varepsilon$. Tehát $\delta = \min\{x_0 - A, B - x_0\} > 0$ megfelel az $\varepsilon$–$\delta$ definíciónak. ($\alpha < 0$-ra $x^\alpha = 1/x^{-\alpha}$ folytonos; alternatívan a logaritmus bevezetése után $x^\alpha = e^{\alpha \log x}$ mint két folytonos függvény kompozíciója azonnal folytonos.)
 - **Határértékek és értékkészlet:**
-  - $\alpha > 0$: $\displaystyle\lim_{x \to 0+0} x^\alpha = 0$ (mert $0 < x < \varepsilon^{1/\alpha} \implies x^\alpha < \varepsilon$) és $\displaystyle\lim_{x \to +\infty} x^\alpha = +\infty$ (mert $x > K^{1/\alpha} \implies x^\alpha > K$).
+  - $\alpha > 0$: $\displaystyle\lim_{x \to 0+0} x^\alpha = 0$ (mert $0 < x < \varepsilon^{1/\alpha} \implies x^\alpha < \varepsilon$) és $\displaystyle\lim_{x \to +\infty} x^\alpha = +\infty$ (mert minden $K > 0$-ra $x > K^{1/\alpha} \implies x^\alpha > K$, míg $K \le 0$-ra $x^\alpha > 0 \ge K$ triviális).
   - $\alpha < 0$: $\displaystyle\lim_{x \to 0+0} x^\alpha = +\infty$ és $\displaystyle\lim_{x \to +\infty} x^\alpha = 0$.
   - $\alpha \neq 0$ esetén a Bolzano–Darboux-tétel szerint az értékkészlet $R(g) = (0, +\infty)$. *(Ha $\alpha > 1$, szigorúan konvex; ha $0 < \alpha < 1$, szigorúan konkáv; ha $\alpha < 0$, szigorúan konvex.)*
 
@@ -2987,7 +2991,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott, a $(-3, 4)$ interval
 
 - **1/d — I (igen).** Egy differenciálható függvény pontosan akkor konvex egy intervallumon, ha a deriváltja monoton növekedő azon az intervallumon. Az ábrán $f'$ az $[1, 3]$ intervallumon szigorúan monoton növekszik ($-2$-től $0$-ig), ezért $f$ (sőt szigorúan) konvex az $[1, 3]$ intervallumon.
 
-- **1/e — D ($3$).** A mindenütt differenciálható $f$ függvény inflexiós pontjai pontosan azok a belső pontok, ahol $f$ görbületet vált (konvexből konkávba vagy fordítva) — ez pedig pontosan azt jelenti, hogy $f'$ **monotonitást vált** (azaz $f'$-nek szigorú lokális szélsőértéke van):
+- **1/e — D ($3$).** A mindenütt differenciálható $f$ függvény inflexiós pontjai pontosan azok a belső pontok, ahol $f$ görbületet vált (konvexből konkávba vagy fordítva) — ez pedig pontosan azt jelenti, hogy $f'$ **monotonitást vált** (az ábrán látható, szakaszonként monoton $f'$ függvénynél ezek pontosan $f'$ belső lokális szélsőértékhelyei):
   1. $x = -1$: $f'$ növekedésből csökkenésbe vált ($f$ konvexből konkávba);
   2. $x = 1$: $f'$ csökkenésből növekedésbe vált ($f$ konkávból konvexbe);
   3. $x = 3$: $f'$ növekedésből csökkenésbe vált ($f$ konvexből konkávba).
@@ -3019,10 +3023,10 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott, a $(-3, 4)$ interval
 
 ::: elmelet
 **Elméleti háttér — az $f'$ grafikonjának „szótára” $f$-re lefordítva:**
-- $f' > 0 \iff f$ nő; $f' < 0 \iff f$ csökken.
+- Intervallumon: $f' \ge 0 \iff f$ monoton nő ($f' > 0 \implies f$ szigorúan nő); $f' \le 0 \iff f$ monoton csökken ($f' < 0 \implies f$ szigorúan csökken).
 - $f'$ előjelet vált ($+ \to -$) $\implies f$ lokális maximuma; ($- \to +$) $\implies f$ lokális minimuma; $f'$ csak érinti az $x$-tengelyt előjelváltás nélkül $\implies$ nincs szélsőérték!
 - $f'$ növekszik $\iff f$ konvex; $f'$ csökken $\iff f$ konkáv.
-- $f'$ lokális szélsőértéke (monotonitásváltása) $\iff f$ inflexiós pontja!
+- $f'$ monotonitást vált (növekedésből csökkenésbe vagy fordítva) $\iff f$ inflexiós pontja! *(Szakaszonként monoton $f'$ esetén ezek pontosan $f'$ belső szigorú lokális szélsőértékhelyei.)*
 :::
 
 ---
@@ -3112,7 +3116,7 @@ Az inverz definíciója szerint minden $x > 0$-ra $a^{\log_a x} = x$, és minden
 
 *Bizonyítás:* Legyen $c_n = \frac{|k|^n}{n!}$, és válasszunk $N \in \mathbb{N}$ egészet úgy, hogy $N \ge 2|k|$. Ekkor minden $n \ge N$-re $c_{n+1} = c_n \cdot \frac{|k|}{n + 1} \le \frac{1}{2} c_n$, így indukcióval $0 \le c_n \le \frac{c_N}{2^{n - N}} \to 0$. A rendőrelv szerint $c_n \to 0$, tehát $\frac{k^n}{n!} \to 0$. $\blacksquare$
 
-> **Tétel (elégséges feltétel Taylor-sorba fejthetőségre).** Legyen $I$ az $a$ és $x$ által határolt zárt intervallum. Tegyük fel, hogy $f$ tetszőlegesen sokszor differenciálható $I$-n, és deriváltjai **egyenletesen korlátosak** $I$-n, azaz létezik olyan $M > 0$, hogy
+> **Tétel (elégséges feltétel Taylor-sorba fejthetőségre).** Legyen $a \neq x \in \mathbb{R}$, és jelölje $I$ az $a$ és $x$ által határolt (nem elfajuló) zárt intervallumot *(az $x = a$ eset triviális)*. Tegyük fel, hogy $f$ tetszőlegesen sokszor differenciálható $I$-n, és deriváltjai **egyenletesen korlátosak** $I$-n, azaz létezik olyan $M > 0$, hogy
 > $$|f^{(n)}(t)| \le M \qquad (\forall t \in I,\ \forall n \in \mathbb{N}).$$
 > Ekkor $f(x)$ előáll az $a$ körüli Taylor-sorának összegeként:
 > $$f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x - a)^n.$$
@@ -3418,25 +3422,25 @@ c) Mondja ki és a Lagrange-középértéktétel segítségével bizonyítsa a d
 ### a) Végtelen sorok, Cauchy-kritérium, szükséges feltétel és a harmonikus sor
 
 > **Definíció (végtelen sor, részletösszeg, konvergencia, összeg).** Legyen $(a_n)$ valós számsorozat. Az
-> $$s_n := \sum_{k=1}^{n} a_k = a_1 + a_2 + \dots + a_n \qquad (n \in \mathbb{N})$$
+> $$s_n := \sum_{k=1}^{n} a_k = a_1 + a_2 + \dots + a_n \qquad (n \in \mathbb{N}^+)$$
 > számokat a sor **részletösszegeinek**, az $(s_n)$ részletösszeg-sorozatot az $(a_n)$ sorozatból képzett **végtelen sornak** nevezzük; jelölése $\sum_{k=1}^{\infty} a_k$.
 > - A $\sum_{k=1}^{\infty} a_k$ sor **konvergens**, ha az $(s_n)$ részletösszeg-sorozat konvergens, azaz létezik véges $s = \lim_{n \to \infty} s_n \in \mathbb{R}$. Ekkor $s$ a sor **összege**: $\sum_{k=1}^{\infty} a_k = s$.
 > - Ha $(s_n)$ divergens, a sor **divergens** (ha $s_n \to \pm\infty$, akkor $\sum_{k=1}^{\infty} a_k = \pm\infty$).
 
-> **Tétel (Cauchy-kritérium sorokra).** A $\sum_{k=1}^{\infty} a_k$ sor pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik olyan $n_0 \in \mathbb{N}$, hogy minden $m \ge n \ge n_0$ esetén
+> **Tétel (Cauchy-kritérium sorokra).** A $\sum_{k=1}^{\infty} a_k$ sor pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik olyan $n_0 \in \mathbb{N}^+$, hogy minden $m \ge n \ge n_0$ esetén
 > $$\left|\sum_{k=n}^{m} a_k\right| = |a_n + a_{n+1} + \dots + a_m| < \varepsilon.$$
 
-*Bizonyítás:* A sor definíció szerint pontosan akkor konvergens, ha az $(s_n)$ sorozat konvergens. A sorozatokra vonatkozó Cauchy-kritérium szerint $(s_n)$ pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik $N \in \mathbb{N}$ úgy, hogy minden $m > p \ge N$-re $|s_m - s_p| < \varepsilon$. A $p = n - 1$ jelöléssel ($n_0 := N + 1$, $m \ge n \ge n_0 \iff m > n - 1 \ge N$):
+*Bizonyítás:* A sor definíció szerint pontosan akkor konvergens, ha az $(s_n)$ sorozat konvergens. A sorozatokra vonatkozó Cauchy-kritérium szerint $(s_n)$ pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik $N \in \mathbb{N}^+$ úgy, hogy minden $m > p \ge N$-re $|s_m - s_p| < \varepsilon$. A $p = n - 1$ jelöléssel ($n_0 := N + 1$, $m \ge n \ge n_0 \iff m > n - 1 \ge N$):
 $$s_m - s_{n - 1} = (a_1 + \dots + a_m) - (a_1 + \dots + a_{n - 1}) = \sum_{k=n}^{m} a_k.$$
 Ez pontosan a kívánt ekvivalenciát adja. $\blacksquare$
 
 > **Tétel (a konvergencia szükséges feltétele).** Ha a $\sum_{k=1}^{\infty} a_k$ sor konvergens, akkor $\lim_{n \to \infty} a_n = 0$.
 
-*Bizonyítás:* Alkalmazzuk a sorokra vonatkozó Cauchy-kritériumot $m = n$ választással: minden $\varepsilon > 0$-hoz van $n_0$, hogy minden $n \ge n_0$-ra $|a_n| < \varepsilon$, ami éppen $a_n \to 0$. *(Alternatívan: $a_n = s_n - s_{n-1} \to s - s = 0$.)* $\blacksquare$
+*Bizonyítás:* Alkalmazzuk a sorokra vonatkozó Cauchy-kritériumot $m = n$ választással: minden $\varepsilon > 0$-hoz van $n_0 \in \mathbb{N}^+$, hogy minden $n \ge n_0$-ra $|a_n| < \varepsilon$, ami éppen $a_n \to 0$. *(Alternatívan: $n \ge 2$-re $a_n = s_n - s_{n-1} \to s - s = 0$.)* $\blacksquare$
 
 > **Tétel (a harmonikus sor divergenciája).** A $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}$ harmonikus sor divergens, sőt $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$.
 
-*Bizonyítás (a Cauchy-kritériummal):* Megmutatjuk, hogy a Cauchy-feltétel $\varepsilon = \frac{1}{2}$ esetén nem teljesül. Tetszőleges $N \in \mathbb{N}$ indexre tekintsük az $n = N + 1$, $m = 2N$ szeletet (amely $N$ tagból áll, és mindegyik tagja legalább $\frac{1}{2N}$):
+*Bizonyítás (a Cauchy-kritériummal):* Megmutatjuk, hogy a Cauchy-feltétel $\varepsilon = \frac{1}{2}$ esetén nem teljesül. Tetszőleges $N \in \mathbb{N}^+$ indexre tekintsük az $n = N + 1$, $m = 2N$ szeletet (amely $N$ tagból áll, és mindegyik tagja legalább $\frac{1}{2N}$):
 $$\sum_{k = N + 1}^{2N} \frac{1}{k} = \frac{1}{N + 1} + \frac{1}{N + 2} + \dots + \frac{1}{2N} \ge N \cdot \frac{1}{2N} = \frac{1}{2}.$$
 Tehát semmilyen $n_0$ küszöb után sem maradnak a szeletek $\frac{1}{2}$ alatt, vagyis a sor **divergens**. Mivel minden tagja pozitív, részletösszegei monoton nőnek és nem korlátosak, így $\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$. *(Ugyanezt adja Oresme csoportosítása is: $s_{2^k} \ge 1 + \frac{k}{2} \to +\infty$.)* $\blacksquare$
 
@@ -3444,14 +3448,18 @@ Tehát semmilyen $n_0$ küszöb után sem maradnak a szeletek $\frac{1}{2}$ alat
 
 ### b) Konvexitás és folytonosság nyílt intervallumon
 
-Jelölje $h_{a,b}(x) = f(a) + \frac{f(b) - f(a)}{b - a}(x - a)$ az $(a, f(a))$ és $(b, f(b))$ pontokon átmenő húr egyenesét (amely lineáris, így folytonos, továbbá $h_{a,b}(a) = f(a)$ és $h_{a,b}(b) = f(b)$).
+Jelölje $h_{a,b}(x) = f(a) + \frac{f(b) - f(a)}{b - a}(x - a) = f(b) + \frac{f(b) - f(a)}{b - a}(x - b)$ az $(a, f(a))$ és $(b, f(b))$ pontokon átmenő húr egyenesét (amely lineáris, így folytonos, továbbá $h_{a,b}(a) = f(a)$ és $h_{a,b}(b) = f(b)$).
 
 > **Lemma.** Ha $f$ konvex az $I$ intervallumon, $a, b \in I$, $a < b$, akkor minden $x \in I \setminus [a, b]$ pontra
 > $$f(x) \ge h_{a,b}(x).$$
 
-*Bizonyítás:* A konvexitás húrmeredekséges jellemzése szerint minden rögzített $p \in I$-re az $m_p(t) = \frac{f(t) - f(p)}{t - p}$ függvény monoton növekedő $I \setminus \{p\}$-n.
-- Ha $x > b$: $m_a(x) \ge m_a(b)$, azaz $\frac{f(x) - f(a)}{x - a} \ge \frac{f(b) - f(a)}{b - a}$. A pozitív $(x - a)$-val szorozva és $f(a)$-t hozzáadva: $f(x) \ge h_{a,b}(x)$.
-- Ha $x < a$: $m_b(x) \le m_b(a)$, azaz $\frac{f(x) - f(b)}{x - b} \le \frac{f(a) - f(b)}{a - b} = \frac{f(b) - f(a)}{b - a}$. A negatív $(x - b)$-vel szorozva az egyenlőtlenség megfordul: $f(x) - f(b) \ge \frac{f(b) - f(a)}{b - a}(x - b) \implies f(x) \ge h_{a,b}(x)$. $\blacksquare$
+*Bizonyítás (közvetlenül a konvexitás definíciójából):*
+- Ha $x > b$: ekkor $a < b < x$, így $f$ konvexitása az $[a, x]$ intervallum belső $b$ pontjára:
+  $$f(b) \le f(a) + \frac{f(x) - f(a)}{x - a}(b - a) \implies \frac{f(b) - f(a)}{b - a} \le \frac{f(x) - f(a)}{x - a}.$$
+  A pozitív $(x - a)$-val szorozva és $f(a)$-t hozzáadva: $f(x) \ge f(a) + \frac{f(b) - f(a)}{b - a}(x - a) = h_{a,b}(x)$.
+- Ha $x < a$: ekkor $x < a < b$, így $f$ konvexitása az $[x, b]$ intervallum belső $a$ pontjára:
+  $$f(a) \le f(b) + \frac{f(b) - f(x)}{b - x}(a - b) \implies f(b) - f(a) \ge \frac{f(b) - f(x)}{b - x}(b - a) \implies \frac{f(x) - f(b)}{x - b} \le \frac{f(b) - f(a)}{b - a}.$$
+  A negatív $(x - b)$-vel szorozva az egyenlőtlenség megfordul: $f(x) - f(b) \ge \frac{f(b) - f(a)}{b - a}(x - b) \implies f(x) \ge h_{a,b}(x)$. $\blacksquare$
 
 > **Tétel.** Ha $f$ konvex egy **nyílt** $I$ intervallumon, akkor $f$ folytonos $I$-n.
 
@@ -3485,7 +3493,7 @@ Tehát $\lim_{x \to c} f(x) = f(c)$, vagyis $f$ folytonos minden $c \in I$ pontb
    Mivel $x_2 - x_1 > 0$ és $f'(c) \ge 0$, ezért $f(x_2) - f(x_1) \ge 0 \implies f(x_1) \le f(x_2)$.
 2. Ha $f'(x) > 0$ minden $x \in (a, b)$-re, akkor a fenti képletben $f'(c) > 0$ és $x_2 - x_1 > 0$, így $f(x_2) - f(x_1) > 0 \implies f(x_1) < f(x_2)$, vagyis $f$ szigorúan monoton növekedő. *(A megfordítás nem igaz: $f(x) = x^3$ szigorúan nő, mégis $f'(0) = 0$.)*
 3. **($\Rightarrow$):** Konstans függvény deriváltja azonosan $0$.
-   **($\Leftarrow$):** Ha $f' \equiv 0$ az $(a, b)$-n, akkor minden $x \in (a, b]$-re a Lagrange-tétel szerint van $c \in (a, x)$, hogy $f(x) - f(a) = f'(c)(x - a) = 0 \implies f(x) = f(a)$ (azaz $f$ állandó $[a, b]$-n). $\blacksquare$
+   **($\Leftarrow$):** Rögzítsünk egy $x_0 \in [a, b]$ pontot (általános $I$ intervallumon $x_0 \in I$). Minden $x \in [a, b] \setminus \{x_0\}$ esetén az $x_0$ és $x$ által határolt zárt intervallumon alkalmazva a Lagrange-tételt, van $c$ szigorúan $x_0$ és $x$ között, hogy $f(x) - f(x_0) = f'(c)(x - x_0) = 0 \implies f(x) = f(x_0)$ (azaz $f$ állandó). $\blacksquare$
 
 > **Tétel (a második derivált próbája lokális szélsőértékre).** Tegyük fel, hogy $f$ differenciálható az $a$ egy környezetében, és létezik a véges $f''(a)$ második derivált.
 > - Ha $f'(a) = 0$ és $f''(a) > 0$, akkor az $a$ pont $f$-nek **szigorú lokális minimumhelye**.
@@ -3583,21 +3591,22 @@ b) A $\log$ függvény konkávitásából és a Jensen-egyenlőtlenségből kiin
   Következésképpen $f(a_n) \to b$.
 
 - **($\Leftarrow$ irány, kontrapozícióval):** Tegyük fel, hogy $\lim_{x \to a} f(x) = b$ **nem** teljesül. Ekkor a definíció tagadása szerint létezik olyan $\varepsilon_0 > 0$, hogy minden $\delta > 0$-hoz található olyan $x \in \dot{B}(a, \delta) \cap \dot{U}$, amelyre $|f(x) - b| \ge \varepsilon_0$.
-  Legyen $\dot{U} = \dot{B}(a, \delta_0)$. Minden $n \in \mathbb{N}$ esetén válasszuk $\delta_n := \min\left\{\delta_0, \frac{1}{n}\right\} > 0$-t, és vegyünk egy $a_n \in \dot{B}(a, \delta_n) \cap \dot{U}$ pontot, amelyre $|f(a_n) - b| \ge \varepsilon_0$.
-  Ekkor $a_n \in \dot{U}$ és $0 < |a_n - a| < \frac{1}{n}$, tehát a rendőrelv szerint $a_n \to a$; ugyanakkor $|f(a_n) - b| \ge \varepsilon_0 > 0$ minden $n$-re, így $f(a_n) \not\to b$. Ez ellentmond a feltételnek. $\blacksquare$
+  Legyen $\dot{U} = \dot{B}(a, \delta_0)$. Minden $n \in \mathbb{N}^+$ esetén válasszuk $\delta_n := \min\left\{\delta_0, \frac{1}{n}\right\} > 0$-t, és vegyünk egy $a_n \in \dot{B}(a, \delta_n) \cap \dot{U}$ pontot, amelyre $|f(a_n) - b| \ge \varepsilon_0$.
+  Ekkor $a_n \in \dot{U}$ és $0 < |a_n - a| < \frac{1}{n}$, tehát a rendőrelv szerint $a_n \to a$; ugyanakkor $|f(a_n) - b| \ge \varepsilon_0 > 0$ minden $n$-re, így $f(a_n) \not\to b$, tehát a feltétel nem teljesül. $\blacksquare$
 
 #### 2. Összetett függvény határértéke és a $g(x) \neq \gamma$ feltétel szükségessége
 
-> **Tétel (összetett függvény határértéke).** Legyenek $\alpha, \gamma, \beta \in \overline{\mathbb{R}}$ (a féloldali eseteket is beleértve). Tegyük fel, hogy:
+> **Tétel (összetett függvény határértéke).** Legyen $\alpha \in \{a - 0,\ a,\ a + 0,\ -\infty,\ +\infty\}$ ($a \in \mathbb{R}$), valamint $\gamma, \beta \in \overline{\mathbb{R}} = \mathbb{R} \cup \{-\infty, +\infty\}$. Tegyük fel, hogy:
 > 1. $\displaystyle\lim_{x \to \alpha} g(x) = \gamma$;
-> 2. $\alpha$ egy $\dot{U}$ pontozott környezetében $g(x) \neq \gamma$ (pontosabban $g(x)$ beleesik $\gamma$ egy olyan $\dot{V}$ pontozott környezetébe, amelyen $f$ értelmezett);
+> 2. $\alpha$ egy $\dot{U}$ pontozott környezetében $g(x) \neq \gamma$ (amely $\gamma = \pm\infty$ esetén automatikusan teljesül);
 > 3. $\displaystyle\lim_{t \to \gamma} f(t) = \beta$.
 >
 > Ekkor létezik az $f \circ g$ összetett függvény határértéke $\alpha$-ban, és
 > $$\lim_{x \to \alpha} f\bigl(g(x)\bigr) = \beta.$$
+> *(Megjegyzés: ha $f$-nek csak féloldali határértéke adott, pl. $\lim_{t \to c + 0} f(t) = \beta$, akkor a 2. feltétel helyett $g(x) > c$ szükséges $\alpha$ egy pontozott környezetében — általánosan az, hogy $g(x)$ beleessen $f$ értelmezési tartományának a $\gamma$-hoz tartozó $\dot{V}$ pontozott környezetébe.)*
 
 *Bizonyítás (az átviteli elv segítségével):*
-Mivel $\lim_{t \to \gamma} f(t) = \beta$, $f$ értelmezve van $\gamma$ egy $\dot{V}$ pontozott környezetében. Az 1. és 2. feltétel miatt létezik $\alpha$-nak olyan $\dot{U}_1 \subseteq \dot{U}$ pontozott környezete, amelyen minden $x \in \dot{U}_1$-re $g(x) \in \dot{V}$ (így $f(g(x))$ értelmezett $\dot{U}_1$-en és $g(x) \neq \gamma$).
+Mivel $\lim_{t \to \gamma} f(t) = \beta$, $f$ értelmezve van $\gamma$ egy $\dot{V}$ pontozott környezetében ($\gamma \in \mathbb{R}$ esetén $\dot{V} = \dot{B}(\gamma, \eta)$, $\gamma = \pm\infty$ esetén $(K, +\infty)$, ill. $(-\infty, K)$). Az 1. és 2. feltétel miatt létezik $\alpha$-nak olyan $\dot{U}_1 \subseteq \dot{U}$ pontozott környezete, amelyen minden $x \in \dot{U}_1$-re $g(x) \in \dot{V}$ (így $f(g(x))$ értelmezett $\dot{U}_1$-en és $g(x) \neq \gamma$).
 
 Legyen $(a_n)$ tetszőleges olyan sorozat, amelyre $a_n \in \dot{U}_1$ és $a_n \to \alpha$, és definiáljuk a $t_n := g(a_n)$ sorozatot.
 - Az 1. feltételre alkalmazva az átviteli elvet ($\Rightarrow$ irány): $t_n = g(a_n) \to \gamma$.
@@ -4039,7 +4048,7 @@ Mivel $r : S \to \mathbb{Q}$ injektív leképezés a megszámlálható $\mathbb{
    Mivel $\lim_{n \to \infty} \frac{1}{n + 1} = 0$, a rendőrelv alapján $\lim_{n \to \infty} R_n(x) = 0$.
 
 3. **2. eset: $x \in (-1, 0)$ (Cauchy-féle maradéktaggal):**
-   *(Megjegyzés: itt a Lagrange-maradéktag becslése, $\left|\frac{x}{1 + \theta_n x}\right| \le \frac{|x|}{1 - |x|}$, csak $|x| < \frac{1}{2}$ esetén kisebb $1$-nél, ezért a $(-1, -1/2]$ tartományon nem ad konvergenciát.)*
+   *(Megjegyzés: itt a Lagrange-maradéktag $\theta_n$-től független becslése, $\left|\frac{x}{1 + \theta_n x}\right| < \frac{|x|}{1 - |x|}$, csak $|x| \le \frac{1}{2}$ esetén marad $\le 1$, ezért a $(-1, -1/2)$ nyílt tartományon nem ad konvergenciát — míg $x = -\frac{1}{2}$ esetén még igen, mert $\frac{1}{n+1} \to 0$.)*
 
    Alkalmazzuk a Cauchy-féle maradéktagot ($a = 0$): létezik olyan $d_n = \theta_n x \in (x, 0)$ (ahol $\theta_n \in (0, 1)$), amelyre:
    $$\begin{aligned}
@@ -4431,7 +4440,7 @@ Először belátjuk a függvényhatárértékes általánosítást:
 - *$t \to +\infty$:* Legyen $t_n \to +\infty$ tetszőleges sorozat ($t_n \ge 1$), és $k_n := [t_n] \in \mathbb{N}^+$, tehát $k_n \le t_n < k_n + 1$ és $k_n \to +\infty$. A hatványozás monotonitása miatt:
   $$\left(1 + \frac{1}{k_n + 1}\right)^{k_n} < \left(1 + \frac{1}{t_n}\right)^{t_n} < \left(1 + \frac{1}{k_n}\right)^{k_n + 1}.$$
   A bal oldal $\left(1 + \frac{1}{k_n + 1}\right)^{k_n + 1}\left(1 + \frac{1}{k_n + 1}\right)^{-1} \to e \cdot 1 = e$, a jobb oldal $\left(1 + \frac{1}{k_n}\right)^{k_n}\left(1 + \frac{1}{k_n}\right) \to e \cdot 1 = e$. A rendőrelv és az átviteli elv alapján $\lim_{t \to +\infty}\left(1 + \frac{1}{t}\right)^t = e$.
-- *$t \to -\infty$:* Az $s = -t \to +\infty$ helyettesítéssel:
+- *$t \to -\infty$:* Az $s = -t \to +\infty$ ($s > 1$) helyettesítéssel:
   $$\left(1 - \frac{1}{s}\right)^{-s} = \left(\frac{s}{s - 1}\right)^s = \left(1 + \frac{1}{s - 1}\right)^{s - 1}\left(1 + \frac{1}{s - 1}\right) \xrightarrow{s \to +\infty} e \cdot 1 = e. \qquad \blacksquare$$
 
 > **Tétel.** Minden $x \in \mathbb{R}$ esetén $\displaystyle\lim_{n \to \infty}\left(1 + \frac{x}{n}\right)^n = e^x$.
@@ -4444,10 +4453,10 @@ A lemma alapján $\left(1 + \frac{1}{t_n}\right)^{t_n} \to e$, így az $u \mapst
 Tegyünk be $K_0 > 0$ kezdőtőkét egy évre $r > 0$ névleges éves kamatlábbal (pl. $r = 0{,}05$ az $5\%$-os kamat).
 - Ha évente $n$-szer tőkésítenek (vagyis minden $\frac{1}{n}$-ed év végén jóváírják a névleges kamat $\frac{1}{n}$-ed részét, és az új összeg kamatozik tovább), akkor $1$ év végén a tőke:
   $$K_n = K_0\left(1 + \frac{r}{n}\right)^n,$$
-  $t$ év végén pedig $K_n(t) = K_0\left(1 + \frac{r}{n}\right)^{nt} = K_0\left(1 + \frac{rt}{nt}\right)^{nt}$.
+  $t > 0$ év végén pedig $K_n(t) = K_0\left(1 + \frac{r}{n}\right)^{nt} = K_0\left[\left(1 + \frac{r}{n}\right)^n\right]^t$.
 - A tőkésítés gyakoriságát minden határon túl növelve ($n \to \infty$, azaz „minden pillanatban tőkésítő” **folytonos kamatozás** esetén) az $1$ év végi tőke az előző tétel szerint:
   $$K = \lim_{n \to \infty} K_0\left(1 + \frac{r}{n}\right)^n = K_0\,e^r$$
-  (általánosan $t$ év után $K(t) = K_0 e^{rt}$, ami egyben a $K'(t) = r\,K(t)$ differenciálegyenlet megoldása!). Az $e$ szám így annak a növekedési faktornak a határértéke, amelyet $100\%$-os ($r = 1$) folytonos kamatozás ad $1$ év alatt ($e \approx 2{,}71828$).
+  (általánosan $t > 0$ év után az $u \mapsto u^t$ hatványfüggvény folytonosságával $K(t) = \lim_{n \to \infty} K_n(t) = K_0 (e^r)^t = K_0 e^{rt}$, ami egyben a $K'(t) = r\,K(t)$ differenciálegyenlet megoldása!). Az $e$ szám így annak a növekedési faktornak a határértéke, amelyet $100\%$-os ($r = 1$) folytonos kamatozás ad $1$ év alatt ($e \approx 2{,}71828$).
 
 ---
 
@@ -4713,7 +4722,7 @@ c) Mutasson két különböző okból adódó példát arra, amikor a L'Hospital
    - *Miért nem alkalmazható a L'Hospital-szabály?*
      A tört $\left[\frac{0}{0}\right]$ alakú, és a $0$ egy pontozott környezetében $g'(x) = \cos x \neq 0$, azonban a deriváltak hányadosa:
      $$\frac{f'(x)}{g'(x)} = \frac{2x\sin\frac{1}{x} - \cos\frac{1}{x}}{\cos x}.$$
-     Mivel $x \to 0$ esetén $2x\sin\frac{1}{x} \to 0$ és $\cos x \to 1$, viszont $\cos\frac{1}{x}$ a $[-1, 1]$ intervallumban oszcillál (az $x_n = \frac{1}{2n\pi}$ sorozaton $-1$, az $y_n = \frac{1}{(2n+1)\pi}$ sorozaton $+1$ adódik), ezért **$\displaystyle\lim_{x \to 0} \frac{f'(x)}{g'(x)}$ nem létezik**. Így a L'Hospital-szabály alkalmazásának feltétele sérül.
+     Mivel $x \to 0$ esetén $2x\sin\frac{1}{x} \to 0$ és $\cos x \to 1$, viszont $-\cos\frac{1}{x}$ a $[-1, 1]$ intervallumban oszcillál (az $x_n = \frac{1}{2n\pi}$ sorozaton $\cos\frac{1}{x_n} = +1$, így $\frac{f'(x_n)}{g'(x_n)} \to -1$, míg az $y_n = \frac{1}{(2n+1)\pi}$ sorozaton $\cos\frac{1}{y_n} = -1$, így $\frac{f'(y_n)}{g'(y_n)} \to +1$ adódik), ezért **$\displaystyle\lim_{x \to 0} \frac{f'(x)}{g'(x)}$ nem létezik**. Így a L'Hospital-szabály alkalmazásának feltétele sérül.
    - *A határérték kiszámítása:*
      Írjuk át szorzat alakba ($x \neq 0$):
      $$\frac{x^2 \sin\frac{1}{x}}{\sin x} = \frac{x}{\sin x} \cdot x\sin\frac{1}{x}.$$
@@ -4889,9 +4898,9 @@ Mivel $f \in C[0, 1]$, $f(0) = 0$, $f(1) = 1$ és $f(x) \in [0, 1]$, a Bolzano�
 Legyen $[a, b] \subset [0, 1]$, $a < b$. Válasszunk $k$-t úgy, hogy $\frac{2}{6^k} \le b - a$; ekkor létezik egy $k$-adik szintű $T_k = [a_k, b_k] \times [c_k, d_k]$ téglalap, amelyre $[a_k, b_k] \subset [a, b]$. A $T_k$-n belüli $6$ altéglalap osztópontjait $a_k = t_0 < t_1 < \dots < t_6 = b_k$-val jelölve a megjelölt sarkok értékei vagy $f(t_0) = c_k < f(t_2) = d_k > f(t_4) = c_k$, vagy (tükrözött esetben) $f(t_0) = d_k > f(t_2) = c_k < f(t_4) = d_k$. Egyik esetben sem monoton $f$ az $[a_k, b_k]$-n, tehát $[a, b]$-n sem.
 
 **4. Sehol sem differenciálható:**
-Tegyük fel indirekt, hogy valamely $\xi \in (0, 1)$ pontban létezik a véges $f'(\xi)$ derivált. Ekkor $\varepsilon = 1$-hez létezik $\delta > 0$, hogy $|x - \xi| < \delta$ esetén
+Tegyük fel indirekt, hogy valamely $\xi \in (0, 1)$ pontban létezik a véges $f'(\xi)$ derivált. Ekkor $\varepsilon = 1$-hez létezik $\delta > 0$, hogy minden $x \in [0, 1]$, $0 < |x - \xi| < \delta$ esetén
 $$\left|\frac{f(x) - f(\xi)}{x - \xi} - f'(\xi)\right| < 1 \implies |f(x) - f(\xi)| \le M|x - \xi|,$$
-ahol $M := |f'(\xi)| + 1 > 0$. Válasszunk $k \in \mathbb{N}$-et úgy, hogy egyszerre teljesüljön $\frac{1}{6^k} < \delta$ és $2^k > M$ (azaz $M \cdot \frac{1}{4^k} < \frac{1}{2^k}$), és legyen $T_k = [a_k, b_k] \times [c_k, d_k]$ egy olyan $k$-adik szintű téglalap, amelyre $\xi \in [a_k, b_k]$. Mivel $b_k - a_k = \frac{1}{6^k} < \delta$, azért $a_k, b_k \in (\xi - \delta, \xi + \delta)$, és a háromszög-egyenlőtlenséggel:
+ahol $M := |f'(\xi)| + 1 > 0$ (és az $|f(x) - f(\xi)| \le M|x - \xi|$ egyenlőtlenség $x = \xi$-re is triviálisan teljesül). Válasszunk $k \in \mathbb{N}$-et úgy, hogy egyszerre teljesüljön $\frac{1}{6^k} < \delta$ és $2^k > M$ (azaz $M \cdot \frac{1}{4^k} < \frac{1}{2^k}$), és legyen $T_k = [a_k, b_k] \times [c_k, d_k]$ egy olyan $k$-adik szintű téglalap, amelyre $\xi \in [a_k, b_k]$. Mivel $b_k - a_k = \frac{1}{6^k} < \delta$, azért $a_k, b_k \in (\xi - \delta, \xi + \delta)$, és a háromszög-egyenlőtlenséggel:
 $$|f(b_k) - f(a_k)| \le |f(b_k) - f(\xi)| + |f(\xi) - f(a_k)| \le M(b_k - \xi) + M(\xi - a_k) = M(b_k - a_k) = \frac{M}{6^k} < \frac{M}{4^k} < \frac{1}{2^k}.$$
 Másrészt $T_k$ két átellenes megjelölt sarka rajta van $f$ grafikonján, így $|f(b_k) - f(a_k)| = d_k - c_k = \frac{1}{2^k}$, ami ellentmondás! (A $\xi = 0$ és $\xi = 1$ végpontokra a féloldali deriváltaknál ugyanígy ellentmondást kapunk a $[0, \frac{1}{6^k}]$ és $[\frac{6^k-1}{6^k}, 1]$ téglalapokkal.)
 
@@ -4899,7 +4908,7 @@ Másrészt $T_k$ két átellenes megjelölt sarka rajta van $f$ grafikonján, í
 Legyen $y_0 \in [0, 1]$. Az $1$-es szint téglalapjai közül:
 - ha $y_0 \in \left[0, \frac{1}{2}\right]$, akkor $R_1$ és $R_4$;
 - ha $y_0 \in \left(\frac{1}{2}, 1\right]$, akkor $R_2$ és $R_6$
-olyan két zárt téglalap, amelyek $y$-vetülete tartalmazza $y_0$-t, míg $x$-vetületeik **diszjunkt** zárt intervallumok! Ugyanez a kettéágazás minden $T_n = I_{y_0, \omega_n} \times [c_n, d_n]$ ($y_0 \in [c_n, d_n]$) téglalapon belül megismételhető (akár eredeti, akár tükrözött állású $T_n$ esetén az $1$-es és $4$-es, ill. a $2$-es és $6$-os altéglalapok diszjunkt $x$-vetületűek).
+olyan két zárt téglalap, amelyek $y$-vetülete tartalmazza $y_0$-t, míg $x$-vetületeik **diszjunkt** zárt intervallumok! Ugyanez a kettéágazás minden $T_n = I_{y_0, \omega|_n} \times [c_n, d_n]$ ($y_0 \in [c_n, d_n]$) téglalapon belül megismételhető (akár eredeti, akár tükrözött állású $T_n$ esetén az $1$-es és $4$-es, ill. a $2$-es és $6$-os altéglalapok diszjunkt $x$-vetületűek).
 
 Így minden végtelen $\omega = (\omega_1, \omega_2, \dots) \in \{0, 1\}^{\mathbb{N}}$ sorozathoz indukcióval kapunk egy $I_{y_0, \omega|_1} \supset I_{y_0, \omega|_2} \supset \dots$ egymásba skatulyázott zárt intervallumsorozatot, amelynek hossza $\frac{1}{6^n} \to 0$. A Cantor-tétel szerint metszetük egyetlen $\{x(\omega)\}$ pont, és mivel $(x(\omega), y_0) \in F_n$ minden $n$-re, ezért $f(x(\omega)) = y_0$. Ha $\omega \neq \omega'$, akkor az első eltérő $n$ indexnél $I_{y_0, \omega|_n} \cap I_{y_0, \omega'|_n} = \emptyset$, tehát $x(\omega) \neq x(\omega')$. Mivel $\omega \mapsto x(\omega)$ injektív leképezés a kontinuum számosságú $\{0, 1\}^{\mathbb{N}}$ halmazból $f^{-1}(y_0) \subseteq [0, 1]$-be, ezért $f^{-1}(y_0)$ kontinuum számosságú. $\blacksquare$
 

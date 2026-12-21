@@ -40,7 +40,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott, a $(-3, 4)$ interval
 
 - **1/d — I (igen).** Egy differenciálható függvény pontosan akkor konvex egy intervallumon, ha a deriváltja monoton növekedő azon az intervallumon. Az ábrán $f'$ az $[1, 3]$ intervallumon szigorúan monoton növekszik ($-2$-től $0$-ig), ezért $f$ (sőt szigorúan) konvex az $[1, 3]$ intervallumon.
 
-- **1/e — D ($3$).** A mindenütt differenciálható $f$ függvény inflexiós pontjai pontosan azok a belső pontok, ahol $f$ görbületet vált (konvexből konkávba vagy fordítva) — ez pedig pontosan azt jelenti, hogy $f'$ **monotonitást vált** (azaz $f'$-nek szigorú lokális szélsőértéke van):
+- **1/e — D ($3$).** A mindenütt differenciálható $f$ függvény inflexiós pontjai pontosan azok a belső pontok, ahol $f$ görbületet vált (konvexből konkávba vagy fordítva) — ez pedig pontosan azt jelenti, hogy $f'$ **monotonitást vált** (az ábrán látható, szakaszonként monoton $f'$ függvénynél ezek pontosan $f'$ belső lokális szélsőértékhelyei):
   1. $x = -1$: $f'$ növekedésből csökkenésbe vált ($f$ konvexből konkávba);
   2. $x = 1$: $f'$ csökkenésből növekedésbe vált ($f$ konkávból konvexbe);
   3. $x = 3$: $f'$ növekedésből csökkenésbe vált ($f$ konvexből konkávba).
@@ -72,10 +72,10 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott, a $(-3, 4)$ interval
 
 ::: elmelet
 **Elméleti háttér — az $f'$ grafikonjának „szótára” $f$-re lefordítva:**
-- $f' > 0 \iff f$ nő; $f' < 0 \iff f$ csökken.
+- Intervallumon: $f' \ge 0 \iff f$ monoton nő ($f' > 0 \implies f$ szigorúan nő); $f' \le 0 \iff f$ monoton csökken ($f' < 0 \implies f$ szigorúan csökken).
 - $f'$ előjelet vált ($+ \to -$) $\implies f$ lokális maximuma; ($- \to +$) $\implies f$ lokális minimuma; $f'$ csak érinti az $x$-tengelyt előjelváltás nélkül $\implies$ nincs szélsőérték!
 - $f'$ növekszik $\iff f$ konvex; $f'$ csökken $\iff f$ konkáv.
-- $f'$ lokális szélsőértéke (monotonitásváltása) $\iff f$ inflexiós pontja!
+- $f'$ monotonitást vált (növekedésből csökkenésbe vagy fordítva) $\iff f$ inflexiós pontja! *(Szakaszonként monoton $f'$ esetén ezek pontosan $f'$ belső szigorú lokális szélsőértékhelyei.)*
 :::
 
 ---
@@ -165,7 +165,7 @@ Az inverz definíciója szerint minden $x > 0$-ra $a^{\log_a x} = x$, és minden
 
 *Bizonyítás:* Legyen $c_n = \frac{|k|^n}{n!}$, és válasszunk $N \in \mathbb{N}$ egészet úgy, hogy $N \ge 2|k|$. Ekkor minden $n \ge N$-re $c_{n+1} = c_n \cdot \frac{|k|}{n + 1} \le \frac{1}{2} c_n$, így indukcióval $0 \le c_n \le \frac{c_N}{2^{n - N}} \to 0$. A rendőrelv szerint $c_n \to 0$, tehát $\frac{k^n}{n!} \to 0$. $\blacksquare$
 
-> **Tétel (elégséges feltétel Taylor-sorba fejthetőségre).** Legyen $I$ az $a$ és $x$ által határolt zárt intervallum. Tegyük fel, hogy $f$ tetszőlegesen sokszor differenciálható $I$-n, és deriváltjai **egyenletesen korlátosak** $I$-n, azaz létezik olyan $M > 0$, hogy
+> **Tétel (elégséges feltétel Taylor-sorba fejthetőségre).** Legyen $a \neq x \in \mathbb{R}$, és jelölje $I$ az $a$ és $x$ által határolt (nem elfajuló) zárt intervallumot *(az $x = a$ eset triviális)*. Tegyük fel, hogy $f$ tetszőlegesen sokszor differenciálható $I$-n, és deriváltjai **egyenletesen korlátosak** $I$-n, azaz létezik olyan $M > 0$, hogy
 > $$|f^{(n)}(t)| \le M \qquad (\forall t \in I,\ \forall n \in \mathbb{N}).$$
 > Ekkor $f(x)$ előáll az $a$ körüli Taylor-sorának összegeként:
 > $$f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x - a)^n.$$

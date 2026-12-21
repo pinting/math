@@ -92,25 +92,25 @@ c) Mondja ki és a Lagrange-középértéktétel segítségével bizonyítsa a d
 ### a) Végtelen sorok, Cauchy-kritérium, szükséges feltétel és a harmonikus sor
 
 > **Definíció (végtelen sor, részletösszeg, konvergencia, összeg).** Legyen $(a_n)$ valós számsorozat. Az
-> $$s_n := \sum_{k=1}^{n} a_k = a_1 + a_2 + \dots + a_n \qquad (n \in \mathbb{N})$$
+> $$s_n := \sum_{k=1}^{n} a_k = a_1 + a_2 + \dots + a_n \qquad (n \in \mathbb{N}^+)$$
 > számokat a sor **részletösszegeinek**, az $(s_n)$ részletösszeg-sorozatot az $(a_n)$ sorozatból képzett **végtelen sornak** nevezzük; jelölése $\sum_{k=1}^{\infty} a_k$.
 > - A $\sum_{k=1}^{\infty} a_k$ sor **konvergens**, ha az $(s_n)$ részletösszeg-sorozat konvergens, azaz létezik véges $s = \lim_{n \to \infty} s_n \in \mathbb{R}$. Ekkor $s$ a sor **összege**: $\sum_{k=1}^{\infty} a_k = s$.
 > - Ha $(s_n)$ divergens, a sor **divergens** (ha $s_n \to \pm\infty$, akkor $\sum_{k=1}^{\infty} a_k = \pm\infty$).
 
-> **Tétel (Cauchy-kritérium sorokra).** A $\sum_{k=1}^{\infty} a_k$ sor pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik olyan $n_0 \in \mathbb{N}$, hogy minden $m \ge n \ge n_0$ esetén
+> **Tétel (Cauchy-kritérium sorokra).** A $\sum_{k=1}^{\infty} a_k$ sor pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik olyan $n_0 \in \mathbb{N}^+$, hogy minden $m \ge n \ge n_0$ esetén
 > $$\left|\sum_{k=n}^{m} a_k\right| = |a_n + a_{n+1} + \dots + a_m| < \varepsilon.$$
 
-*Bizonyítás:* A sor definíció szerint pontosan akkor konvergens, ha az $(s_n)$ sorozat konvergens. A sorozatokra vonatkozó Cauchy-kritérium szerint $(s_n)$ pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik $N \in \mathbb{N}$ úgy, hogy minden $m > p \ge N$-re $|s_m - s_p| < \varepsilon$. A $p = n - 1$ jelöléssel ($n_0 := N + 1$, $m \ge n \ge n_0 \iff m > n - 1 \ge N$):
+*Bizonyítás:* A sor definíció szerint pontosan akkor konvergens, ha az $(s_n)$ sorozat konvergens. A sorozatokra vonatkozó Cauchy-kritérium szerint $(s_n)$ pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik $N \in \mathbb{N}^+$ úgy, hogy minden $m > p \ge N$-re $|s_m - s_p| < \varepsilon$. A $p = n - 1$ jelöléssel ($n_0 := N + 1$, $m \ge n \ge n_0 \iff m > n - 1 \ge N$):
 $$s_m - s_{n - 1} = (a_1 + \dots + a_m) - (a_1 + \dots + a_{n - 1}) = \sum_{k=n}^{m} a_k.$$
 Ez pontosan a kívánt ekvivalenciát adja. $\blacksquare$
 
 > **Tétel (a konvergencia szükséges feltétele).** Ha a $\sum_{k=1}^{\infty} a_k$ sor konvergens, akkor $\lim_{n \to \infty} a_n = 0$.
 
-*Bizonyítás:* Alkalmazzuk a sorokra vonatkozó Cauchy-kritériumot $m = n$ választással: minden $\varepsilon > 0$-hoz van $n_0$, hogy minden $n \ge n_0$-ra $|a_n| < \varepsilon$, ami éppen $a_n \to 0$. *(Alternatívan: $a_n = s_n - s_{n-1} \to s - s = 0$.)* $\blacksquare$
+*Bizonyítás:* Alkalmazzuk a sorokra vonatkozó Cauchy-kritériumot $m = n$ választással: minden $\varepsilon > 0$-hoz van $n_0 \in \mathbb{N}^+$, hogy minden $n \ge n_0$-ra $|a_n| < \varepsilon$, ami éppen $a_n \to 0$. *(Alternatívan: $n \ge 2$-re $a_n = s_n - s_{n-1} \to s - s = 0$.)* $\blacksquare$
 
 > **Tétel (a harmonikus sor divergenciája).** A $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}$ harmonikus sor divergens, sőt $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$.
 
-*Bizonyítás (a Cauchy-kritériummal):* Megmutatjuk, hogy a Cauchy-feltétel $\varepsilon = \frac{1}{2}$ esetén nem teljesül. Tetszőleges $N \in \mathbb{N}$ indexre tekintsük az $n = N + 1$, $m = 2N$ szeletet (amely $N$ tagból áll, és mindegyik tagja legalább $\frac{1}{2N}$):
+*Bizonyítás (a Cauchy-kritériummal):* Megmutatjuk, hogy a Cauchy-feltétel $\varepsilon = \frac{1}{2}$ esetén nem teljesül. Tetszőleges $N \in \mathbb{N}^+$ indexre tekintsük az $n = N + 1$, $m = 2N$ szeletet (amely $N$ tagból áll, és mindegyik tagja legalább $\frac{1}{2N}$):
 $$\sum_{k = N + 1}^{2N} \frac{1}{k} = \frac{1}{N + 1} + \frac{1}{N + 2} + \dots + \frac{1}{2N} \ge N \cdot \frac{1}{2N} = \frac{1}{2}.$$
 Tehát semmilyen $n_0$ küszöb után sem maradnak a szeletek $\frac{1}{2}$ alatt, vagyis a sor **divergens**. Mivel minden tagja pozitív, részletösszegei monoton nőnek és nem korlátosak, így $\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$. *(Ugyanezt adja Oresme csoportosítása is: $s_{2^k} \ge 1 + \frac{k}{2} \to +\infty$.)* $\blacksquare$
 
@@ -118,14 +118,18 @@ Tehát semmilyen $n_0$ küszöb után sem maradnak a szeletek $\frac{1}{2}$ alat
 
 ### b) Konvexitás és folytonosság nyílt intervallumon
 
-Jelölje $h_{a,b}(x) = f(a) + \frac{f(b) - f(a)}{b - a}(x - a)$ az $(a, f(a))$ és $(b, f(b))$ pontokon átmenő húr egyenesét (amely lineáris, így folytonos, továbbá $h_{a,b}(a) = f(a)$ és $h_{a,b}(b) = f(b)$).
+Jelölje $h_{a,b}(x) = f(a) + \frac{f(b) - f(a)}{b - a}(x - a) = f(b) + \frac{f(b) - f(a)}{b - a}(x - b)$ az $(a, f(a))$ és $(b, f(b))$ pontokon átmenő húr egyenesét (amely lineáris, így folytonos, továbbá $h_{a,b}(a) = f(a)$ és $h_{a,b}(b) = f(b)$).
 
 > **Lemma.** Ha $f$ konvex az $I$ intervallumon, $a, b \in I$, $a < b$, akkor minden $x \in I \setminus [a, b]$ pontra
 > $$f(x) \ge h_{a,b}(x).$$
 
-*Bizonyítás:* A konvexitás húrmeredekséges jellemzése szerint minden rögzített $p \in I$-re az $m_p(t) = \frac{f(t) - f(p)}{t - p}$ függvény monoton növekedő $I \setminus \{p\}$-n.
-- Ha $x > b$: $m_a(x) \ge m_a(b)$, azaz $\frac{f(x) - f(a)}{x - a} \ge \frac{f(b) - f(a)}{b - a}$. A pozitív $(x - a)$-val szorozva és $f(a)$-t hozzáadva: $f(x) \ge h_{a,b}(x)$.
-- Ha $x < a$: $m_b(x) \le m_b(a)$, azaz $\frac{f(x) - f(b)}{x - b} \le \frac{f(a) - f(b)}{a - b} = \frac{f(b) - f(a)}{b - a}$. A negatív $(x - b)$-vel szorozva az egyenlőtlenség megfordul: $f(x) - f(b) \ge \frac{f(b) - f(a)}{b - a}(x - b) \implies f(x) \ge h_{a,b}(x)$. $\blacksquare$
+*Bizonyítás (közvetlenül a konvexitás definíciójából):*
+- Ha $x > b$: ekkor $a < b < x$, így $f$ konvexitása az $[a, x]$ intervallum belső $b$ pontjára:
+  $$f(b) \le f(a) + \frac{f(x) - f(a)}{x - a}(b - a) \implies \frac{f(b) - f(a)}{b - a} \le \frac{f(x) - f(a)}{x - a}.$$
+  A pozitív $(x - a)$-val szorozva és $f(a)$-t hozzáadva: $f(x) \ge f(a) + \frac{f(b) - f(a)}{b - a}(x - a) = h_{a,b}(x)$.
+- Ha $x < a$: ekkor $x < a < b$, így $f$ konvexitása az $[x, b]$ intervallum belső $a$ pontjára:
+  $$f(a) \le f(b) + \frac{f(b) - f(x)}{b - x}(a - b) \implies f(b) - f(a) \ge \frac{f(b) - f(x)}{b - x}(b - a) \implies \frac{f(x) - f(b)}{x - b} \le \frac{f(b) - f(a)}{b - a}.$$
+  A negatív $(x - b)$-vel szorozva az egyenlőtlenség megfordul: $f(x) - f(b) \ge \frac{f(b) - f(a)}{b - a}(x - b) \implies f(x) \ge h_{a,b}(x)$. $\blacksquare$
 
 > **Tétel.** Ha $f$ konvex egy **nyílt** $I$ intervallumon, akkor $f$ folytonos $I$-n.
 
@@ -159,7 +163,7 @@ Tehát $\lim_{x \to c} f(x) = f(c)$, vagyis $f$ folytonos minden $c \in I$ pontb
    Mivel $x_2 - x_1 > 0$ és $f'(c) \ge 0$, ezért $f(x_2) - f(x_1) \ge 0 \implies f(x_1) \le f(x_2)$.
 2. Ha $f'(x) > 0$ minden $x \in (a, b)$-re, akkor a fenti képletben $f'(c) > 0$ és $x_2 - x_1 > 0$, így $f(x_2) - f(x_1) > 0 \implies f(x_1) < f(x_2)$, vagyis $f$ szigorúan monoton növekedő. *(A megfordítás nem igaz: $f(x) = x^3$ szigorúan nő, mégis $f'(0) = 0$.)*
 3. **($\Rightarrow$):** Konstans függvény deriváltja azonosan $0$.
-   **($\Leftarrow$):** Ha $f' \equiv 0$ az $(a, b)$-n, akkor minden $x \in (a, b]$-re a Lagrange-tétel szerint van $c \in (a, x)$, hogy $f(x) - f(a) = f'(c)(x - a) = 0 \implies f(x) = f(a)$ (azaz $f$ állandó $[a, b]$-n). $\blacksquare$
+   **($\Leftarrow$):** Rögzítsünk egy $x_0 \in [a, b]$ pontot (általános $I$ intervallumon $x_0 \in I$). Minden $x \in [a, b] \setminus \{x_0\}$ esetén az $x_0$ és $x$ által határolt zárt intervallumon alkalmazva a Lagrange-tételt, van $c$ szigorúan $x_0$ és $x$ között, hogy $f(x) - f(x_0) = f'(c)(x - x_0) = 0 \implies f(x) = f(x_0)$ (azaz $f$ állandó). $\blacksquare$
 
 > **Tétel (a második derivált próbája lokális szélsőértékre).** Tegyük fel, hogy $f$ differenciálható az $a$ egy környezetében, és létezik a véges $f''(a)$ második derivált.
 > - Ha $f'(a) = 0$ és $f''(a) > 0$, akkor az $a$ pont $f$-nek **szigorú lokális minimumhelye**.
@@ -257,21 +261,22 @@ b) A $\log$ függvény konkávitásából és a Jensen-egyenlőtlenségből kiin
   Következésképpen $f(a_n) \to b$.
 
 - **($\Leftarrow$ irány, kontrapozícióval):** Tegyük fel, hogy $\lim_{x \to a} f(x) = b$ **nem** teljesül. Ekkor a definíció tagadása szerint létezik olyan $\varepsilon_0 > 0$, hogy minden $\delta > 0$-hoz található olyan $x \in \dot{B}(a, \delta) \cap \dot{U}$, amelyre $|f(x) - b| \ge \varepsilon_0$.
-  Legyen $\dot{U} = \dot{B}(a, \delta_0)$. Minden $n \in \mathbb{N}$ esetén válasszuk $\delta_n := \min\left\{\delta_0, \frac{1}{n}\right\} > 0$-t, és vegyünk egy $a_n \in \dot{B}(a, \delta_n) \cap \dot{U}$ pontot, amelyre $|f(a_n) - b| \ge \varepsilon_0$.
-  Ekkor $a_n \in \dot{U}$ és $0 < |a_n - a| < \frac{1}{n}$, tehát a rendőrelv szerint $a_n \to a$; ugyanakkor $|f(a_n) - b| \ge \varepsilon_0 > 0$ minden $n$-re, így $f(a_n) \not\to b$. Ez ellentmond a feltételnek. $\blacksquare$
+  Legyen $\dot{U} = \dot{B}(a, \delta_0)$. Minden $n \in \mathbb{N}^+$ esetén válasszuk $\delta_n := \min\left\{\delta_0, \frac{1}{n}\right\} > 0$-t, és vegyünk egy $a_n \in \dot{B}(a, \delta_n) \cap \dot{U}$ pontot, amelyre $|f(a_n) - b| \ge \varepsilon_0$.
+  Ekkor $a_n \in \dot{U}$ és $0 < |a_n - a| < \frac{1}{n}$, tehát a rendőrelv szerint $a_n \to a$; ugyanakkor $|f(a_n) - b| \ge \varepsilon_0 > 0$ minden $n$-re, így $f(a_n) \not\to b$, tehát a feltétel nem teljesül. $\blacksquare$
 
 #### 2. Összetett függvény határértéke és a $g(x) \neq \gamma$ feltétel szükségessége
 
-> **Tétel (összetett függvény határértéke).** Legyenek $\alpha, \gamma, \beta \in \overline{\mathbb{R}}$ (a féloldali eseteket is beleértve). Tegyük fel, hogy:
+> **Tétel (összetett függvény határértéke).** Legyen $\alpha \in \{a - 0,\ a,\ a + 0,\ -\infty,\ +\infty\}$ ($a \in \mathbb{R}$), valamint $\gamma, \beta \in \overline{\mathbb{R}} = \mathbb{R} \cup \{-\infty, +\infty\}$. Tegyük fel, hogy:
 > 1. $\displaystyle\lim_{x \to \alpha} g(x) = \gamma$;
-> 2. $\alpha$ egy $\dot{U}$ pontozott környezetében $g(x) \neq \gamma$ (pontosabban $g(x)$ beleesik $\gamma$ egy olyan $\dot{V}$ pontozott környezetébe, amelyen $f$ értelmezett);
+> 2. $\alpha$ egy $\dot{U}$ pontozott környezetében $g(x) \neq \gamma$ (amely $\gamma = \pm\infty$ esetén automatikusan teljesül);
 > 3. $\displaystyle\lim_{t \to \gamma} f(t) = \beta$.
 >
 > Ekkor létezik az $f \circ g$ összetett függvény határértéke $\alpha$-ban, és
 > $$\lim_{x \to \alpha} f\bigl(g(x)\bigr) = \beta.$$
+> *(Megjegyzés: ha $f$-nek csak féloldali határértéke adott, pl. $\lim_{t \to c + 0} f(t) = \beta$, akkor a 2. feltétel helyett $g(x) > c$ szükséges $\alpha$ egy pontozott környezetében — általánosan az, hogy $g(x)$ beleessen $f$ értelmezési tartományának a $\gamma$-hoz tartozó $\dot{V}$ pontozott környezetébe.)*
 
 *Bizonyítás (az átviteli elv segítségével):*
-Mivel $\lim_{t \to \gamma} f(t) = \beta$, $f$ értelmezve van $\gamma$ egy $\dot{V}$ pontozott környezetében. Az 1. és 2. feltétel miatt létezik $\alpha$-nak olyan $\dot{U}_1 \subseteq \dot{U}$ pontozott környezete, amelyen minden $x \in \dot{U}_1$-re $g(x) \in \dot{V}$ (így $f(g(x))$ értelmezett $\dot{U}_1$-en és $g(x) \neq \gamma$).
+Mivel $\lim_{t \to \gamma} f(t) = \beta$, $f$ értelmezve van $\gamma$ egy $\dot{V}$ pontozott környezetében ($\gamma \in \mathbb{R}$ esetén $\dot{V} = \dot{B}(\gamma, \eta)$, $\gamma = \pm\infty$ esetén $(K, +\infty)$, ill. $(-\infty, K)$). Az 1. és 2. feltétel miatt létezik $\alpha$-nak olyan $\dot{U}_1 \subseteq \dot{U}$ pontozott környezete, amelyen minden $x \in \dot{U}_1$-re $g(x) \in \dot{V}$ (így $f(g(x))$ értelmezett $\dot{U}_1$-en és $g(x) \neq \gamma$).
 
 Legyen $(a_n)$ tetszőleges olyan sorozat, amelyre $a_n \in \dot{U}_1$ és $a_n \to \alpha$, és definiáljuk a $t_n := g(a_n)$ sorozatot.
 - Az 1. feltételre alkalmazva az átviteli elvet ($\Rightarrow$ irány): $t_n = g(a_n) \to \gamma$.

@@ -292,14 +292,14 @@ Megmutatjuk, hogy $(e_n)$ szigorúan monoton növekedő és felülről korlátos
 
 ### b) Differenciálható és kétszer differenciálható függvények konvexitásának jellemzése
 
-Legyen $I \subset \mathbb{R}$ intervallum, és $f : I \to \mathbb{R}$ differenciálható az $I$-n *(esetleges zárt végpontban a megfelelő féloldali deriváltat értve)*.
+Legyen $I \subset \mathbb{R}$ nem elfajuló (legalább két pontú) intervallum, és $f : I \to \mathbb{R}$ differenciálható az $I$-n *(esetleges zárt végpontban a megfelelő féloldali deriváltat értve)*.
 
 #### 1. Jellemzés az első derivált monotonitásával
 
 > **Tétel.** Az $f$ függvény pontosan akkor **konvex** $I$-n, ha $f'$ **monoton növekedő** $I$-n (és pontosan akkor **szigorúan konvex**, ha $f'$ **szigorúan monoton növekedő** $I$-n).
 
 *Bizonyítás:*
-- **($\Rightarrow$):** Legyen $f$ konvex $I$-n, és $a < b$ ($a, b \in I$). A három húr lemma (a rögzített pontból induló differenciahányados monotonitása) szerint minden $x \in (a, b)$-re:
+- **($\Rightarrow$):** Legyen $f$ konvex $I$-n, és $a < b$ ($a, b \in I$). Minden $x \in (a, b)$-re a konvexitás definíciója szerint $f(x) \le f(a) + \frac{f(b) - f(a)}{b - a}(x - a) = f(b) + \frac{f(b) - f(a)}{b - a}(x - b)$, amiből átrendezéssel (és a pozitív $x - a$, ill. $b - x$ tényezőkkel való osztással) adódik a három húr lemma:
   $$\frac{f(x) - f(a)}{x - a} \le \frac{f(b) - f(a)}{b - a} \le \frac{f(b) - f(x)}{b - x}.$$
   A bal oldali egyenlőtlenségben $x \to a + 0$, a jobb oldaliban $x \to b - 0$ határátmenetet véve (a határérték rendezéstartása miatt):
   $$f'(a) \le \frac{f(b) - f(a)}{b - a} \le f'(b), \qquad (*)$$

@@ -369,7 +369,7 @@ Mivel $r : S \to \mathbb{Q}$ injektív leképezés a megszámlálható $\mathbb{
    Mivel $\lim_{n \to \infty} \frac{1}{n + 1} = 0$, a rendőrelv alapján $\lim_{n \to \infty} R_n(x) = 0$.
 
 3. **2. eset: $x \in (-1, 0)$ (Cauchy-féle maradéktaggal):**
-   *(Megjegyzés: itt a Lagrange-maradéktag becslése, $\left|\frac{x}{1 + \theta_n x}\right| \le \frac{|x|}{1 - |x|}$, csak $|x| < \frac{1}{2}$ esetén kisebb $1$-nél, ezért a $(-1, -1/2]$ tartományon nem ad konvergenciát.)*
+   *(Megjegyzés: itt a Lagrange-maradéktag $\theta_n$-től független becslése, $\left|\frac{x}{1 + \theta_n x}\right| < \frac{|x|}{1 - |x|}$, csak $|x| \le \frac{1}{2}$ esetén marad $\le 1$, ezért a $(-1, -1/2)$ nyílt tartományon nem ad konvergenciát — míg $x = -\frac{1}{2}$ esetén még igen, mert $\frac{1}{n+1} \to 0$.)*
 
    Alkalmazzuk a Cauchy-féle maradéktagot ($a = 0$): létezik olyan $d_n = \theta_n x \in (x, 0)$ (ahol $\theta_n \in (0, 1)$), amelyre:
    $$\begin{aligned}

@@ -40,7 +40,7 @@ Beugró teszt: az 1/a–1/f kérdések az ábrán megadott $f$ függvényre vona
   $$g''(t) = t^{-7/2}\left[\left(18 + \frac{1}{2}t^2\right)\cos\frac{3}{t} + 6t\sin\frac{3}{t}\right].$$
   A $t_k = \frac{3}{k\pi}$ ($k \in \mathbb{N}^+$) pontokban $\sin\frac{3}{t_k} = 0$ és $\cos\frac{3}{t_k} = (-1)^k$, ezért
   $$g''(t_k) = (-1)^k\, t_k^{-7/2}\left(18 + \frac{1}{2}t_k^2\right)$$
-  szigorúan váltakozó előjelű. A folytonos $g''$ függvény tehát minden $(t_{k+1}, t_k)$ intervallumban előjelet vált, vagyis $f$-nek végtelen sok inflexiós pontja van (amelyek a $0$-hoz torlódnak).
+  szigorúan váltakozó előjelű. A $g''(t) = 0$ egyenlet az $u = \frac{3}{t}$ helyettesítéssel $\operatorname{tg} u = -u - \frac{1}{4u}$ alakra írható, amelynek minden $\bigl(k\pi + \frac{\pi}{2},\, (k + 1)\pi\bigr)$ intervallumon pontosan egy gyöke van (hiszen $\operatorname{tg} u$ szigorúan nő $-\infty$-től $0$-ig, míg $-u - \frac{1}{4u} < 0$ szigorúan csökken). Így a folytonos $g''$ minden $(t_{k+1}, t_k)$ intervallumban izolált pontban előjelet vált, vagyis $f$-nek végtelen sok inflexiós pontja van (amelyek a $0$-hoz torlódnak).
 
 - **1/e — I (igen).** Az $(1, 2)$ nyílt intervallumon a grafikon alulról domború (konvex), és folytonos kiterjesztése az $[1, 2]$ intervallumra egy konvex $g : [1, 2] \to \mathbb{R}$ függvény, amelyre $g(1) = -1$ és $g(2) = 0$. A két végpontban az $f$ függvény értéke **felfelé** ugrik:
   $$f(1) = 1 > -1 = g(1), \qquad f(2) = 2 > 0 = g(2),$$
@@ -82,7 +82,7 @@ Beugró teszt: az 1/a–1/f kérdések az ábrán megadott $f$ függvényre vona
 
 ::: elmelet
 **Elméleti háttér — tipikus beugró csapdák összefoglalása:**
-- *Konvexitás zárt intervallumon:* Egy belső pontbeli felfelé ugrás elrontja a konvexitást (például $f$ a $[0, 2]$-n nem konvex, mert $f(1) = 1$ a húr fölé ugrik), a **végpontokbeli** felfelé ugrás viszont megőrzi a konvexitást!
+- *Konvexitás zárt intervallumon:* Egy belső pontbeli felfelé ugrás elrontja a konvexitást (például $f$ a $[0, 2]$-n nem konvex, mert az $x = 1$ pontban $f(1) = 1$ a $[0{,}5,\ 1{,}5]$ húr felezőpontjának $-0{,}75$-ös értéke fölé ugrik), a **végpontokbeli** felfelé ugrás viszont megőrzi a konvexitást!
 - *Szigorú monotonitás és $f'(x) = 0$:* A szigorú monoton növekedéshez nem kell $f'(x) > 0$ mindenütt — elég, hogy $f'(x) \ge 0$ és $f'$ ne tűnjön el egyetlen nem elfajuló intervallumon sem (pl. $x^3$ vagy $x - \sin x$).
 - *Inflexiós pont elégséges feltétele:* Ha $f''(a) = 0$ és $f'''(a) \neq 0$, akkor $f''$ előjelet vált $a$-ban, tehát $a$ inflexiós pont (függetlenül attól, hogy $f'(a) = 0$ vagy sem).
 :::
