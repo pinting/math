@@ -58,14 +58,14 @@ A következő kérdések **NEM** vonatkoznak az ábrán látható függvényre.
 
 - **1/f** $\sup\left\{1 - \dfrac{1}{n} : n \in \mathbb{N}\right\} = ?$ A) $0$; B) $1$; C) $+\infty$; D) N.L.
 - **1/g** Igaz-e, hogy ha $(a_n)$ konvergens valós sorozat, akkor $a_{n+1} - a_n \to 0$?
-- **1/h** $\displaystyle\limsup_{n \to \infty} (-1)^n \frac{2n + 1}{n + 3} = ?$ A) $-2$; B) $0$; C) $1$; D) $2$; E) N.L.
-- **1/i** $\displaystyle\sum_{n=0}^{\infty} \left(\frac{2}{3}\right)^n = ?$ A) $\dfrac{2}{3}$; B) $2$; C) $3$; D) $+\infty$; E) N.L.
+- **1/h** $\displaystyle\liminf_{n \to \infty} \frac{3n + (-1)^n n}{n + 2} = ?$ A) $-1$; B) $2$; C) $3$; D) $4$; E) N.L.
+- **1/i** $\displaystyle\sum_{n=1}^{\infty} \frac{3}{4^n} = ?$ A) $\dfrac{3}{4}$; B) $1$; C) $3$; D) $4$; E) $+\infty$.
 - **1/j** $\displaystyle\lim_{x \to +\infty} \left(\frac{1}{2}\right)^x = ?$ A) $0$; B) $\dfrac{1}{2}$; C) $1$; D) $+\infty$; E) N.L.
-- **1/k** $(\operatorname{arctg}(3x))' = ?$
-- **1/l** Igaz-e, hogy ha $f : \mathbb{R} \to \mathbb{R}$ differenciálható és $f'(0) = 0$, akkor az $x = 0$ pont lokális szélsőértékhelye $f$-nek?
-- **1/m** $\displaystyle\lim_{x \to 0} \frac{\sin(5x)}{3x} = ?$ A) $0$; B) $\dfrac{3}{5}$; C) $1$; D) $\dfrac{5}{3}$; E) N.L.
-- **1/n** Igaz-e, hogy minden korlátos valós sorozatnak van konvergens részsorozata?
-- **1/o** Mennyi a $\sin x$ függvény $0$ körüli Taylor-sorában az $x^3$ együtthatója? A) $-\dfrac{1}{3}$; B) $-\dfrac{1}{6}$; C) $\dfrac{1}{6}$; D) $0$; E) egyik sem.
+- **1/k** $\bigl(\operatorname{tg}(3x)\bigr)' = ?$ $\left(\cos(3x) \neq 0\right)$
+- **1/l** Igaz-e, hogy ha egy $f : \mathbb{R} \to \mathbb{R}$ függvénynek lokális minimuma van az $x = 0$ pontban, akkor $f$ biztosan differenciálható a $0$-ban?
+- **1/m** $\displaystyle\lim_{x \to 0} \frac{1 - \cos(2x)}{x^2} = ?$ A) $0$; B) $\dfrac{1}{2}$; C) $1$; D) $2$; E) N.L.
+- **1/n** Igaz-e, hogy ha egy $(a_n)$ valós sorozat minden konvergens részsorozata ugyanahhoz az $a \in \mathbb{R}$ számhoz tart, akkor $(a_n)$ biztosan konvergens?
+- **1/o** Mennyi a $\operatorname{sh} x$ függvény $0$ körüli Taylor-sorában az $x^5$ együtthatója? A) $-\dfrac{1}{120}$; B) $\dfrac{1}{120}$; C) $\dfrac{1}{24}$; D) $\dfrac{1}{5}$; E) $0$.
 
 ## 2. feladat
 

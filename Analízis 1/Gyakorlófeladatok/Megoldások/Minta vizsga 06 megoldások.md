@@ -4,7 +4,7 @@
 
 Alapfogalmak és tételek a feladatsorhoz:
 
-- **Függvénytulajdonságok grafikonról és fogalmi teszt:** folytonosság vs. differenciálhatóság a $0$-ban ($x\sin(3/x)$), megszüntethető szakadás, végtelen sok zérushely, parabola deriváltja, $a_{n+1} - a_n \to 0$ nem elégséges feltétel, $\mathbb{R} \setminus \mathbb{Q}$ számossága, gyöktelenítés, nevezetes trigonometrikus határérték, exponenciális függvény monotonitása $0 < a < 1$-re, láncszabály, $0^0$ határozatlan alak, $\log(1 + x)$ Taylor-polinomja, lineáris differenciálegyenlet kezdeti feltétellel, konvex függvény folytonossága.
+- **Függvénytulajdonságok grafikonról és fogalmi teszt:** folytonosság vs. differenciálhatóság a $0$-ban ($x\sin(3/x)$), megszüntethető szakadás, végtelen sok zérushely, parabola deriváltja, $a_{n+1} - a_n \to 0$ nem elégséges feltétel, $\mathbb{R} \setminus \mathbb{Q}$ számossága, gyöktelenítés, nevezetes trigonometrikus határérték ($\operatorname{tg}$), exponenciális függvény monotonitása $0 < a < 1$-re, láncszabály, $0^0$ határozatlan alak, $\log(1 + x)$ Taylor-polinomja, lineáris differenciálegyenlet kezdeti feltétellel, konvex függvény differenciálhatósága.
 - **Alapvető vizsgatételek (2. feladat):** $a_{n+1} - a_n \to 0$, részsorozatok és rendezés megőrzése határátmenetben (6. tétel); $a^x$ ($a > 0, x \in \mathbb{R}$) felépítése, jóldefiniáltsága és az $a^{x+y} = a^x a^y$ azonosság igazolása (24. tétel); $f' = kf$ és $h' = -gt$ differenciálegyenletek összes megoldása, egyértelműség és alkalmazási modell (39. tétel).
 - **Gyakorlati számítások (3. feladat):** racionális törtfüggvények határértékének és folytonosságának formális $\varepsilon$–$\delta$ bizonyítása kétlépcsős lokalizálással.
 - **Nagy bizonyítások (4. feladat):** egyenlő számosság, megszámlálhatóság, megszámlálható unió, $\mathbb{Q}$ és az algebrai számok megszámlálhatósága, $\mathbb{R}$ megszámlálhatatlansága és Cantor tétele (11. tétel); differenciálhatóság $f^*$ segédfüggvényes jellemzése és a láncszabály szigorú bizonyítása (29. tétel).
@@ -24,8 +24,8 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 | **1/a** | **I** | **1/f** | **N** | **1/k** | **C** ($2x e^{x^2}$) |
 | **1/b** | **N** | **1/g** | **N** | **1/l** | **C** ($1$) |
 | **1/c** | **A** (megszüntethető) | **1/h** | **C** ($2$) | **1/m** | **B** ($x - \frac{x^2}{2}$) |
-| **1/d** | **I** | **1/i** | **$\dfrac{5}{3}$** | **1/n** | **B** ($f(t) = 2e^{3t}$) |
-| **1/e** | **B** ($-1$) | **1/j** | **B** ($a^{x_1} > a^{x_2}$) | **1/o** | **I** |
+| **1/d** | **I** | **1/i** | **$2$** | **1/n** | **B** ($f(t) = 5e^{-4t}$) |
+| **1/e** | **B** ($-1$) | **1/j** | **B** ($a^{x_1} > a^{x_2}$) | **1/o** | **N** |
 
 *Részletes indoklások:*
 
@@ -55,8 +55,8 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 - **1/h — C ($2$).** Bővítsünk a konjugálttal (gyöktelenítés):
   $$\sqrt{n^2 + 4n} - n = \frac{(n^2 + 4n) - n^2}{\sqrt{n^2 + 4n} + n} = \frac{4n}{n\left(\sqrt{1 + \frac{4}{n}} + 1\right)} = \frac{4}{\sqrt{1 + \frac{4}{n}} + 1} \xrightarrow{n \to \infty} \frac{4}{1 + 1} = 2.$$
 
-- **1/i — $\dfrac{5}{3}$.** A $\lim_{u \to 0}\frac{\sin u}{u} = 1$ nevezetes határértékkel ($u = 5x \to 0$):
-  $$\lim_{x \to 0} \frac{\sin(5x)}{3x} = \frac{5}{3} \cdot \lim_{x \to 0} \frac{\sin(5x)}{5x} = \frac{5}{3} \cdot 1 = \frac{5}{3}.$$
+- **1/i — $2$.** Használjuk a $\operatorname{tg} u = \frac{\sin u}{\cos u}$ definíciót és a $\lim_{u \to 0}\frac{\sin u}{u} = 1$ nevezetes határértéket ($u = 4x \to 0$):
+  $$\lim_{x \to 0} \frac{\operatorname{tg}(4x)}{2x} = \lim_{x \to 0} \left(2 \cdot \frac{\sin(4x)}{4x} \cdot \frac{1}{\cos(4x)}\right) = 2 \cdot 1 \cdot \frac{1}{1} = 2.$$
 
 - **1/j — B ($a^{x_1} > a^{x_2}$).** Ha $0 < a < 1$, akkor az $x \mapsto a^x$ exponenciális függvény **szigorúan monoton csökkenő** $\mathbb{R}$-en, tehát $x_1 < x_2 \implies a^{x_1} > a^{x_2}$.
 
@@ -70,9 +70,9 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 - **1/m — B ($x - \dfrac{x^2}{2}$).** Az $f(x) = \log(1 + x)$ (természetes logaritmus) deriváltjai $0$-ban: $f(0) = \log 1 = 0$, $f'(x) = \frac{1}{1 + x} \implies f'(0) = 1$, $f''(x) = -\frac{1}{(1 + x)^2} \implies f''(0) = -1$. Így
   $$T_2(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 = x - \frac{x^2}{2}.$$
 
-- **1/n — B ($f(t) = 2e^{3t}$).** Az $f'(t) = 3f(t)$ egyenlet általános megoldása $f(t) = Ce^{3t}$. Az $f(0) = 2$ feltételből $C e^0 = C = 2$, tehát $f(t) = 2e^{3t}$.
+- **1/n — B ($f(t) = 5e^{-4t}$).** Az $f'(t) = -4f(t)$ egyenlet általános megoldása $f(t) = Ce^{-4t}$. Az $f(0) = 5$ kezdeti feltételből $C e^0 = C = 5$, tehát $f(t) = 5e^{-4t}$.
 
-- **1/o — I (igen).** A 57. szakasz tétele szerint minden nyílt intervallumon konvex függvény folytonos azon a nyílt intervallumon (a grafikon minden belső pont két oldalán két húr egyenese közé szorul, amiből a rendőrelv adja a folytonosságot).
+- **1/o — N (nem).** Nyílt intervallumon minden konvex függvény folytonos (sőt minden pontban létezik a bal és a jobb oldali deriváltja is), de nem feltétlenül differenciálható minden pontban. Klasszikus ellenpélda az $f(x) = |x|$ függvény a $(-1, 1)$ (vagy $\mathbb{R}$) nyílt intervallumon: konvex, mégsem differenciálható az $x = 0$ pontban ($f'_-(0) = -1 \neq 1 = f'_+(0)$).
 
 ::: elmelet
 **Elméleti háttér — a $0$-beli viselkedés finomságai (1/a–1/b):**

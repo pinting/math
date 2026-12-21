@@ -32,7 +32,7 @@ a4 a5 a6:
 
 concat:
 	@find . -mindepth 2 -maxdepth 3 \
-	  \( -path './*/Gyakorlat/*' -o -path './*/Jegyzet' -o -path './*/Jegyzet/*' \) \
+	  \( -path './*/Gyakorlat/*' -o -path './*/Gyakorlófeladatok/*' -o -path './*/Jegyzet' -o -path './*/Jegyzet/*' \) \
 	  -not -path './experimental' -not -path './experimental/*' \
 	  -type d | LC_ALL=C sort -V | while IFS= read -r dir; do \
 	  dir="$${dir#./}"; \
@@ -40,8 +40,8 @@ concat:
 	  subj="$${dir%%/*}"; rest="$${dir#*/}"; kind="$${rest%%/*}"; folder="$${rest##*/}"; \
 	  if [ "$$rest" = "$$kind" ]; then \
 	    target="$$subj/$$subj $$kind.md"; \
-	  elif [ "$$kind" = "Gyakorlat" ]; then \
-	    target="$$subj/$$subj Gyakorlat $$folder.md"; \
+	  elif [ "$$kind" = "Gyakorlat" ] || [ "$$kind" = "Gyakorlófeladatok" ]; then \
+	    target="$$subj/$$subj $$kind $$folder.md"; \
 	  else \
 	    target="$$subj/$$folder $$kind.md"; \
 	  fi; \

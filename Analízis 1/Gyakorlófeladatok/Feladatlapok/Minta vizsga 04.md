@@ -54,14 +54,14 @@ A következő kérdések az ábrán látható, $[-2, 3]$-on értelmezett $f$ fü
 
 A következő kérdések **NEM** vonatkoznak az ábrán látható függvényre.
 
-- **1/f** $\sup\left\{\dfrac{3n - 1}{n + 2} : n \in \mathbb{N}\right\} = ?$ A) $1$; B) $2$; C) $3$; D) $+\infty$; E) N.L.
+- **1/f** $\inf\left\{\dfrac{2n + 5}{n + 1} : n \in \mathbb{N}^+\right\} = ?$ A) $1$; B) $2$; C) $\dfrac{7}{2}$; D) $5$; E) N.L.
 - **1/g** Igaz-e, hogy minden korlátos valós sorozatnak van monoton részsorozata?
-- **1/h** $\displaystyle\lim_{n \to \infty} \sqrt[n]{3^n + 5^n} = ?$ A) $1$; B) $3$; C) $5$; D) $8$; E) $+\infty$.
+- **1/h** $\displaystyle\lim_{n \to \infty} \sqrt[n]{n^2 + 3n} = ?$ A) $0$; B) $1$; C) $3$; D) $+\infty$; E) N.L.
 - **1/i** $\displaystyle\sum_{n=0}^{\infty} \left(\frac{2}{3}\right)^n = ?$
 - **1/j** Igaz-e, hogy ha $f$ folytonos a $(0, 1)$ nyílt intervallumon, akkor $f$ korlátos a $(0, 1)$-en?
 - **1/k** $\arctan(-1) = ?$ A) $-\dfrac{\pi}{4}$; B) $\dfrac{3\pi}{4}$; C) $-\dfrac{\pi}{2}$; D) $\dfrac{\pi}{4}$; E) N.L.
 - **1/l** $\bigl(\sin(x^3)\bigr)' = ?$
-- **1/m** $\displaystyle\lim_{x \to 0} \frac{e^{2x} - 1}{x} = ?$ A) $0$; B) $1$; C) $2$; D) $e^2$; E) N.L.
+- **1/m** $\displaystyle\lim_{x \to 0} \frac{2^x - 1}{x} = ?$ *(ahol $\log$ a természetes logaritmus)* A) $0$; B) $1$; C) $2$; D) $\log 2$; E) N.L.
 - **1/n** Ha $f(x) = x^5$, akkor $f^{(5)}(x) = ?$ A) $0$; B) $5$; C) $24$; D) $120$; E) $120x$.
 - **1/o** Az $\displaystyle e^x = \sum_{n=0}^{\infty} a_n x^n$ Maclaurin-sorában $a_3 = ?$
 

@@ -4,7 +4,7 @@
 
 Alapfogalmak és tételek a feladatsorhoz:
 
-- **Függvénytulajdonságok grafikonról és fogalmi teszt:** féloldali határérték, szuprémum vs. maximum, kompozíció határértéke ($[f(x)]$), lokális minimum szakadási helyen, töréspont és differenciálhatóság, $e^3$-hoz tartó sorozat, hiperbolikus azonosság és deriválás, konvexitás és folytonosság, logaritmus/hatvány növekedési sorrendje, Cauchy-sorozat korlátossága, $\limsup$, ferde aszimptota, sehol sem folytonos Darboux-függvény, Newton-féle lehűlés határértéke.
+- **Függvénytulajdonságok grafikonról és fogalmi teszt:** féloldali határérték, szuprémum vs. maximum, kompozíció határértéke ($[f(x)]$), lokális minimum szakadási helyen, töréspont és differenciálhatóság, $e^3$-hoz tartó sorozat, hiperbolikus tangens határértéke és hiperbolikus koszinusz deriválása, folytonos gyengén konvex függvény konvexitása, $x^{1/x}$ határértéke, korlátos sorozat vs. Cauchy-sorozat, trigonometrikus sorozat $\liminf$-je, ferde aszimptota, sehol sem folytonos Darboux-függvény, Newton-féle lehűlés határértéke.
 - **Határérték-tulajdonságok, hiperbolikus függvények és elemi differenciálegyenletek:** a függvényhatárérték egyértelműsége, lokális korlátossága, előjeltartása és a rendőrelv; $\operatorname{sh}, \operatorname{ch}, \operatorname{th}, \operatorname{cth}$ és $\operatorname{arsh}$ képlete, deriváltja; $f''' \equiv 0$ összes megoldása és a Newton-féle lehűlési differenciálegyenlet megoldásának egyértelműsége.
 - **Teljes függvényvizsgálat:** a $\frac{x^2}{x - 1}$ racionális törtfüggvény vizsgálata (pólus, ferde aszimptota polinomosztással, első és második derivált, értékkészlet, összefoglaló táblázat és vázlat).
 - **Az $e$ szám sor-előállítása, kamatos kamat és minden intervallumon minden értéket felvevő függvény:** $e = \sum_{k=0}^{\infty}\frac{1}{k!}$ közvetlen bizonyítása a binomiális tétellel, $\lim_{n\to\infty}(1 + \frac{x}{n})^n = e^x$ és a folytonos kamatozás modellje, valamint a bináris jegyátlagok $\limsup$-jával konstruált, minden részintervallumon szürjektív függvény.
@@ -21,11 +21,11 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 3] \to \mat
 
 | Feladat | Válasz | Feladat | Válasz | Feladat | Válasz |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1/a** | **C** ($1{,}5$) | **1/f** | **C** ($e^3$) | **1/k** | **I** |
-| **1/b** | **E** (N.L.) | **1/g** | **C** ($1$) | **1/l** | **C** ($1$) |
+| **1/a** | **C** ($1{,}5$) | **1/f** | **D** ($e^3$) | **1/k** | **N** |
+| **1/b** | **E** (N.L.) | **1/g** | **D** ($1$) | **1/l** | **A** ($-1$) |
 | **1/c** | **C** ($1$) | **1/h** | **$3\operatorname{sh}(3x)$** | **1/m** | **C** ($y = x + 2$) |
 | **1/d** | **I** | **1/i** | **I** | **1/n** | **I** |
-| **1/e** | **N** | **1/j** | **A** ($0$) | **1/o** | **B** ($20$) |
+| **1/e** | **N** | **1/j** | **B** ($1$) | **1/o** | **B** ($20$) |
 
 *Részletes indoklások:*
 
@@ -42,23 +42,23 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 3] \to \mat
 
 - **1/e — N (nem).** Az $x = -1$ pontban a grafikonnak éles töréspontja van: balról a $-1$ meredekségű egyenes érkezik ($f'_-(-1) = -1$), jobbról viszont pozitív meredekséggel indul a parabola ($f'_+(-1) = 2$). Mivel a két féloldali derivált nem egyenlő, $f$ nem differenciálható az $x = -1$ pontban.
 
-- **1/f — C ($e^3$).** A $\lim_{x \to +\infty}\left(1 + \frac{b}{x}\right)^x = e^b$ nevezetes határérték ($b = 3$) alapján:
-  $$\lim_{n \to \infty} \left(1 + \frac{3}{n}\right)^n = e^3.$$
+- **1/f — D ($e^3$).** Alakítsuk át a törtsorozatot ($n \ge 2$): $\frac{n + 2}{n - 1} = 1 + \frac{3}{n - 1}$. A $k = n - 1 \to \infty$ jelöléssel és a $\lim_{k \to \infty}\left(1 + \frac{b}{k}\right)^k = e^b$ nevezetes határértékkel:
+  $$\lim_{n \to \infty}\left(\frac{n + 2}{n - 1}\right)^n = \lim_{k \to \infty}\left(1 + \frac{3}{k}\right)^{k + 1} = \lim_{k \to \infty}\left(1 + \frac{3}{k}\right)^k \cdot \left(1 + \frac{3}{k}\right) = e^3 \cdot 1 = e^3.$$
 
-- **1/g — C ($1$).** A hiperbolikus alapazonosság szerint minden $x \in \mathbb{R}$-re:
-  $$\operatorname{ch}^2 x - \operatorname{sh}^2 x = \left(\frac{e^x + e^{-x}}{2}\right)^2 - \left(\frac{e^x - e^{-x}}{2}\right)^2 = \frac{4}{4} = 1.$$
+- **1/g — D ($1$).** A $\operatorname{th} x$ exponenciális definíciójával, a számlálót és a nevezőt $e^x$-szel elosztva:
+  $$\lim_{x \to +\infty} \operatorname{th} x = \lim_{x \to +\infty} \frac{e^x - e^{-x}}{e^x + e^{-x}} = \lim_{x \to +\infty} \frac{1 - e^{-2x}}{1 + e^{-2x}} = \frac{1 - 0}{1 + 0} = 1.$$
 
 - **1/h — $3\operatorname{sh}(3x)$.** Mivel $(\operatorname{ch} u)' = \operatorname{sh} u$ (nincs mínusz előjel!), a láncszabállyal:
   $$\bigl(\operatorname{ch}(3x)\bigr)' = \operatorname{sh}(3x) \cdot (3x)' = 3\operatorname{sh}(3x).$$
 
-- **1/i — I (igen).** Az 57. szakasz tétele szerint minden nyílt intervallumon konvex függvény folytonos azon az intervallumon (a bizonyítás a húrok meredekségének monotonitásával két egyenes közé szorítja a függvényt, és a rendőrelvet alkalmazza).
+- **1/i — I (igen).** Folytonos függvény esetén a gyenge konvexitás ekvivalens a konvexitással: teljes indukcióval először minden $p = \frac{k}{2^m}$ diadikus racionális súlyra igazolható a Jensen-egyenlőtlenség, majd a diadikus számok sűrűségével és $f$ folytonosságával tetszőleges $\lambda \in (0, 1)$-re is átöröklődik.
 
-- **1/j — A ($0$).** A $\frac{+\infty}{+\infty}$ alakú határértékre a L'Hospital-szabályt alkalmazva:
-  $$\lim_{x \to +\infty} \frac{\log x}{\sqrt{x}} \overset{\text{L'H}}{=} \lim_{x \to +\infty} \frac{\frac{1}{x}}{\frac{1}{2\sqrt{x}}} = \lim_{x \to +\infty} \frac{2}{\sqrt{x}} = 0.$$
+- **1/j — B ($1$).** Írjuk át $e$-alapú exponenciális alakra ($x > 0$): $x^{1/x} = e^{\frac{\log x}{x}}$. Mivel a L'Hospital-szabállyal (vagy a növekedési hierarchiával) $\lim_{x \to +\infty} \frac{\log x}{x} = 0$, az exponenciális függvény folytonossága miatt:
+  $$\lim_{x \to +\infty} x^{1/x} = e^0 = 1.$$
 
-- **1/k — I (igen).** Minden Cauchy-sorozat korlátos: az $\varepsilon = 1$ választáshoz létezik $n_0$, hogy $n \ge n_0$ esetén $|a_n - a_{n_0}| < 1 \implies |a_n| < |a_{n_0}| + 1$, a megelőző véges sok taggal együtt pedig $\max\{|a_1|, \dots, |a_{n_0-1}|, |a_{n_0}| + 1\}$ felső korlátja $|a_n|$-nek (illetve $\mathbb{R}$-ben minden Cauchy-sorozat konvergens, és minden konvergens sorozat korlátos).
+- **1/k — N (nem).** A korlátosság szükséges, de nem elégséges feltétele a Cauchy-tulajdonságnak ($\mathbb{R}$-ben a Cauchy-sorozatok pontosan a konvergens sorozatok). Klasszikus ellenpélda az $a_n = (-1)^n$ sorozat, amely korlátos ($|a_n| \le 1$), de $|a_{n+1} - a_n| = 2$ minden $n$-re, így nem Cauchy-sorozat.
 
-- **1/l — C ($1$).** A páros indexű részsorozat $a_{2k} = \frac{2k}{2k + 1} \to 1$, a páratlan indexű részsorozat $a_{2k+1} = -\frac{2k + 1}{2k + 2} \to -1$. Más sűrűsödési pont nincs, így a legnagyobb sűrűsödési pont: $\limsup_{n \to \infty} (-1)^n\frac{n}{n + 1} = 1$.
+- **1/l — A ($-1$).** A $\cos\!\left(\frac{n\pi}{2}\right)$ sorozat tagjai $4$-periodikusan ismétlődnek: $0, -1, 0, 1, 0, -1, 0, 1, \dots$ Így a sorozat sűrűsödési értékei pontosan $\{-1, 0, 1\}$, ezek legkisebbike $\liminf_{n \to \infty} \cos\!\left(\frac{n\pi}{2}\right) = -1$.
 
 - **1/m — C ($y = x + 2$).** Polinomosztással (mivel $x^2 + 3 = (x - 2)(x + 2) + 7$):
   $$f(x) = \frac{x^2 + 3}{x - 2} = x + 2 + \frac{7}{x - 2}.$$

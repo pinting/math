@@ -58,11 +58,11 @@ A következő kérdések az ábrán látható, a teljes $\mathbb{R}$-en értelme
 
 A következő kérdések **NEM** vonatkoznak az ábrán látható függvényre.
 
-- **1/f** $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n(n + 1)} = ?$ A) $\dfrac{1}{2}$; B) $1$; C) $2$; D) $+\infty$; E) N.L.
-- **1/g** Igaz-e, hogy a $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}$ sor konvergens?
+- **1/f** $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n(n + 1)(n + 2)} = ?$ A) $\dfrac{1}{4}$; B) $\dfrac{1}{2}$; C) $1$; D) $+\infty$; E) N.L.
+- **1/g** Igaz-e, hogy a $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}$ harmonikus sor konvergens?
 - **1/h** $\displaystyle\lim_{x \to 0} \frac{e^x - 1 - x}{x^2} = ?$ A) $0$; B) $\dfrac{1}{2}$; C) $1$; D) $2$; E) N.L.
 - **1/i** $\displaystyle\lim_{x \to 0^+} x \log x = ?$ A) $-\infty$; B) $-1$; C) $0$; D) $1$; E) N.L.
-- **1/j** Mi az $f(x) = e^x$ függvény $a = 0$ pont körüli $3$-adfokú Taylor-polinomja?
+- **1/j** Mi az $f(x) = \cos(2x)$ függvény $a = 0$ pont körüli $4$-edfokú Taylor-polinomja?
 - **1/k** Igaz-e, hogy ha egy $f \in C[0, 1]$ függvény minden pontban folytonos a $[0, 1]$ intervallumon, akkor legalább egy pontban differenciálható?
 - **1/l** Az $y' = 3y\left(1 - \dfrac{y}{10}\right)$ logisztikus differenciálegyenlet pozitív konstans (egyensúlyi) megoldása: A) $y \equiv 3$; B) $y \equiv 5$; C) $y \equiv 10$; D) $y \equiv 30$; E) nincs ilyen.
 - **1/m** Az $y' = 3y\left(1 - \dfrac{y}{10}\right)$ logisztikus differenciálegyenlet $y(0) = 2$ kezdeti feltételű megoldásgörbéjének milyen $y$-értéknél van az inflexiós pontja? A) $y = 2$; B) $y = 3$; C) $y = 5$; D) $y = 10$; E) nincs inflexiós pontja.

@@ -4,7 +4,7 @@
 
 Alapfogalmak és tételek a feladatsorhoz:
 
-- **Deriváltgrafikon elemzése és fogalmi teszt:** lokális szélsőérték ($f'$ előjelváltása), teraszpont ($f'$ érinti az $x$-tengelyt előjelváltás nélkül), monotonitás ($f' > 0$), konvexitás ($f'$ monoton növekedése), inflexiós pontok ($f'$ lokális szélsőértékhelyei); kritikus alakok, $e$-hez vezető határértékek, logaritmus, konvexitás $\implies$ folytonosság, elemi deriváltak, növekedési sorrend, $\mathbb{Q}$ megszámlálhatósága, Cauchy ellenpéldája, mértani hatványsor.
+- **Deriváltgrafikon elemzése és fogalmi teszt:** lokális szélsőérték ($f'$ előjelváltása), teraszpont ($f'$ érinti az $x$-tengelyt előjelváltás nélkül), monotonitás ($f' > 0$), konvexitás ($f'$ monoton növekedése), inflexiós pontok ($f'$ lokális szélsőértékhelyei); kritikus alakok, $e$-hez vezető határértékek, logaritmus, konvex függvények összege, elemi deriváltak, növekedési sorrend ($x^3/e^x$), $(0, 1)$ megszámlálhatatlansága, Cauchy ellenpéldája, mértani hatványsor.
 - **Végtelen határértékű sorozatok, logaritmus és Taylor-sorok:** műveleti szabályok $\pm\infty$-nel és a 7 kritikus alak; $\log_a x$ mint inverz függvény, tulajdonságai és azonosságai; Taylor-sorba fejthetőség elégséges feltétele, $e^x$ és $\sin x$ Maclaurin-sora, Cauchy ellenpéldája és a hatványsor fogalma.
 - **Deriválás definícióval, logaritmikus deriválás és inverz deriváltja:** gyöktelenítéses differenciahányados és érintőegyenlet, $(\sin x)^{\cos x}$ deriválása, $x^5 + 2x^3 + x - 4$ invertálhatósága és $(g^{-1})'(0)$.
 - **Konvexitás, Jensen-egyenlőtlenség és az $e^x$, $\log_a x$, $x^\alpha$ deriváltjai:** húrdefiníció, három húr lemma, húrmeredekségek monotonitása, $n$-tagú súlyozott Jensen-egyenlőtlenség indukciós bizonyítása; $\left(1 + \frac{1}{x}\right)^x \to e$ ($x \to \pm\infty$), $\frac{\log_a(1+h)}{h} \to \log_a e$, és az exponenciális, logaritmikus, valamint valós kitevős hatványfüggvény deriváltjainak teljes levezetése.
@@ -23,7 +23,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott, a $(-3, 4)$ interval
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1/a** | **C** ($x = 0$) | **1/f** | **N** | **1/k** | **$\pi x^{\pi - 1}$** |
 | **1/b** | **N** | **1/g** | **C** ($e^{-2}$) | **1/l** | **A** ($0$) |
-| **1/c** | **I** | **1/h** | **A** ($-\infty$) | **1/m** | **I** |
+| **1/c** | **I** | **1/h** | **A** ($-\infty$) | **1/m** | **N** |
 | **1/d** | **I** | **1/i** | **I** | **1/n** | **N** |
 | **1/e** | **D** ($3$) | **1/j** | **$3^x \log 3$** | **1/o** | **B** ($(-1, 1)$) |
 
@@ -53,16 +53,18 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott, a $(-3, 4)$ interval
 
 - **1/h — A ($-\infty$).** Mivel $e > 1$, a természetes logaritmus szigorúan növekedő $(0, +\infty)$-en, és $\lim_{x \to 0 + 0} \log x = -\infty$.
 
-- **1/i — I (igen).** Ez pontosan a konvexitás és folytonosság tétele (21. tétel): minden nyílt intervallumon konvex függvény folytonos azon az intervallumon. *(A nyíltság lényeges: zárt intervallum végpontjában felfelé ugorhat.)*
+- **1/i — I (igen).** Tetszőleges $x, y \in I$ és $p, q > 0$, $p + q = 1$ esetén $f$ és $g$ konvexitását összeadva:
+  $$(f + g)(px + qy) = f(px + qy) + g(px + qy) \le p f(x) + q f(y) + p g(x) + q g(y) = p(f + g)(x) + q(f + g)(y),$$
+  tehát $f + g$ valóban konvex az $I$ intervallumon.
 
 - **1/j — $3^x \log 3$.** Az $(a^x)' = a^x \log a$ ($a > 0$) szabály $a = 3$ esetére: $(3^x)' = 3^x \log 3$.
 
 - **1/k — $\pi x^{\pi - 1}$.** A tetszőleges valós kitevős hatványfüggvény deriválási szabálya $(x^\alpha)' = \alpha x^{\alpha - 1}$ ($x > 0, \alpha \in \mathbb{R}$), így $\alpha = \pi$-re $(x^\pi)' = \pi x^{\pi - 1}$.
 
-- **1/l — A ($0$).** A $\frac{\infty}{\infty}$ alakú határértékre alkalmazva a L'Hospital-szabályt:
-  $$\lim_{x \to +\infty} \frac{\log x}{x} \overset{\text{L'H}}{=} \lim_{x \to +\infty} \frac{1/x}{1} = 0.$$
+- **1/l — A ($0$).** A $\frac{+\infty}{+\infty}$ alakú határértékre háromszor alkalmazva a L'Hospital-szabályt (vagy a növekedési hierarchia alapján: $x^a \ll e^x$):
+  $$\lim_{x \to +\infty} \frac{x^3}{e^x} \overset{\text{L'H}}{=} \lim_{x \to +\infty} \frac{3x^2}{e^x} \overset{\text{L'H}}{=} \lim_{x \to +\infty} \frac{6x}{e^x} \overset{\text{L'H}}{=} \lim_{x \to +\infty} \frac{6}{e^x} = 0.$$
 
-- **1/m — I (igen).** A racionális számok $\mathbb{Q}$ halmaza megszámlálhatóan végtelen (Cantor első átlós felsorolásával vagy $\mathbb{Q} = \bigcup_{q=1}^{\infty} \{p/q : p \in \mathbb{Z}\}$ megszámlálható unióként).
+- **1/m — N (nem).** Cantor átlós eljárása szerint a $(0, 1)$ nyílt intervallum nem megszámlálható (kontinuum számosságú; bijekcióba állítható $\mathbb{R}$-rel, például az $x \mapsto \operatorname{tg}\!\left(\pi\left(x - \frac{1}{2}\right)\right)$ függvénnyel).
 
 - **1/n — N (nem).** Cauchy ellenpéldája, az $f(x) = e^{-1/x^2}$ ($x \neq 0$), $f(0) = 0$ függvény végtelen sokszor differenciálható $\mathbb{R}$-en, és minden deriváltja $0$ az origóban ($f^{(n)}(0) = 0$), így $0$ körüli Taylor-sora azonosan $0$, míg $f(x) > 0$ minden $x \neq 0$-ra.
 

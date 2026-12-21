@@ -4,7 +4,7 @@
 
 Alapfogalmak és tételek a feladatsorhoz:
 
-- **Függvénytulajdonságok grafikonról és fogalmi teszt:** egyoldali határérték, minimum vs. infimum, konvexitás második deriválttal, lokális minimum, szakadási helyek osztályozása, szuprémum, monoton részsorozat, rendőrelv $n$-edik gyökökre, mértani sor, korlátosság nyílt intervallumon, arkusz tangens értékkészlete, láncszabály, nevezetes exponenciális határérték, magasabb rendű deriváltak, Maclaurin-sor együtthatói.
+- **Függvénytulajdonságok grafikonról és fogalmi teszt:** egyoldali határérték, minimum vs. infimum, konvexitás második deriválttal, lokális minimum, szakadási helyek osztályozása, infimum, monoton részsorozat, rendőrelv $n$-edik gyökökre, mértani sor, korlátosság nyílt intervallumon, arkusz tangens értékkészlete, láncszabály, nevezetes exponenciális határérték, magasabb rendű deriváltak, Maclaurin-sor együtthatói.
 - **Alapvető vizsgatételek (2. feladat):** injektivitás, szürjektivitás, bijektivitás, kompozíció, inverz függvény jellemzése és ekvivalenciareláció (4. tétel); trigonometrikus függvények definíciója, elemi tulajdonságai és a $\operatorname{tg}(x + y)$ addíciós képlet levezetése (22. tétel); magasabb rendű deriváltak, $C^n$ és $C^\infty$ függvényosztályok, Leibniz-szabály indukciós bizonyítása (34. tétel).
 - **Gyakorlati számítások (3. feladat):** $\liminf$ és $\limsup$ meghatározása indexfelbontással és periodicitással; mértani sor és parciális törtekre bontott teleszkopikus sor pontos összegzése.
 - **Nagy bizonyítások (4. feladat):** Bolzano–Weierstrass-tétel bizonyítása a csúcselemes (kilátópontos) monoton részsorozat-lemmával (10. tétel 1. rész); az $n$-edfokú Taylor-polinom egyértelműsége és a Taylor-formula bizonyítása Lagrange- és Cauchy-féle maradéktaggal (38. tétel 1. rész).
@@ -21,9 +21,9 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 | Feladat | Válasz | Feladat | Válasz | Feladat | Válasz |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1/a** | **C** ($1$) | **1/f** | **C** ($3$) | **1/k** | **A** ($-\frac{\pi}{4}$) |
+| **1/a** | **C** ($1$) | **1/f** | **B** ($2$) | **1/k** | **A** ($-\frac{\pi}{4}$) |
 | **1/b** | **D** (N.L.) | **1/g** | **I** | **1/l** | **$3x^2\cos(x^3)$** |
-| **1/c** | **I** | **1/h** | **C** ($5$) | **1/m** | **C** ($2$) |
+| **1/c** | **I** | **1/h** | **B** ($1$) | **1/m** | **D** ($\log 2$) |
 | **1/d** | **N** | **1/i** | **$3$** | **1/n** | **D** ($120$) |
 | **1/e** | **B** (elsőfajú / ugrás) | **1/j** | **N** | **1/o** | **$\dfrac{1}{6}$** |
 
@@ -49,15 +49,15 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
   $$\lim_{x \to 1 - 0} f(x) = 1, \qquad \lim_{x \to 1 + 0} f(x) = -1,$$
   és a két érték különböző ($1 \neq -1$), tehát az $x = 1$ pontban elsőfajú (ugrásos) szakadása van $f$-nek.
 
-- **1/f — C ($3$).** Írjuk át a sorozat általános tagját:
-  $$\frac{3n - 1}{n + 2} = \frac{3(n + 2) - 7}{n + 2} = 3 - \frac{7}{n + 2}.$$
-  Minden $n \in \mathbb{N}$-re ez kisebb $3$-nál (így $3$ felső korlát), és $n \to \infty$ esetén $3$-hoz tart, tehát $3$-nál kisebb felső korlát nem létezik. Következésképpen a szuprémum $3$.
+- **1/f — B ($2$).** Írjuk át a sorozat általános tagját ($n \in \mathbb{N}^+$):
+  $$\frac{2n + 5}{n + 1} = \frac{2(n + 1) + 3}{n + 1} = 2 + \frac{3}{n + 1}.$$
+  Minden $n \in \mathbb{N}^+$-ra ez nagyobb $2$-nél (így $2$ alsó korlát), és $n \to \infty$ esetén $2$-höz tart, tehát $2$-nél nagyobb alsó korlát nem létezik. Következésképpen az infimum $2$.
 
 - **1/g — I (igen).** A Bolzano–Weierstrass-tétel bizonyításához használt **csúcselemes (kilátópontos) lemma** szerint **minden** (akár korlátos, akár nem korlátos) valós sorozatnak van monoton részsorozata.
 
-- **1/h — C ($5$).** Rendőrelvvel minden $n \in \mathbb{N}$-re $0 < 3^n < 5^n$, tehát
-  $$5 = \sqrt[n]{5^n} < \sqrt[n]{3^n + 5^n} < \sqrt[n]{2 \cdot 5^n} = 5 \cdot \sqrt[n]{2}.$$
-  Mivel $\lim_{n \to \infty} \sqrt[n]{2} = 1$, a felső korlát is $5$-höz tart, így a rendőrelv szerint $\lim_{n \to \infty} \sqrt[n]{3^n + 5^n} = 5$.
+- **1/h — B ($1$).** Rendőrelvvel minden $n \in \mathbb{N}^+$-ra $1 \le n^2 + 3n \le n^2 + 3n^2 = 4n^2$, amiből $n$-edik gyököt vonva:
+  $$1 \le \sqrt[n]{n^2 + 3n} \le \sqrt[n]{4n^2} = \sqrt[n]{4} \cdot \bigl(\sqrt[n]{n}\bigr)^2.$$
+  Mivel $\lim_{n \to \infty}\sqrt[n]{4} = 1$ és $\lim_{n \to \infty}\sqrt[n]{n} = 1$, a jobb oldal $1 \cdot 1^2 = 1$-hez tart, így a rendőrelv szerint $\lim_{n \to \infty}\sqrt[n]{n^2 + 3n} = 1$.
 
 - **1/i — $3$.** A sor $q = \frac{2}{3}$ hányadosú mértani sor; mivel $|q| = \frac{2}{3} < 1$ és az első tag ($n = 0$-ra) $a_0 = 1$:
   $$\sum_{n=0}^{\infty} \left(\frac{2}{3}\right)^n = \frac{1}{1 - \frac{2}{3}} = \frac{1}{\frac{1}{3}} = 3.$$
@@ -69,9 +69,9 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 - **1/l — $3x^2\cos(x^3)$.** A láncszabály szerint (külső függvény $\sin u$, belső $u = x^3$):
   $$\bigl(\sin(x^3)\bigr)' = \cos(x^3) \cdot (x^3)' = 3x^2 \cos(x^3).$$
 
-- **1/m — C ($2$).** Az $u = 2x$ helyettesítéssel ($u \to 0$):
-  $$\lim_{x \to 0} \frac{e^{2x} - 1}{x} = 2 \cdot \lim_{u \to 0} \frac{e^u - 1}{u} = 2 \cdot 1 = 2.$$
-  *(Vagy L'Hospital-szabállyal, „$0/0$” alak: $\lim_{x \to 0} \frac{2e^{2x}}{1} = 2$; illetve az $e^{2x}$ függvény $0$-beli deriváltjaként.)*
+- **1/m — D ($\log 2$).** Írjuk át $2^x = e^{x \log 2}$ alakra, és alkalmazzuk az $u = x \log 2 \to 0$ helyettesítést:
+  $$\lim_{x \to 0} \frac{2^x - 1}{x} = \lim_{x \to 0} \frac{e^{x \log 2} - 1}{x \log 2} \cdot \log 2 = 1 \cdot \log 2 = \log 2.$$
+  *(Vagy a derivált definíciójával: ez pontosan a $2^x$ függvény $0$-beli deriváltja, $(2^x)'\big|_{x=0} = 2^0 \log 2 = \log 2$.)*
 
 - **1/n — D ($120$).** Egymás után deriválva: $f'(x) = 5x^4$, $f''(x) = 20x^3$, $f'''(x) = 60x^2$, $f^{(4)}(x) = 120x$, és végül
   $$f^{(5)}(x) = 5! = 120.$$

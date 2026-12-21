@@ -60,14 +60,14 @@ A következő kérdések az ábrán látható $f : \mathbb{R} \to \mathbb{R}$ f�
 A következő kérdések **NEM** vonatkoznak az ábrán látható függvényre.
 
 - **1/f** Igaz-e, hogy ha $\displaystyle\sum_{n=1}^{\infty} a_n$ konvergens sor, akkor $a_n \to 0$?
-- **1/g** Igaz-e, hogy ha $a_n \to 0$, akkor a $\displaystyle\sum_{n=1}^{\infty} a_n$ sor konvergens?
-- **1/h** $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n(n + 1)} = ?$ A) $0$; B) $\dfrac{1}{2}$; C) $1$; D) $2$; E) $+\infty$.
+- **1/g** Igaz-e, hogy ha a $\displaystyle\sum_{n=1}^{\infty} |a_n|$ sor konvergens, akkor a $\displaystyle\sum_{n=1}^{\infty} a_n$ sor is biztosan konvergens?
+- **1/h** $\displaystyle\sum_{n=1}^{\infty} \frac{1}{(2n - 1)(2n + 1)} = ?$ A) $\dfrac{1}{4}$; B) $\dfrac{1}{2}$; C) $1$; D) $2$; E) $+\infty$.
 - **1/i** Igaz-e, hogy ha $f$ konvex a $[0, 1]$ **zárt** intervallumon, akkor $f$ biztosan folytonos a $[0, 1]$ intervallumon?
-- **1/j** $\bigl(e^{x^2}\bigr)' = ?$
+- **1/j** $\bigl(e^{\sin x}\bigr)' = ?$
 - **1/k** Igaz-e, hogy ha $f$ differenciálható az $\mathbb{R} \setminus \{0\}$ halmazon és $f'(x) = 0$ minden $x \neq 0$-ra, akkor $f$ konstans $\mathbb{R} \setminus \{0\}$-n?
-- **1/l** $\displaystyle\lim_{x \to 0} \frac{e^x - 1}{x} = ?$ A) $0$; B) $1$; C) $e$; D) $+\infty$; E) N.L.
+- **1/l** $\displaystyle\lim_{x \to 0} (1 + 2x)^{1/x} = ?$ A) $1$; B) $2$; C) $e$; D) $e^2$; E) N.L.
 - **1/m** A $p = 3$ kitevőhöz tartozó konjugált $q$ kitevő a Hölder-egyenlőtlenségben: $q = ?$ A) $\dfrac{1}{3}$; B) $\dfrac{2}{3}$; C) $\dfrac{3}{2}$; D) $3$; E) N.L.
-- **1/n** $\displaystyle\lim_{n \to \infty} \sqrt[n]{3^n + 5^n} = ?$ A) $1$; B) $3$; C) $5$; D) $8$; E) $+\infty$.
+- **1/n** $\displaystyle\lim_{n \to \infty} \frac{5^n + 2^n}{5^{n+1} - 3^n} = ?$ A) $0$; B) $\dfrac{1}{5}$; C) $1$; D) $5$; E) $+\infty$.
 - **1/o** A Cauchy–Bunyakovszkij-egyenlőtlenség szerint bármely $a, b \in \mathbb{R}$ esetén $(3a + 4b)^2 \le C \cdot (a^2 + b^2)$, ahol a legkisebb ilyen $C$ állandó: A) $5$; B) $7$; C) $12$; D) $25$; E) egyik sem.
 
 ## 2. feladat

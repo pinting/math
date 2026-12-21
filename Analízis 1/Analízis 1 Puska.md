@@ -422,9 +422,11 @@
 | **Konvexitás deriválttal** | $f \text{ konvex } I\text{-n} \iff f' \text{ monoton növekedő } I\text{-n} \iff f'' \ge 0 \text{ az } I\text{-n}$ | Konkávra csökkenő / $\le 0$ |
 | **Érintő-jellemzés** | $f \text{ konvex } I\text{-n} \iff \forall x, a \in I : f(x) \ge f(a) + f'(a)(x - a)$ | Konkávra $\le$ |
 | **Súlyozott számtani–mértani** | $a_1^{p_1} a_2^{p_2}\cdots a_n^{p_n} \le p_1 a_1 + p_2 a_2 + \dots + p_n a_n$ | $a_k > 0,\ p_k > 0,\ \sum_{k=1}^n p_k = 1$ |
-| **Young-egyenlőtlenség** | $ab \le \frac{a^p}{p} + \frac{b^q}{q}$ | $a, b > 0;\ p, q > 1;\ \frac{1}{p} + \frac{1}{q} = 1$ |
+| **Young-egyenlőtlenség** | $ab \le \frac{a^p}{p} + \frac{b^q}{q}$ | $a, b > 0;\ p, q > 1;\ \frac{1}{p} + \frac{1}{q} = 1$; nincs végtelen összege (nem sorozat-egyenlőtlenség, hanem egyetlen szorzat korlátja) |
 | **Hölder-egyenlőtlenség** | $\sum_{k=1}^{n} a_k b_k \le \left(\sum_{k=1}^{n} a_k^p\right)^{1/p}\left(\sum_{k=1}^{n} b_k^q\right)^{1/q}$ | $a_k, b_k \ge 0;\ p, q > 1;\ \frac{1}{p} + \frac{1}{q} = 1$ |
+| *(végtelen hosszú összegként)* | $\vert{}x_1 y_1\vert{} + \vert{}x_2 y_2\vert{} + \vert{}x_3 y_3\vert{} + \cdots \le \left(\vert{}x_1\vert{}^p + \vert{}x_2\vert{}^p + \vert{}x_3\vert{}^p + \cdots\right)^{1/p} \left(\vert{}y_1\vert{}^q + \vert{}y_2\vert{}^q + \vert{}y_3\vert{}^q + \cdots\right)^{1/q}$ | $x_k, y_k \in \mathbb{R};\ p, q > 1;\ \frac{1}{p} + \frac{1}{q} = 1$ (ha a jobb oldali sorok konvergensek) |
 | **Cauchy–Bunyakovszkij-egyenlőtlenség** | $\left\vert{}\sum_{k=1}^{n} a_k b_k\right\vert{} \le \sqrt{\sum_{k=1}^{n} a_k^2}\cdot\sqrt{\sum_{k=1}^{n} b_k^2} \quad \big(\underline{a}\cdot\underline{b} \le \Vert{}\underline{a}\Vert{}\cdot\Vert{}\underline{b}\Vert{}\big)$ | $p = q = 2$ eset; $a_k, b_k \in \mathbb{R}$ |
+| *(végtelen hosszú összegként)* | $\vert{}x_1 y_1 + x_2 y_2 + x_3 y_3 + \cdots\vert{} \le \sqrt{x_1^2 + x_2^2 + x_3^2 + \cdots}\,\sqrt{y_1^2 + y_2^2 + y_3^2 + \cdots}$ | $p = q = 2$ eset; $x_k, y_k \in \mathbb{R}$ (ha $\sum x_k^2, \sum y_k^2 < \infty$) |
 
 ---
 

@@ -53,16 +53,16 @@ A következő kérdések az ábrán látható (a teljes $\mathbb{R}$-en értelme
 
 A következő kérdések **NEM** vonatkoznak az ábrán látható függvényre.
 
-- **1/f** $\sup\left\{\dfrac{3n - 1}{n + 2} : n \in \mathbb{N}^+\right\} = ?$ A) $1$; B) $2$; C) $3$; D) $+\infty$; E) N.L.
-- **1/g** Igaz-e, hogy minden korlátos valós számsorozatnak van konvergens részsorozata?
-- **1/h** $\displaystyle\lim_{n \to \infty} \sqrt[n]{3^n + 5^n} = ?$ A) $1$; B) $3$; C) $5$; D) $8$; E) $+\infty$; F) N.L.
+- **1/f** $\sup\left\{\dfrac{5n}{2n + 1} : n \in \mathbb{N}^+\right\} = ?$ A) $\dfrac{5}{3}$; B) $2$; C) $\dfrac{5}{2}$; D) $5$; E) $+\infty$.
+- **1/g** Igaz-e, hogy minden felülről korlátos, monoton növekedő valós számsorozat konvergens?
+- **1/h** $\displaystyle\lim_{n \to \infty} \frac{4^n}{n!} = ?$ A) $0$; B) $1$; C) $4$; D) $e^4$; E) $+\infty$; F) N.L.
 - **1/i** $\displaystyle\sum_{n=0}^{\infty} \left(-\frac{1}{2}\right)^n = ?$ A) $\dfrac{1}{2}$; B) $\dfrac{2}{3}$; C) $2$; D) $-2$; E) N.L.
-- **1/j** Igaz-e, hogy ha $\displaystyle\lim_{n \to \infty} a_n = 0$, akkor a $\displaystyle\sum_{n=1}^{\infty} a_n$ sor konvergens?
-- **1/k** $\bigl(\operatorname{arctg}(2x)\bigr)' = ?$
+- **1/j** Igaz-e, hogy ha a $\displaystyle\sum_{n=1}^{\infty} a_n$ és a $\displaystyle\sum_{n=1}^{\infty} b_n$ sor is divergens, akkor a $\displaystyle\sum_{n=1}^{\infty} (a_n + b_n)$ sor is biztosan divergens?
+- **1/k** $\bigl(x^x\bigr)' = ?$ ($x > 0$)
 - **1/l** Létezik-e olyan $f : \mathbb{R} \to \mathbb{R}$ differenciálható függvény, amelyre $f'(x) = \operatorname{sgn} x$ minden $x \in \mathbb{R}$-re?
-- **1/m** $\displaystyle\lim_{x \to 0} \frac{\sin(3x)}{5x} = ?$ A) $0$; B) $\dfrac{3}{5}$; C) $\dfrac{5}{3}$; D) $1$; E) N.L.
+- **1/m** $\displaystyle\lim_{x \to 0} \frac{\sin(4x)}{\sin(7x)} = ?$ A) $0$; B) $\dfrac{4}{7}$; C) $\dfrac{7}{4}$; D) $1$; E) N.L.
 - **1/n** Mennyi az $f(x) = \log(1 + x)$ függvény $a = 0$ pont körüli $3$-adfokú Taylor-polinomjában az $x^3$ együtthatója? A) $-\dfrac{1}{6}$; B) $-\dfrac{1}{3}$; C) $\dfrac{1}{6}$; D) $\dfrac{1}{3}$; E) $\dfrac{1}{2}$.
-- **1/o** Igaz-e, hogy minden a $(0, 1)$ nyílt intervallumon folytonos és korlátos függvény felveszi a maximumát?
+- **1/o** Igaz-e, hogy ha egy $f : [0, 1] \to \mathbb{R}$ függvény folytonos a $[0, 1]$ zárt intervallumon és $f(x) > 0$ minden $x \in [0, 1]$-re, akkor létezik olyan $c > 0$ szám, amelyre $f(x) \ge c$ minden $x \in [0, 1]$-re?
 
 ## 2. feladat
 

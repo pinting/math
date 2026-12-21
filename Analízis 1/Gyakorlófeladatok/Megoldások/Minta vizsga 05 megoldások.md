@@ -4,7 +4,7 @@
 
 Alapfogalmak és tételek a feladatsorhoz:
 
-- **Függvénytulajdonságok grafikonról és fogalmi teszt:** egyoldali határérték, szuprémum, konkávitás zárt intervallumon lefelé irányuló végponti ugrásokkal, kompozíció határértéke ($[f(x)]$), konstans szakasz deriváltja, Cauchy-sorozat korlátossága, racionális sorozathatárérték, $\sum \frac{1}{n^2}$ konvergenciája, Bolzano–Darboux-tétel, arkusz szinusz és arkusz tangens, ferde aszimptota, logaritmus növekedési rendje, inflexiós pont szükséges feltétele, $\sin x$ Maclaurin-sora.
+- **Függvénytulajdonságok grafikonról és fogalmi teszt:** egyoldali határérték, szuprémum, konkávitás zárt intervallumon lefelé irányuló végponti ugrásokkal, kompozíció határértéke ($[f(x)]$), konstans szakasz deriváltja, Cauchy-sorozat korlátossága, racionális sorozathatárérték, váltakozó harmonikus sor konvergenciája, Bolzano–Darboux-tétel, arkusz szinusz és area szinusz hiperbolikusz deriváltja, ferde aszimptota, logaritmus növekedési rendje, inflexiós pont szükséges feltétele, $\sin x$ Maclaurin-sora.
 - **Alapvető vizsgatételek (2. feladat):** sorozat határértéke, tagadása, ekvivalens alakjai és egyértelműsége (5. tétel); $\sin x$ és $\cos x$ folytonossága, az arkuszfüggvények pontos definíciója, tulajdonságai és grafikonjai (23. tétel); teljes függvényvizsgálat menete, aszimptoták definíciója és a ferde aszimptota képleteinek levezetése (36. tétel).
 - **Gyakorlati számítások (3. feladat):** konvexitás és konkávitás igazolása differenciálszámítás nélkül (húrmeredekségek / hárompontos kritérium), valamint a számtani és a $k$-adik hatványközép egyenlőtlensége Jensen-egyenlőtlenséggel.
 - **Nagy bizonyítások (4. feladat):** Cauchy-féle konvergenciakritérium mindkét irányának bizonyítása (10. tétel 2. rész); a korlátos zárt intervallumon folytonos függvények három alaptétele és ellenpéldák a feltételek elhagyására (19. tétel).
@@ -21,7 +21,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 | Feladat | Válasz | Feladat | Válasz | Feladat | Válasz |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1/a** | **C** ($1$) | **1/f** | **I** | **1/k** | **$\dfrac{1}{1 + x^2}$** |
+| **1/a** | **C** ($1$) | **1/f** | **I** | **1/k** | **$\dfrac{1}{\sqrt{x^2 + 1}}$** |
 | **1/b** | **D** ($2$) | **1/g** | **B** ($\frac{1}{2}$) | **1/l** | **B** ($y = x + 3$) |
 | **1/c** | **I** | **1/h** | **I** | **1/m** | **A** ($0$) |
 | **1/d** | **C** ($1$) | **1/i** | **I** | **1/n** | **N** |
@@ -53,14 +53,15 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 - **1/g — B ($\dfrac{1}{2}$).** Osszuk el a számlálót és a nevezőt $n^2$-tel:
   $$\frac{3n^2 + 5n - 1}{6n^2 - n + 4} = \frac{3 + \frac{5}{n} - \frac{1}{n^2}}{6 - \frac{1}{n} + \frac{4}{n^2}} \xrightarrow{n \to \infty} \frac{3}{6} = \frac{1}{2}.$$
 
-- **1/h — I (igen).** A $\sum_{n=1}^{\infty} \frac{1}{n^2}$ pozitív tagú sor konvergens, hiszen minden $n \ge 2$-re $\frac{1}{n^2} < \frac{1}{(n - 1)n} = \frac{1}{n - 1} - \frac{1}{n}$, így a részletösszegek felülről korlátosak ($S_N < 1 + 1 - \frac{1}{N} < 2$), vagyis a sor konvergens.
+- **1/h — I (igen).** A váltakozó harmonikus sor $\sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n} = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \dots$ konvergens (a páros részletösszegek növekednek, a páratlanok csökkennek, különbségük $\frac{1}{2k+1} \to 0$, így a Cantor-féle intervallum-skatulyázás szerint közös határértékük van; a $\log(1 + x)$ Taylor-sorából tudjuk, hogy összege $\log 2$). *(Feltételesen konvergens, hiszen abszolút értékeinek sora, a harmonikus sor divergens.)*
 
 - **1/i — I (igen).** A **Bolzano–Darboux-tétel** (közbülsőérték-tétel) szerint $f \in C[0, 1]$ felvesz minden $f(0) = -2$ és $f(1) = 5$ közötti értéket a $(0, 1)$ intervallumon. Mivel $-2 < \pi \approx 3{,}14159 < 5$, létezik $\xi \in (0, 1)$, amelyre $f(\xi) = \pi$.
 
 - **1/j — A ($-\dfrac{\pi}{3}$).** Az $\arcsin : [-1, 1] \to \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ függvény értéke az az egyetlen $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$-beli szög, amelynek szinusza $-\frac{\sqrt{3}}{2}$. Mivel $\sin\!\left(-\frac{\pi}{3}\right) = -\frac{\sqrt{3}}{2}$ és $-\frac{\pi}{3} \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, ezért $\arcsin\!\left(-\frac{\sqrt{3}}{2}\right) = -\frac{\pi}{3}$.
 
-- **1/k — $\dfrac{1}{1 + x^2}$.** Az inverz függvény deriválási szabályából: ha $y = \arctan x$ ($x = \operatorname{tg} y$), akkor
-  $$(\arctan x)' = \frac{1}{\operatorname{tg}' y} = \cos^2 y = \frac{1}{1 + \operatorname{tg}^2 y} = \frac{1}{1 + x^2}.$$
+- **1/k — $\dfrac{1}{\sqrt{x^2 + 1}}$.** Az inverz függvény deriválási szabályával: ha $y = \operatorname{arsh} x$ (azaz $x = \operatorname{sh} y$), akkor $\operatorname{ch} y = \sqrt{1 + \operatorname{sh}^2 y} = \sqrt{1 + x^2} > 0$, így
+  $$\bigl(\operatorname{arsh} x\bigr)' = \frac{1}{\operatorname{sh}' y} = \frac{1}{\operatorname{ch} y} = \frac{1}{\sqrt{x^2 + 1}}.$$
+  *(Közvetlenül a $\operatorname{arsh} x = \log\bigl(x + \sqrt{x^2 + 1}\bigr)$ alak deriválásával is ugyanez adódik.)*
 
 - **1/l — B ($y = x + 3$).** Alakítsuk át $f(x)$-et ($x \neq 0$):
   $$f(x) = \frac{x^2 + 3x + 1}{x} = x + 3 + \frac{1}{x}.$$

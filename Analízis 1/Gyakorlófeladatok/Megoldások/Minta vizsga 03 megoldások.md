@@ -23,7 +23,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 2] \to \mat
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1/a** | **I** | **1/f** | **I** | **1/k** | **A** ($1/6$) |
 | **1/b** | **N** | **1/g** | **C** ($7$) | **1/l** | **B** ($\operatorname{ch}^2 x - \operatorname{sh}^2 x = 1$) |
-| **1/c** | **C** ($2$) | **1/h** | **C** ($5$) | **1/m** | **N** |
+| **1/c** | **C** ($2$) | **1/h** | **C** ($5$) | **1/m** | **C** ($x = 2$) |
 | **1/d** | **I** | **1/i** | **I** | **1/n** | **B** ($y(t) = C e^{3t}$) |
 | **1/e** | **A** ($0$) | **1/j** | **$\dfrac{3}{\sqrt{1 - 9x^2}}$** | **1/o** | **I** |
 
@@ -67,7 +67,9 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 2] \to \mat
 - **1/l — B ($\operatorname{ch}^2 x - \operatorname{sh}^2 x = 1$).** A $\operatorname{ch} x = \frac{e^x + e^{-x}}{2}$ és $\operatorname{sh} x = \frac{e^x - e^{-x}}{2}$ definíciókból:
   $$\operatorname{ch}^2 x - \operatorname{sh}^2 x = \frac{e^{2x} + 2 + e^{-2x}}{4} - \frac{e^{2x} - 2 + e^{-2x}}{4} = \frac{4}{4} = 1.$$
 
-- **1/m — N (nem).** Az $f(x) = x^4$ függvény második deriváltja $f''(x) = 12x^2 \ge 0$ minden $x \in \mathbb{R}$-re, tehát $f''$ nem vált előjelet a $0$-ban ($f$ az egész $\mathbb{R}$-en szigorúan konvex). Így a $0$ nem inflexiós pont, hanem globális minimumhely.
+- **1/m — C ($x = 2$).** Számítsuk ki az $f(x) = x e^{-x}$ függvény első és második deriváltját:
+  $$f'(x) = (1 - x)e^{-x}, \qquad f''(x) = (-1)e^{-x} - (1 - x)e^{-x} = (x - 2)e^{-x}.$$
+  Mivel $e^{-x} > 0$ minden $x \in \mathbb{R}$-re, $f''(x) = 0 \iff x = 2$, továbbá $x < 2$ esetén $f''(x) < 0$ (konkáv), $x > 2$ esetén pedig $f''(x) > 0$ (konvex). Mivel $f''$ előjelet vált a $2$-ben, az $x = 2$ pont valóban inflexiós pontja $f$-nek.
 
 - **1/n — B ($y(t) = C e^{3t}$).** Ha $y'(t) = 3y(t)$, akkor $\bigl(y(t)e^{-3t}\bigr)' = \bigl(y'(t) - 3y(t)\bigr)e^{-3t} = 0$, így $y(t)e^{-3t} = C$, azaz $y(t) = C e^{3t}$ ($C \in \mathbb{R}$), és minden ilyen függvény valóban megoldás.
 

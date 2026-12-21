@@ -60,10 +60,10 @@ A következő kérdések **NEM** vonatkoznak az ábrán látható függvényre.
 
 - **1/f** Igaz-e, hogy minden Cauchy-sorozat korlátos?
 - **1/g** $\displaystyle\lim_{n \to \infty} \frac{3n^2 + 5n - 1}{6n^2 - n + 4} = ?$ A) $0$; B) $\dfrac{1}{2}$; C) $2$; D) $3$; E) $+\infty$.
-- **1/h** Konvergens-e a $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}$ végtelen sor?
+- **1/h** Konvergens-e a $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n}$ váltakozó harmonikus sor?
 - **1/i** Igaz-e, hogy ha $f \in C[0, 1]$, $f(0) = -2$ és $f(1) = 5$, akkor létezik $\xi \in (0, 1)$, amelyre $f(\xi) = \pi$?
 - **1/j** $\arcsin\!\left(-\dfrac{\sqrt{3}}{2}\right) = ?$ A) $-\dfrac{\pi}{3}$; B) $-\dfrac{\pi}{6}$; C) $\dfrac{2\pi}{3}$; D) $\dfrac{4\pi}{3}$; E) N.L.
-- **1/k** $(\arctan x)' = ?$
+- **1/k** $\bigl(\operatorname{arsh} x\bigr)' = ?$
 - **1/l** Mi az $f(x) = \dfrac{x^2 + 3x + 1}{x}$ függvény ferde aszimptotájának egyenlete $+\infty$-ben? A) $y = x$; B) $y = x + 3$; C) $y = 3x + 1$; D) nincs ferde aszimptotája.
 - **1/m** $\displaystyle\lim_{x \to +\infty} \frac{\log x}{x} = ?$ A) $0$; B) $1$; C) $e$; D) $+\infty$; E) N.L.
 - **1/n** Igaz-e, hogy ha $f$ kétszer differenciálható $\mathbb{R}$-en és $f''(a) = 0$, akkor $a$ biztosan inflexiós pontja $f$-nek?

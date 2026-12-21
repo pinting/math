@@ -4,7 +4,7 @@
 
 Alapfogalmak és tételek a feladatsorhoz:
 
-- **Függvénytulajdonságok grafikonról és fogalmi teszt:** vízszintes aszimptota $-\infty$-ben, elsőfajú (ugrásos) szakadás, inflexiós pont, korlátos oszcilláció határérték nélkül, teleszkopikus sor, $\sum 1/n^2$, L'Hospital-szabály és korlátai, $e^x$ Taylor-polinomja, sehol sem differenciálható folytonos függvény, logisztikus differenciálegyenlet egyensúlya és inflexiója, iránymező izoklinái.
+- **Függvénytulajdonságok grafikonról és fogalmi teszt:** vízszintes aszimptota $-\infty$-ben, elsőfajú (ugrásos) szakadás, inflexiós pont, korlátos oszcilláció határérték nélkül, teleszkopikus sor, harmonikus sor divergenciája, L'Hospital-szabály és korlátai, $\cos(2x)$ Taylor-polinomja, sehol sem differenciálható folytonos függvény, logisztikus differenciálegyenlet egyensúlya és inflexiója, iránymező izoklinái.
 - **Pozitív tagú sorok, iránymezők és L'Hospital-ellenpéldák:** részletösszegek korlátossága, majoráns/minoráns kritérium, $\sum 1/n^2$ és a mértani sor; iránymezők és az $y' = \frac{y}{x}$, $y' = \frac{x}{y}$, $y' = -\frac{x}{y}$ egyenletek megoldása segédfüggvényekkel (ortogonális trajektóriák); a L'Hospital-szabály alkalmazhatóságának két különböző sérülése.
 - **Számítási gyakorlatok:** $[1^\infty]$ és $[0^0]$ típusú hatványhatárértékek L'Hospital-szabállyal, $\log(1 + x)$ $9$-edfokú Taylor-polinomja és Lagrange-hibabecslése $[0, 1]$-en, valamint az exponenciális oldódás szöveges differenciálegyenlete.
 - **Gillis-konstrukció és a logisztikus differenciálegyenlet:** mindenütt folytonos, sehol sem monoton és sehol sem differenciálható függvény kontinuum sok ősképpel, valamint a Verhulst-féle logisztikus egyenlet teljes analitikus és minőségi megoldása.
@@ -21,11 +21,11 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : \mathbb{R} \to \
 
 | Feladat | Válasz | Feladat | Válasz | Feladat | Válasz |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1/a** | **B** ($0$) | **1/f** | **B** ($1$) | **1/k** | **N** |
-| **1/b** | **C** (elsőfajú / ugrás) | **1/g** | **I** | **1/l** | **C** ($y \equiv 10$) |
+| **1/a** | **B** ($0$) | **1/f** | **A** ($1/4$) | **1/k** | **N** |
+| **1/b** | **C** (elsőfajú / ugrás) | **1/g** | **N** | **1/l** | **C** ($y \equiv 10$) |
 | **1/c** | **I** | **1/h** | **B** ($1/2$) | **1/m** | **C** ($y = 5$) |
 | **1/d** | **E** (N.L.) | **1/i** | **C** ($0$) | **1/n** | **C** ($y = cx$, $x \neq 0$) |
-| **1/e** | **I** | **1/j** | **$1 + x + \dfrac{x^2}{2} + \dfrac{x^3}{6}$** | **1/o** | **N** |
+| **1/e** | **I** | **1/j** | **$1 - 2x^2 + \dfrac{2}{3}x^4$** | **1/o** | **N** |
 
 *Részletes indoklások:*
 
@@ -39,9 +39,10 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : \mathbb{R} \to \
 
 - **1/e — I (igen).** Minden $x \in \mathbb{R}$ esetén $0 \le f(x) \le 1{,}5$ ($x \le 0$-ra $0 < f(x) \le 1$; $0 \le x \le 1$-re $1 \le f(x) \le 1{,}5$; $x > 1$-re $0 \le f(x) \le 1$), tehát $f$ alulról és felülről is korlátos $\mathbb{R}$-en.
 
-- **1/f — B ($1$).** Teleszkopikus sor: $\frac{1}{n(n + 1)} = \frac{1}{n} - \frac{1}{n + 1}$, így a részletösszeg $s_N = 1 - \frac{1}{N + 1} \to 1$.
+- **1/f — A ($\dfrac{1}{4}$).** Teleszkopikus sor: mivel $\frac{1}{n(n + 1)(n + 2)} = \frac{1}{2}\left(\frac{1}{n(n + 1)} - \frac{1}{(n + 1)(n + 2)}\right)$, az $N$-edik részletösszeg
+  $$s_N = \frac{1}{2}\left(\frac{1}{1 \cdot 2} - \frac{1}{(N + 1)(N + 2)}\right) \xrightarrow{N \to \infty} \frac{1}{4}.$$
 
-- **1/g — I (igen).** A $\sum_{n=1}^{\infty} \frac{1}{n^2}$ sor pozitív tagú, és majoránssal (lásd 2/a feladat) részletösszegei felülről korlátosak $2$-vel, így konvergens (összege $\frac{\pi^2}{6}$).
+- **1/g — N (nem).** A $\sum_{n=1}^{\infty} \frac{1}{n}$ harmonikus sor divergens ($\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$), hiszen a tagokat $2^k$-as blokkokba csoportosítva minden blokk összege legalább $\frac{1}{2}$, így $s_{2^k} \ge 1 + \frac{k}{2} \to +\infty$.
 
 - **1/h — B ($\dfrac{1}{2}$).** Kétszeri L'Hospital-szabállyal (vagy $e^x = 1 + x + \frac{x^2}{2} + o(x^2)$ Taylor-formulával):
   $$\lim_{x \to 0} \frac{e^x - 1 - x}{x^2} \overset{\text{L'H}}{=} \lim_{x \to 0} \frac{e^x - 1}{2x} \overset{\text{L'H}}{=} \lim_{x \to 0} \frac{e^x}{2} = \frac{1}{2}.$$
@@ -49,7 +50,8 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : \mathbb{R} \to \
 - **1/i — C ($0$).** A $[0 \cdot (-\infty)]$ alakot átírva $\left[\frac{-\infty}{+\infty}\right]$ alakra és L'Hospital-szabályt alkalmazva:
   $$\lim_{x \to 0^+} x \log x = \lim_{x \to 0^+} \frac{\log x}{x^{-1}} \overset{\text{L'H}}{=} \lim_{x \to 0^+} \frac{1/x}{-x^{-2}} = \lim_{x \to 0^+} (-x) = 0.$$
 
-- **1/j — $1 + x + \dfrac{x^2}{2} + \dfrac{x^3}{6}$.** Mivel $(e^x)^{(k)} = e^x$, így minden $k$-ra $f^{(k)}(0) = 1$, tehát $T_3(x) = \sum_{k=0}^{3}\frac{x^k}{k!} = 1 + x + \frac{x^2}{2} + \frac{x^3}{6}$.
+- **1/j — $1 - 2x^2 + \dfrac{2}{3}x^4$.** A $\cos u = 1 - \frac{u^2}{2!} + \frac{u^4}{4!} - \dots$ Maclaurin-sorba $u = 2x$-et helyettesítve (vagy a $0$-beli deriváltakból: $f(0) = 1$, $f'(0) = 0$, $f''(0) = -4$, $f'''(0) = 0$, $f^{(4)}(0) = 16$):
+  $$T_4(x) = 1 - \frac{(2x)^2}{2} + \frac{(2x)^4}{24} = 1 - 2x^2 + \frac{2}{3}x^4.$$
 
 - **1/k — N (nem).** Létezik olyan $f \in C[0, 1]$ folytonos függvény, amely a $[0, 1]$ intervallum **egyetlen** pontjában sem differenciálható (Weierstrass 1872, illetve a 4/a feladatban igazolt Gillis-konstrukció).
 

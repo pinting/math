@@ -4,7 +4,7 @@
 
 Alapfogalmak és tételek a feladatsorhoz:
 
-- **Függvénytulajdonságok grafikonról és fogalmi teszt:** egyoldali határérték, szigorú monotonitás ugrási szakadásokkal, invertálhatóság, értékkészlet intervallumok uniójaként, szuprémum, konvergens sorozat szomszédos tagjainak különbsége, $\limsup$, mértani sor, exponenciális határérték, arkusz tangens láncszabályos deriválása, Fermat-tétel megfordíthatatlansága, $\frac{\sin u}{u}$ határérték, Bolzano–Weierstrass-tétel, $\sin x$ Taylor-sora.
+- **Függvénytulajdonságok grafikonról és fogalmi teszt:** egyoldali határérték, szigorú monotonitás ugrási szakadásokkal, invertálhatóság, értékkészlet intervallumok uniójaként, szuprémum, konvergens sorozat szomszédos tagjainak különbsége, $\liminf$, mértani sor, exponenciális határérték, tangens láncszabályos deriválása, lokális szélsőérték és differenciálhatóság kapcsolata, $\frac{1 - \cos(2x)}{x^2}$ határérték, részsorozatok közös határértéke (korlátosság szerepe), $\operatorname{sh} x$ Taylor-sora.
 - **Tágabb értelemben vett határérték, mértani sorozat és átrendezés:** $a_n \to \pm\infty$ definíciója, $q^n$ teljes esetszétválasztása Bernoulli-egyenlőtlenséggel, konvergens sorozat bijektív átrendezésének invarianciája.
 - **Exponenciális és hatványfüggvények, lokális monotonitás és Fermat-tétel:** $a^x$ és $x^\alpha$ tulajdonságai és grafikonjai; (szigorú) lokális növekedés/csökkenés definíciója, Fermat-tétel és az $f'(a) > 0$ elégséges feltétel.
 - **Szakadási helyek és folytonos függvények zérushelye:** megszüntethető és elsőfajú (ugrási) szakadások, $x[1/x]$ vizsgálata; zérushely létezése korlátos zárt intervallumon Weierstrass- és Bolzano–Weierstrass-tétellel.
@@ -22,11 +22,11 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott, a $[-2, 3]$ interval
 
 | Feladat | Válasz | Feladat | Válasz | Feladat | Válasz |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1/a** | **B** ($2$) | **1/f** | **B** ($1$) | **1/k** | **$\dfrac{3}{1 + 9x^2}$** |
+| **1/a** | **B** ($2$) | **1/f** | **B** ($1$) | **1/k** | **$\dfrac{3}{\cos^2(3x)}$** |
 | **1/b** | **I** | **1/g** | **I** | **1/l** | **N** |
-| **1/c** | **I** | **1/h** | **D** ($2$) | **1/m** | **D** ($\dfrac{5}{3}$) |
-| **1/d** | **B** (elsőfajú / ugrás) | **1/i** | **C** ($3$) | **1/n** | **I** |
-| **1/e** | **C** ($[-1, 0) \cup [1, 2) \cup [3, 4]$) | **1/j** | **A** ($0$) | **1/o** | **B** ($-\dfrac{1}{6}$) |
+| **1/c** | **I** | **1/h** | **B** ($2$) | **1/m** | **D** ($2$) |
+| **1/d** | **B** (elsőfajú / ugrás) | **1/i** | **B** ($1$) | **1/n** | **N** |
+| **1/e** | **C** ($[-1, 0) \cup [1, 2) \cup [3, 4]$) | **1/j** | **A** ($0$) | **1/o** | **B** ($\dfrac{1}{120}$) |
 
 *Részletes indoklások:*
 
@@ -50,31 +50,36 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott, a $[-2, 3]$ interval
 
 - **1/g — I (igen).** Ha $a_n \to a \in \mathbb{R}$, akkor a $b_n = a_{n+1}$ eltolt (rész)sorozat is $a$-hoz tart, így a határérték különbségszabálya szerint $a_{n+1} - a_n \to a - a = 0$. *(A megfordítás viszont hamis, pl. $a_n = \sqrt{n}$.)*
 
-- **1/h — D ($2$).** A páros indexű részsorozat ($n = 2k$) $\frac{4k + 1}{2k + 3} \to 2$, a páratlan indexű részsorozat ($n = 2k - 1$) $-\frac{4k - 1}{2k + 2} \to -2$. Mivel e két részsorozat lefedi az összes indexet, a sorozat sűrűsödési értékei pontosan $\{-2, 2\}$, így a legnagyobb sűrűsödési érték: $\limsup a_n = 2$.
+- **1/h — B ($2$).** Vizsgáljuk külön a páros és páratlan indexű részsorozatot:
+  - páros $n = 2k$ esetén: $a_{2k} = \frac{3(2k) + 2k}{2k + 2} = \frac{8k}{2k + 2} \to 4$;
+  - páratlan $n = 2k - 1$ esetén: $a_{2k-1} = \frac{3(2k - 1) - (2k - 1)}{2k + 1} = \frac{4k - 2}{2k + 1} \to 2$.
+  Mivel e két részsorozat lefedi az összes indexet, a sorozat sűrűsödési értékei pontosan $\{2, 4\}$, így a legkisebb sűrűsödési érték: $\liminf a_n = 2$.
 
-- **1/i — C ($3$).** A mértani sor összegképlete szerint $|q| < 1$ esetén $\sum_{n=0}^{\infty} q^n = \frac{1}{1 - q}$. Itt $q = \frac{2}{3} \in (-1, 1)$, tehát:
-  $$\sum_{n=0}^{\infty} \left(\frac{2}{3}\right)^n = \frac{1}{1 - \frac{2}{3}} = \frac{1}{\frac{1}{3}} = 3.$$
+- **1/i — B ($1$).** Ez egy $n = 1$-től induló mértani sor, amelynek első tagja $a_1 = \frac{3}{4}$, hányadosa pedig $q = \frac{1}{4}$ ($|q| < 1$). A mértani sor összegképlete szerint:
+  $$\sum_{n=1}^{\infty} \frac{3}{4^n} = \frac{a_1}{1 - q} = \frac{\frac{3}{4}}{1 - \frac{1}{4}} = \frac{\frac{3}{4}}{\frac{3}{4}} = 1.$$
 
 - **1/j — A ($0$).** Mivel az alap $a = \frac{1}{2}$ kielégíti a $0 < a < 1$ feltételt, az $x \mapsto \left(\frac{1}{2}\right)^x = \frac{1}{2^x}$ exponenciális függvény határértéke $+\infty$-ben $0$.
 
-- **1/k — $\dfrac{3}{1 + 9x^2}$.** A láncszabály és az $(\operatorname{arctg} u)' = \frac{1}{1 + u^2}$ képlet alapján:
-  $$\bigl(\operatorname{arctg}(3x)\bigr)' = \frac{1}{1 + (3x)^2} \cdot (3x)' = \frac{3}{1 + 9x^2}.$$
+- **1/k — $\dfrac{3}{\cos^2(3x)}$.** A láncszabály és a $(\operatorname{tg} u)' = \frac{1}{\cos^2 u}$ képlet alapján:
+  $$\bigl(\operatorname{tg}(3x)\bigr)' = \frac{1}{\cos^2(3x)} \cdot (3x)' = \frac{3}{\cos^2(3x)}$$
+  *(ekvivalensen $3\bigl(1 + \operatorname{tg}^2(3x)\bigr)$)*.
 
-- **1/l — N (nem).** Az $f'(0) = 0$ (Fermat-féle) feltétel csak **szükséges**, de nem elégséges lokális szélsőértékhez. Klasszikus ellenpélda: $f(x) = x^3$, amelyre $f'(0) = 0$, de $f$ szigorúan monoton növekedő $\mathbb{R}$-en, így a $0$-ban nincs lokális szélsőértéke.
+- **1/l — N (nem).** A lokális szélsőérték meglétéből nem következik a differenciálhatóság (a Fermat-tétel feltételezi a differenciálhatóságot!). Klasszikus ellenpélda az $f(x) = |x|$ függvény: az $x = 0$ pontban szigorú globális (és lokális) minimuma van, mégsem differenciálható a $0$-ban ($f'_-(0) = -1 \neq 1 = f'_+(0)$).
 
-- **1/m — D ($\dfrac{5}{3}$).** A nevezetes $\lim_{u \to 0} \frac{\sin u}{u} = 1$ határértékkel ($u = 5x \to 0$):
-  $$\lim_{x \to 0} \frac{\sin(5x)}{3x} = \lim_{x \to 0} \left(\frac{5}{3} \cdot \frac{\sin(5x)}{5x}\right) = \frac{5}{3} \cdot 1 = \frac{5}{3}.$$
+- **1/m — D ($2$).** A $1 - \cos(2x) = 2\sin^2 x$ félszög-azonossággal és a $\lim_{x \to 0}\frac{\sin x}{x} = 1$ nevezetes határértékkel:
+  $$\lim_{x \to 0} \frac{1 - \cos(2x)}{x^2} = \lim_{x \to 0} \frac{2\sin^2 x}{x^2} = 2\left(\lim_{x \to 0}\frac{\sin x}{x}\right)^2 = 2 \cdot 1^2 = 2.$$
+  *(Alternatívan: $\frac{1 - \cos(2x)}{x^2} = 4\cdot\frac{1 - \cos(2x)}{(2x)^2} \to 4 \cdot \frac{1}{2} = 2$.)*
 
-- **1/n — I (igen).** Ez pontosan a **Bolzano–Weierstrass-tétel** kimondása.
+- **1/n — N (nem).** A korlátosság feltétele nélkül az állítás hamis! Ellenpélda: legyen $a_n = 0$ páros $n$-re és $a_n = n$ páratlan $n$-re. Ennek a sorozatnak minden konvergens részsorozata $0$-hoz tart (mivel a páratlan indexű tagok $+\infty$-hez tartanak), maga az $(a_n)$ sorozat mégis divergens. *(Korlátos sorozat esetén a Bolzano–Weierstrass-tétel miatt már igaz lenne.)*
 
-- **1/o — B ($-\dfrac{1}{6}$).** A szinuszfüggvény $0$ körüli Taylor-sora (Maclaurin-sora):
-  $$\sin x = \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k + 1)!} x^{2k+1} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots,$$
-  így az $x^3$ együtthatója $-\frac{1}{3!} = -\frac{1}{6}$ (vagy közvetlenül: $\frac{\sin'''(0)}{3!} = \frac{-\cos 0}{6} = -\frac{1}{6}$).
+- **1/o — B ($\dfrac{1}{120}$).** A hiperbolikus szinusz $0$ körüli Taylor-sora (Maclaurin-sora):
+  $$\operatorname{sh} x = \sum_{k=0}^{\infty} \frac{x^{2k+1}}{(2k + 1)!} = x + \frac{x^3}{3!} + \frac{x^5}{5!} + \dots,$$
+  így az $x^5$ együtthatója $\frac{1}{5!} = \frac{1}{120}$ (hiszen $\operatorname{sh}^{(5)}(0) = \operatorname{ch}(0) = 1$).
 
 ::: elmelet
 **Elméleti háttér — monotonitás, invertálhatóság és szakadások kapcsolata:**
 - *Monoton függvény ugrásai (1/b–1/e):* Egy szigorúan monoton függvény akkor is invertálható, ha vannak szakadásai; ilyenkor azonban a Bolzano–Darboux-tétel nem garantálja, hogy az értékkészlet intervallum — az ugrások „lyukakat” (hiányzó nyílt/félig nyílt sávokat) hagynak az értékkészletben.
-- *Szükséges vs. elégséges feltételek (1/g, 1/l):* Sem az $a_{n+1} - a_n \to 0$ nem elégséges sorozat konvergenciájához, sem az $f'(a) = 0$ nem elégséges lokális szélsőértékhez.
+- *Folytonosság, differenciálhatóság és korlátosság (1/l, 1/n):* A lokális szélsőértékhez nem szükséges a differenciálhatóság (pl. $|x|$ a $0$-ban); a sorozatoknál pedig a „minden konvergens részsorozat ugyanahhoz a véges $a$-hoz tart $\implies a_n \to a$” következtetéshez elengedhetetlen a sorozat korlátossága!
 :::
 
 ---

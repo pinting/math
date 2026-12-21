@@ -65,13 +65,13 @@ A következő kérdések **NEM** vonatkoznak az ábrán látható függvényre.
 - **1/f** Igaz-e, hogy ha egy $(a_n)$ sorozatra $a_{n+1} - a_n \to 0$, akkor $(a_n)$ biztosan konvergens?
 - **1/g** Megszámlálható-e az irracionális számok $\mathbb{R} \setminus \mathbb{Q}$ halmaza?
 - **1/h** $\displaystyle\lim_{n \to \infty} \left(\sqrt{n^2 + 4n} - n\right) = ?$ A) $0$; B) $1$; C) $2$; D) $4$; E) $+\infty$.
-- **1/i** $\displaystyle\lim_{x \to 0} \frac{\sin(5x)}{3x} = ?$
+- **1/i** $\displaystyle\lim_{x \to 0} \frac{\operatorname{tg}(4x)}{2x} = ?$
 - **1/j** Ha $0 < a < 1$ és $x_1 < x_2$ valós számok, akkor melyik egyenlőtlenség teljesül? A) $a^{x_1} < a^{x_2}$; B) $a^{x_1} > a^{x_2}$; C) $a^{x_1} = a^{x_2}$; D) nem dönthető el.
 - **1/k** $\left(e^{x^2}\right)' = ?$ A) $e^{x^2}$; B) $x^2 e^{x^2 - 1}$; C) $2x e^{x^2}$; D) $2 e^{x^2}$.
 - **1/l** $\displaystyle\lim_{x \to 0+0} x^x = ?$ A) $0$; B) $\dfrac{1}{e}$; C) $1$; D) $e$; E) N.L.
 - **1/m** Az $f(x) = \log(1 + x)$ függvény $0$ körüli másodfokú Taylor-polinomja $T_2(x) = ?$ A) $x + \dfrac{x^2}{2}$; B) $x - \dfrac{x^2}{2}$; C) $1 + x - \dfrac{x^2}{2}$; D) $x - x^2$.
-- **1/n** Melyik függvény megoldása az $f'(t) = 3 f(t)$ differenciálegyenletnek az $f(0) = 2$ kezdeti feltétellel? A) $f(t) = 3e^{2t}$; B) $f(t) = 2e^{3t}$; C) $f(t) = e^{3t} + 1$; D) $f(t) = 2e^{-3t}$.
-- **1/o** Igaz-e, hogy minden nyílt intervallumon konvex függvény folytonos azon az intervallumon?
+- **1/n** Melyik függvény megoldása az $f'(t) = -4 f(t)$ differenciálegyenletnek az $f(0) = 5$ kezdeti feltétellel? A) $f(t) = 4e^{-5t}$; B) $f(t) = 5e^{-4t}$; C) $f(t) = 5e^{4t}$; D) $f(t) = e^{-4t} + 4$.
+- **1/o** Igaz-e, hogy minden nyílt intervallumon konvex függvény differenciálható az intervallum minden pontjában?
 
 ## 2. feladat
 

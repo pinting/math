@@ -60,11 +60,11 @@ A következő kérdések **NEM** vonatkoznak az ábrán látható függvényre.
 - **1/f** Ha $a_n \to +\infty$ és $b_n \to 0$, akkor biztosan igaz-e, hogy $a_n b_n \to 0$?
 - **1/g** $\displaystyle\lim_{n \to \infty} \left(1 - \frac{2}{n}\right)^n = ?$ A) $0$; B) $1$; C) $e^{-2}$; D) $e^2$; E) N.L.
 - **1/h** $\displaystyle\lim_{x \to 0+0} \log x = ?$ A) $-\infty$; B) $0$; C) $1$; D) $+\infty$; E) N.L.
-- **1/i** Igaz-e, hogy minden nyílt intervallumon konvex függvény folytonos azon az intervallumon?
+- **1/i** Igaz-e, hogy ha $f$ és $g$ konvex függvények egy $I$ intervallumon, akkor az $f + g$ összegfüggvény is konvex az $I$-n?
 - **1/j** $(3^x)' = ?$
 - **1/k** $(x^{\pi})' = ?$ ($x > 0$)
-- **1/l** $\displaystyle\lim_{x \to +\infty} \frac{\log x}{x} = ?$ A) $0$; B) $1$; C) $e$; D) $+\infty$; E) N.L.
-- **1/m** Igaz-e, hogy a $\mathbb{Q}$ racionális számok halmaza megszámlálható?
+- **1/l** $\displaystyle\lim_{x \to +\infty} \frac{x^3}{e^x} = ?$ A) $0$; B) $1$; C) $6$; D) $+\infty$; E) N.L.
+- **1/m** Igaz-e, hogy a $(0, 1)$ nyílt intervallum megszámlálható halmaz?
 - **1/n** Igaz-e, hogy minden $\mathbb{R}$-en végtelen sokszor differenciálható függvény egyenlő a $0$ körüli Taylor-sorának összegével minden $x \in \mathbb{R}$-re?
 - **1/o** Mi a $\displaystyle\sum_{n=0}^{\infty} x^n$ hatványsor pontos konvergencia-halmaza? A) $[-1, 1]$; B) $(-1, 1)$; C) $(-1, 1]$; D) $\mathbb{R}$; E) egyik sem.
 

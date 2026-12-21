@@ -4,7 +4,7 @@
 
 Alapfogalmak és tételek a feladatsorhoz:
 
-- **Függvénytulajdonságok grafikonról és fogalmi teszt:** páros szimmetria, kétoldali $+\infty$ határérték izolált függvényértékkel, lokális minimumhelyek, konvexitás félig zárt intervallumon, infimum vs. minimum, szuprémum, Bolzano–Weierstrass-tétel, rendőrelv, mértani sor, sorok konvergenciájának szükséges feltétele, láncszabály $\operatorname{arctg}$-re, Darboux-tétel és $\operatorname{sgn}$, nevezetes trigonometrikus határérték, $\log(1 + x)$ Taylor-polinomja, Weierstrass-tétel nyílt intervallumon.
+- **Függvénytulajdonságok grafikonról és fogalmi teszt:** páros szimmetria, kétoldali $+\infty$ határérték izolált függvényértékkel, lokális minimumhelyek, konvexitás félig zárt intervallumon, infimum vs. minimum, szuprémum, monoton sorozatok konvergenciatétele, faktoriális növekedési rendje ($4^n/n!$), mértani sor, divergens sorok összege, hatványexponenciális deriválás ($x^x$), Darboux-tétel és $\operatorname{sgn}$, nevezetes trigonometrikus határérték ($\sin(4x)/\sin(7x)$), $\log(1 + x)$ Taylor-polinomja, Weierstrass-tétel pozitív alsó korlátra zárt intervallumon.
 - **Egyenlőtlenségek, $e$ irracionalitása és Darboux-tétel:** Bernoulli-egyenlőtlenség természetes és racionális kitevőre (teljes indukcióval és számtani–mértani középpel), Fourier bizonyítása az $e$ irracionalitására, a Darboux-tétel bizonyítása és az $x^2 \sin\frac{1}{x}$ példa nem folytonos deriváltra.
 - **Szöveges szélsőérték-feladat:** költségminimalizálás zárt intervallumon (Weierstrass-tétel és Fermat-elv, a Fermat–Snellius-törvény analógiája).
 - **Inverz folytonossága, monoton függvények szakadásai és $\log(1 + x)$ Maclaurin-sorfejtése:** szigorúan monoton, folytonos függvény inverzének folytonossága, monoton függvény féloldali határértékei és szakadási helyeinek megszámlálhatósága, valamint $\log(1 + x)$ sorfejtése $(-1, 1]$-en Lagrange- és Cauchy-féle maradéktaggal.
@@ -21,11 +21,11 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 | Feladat | Válasz | Feladat | Válasz | Feladat | Válasz |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1/a** | **I** | **1/f** | **C** ($3$) | **1/k** | **$\dfrac{2}{1 + 4x^2}$** |
+| **1/a** | **I** | **1/f** | **C** ($5/2$) | **1/k** | **$x^x(\log x + 1)$** |
 | **1/b** | **D** ($+\infty$) | **1/g** | **I** | **1/l** | **N** |
-| **1/c** | **D** ($3$) | **1/h** | **C** ($5$) | **1/m** | **B** ($3/5$) |
+| **1/c** | **D** ($3$) | **1/h** | **A** ($0$) | **1/m** | **B** ($4/7$) |
 | **1/d** | **I** | **1/i** | **B** ($2/3$) | **1/n** | **D** ($1/3$) |
-| **1/e** | **E** (N.L.) | **1/j** | **N** | **1/o** | **N** |
+| **1/e** | **E** (N.L.) | **1/j** | **N** | **1/o** | **I** |
 
 *Részletes indoklások:*
 
@@ -42,40 +42,38 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 - **1/e — E (N.L.).** A $(0, 1)$ nyílt intervallumon $f$ szigorúan monoton csökken, $f(x) > 1$ minden $x \in (0, 1)$-re, és $\lim_{x \to 1 - 0} f(x) = 1$. Így $\inf_{x \in (0, 1)} f(x) = 1$, azonban az $1$ értéket $f$ a $(0, 1)$ intervallumon **nem veszi fel** (csak az $x = 1 \notin (0, 1)$ pontban), ezért a minimum **nem létezik**.
 
-- **1/f — C ($3$).** Átalakítással:
-  $$\frac{3n - 1}{n + 2} = \frac{3(n + 2) - 7}{n + 2} = 3 - \frac{7}{n + 2} \qquad (n \in \mathbb{N}^+).$$
-  A sorozat szigorúan monoton növekedő, minden tagja kisebb $3$-nál, és $\lim_{n \to \infty}\left(3 - \frac{7}{n + 2}\right) = 3$, tehát a halmaz legkisebb felső korlátja (szuprémuma) $3$.
+- **1/f — C ($\dfrac{5}{2}$).** Átalakítással ($n \in \mathbb{N}^+$):
+  $$\frac{5n}{2n + 1} = \frac{5}{2} - \frac{5}{2(2n + 1)}.$$
+  A sorozat szigorúan monoton növekedő, minden tagja kisebb $\frac{5}{2}$-nél, és $\lim_{n \to \infty}\frac{5n}{2n + 1} = \frac{5}{2}$, tehát a halmaz legkisebb felső korlátja (szuprémuma) $\frac{5}{2}$.
 
-- **1/g — I (igen).** Ez pontosan a **Bolzano–Weierstrass-tétel** állítása: minden korlátos valós számsorozatnak létezik konvergens részsorozata.
+- **1/g — I (igen).** Ez pontosan a **monoton sorozatok konvergenciatétele**: minden felülről korlátos, monoton növekedő valós számsorozat konvergens, és határértéke $\sup\{a_n : n \in \mathbb{N}\}$.
 
-- **1/h — C ($5$).** Minden $n \ge 1$-re $5^n < 3^n + 5^n < 2 \cdot 5^n$, amiből $n$-edik gyököt vonva:
-  $$5 < \sqrt[n]{3^n + 5^n} < \sqrt[n]{2} \cdot 5.$$
-  Mivel $\lim_{n \to \infty} \sqrt[n]{2} = 1$, a jobb oldal $5$-höz tart, így a rendőrelv szerint $\lim_{n \to \infty} \sqrt[n]{3^n + 5^n} = 5$.
+- **1/h — A ($0$).** A faktoriális gyorsabban nő minden exponenciális függvénynél ($k^n \ll n!$): például $n \ge 8$ esetén minden lépésben legalább felére csökken, hiszen $\frac{a_{n+1}}{a_n} = \frac{4}{n + 1} \le \frac{4}{9} < \frac{1}{2}$, tehát $0 < \frac{4^n}{n!} \le \frac{4^8}{8!}\left(\frac{1}{2}\right)^{n-8} \to 0$. *(Alternatívan: a $\sum_{n=0}^{\infty}\frac{4^n}{n!} = e^4$ sor konvergens, így az általános tagja $0$-hoz tart.)*
 
 - **1/i — B ($\dfrac{2}{3}$).** Ez egy $a_0 = 1$ kezdőtagú, $q = -\frac{1}{2}$ hányadosú mértani sor. Mivel $|q| = \frac{1}{2} < 1$, a sor konvergens, és összege:
   $$\sum_{n=0}^{\infty} \left(-\frac{1}{2}\right)^n = \frac{1}{1 - \left(-\frac{1}{2}\right)} = \frac{1}{\frac{3}{2}} = \frac{2}{3}.$$
 
-- **1/j — N (nem).** Az $a_n \to 0$ feltétel csak **szükséges**, de nem elégséges a sor konvergenciájához. Klasszikus ellenpélda a $\sum_{n=1}^{\infty} \frac{1}{n}$ harmonikus sor, amelyre $\frac{1}{n} \to 0$, mégis $\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$.
+- **1/j — N (nem).** Két divergens sor összege lehet konvergens, mert a divergáló tagok kiolthatják egymást. Ellenpélda: $a_n = 1$ és $b_n = -1$ (vagy $a_n = \frac{1}{n}$ és $b_n = -\frac{1}{n}$); mindkét sor divergens, de $a_n + b_n = 0$, így a $\sum_{n=1}^{\infty} (a_n + b_n) = \sum_{n=1}^{\infty} 0 = 0$ sor konvergens.
 
-- **1/k — $\dfrac{2}{1 + 4x^2}$.** A láncszabály és az $(\operatorname{arctg} u)' = \frac{1}{1 + u^2}$ szabály alkalmazásával ($u = 2x$):
-  $$\bigl(\operatorname{arctg}(2x)\bigr)' = \frac{1}{1 + (2x)^2} \cdot (2x)' = \frac{2}{1 + 4x^2}.$$
+- **1/k — $x^x(\log x + 1)$.** Írjuk át $e$-alapú exponenciális alakra ($x > 0$, ahol $\log$ a természetes logaritmus): $x^x = e^{x \log x}$. A lánc- és a szorzatszabály alkalmazásával:
+  $$\bigl(x^x\bigr)' = \bigl(e^{x \log x}\bigr)' = e^{x \log x}\left(1 \cdot \log x + x \cdot \frac{1}{x}\right) = x^x(\log x + 1).$$
 
 - **1/l — N (nem).** A **Darboux-tétel** szerint minden intervallumon differenciálható függvény deriváltja Darboux-tulajdonságú. Az $\operatorname{sgn}$ függvény viszont nem Darboux-tulajdonságú (például a $[-1, 1]$ intervallumon $\operatorname{sgn}(-1) = -1$ és $\operatorname{sgn}(1) = 1$, de a köztes $\frac{1}{2}$ értéket sehol nem veszi fel), így nem lehet deriváltfüggvény $\mathbb{R}$-en.
 
-- **1/m — B ($\dfrac{3}{5}$).** A nevezetes $\lim_{u \to 0} \frac{\sin u}{u} = 1$ határértéket az $u = 3x \to 0$ helyettesítéssel alkalmazva:
-  $$\lim_{x \to 0} \frac{\sin(3x)}{5x} = \lim_{x \to 0} \left(\frac{3}{5} \cdot \frac{\sin(3x)}{3x}\right) = \frac{3}{5} \cdot 1 = \frac{3}{5}.$$
+- **1/m — B ($\dfrac{4}{7}$).** A nevezetes $\lim_{u \to 0} \frac{\sin u}{u} = 1$ határértéket a számlálóra ($4x$) és a nevezőre ($7x$) is alkalmazva:
+  $$\lim_{x \to 0} \frac{\sin(4x)}{\sin(7x)} = \lim_{x \to 0} \left(\frac{4}{7} \cdot \frac{\sin(4x)}{4x} \cdot \frac{7x}{\sin(7x)}\right) = \frac{4}{7} \cdot 1 \cdot 1 = \frac{4}{7}.$$
 
 - **1/n — D ($\dfrac{1}{3}$).** Mivel $f(x) = \log(1 + x)$ esetén $f'(x) = (1 + x)^{-1}$, $f''(x) = -(1 + x)^{-2}$, $f'''(x) = 2(1 + x)^{-3}$, a $0$-beli deriváltak $f(0) = 0$, $f'(0) = 1$, $f''(0) = -1$, $f'''(0) = 2$. Így a $3$-adfokú Taylor-polinom:
   $$T_3(x) = x - \frac{x^2}{2} + \frac{2}{3!}x^3 = x - \frac{x^2}{2} + \frac{1}{3}x^3,$$
   vagyis az $x^3$ együtthatója $\frac{1}{3}$.
 
-- **1/o — N (nem).** A Weierstrass-tételhez a korlátos **zárt** intervallum elengedhetetlen. A $(0, 1)$ nyílt intervallumon például az $f(x) = x$ függvény folytonos és korlátos ($0 < f(x) < 1$), szuprémuma $1$, de maximuma nincs.
+- **1/o — I (igen).** A **Weierstrass-tétel** szerint a korlátos, zárt $[0, 1]$ intervallumon folytonos $f$ függvény felveszi a globális minimumát valamely $x_0 \in [0, 1]$ pontban. Mivel $f(x_0) > 0$, a $c := f(x_0) > 0$ választással minden $x \in [0, 1]$ esetén $f(x) \ge c$ teljesül. *(Nyílt intervallumon ez már hamis lenne, pl. $f(x) = x$ a $(0, 1)$-en.)*
 
 ::: elmelet
 **Elméleti háttér — tipikus beugró csapdák:**
 - *Elszigetelt érték mint szélsőérték (1/c):* A lokális minimum definíciója nem követeli meg a folytonosságot! Ha $f(0) = 0$ és $0$ egy környezetében minden $x \neq 0$-ra $f(x) > 0$, akkor $x = 0$ szigorú lokális minimumhely.
 - *Infimum vs. minimum (1/e):* Az infimum mindig létezik (alulról korlátos, nem üres halmazra), de minimum csak akkor, ha az infimum fel is vétetik a megadott tartományon.
-- *Szükséges vs. elégséges feltétel (1/j) és Weierstrass-feltételek (1/o):* Két alapkérdés, ahol egyetlen klasszikus ellenpélda ($\sum 1/n$, illetve $f(x) = x$ a $(0, 1)$-en) azonnal eldönti a választ.
+- *Divergens sorok összege (1/j) és a Weierstrass-tétel következménye (1/o):* Két divergens sor kiolthatja egymást ($1 + (-1) = 0$); a korlátos zárt intervallumon folytonos, szigorúan pozitív függvény pedig mindig el van választva $0$-tól a felvett pozitív minimumával.
 :::
 
 ---

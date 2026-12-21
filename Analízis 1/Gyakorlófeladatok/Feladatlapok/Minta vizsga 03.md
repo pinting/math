@@ -63,7 +63,7 @@ A következő kérdések **NEM** vonatkoznak az ábrán látható függvényre.
 - **1/j** $\bigl(\arcsin(3x)\bigr)' = ?$ $\left(|x| < \dfrac{1}{3}\right)$
 - **1/k** Ha $f(x) = x^3 + 3x + 2$ ($x \in \mathbb{R}$), mennyi $(f^{-1})'(6)$? A) $\dfrac{1}{6}$; B) $\dfrac{1}{3}$; C) $6$; D) $\dfrac{1}{111}$; E) N.L.
 - **1/l** Mi a $\operatorname{sh} x$ és $\operatorname{ch} x$ hiperbolikus függvények közötti alapazonosság? A) $\operatorname{ch}^2 x + \operatorname{sh}^2 x = 1$; B) $\operatorname{ch}^2 x - \operatorname{sh}^2 x = 1$; C) $\operatorname{sh}^2 x - \operatorname{ch}^2 x = 1$; D) egyik sem.
-- **1/m** Igaz-e, hogy az $x = 0$ pont inflexiós pontja az $f(x) = x^4$ függvénynek?
+- **1/m** Hol van az $f(x) = x e^{-x}$ függvény inflexiós pontja? A) $x = 0$; B) $x = 1$; C) $x = 2$; D) $x = -1$; E) nincs inflexiós pontja.
 - **1/n** Melyek az $y'(t) = 3y(t)$ differenciálegyenlet megoldásai $\mathbb{R}$-en ($C \in \mathbb{R}$)? A) $y(t) = 3t + C$; B) $y(t) = C e^{3t}$; C) $y(t) = e^{3t} + C$; D) $y(t) = C t^3$.
 - **1/o** Igaz-e, hogy minden nyílt intervallumon konvex függvény folytonos azon az intervallumon?
 

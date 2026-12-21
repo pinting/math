@@ -62,13 +62,13 @@ A következő kérdések az ábrán látható, a $[-2, 3]$ intervallumon értelm
 
 A következő kérdések **NEM** vonatkoznak az ábrán látható függvényre.
 
-- **1/f** $\displaystyle\lim_{n \to \infty} \left(1 + \frac{3}{n}\right)^n = ?$ A) $1$; B) $e$; C) $e^3$; D) $3e$; E) $+\infty$.
-- **1/g** $\operatorname{ch}^2 x - \operatorname{sh}^2 x = ?$ A) $-1$; B) $0$; C) $1$; D) $\operatorname{ch}(2x)$; E) $\operatorname{sh}(2x)$.
+- **1/f** $\displaystyle\lim_{n \to \infty} \left(\frac{n + 2}{n - 1}\right)^n = ?$ A) $1$; B) $e$; C) $e^2$; D) $e^3$; E) $+\infty$.
+- **1/g** $\displaystyle\lim_{x \to +\infty} \operatorname{th} x = ?$ A) $-1$; B) $0$; C) $\dfrac{1}{2}$; D) $1$; E) $+\infty$.
 - **1/h** $\bigl(\operatorname{ch}(3x)\bigr)' = ?$
-- **1/i** Igaz-e, hogy minden nyílt intervallumon konvex függvény folytonos azon az intervallumon?
-- **1/j** $\displaystyle\lim_{x \to +\infty} \frac{\log x}{\sqrt{x}} = ?$ A) $0$; B) $1$; C) $2$; D) $+\infty$; E) N.L.
-- **1/k** Igaz-e, hogy minden $\mathbb{R}$-beli Cauchy-sorozat korlátos?
-- **1/l** Mennyi a $\displaystyle\limsup_{n \to \infty} (-1)^n \frac{n}{n + 1}$ értéke? A) $-1$; B) $0$; C) $1$; D) $+\infty$; E) N.L.
+- **1/i** Igaz-e, hogy ha egy $f : (a, b) \to \mathbb{R}$ függvény folytonos és gyengén konvex (azaz minden $x, y \in (a, b)$-re $f\!\left(\frac{x + y}{2}\right) \le \frac{f(x) + f(y)}{2}$), akkor $f$ biztosan konvex az $(a, b)$ intervallumon?
+- **1/j** $\displaystyle\lim_{x \to +\infty} x^{1/x} = ?$ A) $0$; B) $1$; C) $e$; D) $+\infty$; E) N.L.
+- **1/k** Igaz-e, hogy minden korlátos valós számsorozat Cauchy-sorozat?
+- **1/l** Mennyi a $\displaystyle\liminf_{n \to \infty} \cos\!\left(\frac{n\pi}{2}\right)$ értéke? A) $-1$; B) $0$; C) $1$; D) $+\infty$; E) N.L.
 - **1/m** Az $f(x) = \dfrac{x^2 + 3}{x - 2}$ függvény ferde aszimptotájának egyenlete: A) $y = x$; B) $y = x - 2$; C) $y = x + 2$; D) $y = 2x$; E) nincs ferde aszimptotája.
 - **1/n** Igaz-e, hogy létezik olyan $f : [0, 1] \to \mathbb{R}$ függvény, amely Darboux-tulajdonságú, de egyetlen pontban sem folytonos?
 - **1/o** A $T'(t) = -2\bigl(T(t) - 20\bigr)$ differenciálegyenlet $T(0) = 100$ kezdeti feltételű megoldására mennyi $\displaystyle\lim_{t \to +\infty} T(t)$? A) $0$; B) $20$; C) $80$; D) $100$; E) $+\infty$.

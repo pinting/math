@@ -4,7 +4,7 @@
 
 Alapfogalmak és tételek a feladatsorhoz:
 
-- **Függvénytulajdonságok grafikonról és fogalmi teszt:** megszüntethető szakadás, töréspont és differenciálhatóság, ferde aszimptota és $\lim f(x)/x$, inflexiós pont; végtelen sorok szükséges feltétele, harmonikus és teleszkopikus sor, konvex függvény szakadása zárt intervallum végpontjában, láncszabály, $f' \equiv 0$ nem összefüggő tartományon, nevezetes exponenciális határérték, Hölder-konjugált kitevők, $n$-edik gyökös rendőrelv, Cauchy–Bunyakovszkij-egyenlőtlenség.
+- **Függvénytulajdonságok grafikonról és fogalmi teszt:** megszüntethető szakadás, töréspont és differenciálhatóság, ferde aszimptota és $\lim f(x)/x$, inflexiós pont; végtelen sorok szükséges feltétele, abszolút konvergencia, teleszkopikus sor, konvex függvény szakadása zárt intervallum végpontjában, láncszabály, $f' \equiv 0$ nem összefüggő tartományon, nevezetes $e$-határérték, Hölder-konjugált kitevők, exponenciális törtsorozat határértéke, Cauchy–Bunyakovszkij-egyenlőtlenség.
 - **Végtelen sorok, konvex függvények folytonossága és monotonitási tételek:** részletösszegek, Cauchy-kritérium, szükséges feltétel, harmonikus sor divergenciája; $h_{a,b}$ húrlemma és nyílt intervallumon konvex függvény folytonossága; Lagrange-középértéktétel alkalmazása monotonitásra és állandó függvényekre, második derivált próbája.
 - **A differenciálszámítás alkalmazásai (gyakorlat):** gyökök számának felső becslése Rolle-tétellel, $\operatorname{arctg}$ $1$-Lipschitz-tulajdonsága Lagrange-tétellel, $\log(1 + x)$ polinomiális közrefogása monotonitással.
 - **Átviteli elv, kompozíció és klasszikus egyenlőtlenségek lánca:** Heine-féle átviteli elv, összetett függvény határértéke (és ellenpélda a $g(x) \neq \gamma$ feltételre); súlyozott számtani–mértani, Young-, Hölder- és Cauchy–Bunyakovszkij-egyenlőtlenség bizonyítása.
@@ -22,10 +22,10 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : \mathbb{R} \to \
 | Feladat | Válasz | Feladat | Válasz | Feladat | Válasz |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1/a** | **C** ($2$) | **1/f** | **I** | **1/k** | **N** |
-| **1/b** | **N** | **1/g** | **N** | **1/l** | **B** ($1$) |
-| **1/c** | **A** (megszüntethető) | **1/h** | **C** ($1$) | **1/m** | **C** ($\dfrac{3}{2}$) |
-| **1/d** | **C** ($1$) | **1/i** | **N** | **1/n** | **C** ($5$) |
-| **1/e** | **I** | **1/j** | **$2x e^{x^2}$** | **1/o** | **D** ($25$) |
+| **1/b** | **N** | **1/g** | **I** | **1/l** | **D** ($e^2$) |
+| **1/c** | **A** (megszüntethető) | **1/h** | **B** ($\dfrac{1}{2}$) | **1/m** | **C** ($\dfrac{3}{2}$) |
+| **1/d** | **C** ($1$) | **1/i** | **N** | **1/n** | **B** ($\dfrac{1}{5}$) |
+| **1/e** | **I** | **1/j** | **$\cos x \cdot e^{\sin x}$** | **1/o** | **D** ($25$) |
 
 *Részletes indoklások:*
 
@@ -42,25 +42,29 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : \mathbb{R} \to \
 
 - **1/f — I (igen).** Ez a végtelen sorok konvergenciájának **szükséges feltétele**: ha $s_n \to s \in \mathbb{R}$, akkor $a_n = s_n - s_{n-1} \to s - s = 0$.
 
-- **1/g — N (nem).** A feltétel csak szükséges, nem elégséges! Klasszikus ellenpélda a $\sum_{n=1}^{\infty} \frac{1}{n}$ harmonikus sor, amelynek tagjai $0$-hoz tartanak ($\frac{1}{n} \to 0$), mégis $+\infty$-hez divergál.
+- **1/g — I (igen).** Minden abszolút konvergens sor konvergens: a sorokra vonatkozó Cauchy-kritérium és az általánosított háromszög-egyenlőtlenség szerint minden $m \ge n \ge n_0$ esetén
+  $$\left|\sum_{k=n}^{m} a_k\right| \le \sum_{k=n}^{m} |a_k| < \varepsilon,$$
+  így a $\sum_{n=1}^{\infty} a_n$ sor is teljesíti a Cauchy-kritériumot, tehát konvergens.
 
-- **1/h — C ($1$).** Teleszkopikus sor: mivel $\frac{1}{n(n + 1)} = \frac{1}{n} - \frac{1}{n + 1}$, az $N$-edik részletösszeg
-  $$s_N = \sum_{n=1}^{N}\left(\frac{1}{n} - \frac{1}{n + 1}\right) = 1 - \frac{1}{N + 1} \xrightarrow{N \to \infty} 1.$$
+- **1/h — B ($\dfrac{1}{2}$).** Teleszkopikus sor: parciális törtekre bontva $\frac{1}{(2n - 1)(2n + 1)} = \frac{1}{2}\left(\frac{1}{2n - 1} - \frac{1}{2n + 1}\right)$, így az $N$-edik részletösszeg
+  $$s_N = \frac{1}{2}\sum_{n=1}^{N}\left(\frac{1}{2n - 1} - \frac{1}{2n + 1}\right) = \frac{1}{2}\left(1 - \frac{1}{2N + 1}\right) \xrightarrow{N \to \infty} \frac{1}{2}.$$
 
 - **1/i — N (nem).** Nyílt intervallumon konvex függvény mindig folytonos, de zárt intervallum **végpontjában** felfelé ugorhat! Ellenpélda: $f(x) = 0$, ha $x \in (0, 1)$, és $f(0) = f(1) = 1$, amely konvex $[0, 1]$-en, de $0$-ban és $1$-ben nem folytonos.
 
-- **1/j — $2x e^{x^2}$.** A láncszabály szerint:
-  $$\bigl(e^{x^2}\bigr)' = e^{x^2} \cdot (x^2)' = 2x e^{x^2}.$$
+- **1/j — $\cos x \cdot e^{\sin x}$.** A láncszabály szerint (külső függvény $e^u$, belső $u = \sin x$):
+  $$\bigl(e^{\sin x}\bigr)' = e^{\sin x} \cdot (\sin x)' = \cos x \cdot e^{\sin x}.$$
 
 - **1/k — N (nem).** A „$f' \equiv 0 \implies f$ konstans” tétel csak **intervallumon** (összefüggő tartományon) igaz! Az $\mathbb{R} \setminus \{0\}$ két különálló komponensből áll; ellenpélda $f(x) = \operatorname{sgn} x$ ($x \neq 0$), amelyre $f'(x) = 0$ minden $x \neq 0$-ra, mégsem konstans (balra $-1$, jobbra $+1$).
 
-- **1/l — B ($1$).** A határérték definíció szerint az $e^x$ függvény $0$-beli deriváltja: $\lim_{x \to 0} \frac{e^x - e^0}{x - 0} = (e^x)'\big|_{x=0} = e^0 = 1$.
+- **1/l — D ($e^2$).** A nevezetes $\lim_{t \to 0}(1 + t)^{1/t} = e$ határértéket a $t = 2x \to 0$ helyettesítéssel alkalmazva:
+  $$\lim_{x \to 0} (1 + 2x)^{1/x} = \lim_{x \to 0} \Bigl[(1 + 2x)^{1/(2x)}\Bigr]^2 = e^2.$$
+  *(Alternatívan: $(1 + 2x)^{1/x} = e^{\frac{\log(1 + 2x)}{x}}$ és $\lim_{x \to 0}\frac{\log(1 + 2x)}{x} = 2$.)*
 
 - **1/m — C ($\dfrac{3}{2}$).** A Hölder-egyenlőtlenség konjugált kitevőire $\frac{1}{p} + \frac{1}{q} = 1$:
   $$\frac{1}{3} + \frac{1}{q} = 1 \implies \frac{1}{q} = \frac{2}{3} \implies q = \frac{3}{2}.$$
 
-- **1/n — C ($5$).** Rendőrelvvel minden $n \in \mathbb{N}$-re:
-  $$5 = \sqrt[n]{5^n} < \sqrt[n]{3^n + 5^n} < \sqrt[n]{2 \cdot 5^n} = 5\sqrt[n]{2} \xrightarrow{n \to \infty} 5 \cdot 1 = 5.$$
+- **1/n — B ($\dfrac{1}{5}$).** Osszuk el a számlálót és a nevezőt a leggyorsabban növő $5^n$ taggal:
+  $$\frac{5^n + 2^n}{5^{n+1} - 3^n} = \frac{1 + \left(\frac{2}{5}\right)^n}{5 - \left(\frac{3}{5}\right)^n} \xrightarrow{n \to \infty} \frac{1 + 0}{5 - 0} = \frac{1}{5}.$$
 
 - **1/o — D ($25$).** A Cauchy–Bunyakovszkij-egyenlőtlenség szerint az $(x_1, x_2) = (3, 4)$ és $(y_1, y_2) = (a, b)$ párokra:
   $$(3a + 4b)^2 \le (3^2 + 4^2)(a^2 + b^2) = 25(a^2 + b^2).$$
@@ -70,7 +74,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : \mathbb{R} \to \
 **Elméleti háttér — miért kellenek a „finom feltételek” a tételekben?**
 - *Konvexitás $\implies$ folytonosság (1/i):* csak **nyílt** intervallumon garantált.
 - *$f' \equiv 0 \implies$ konstans (1/k):* csak **intervallumon** igaz.
-- *$\sum a_n$ konvergens $\implies a_n \to 0$ (1/f–1/g):* egyirányú implikáció; a megfordításra a harmonikus sor a legfontosabb ellenpélda.
+- *Sorok konvergenciája (1/f–1/g):* a $\sum a_n$ konvergenciájához $a_n \to 0$ szükséges, míg $\sum |a_n|$ konvergenciája elégséges feltétel (a megfordítás egyiknél sem igaz: a harmonikus, illetve a váltakozó harmonikus sor az ellenpélda).
 :::
 
 ---
