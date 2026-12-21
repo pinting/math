@@ -100,13 +100,13 @@ c) Adja meg a $h'(t) = -gt$ differenciálegyenlet összes megoldását és bizon
 
 *Bizonyítás (teljes indukcióval $n \in \mathbb{N}^+$-ra):*
 - **Bázislépés ($n = 1$):** $(1 + x)^1 = 1 + x = 1 + 1 \cdot x$, az egyenlőtlenség (egyenlőséggel) teljesül. *(Megjegyzés: $n = 0$, $x > -1$ esetén $(1 + x)^0 = 1 = 1 + 0 \cdot x$ közvetlenül teljesül.)*
-- **Indukciós feltevés:** Tegyük fel, hogy valamely $n \in \mathbb{N}$ esetén $(1 + x)^n \ge 1 + nx$.
+- **Indukciós feltevés:** Tegyük fel, hogy valamely $n \in \mathbb{N}^+$ esetén $(1 + x)^n \ge 1 + nx$.
 - **Indukciós lépés ($n \to n + 1$):** Mivel $x \ge -1$, ezért $1 + x \ge 0$. Szorozzuk meg az indukciós feltevés mindkét oldalát a nemnegatív $(1 + x)$ számmal (az egyenlőtlenség iránya megmarad):
   $$(1 + x)^{n+1} = (1 + x)(1 + x)^n \ge (1 + x)(1 + nx) = 1 + nx + x + nx^2 = 1 + (n + 1)x + nx^2.$$
   Mivel $n \ge 1$ és $x^2 \ge 0$, ezért $nx^2 \ge 0$, így ezt elhagyva:
   $$(1 + x)^{n+1} \ge 1 + (n + 1)x.$$
 
-A teljes indukció elve alapján az egyenlőtlenség minden $n \in \mathbb{N}$-re igaz. $\blacksquare$
+A teljes indukció elve alapján az egyenlőtlenség minden $n \in \mathbb{N}^+$-ra igaz. $\blacksquare$
 
 ---
 

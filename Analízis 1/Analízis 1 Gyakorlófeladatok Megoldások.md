@@ -4453,10 +4453,10 @@ A lemma alapján $\left(1 + \frac{1}{t_n}\right)^{t_n} \to e$, így az $u \mapst
 Tegyünk be $K_0 > 0$ kezdőtőkét egy évre $r > 0$ névleges éves kamatlábbal (pl. $r = 0{,}05$ az $5\%$-os kamat).
 - Ha évente $n$-szer tőkésítenek (vagyis minden $\frac{1}{n}$-ed év végén jóváírják a névleges kamat $\frac{1}{n}$-ed részét, és az új összeg kamatozik tovább), akkor $1$ év végén a tőke:
   $$K_n = K_0\left(1 + \frac{r}{n}\right)^n,$$
-  $t > 0$ év végén pedig $K_n(t) = K_0\left(1 + \frac{r}{n}\right)^{nt} = K_0\left[\left(1 + \frac{r}{n}\right)^n\right]^t$.
+  tetszőleges $t > 0$ év végén pedig $[nt]$ tőkésítés után $K_n(t) = K_0\left(1 + \frac{r}{n}\right)^{[nt]}$ (egész $t \in \mathbb{N}^+$ esetén egyszerűen $K_0\left[\left(1 + \frac{r}{n}\right)^n\right]^t$).
 - A tőkésítés gyakoriságát minden határon túl növelve ($n \to \infty$, azaz „minden pillanatban tőkésítő” **folytonos kamatozás** esetén) az $1$ év végi tőke az előző tétel szerint:
   $$K = \lim_{n \to \infty} K_0\left(1 + \frac{r}{n}\right)^n = K_0\,e^r$$
-  (általánosan $t > 0$ év után az $u \mapsto u^t$ hatványfüggvény folytonosságával $K(t) = \lim_{n \to \infty} K_n(t) = K_0 (e^r)^t = K_0 e^{rt}$, ami egyben a $K'(t) = r\,K(t)$ differenciálegyenlet megoldása!). Az $e$ szám így annak a növekedési faktornak a határértéke, amelyet $100\%$-os ($r = 1$) folytonos kamatozás ad $1$ év alatt ($e \approx 2{,}71828$).
+  (általánosan tetszőleges $t > 0$ év után az $nt - 1 < [nt] \le nt$ egyenlőtlenségből adódó $K_0\left(1 + \frac{r}{n}\right)^{nt}\left(1 + \frac{r}{n}\right)^{-1} < K_n(t) \le K_0\left(1 + \frac{r}{n}\right)^{nt}$ becsléssel és a rendőrelvvel $K(t) = \lim_{n \to \infty} K_n(t) = K_0 (e^r)^t = K_0 e^{rt}$, ami egyben a $K'(t) = r\,K(t)$ differenciálegyenlet megoldása!). Az $e$ szám így annak a növekedési faktornak a határértéke, amelyet $100\%$-os ($r = 1$) folytonos kamatozás ad $1$ év alatt ($e \approx 2{,}71828$).
 
 ---
 
