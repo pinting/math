@@ -161,6 +161,7 @@ Tehát $b_n = a_{\varphi(n)} \to a$. *(Ugyanez a gondolatmenet a $B(\pm\infty, K
 - **Határértékek és értékkészlet:**
   - $\alpha > 0$: $\displaystyle\lim_{x \to 0+0} x^\alpha = 0$ (mert $0 < x < \varepsilon^{1/\alpha} \implies x^\alpha < \varepsilon$) és $\displaystyle\lim_{x \to +\infty} x^\alpha = +\infty$ (mert minden $K > 0$-ra $x > K^{1/\alpha} \implies x^\alpha > K$, míg $K \le 0$-ra $x^\alpha > 0 \ge K$ triviális).
   - $\alpha < 0$: $\displaystyle\lim_{x \to 0+0} x^\alpha = +\infty$ és $\displaystyle\lim_{x \to +\infty} x^\alpha = 0$.
+  - $\alpha = 0$: mindkét határérték $1$, és $R(g) = \{1\}$.
   - $\alpha \neq 0$ esetén a Bolzano–Darboux-tétel szerint az értékkészlet $R(g) = (0, +\infty)$. *(Ha $\alpha > 1$, szigorúan konvex; ha $0 < \alpha < 1$, szigorúan konkáv; ha $\alpha < 0$, szigorúan konvex.)*
 
 #### 3. Grafikonok vázolása
@@ -331,7 +332,7 @@ b) Legyen $f : [a, b] \to \mathbb{R}$ folytonos függvény, amelyre minden $x \i
 
 ---
 
-### b) Zérushely létezése a $[a, b]$ korlátos zárt intervallumon
+### b) Zérushely létezése az $[a, b]$ korlátos zárt intervallumon
 
 *1. bizonyítás (Weierstrass-tétellel — legrövidebb út):*
 
@@ -476,5 +477,5 @@ $$\lim_{h \to 0} \frac{\cos h - 1}{h} = \lim_{h \to 0} \left(-\sin\frac{h}{2} \c
 ::: elmelet
 **Elméleti háttér — miért nem szabad L'Hospital-szabállyal bizonyítani $\lim_{x \to 0}\frac{\sin x}{x} = 1$-et?**
 - A $\sin' x = \cos x$ képlet levezetésében pontosan a $\lim_{x \to 0} \frac{\sin x}{x} = 1$ határértéket használjuk fel! Ha ezt a határértéket a L'Hospital-szabállyal „bizonyítanánk” ($\frac{\cos x}{1} \to 1$), az **körben forgó érvelés** (circulus vitiosus) volna.
-- Az $\arcsin$ végpontjaiban ($x = \pm 1$) azért nincs véges derivált, mert ott $y = \pm \frac{\pi}{2}$, ahol $\sin'(y) = \cos(\pm\frac{\pi}{2}) = 0$ (az inverz grafikonjának függőleges az érintője).
+- Az $\arcsin$ végpontjaiban ($x = \pm 1$) azért nincs véges (egyoldali) derivált, mert ott $y = \pm \frac{\pi}{2}$, ahol $\sin'(y) = \cos(\pm\frac{\pi}{2}) = 0$ (az inverz grafikonjának függőleges az érintője).
 :::

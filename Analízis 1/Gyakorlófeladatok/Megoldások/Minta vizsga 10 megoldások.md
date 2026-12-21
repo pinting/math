@@ -90,14 +90,14 @@ c) Mondja ki és bizonyítsa a Darboux-tételt (minden intervallumon differenci�
 
 ### a) A Bernoulli-egyenlőtlenség természetes és racionális kitevőre
 
-> **Tétel (Bernoulli-egyenlőtlenség természetes kitevőre).** Minden $x \ge -1$ valós számra és minden $n \in \mathbb{N}$ ($n \ge 1$) esetén
+> **Tétel (Bernoulli-egyenlőtlenség természetes kitevőre).** Minden $x \ge -1$ valós számra és minden $n \in \mathbb{N}^+$ esetén
 > $$(1 + x)^n \ge 1 + nx.$$
 
-*Bizonyítás (teljes indukcióval $n$-re):*
+*Bizonyítás (teljes indukcióval $n \in \mathbb{N}^+$-ra):*
 - **Kezdőlépés ($n = 1$):** $(1 + x)^1 = 1 + 1 \cdot x$, egyenlőséggel teljesül.
-- **Indukciós lépés:** Tegyük fel, hogy valamely $n \in \mathbb{N}$ esetén $(1 + x)^n \ge 1 + nx$. Mivel $x \ge -1$, ezért $1 + x \ge 0$, így ezzel szorozva az egyenlőtlenség iránya megmarad:
+- **Indukciós lépés:** Tegyük fel, hogy valamely $n \in \mathbb{N}^+$ esetén $(1 + x)^n \ge 1 + nx$. Mivel $x \ge -1$, ezért $1 + x \ge 0$, így ezzel szorozva az egyenlőtlenség iránya megmarad:
   $$(1 + x)^{n+1} = (1 + x)(1 + x)^n \ge (1 + x)(1 + nx) = 1 + (n + 1)x + nx^2 \ge 1 + (n + 1)x,$$
-  mivel $nx^2 \ge 0$. A teljes indukció elve szerint az állítás minden $n \in \mathbb{N}$-re igaz. $\blacksquare$
+  mivel $nx^2 \ge 0$. A teljes indukció elve szerint az állítás minden $n \in \mathbb{N}^+$-ra igaz. $\blacksquare$
 
 > **Tétel (racionális kitevős változat, $0 < r < 1$).** Ha $x \ge -1$ és $r \in \mathbb{Q}$, $0 < r < 1$, akkor
 > $$(1 + x)^r \le 1 + rx$$
@@ -186,7 +186,7 @@ $$f(x) = \begin{cases} x^2 \sin\!\dfrac{1}{x}, & \text{ha } x \neq 0, \\ 0, & \t
 
 ::: elmelet
 **Elméleti háttér — miért erős a Darboux-tétel és a Fourier-trükk?**
-- *Fourier bizonyítása (2/b):* A $q!$-sal való szorzás egyszerre teszi egésszé az $e$ racionális alakját és az első $q + 1$ tagot, míg a maradéksor a $(q+1)$-es mértani sorral könnyen $1/q$ alá becsülhető.
+- *Fourier bizonyítása (2/b):* A $q!$-sal való szorzás egyszerre teszi egésszé az $e$ racionális alakját és az első $q + 1$ tagot, míg a maradéksor a $\frac{1}{q+1}$ hányadosú mértani sorral könnyen $1/q$ alá becsülhető.
 - *Darboux-tétel (2/c):* A tétel kizárja, hogy egy derivált függvénynek ugrásos (elsőfajú) szakadása legyen; ha egy derivált szakad (mint $2x\sin\frac{1}{x} - \cos\frac{1}{x}$ a $0$-ban), akkor csak másodfajú, oszcilláló szakadása lehet.
 :::
 
@@ -284,7 +284,7 @@ $$\log(1 + x) = \sum_{k=1}^{\infty} (-1)^{k-1}\frac{x^k}{k}$$
 
 #### 1. Az inverz függvény folytonossága
 
-> **Tétel (az inverz függvény folytonossága).** Ha $f : [a, b] \to \mathbb{R}$ szigorúan monoton növekedő és folytonos az $[a, b]$ korlátos zárt intervallumon, akkor:
+> **Tétel (az inverz függvény folytonossága).** Ha $f : [a, b] \to \mathbb{R}$ szigorúan monoton növekedő és folytonos az $[a, b]$ ($a < b$) korlátos zárt intervallumon, akkor:
 > 1. $R(f) = [f(a), f(b)]$;
 > 2. $f$ invertálható, azaz létezik $f^{-1} : [f(a), f(b)] \to [a, b]$;
 > 3. $f^{-1}$ szigorúan monoton növekedő a $[f(a), f(b)]$ intervallumon;
@@ -306,7 +306,7 @@ $$\log(1 + x) = \sum_{k=1}^{\infty} (-1)^{k-1}\frac{x^k}{k}$$
      Alkalmazva a szigorúan monoton növekedő $f^{-1}$ függvényt az egyenlőtlenség-láncra:
      $$x_0 - \varepsilon < f^{-1}(y) < x_0 + \varepsilon \implies \bigl|f^{-1}(y) - f^{-1}(y_0)\bigr| < \varepsilon.$$
      Tehát $f^{-1}$ folytonos $y_0$-ban.
-   - *Végpontokban:* Például $y_0 = f(a)$ (azaz $x_0 = a$) esetén adott $0 < \varepsilon < b - a$-hoz válasszuk $\delta := f(a + \varepsilon) - f(a) > 0$-t. Ha $y \in [f(a), f(a) + \delta)$, akkor $f(a) \le y < f(a + \varepsilon)$, amiből $a \le f^{-1}(y) < a + \varepsilon$, tehát $f^{-1}$ jobbról folytonos $f(a)$-ban. A $y_0 = f(b)$ bal oldali folytonossága ugyanígy igazolható $\delta := f(b) - f(b - \varepsilon) > 0$ választással. $\blacksquare$
+   - *Végpontokban:* Például $y_0 = f(a)$ (azaz $x_0 = a$) esetén tetszőleges $\varepsilon > 0$-ra (a fentiekhez hasonlóan feltehető, hogy $\varepsilon < b - a$) válasszuk $\delta := f(a + \varepsilon) - f(a) > 0$-t. Ha $y \in [f(a), f(a) + \delta)$, akkor $f(a) \le y < f(a + \varepsilon)$, amiből $a \le f^{-1}(y) < a + \varepsilon$, tehát $f^{-1}$ jobbról folytonos $f(a)$-ban. A $y_0 = f(b)$ bal oldali folytonossága ugyanígy igazolható $\delta := f(b) - f(b - \varepsilon) > 0$ választással. $\blacksquare$
 
 ---
 
@@ -334,7 +334,7 @@ Megmutatjuk, hogy az $r : S \to \mathbb{Q}$ leképezés **injektív**. Legyenek 
 $$f(a + 0) = \inf_{t \in (a, d)} f(t) \le f(x) \le \sup_{t \in (c, a')} f(t) = f(a' - 0).$$
 Ebből következik, hogy a két nyílt intervallum diszjunkt ($J_a \cap J_{a'} = \emptyset$), tehát
 $$r(a) < f(a + 0) \le f(a' - 0) < r(a') \implies r(a) \neq r(a').$$
-Mivel $r : S \to \mathbb{Q}$ injektív leképezés a megszámlálható $\mathbb{Q}$ halmazba, $S$ részhalmazával áll bijekcióban $\mathbb{Q}$-nak, így $S$ legfeljebb megszámlálható. $\blacksquare$
+Mivel $r : S \to \mathbb{Q}$ injektív leképezés a megszámlálható $\mathbb{Q}$ halmazba, $S$ a $\mathbb{Q}$ egy részhalmazával áll bijekcióban, így $S$ legfeljebb megszámlálható. $\blacksquare$
 
 ---
 

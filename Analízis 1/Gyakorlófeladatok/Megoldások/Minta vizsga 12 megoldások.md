@@ -33,16 +33,16 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : \mathbb{R} \to \
 
 - **1/b — C (elsőfajú / ugrás).** Az $x = 1$ pontban mindkét féloldali határérték létezik és véges, de különböznek: $f(1 - 0) = f(1) = 1{,}5$, míg $f(1 + 0) = 1$. Ez pontosan az elsőfajú, ugrásos szakadási hely definíciója (az ugrás nagysága $1 - 1{,}5 = -0{,}5$).
 
-- **1/c — I (igen).** Az $x = 0$ pontban a grafikon simán csatlakozik (létezik az érintő: $f'_-(0) = f'_+(0) = 1$), balról ($x < 0$) szigorúan konvex, jobbról ($0 < x < 1$) pedig szigorúan konkáv, tehát görbületet vált: az $(0;\, 1)$ pont inflexiós pontja $f$-nek.
+- **1/c — I (igen).** Az $x = 0$ pontban a grafikon simán csatlakozik (létezik az érintő: $f'_-(0) = f'_+(0) = 1$), balról ($x < 0$) szigorúan konvex, jobbról ($0 < x < 1$) pedig szigorúan konkáv, tehát görbületet vált: a $(0;\, 1)$ pont inflexiós pontja $f$-nek.
 
-- **1/d — E (N.L.).** Az $x > 1$ félegyenesen $f$ periodikusan hullámzik $0$ és $1$ között (például $x_k = 2k \to +\infty$ mentén $f(x_k) = 0$, míg $y_k = 2k + 1 \to +\infty$ mentén $f(y_k) = 1$), ezért az átviteli elv szerint $\lim_{x \to +\infty} f(x)$ nem létezik.
+- **1/d — E (N.L.).** Az $x > 1$ félegyenesen $f$ periodikusan hullámzik $0$ és $1$ között (például $k \in \mathbb{N}^+$-ra $x_k = 2k \to +\infty$ mentén $f(x_k) = 0$, míg $y_k = 2k + 1 \to +\infty$ mentén $f(y_k) = 1$), ezért az átviteli elv szerint $\lim_{x \to +\infty} f(x)$ nem létezik.
 
 - **1/e — I (igen).** Minden $x \in \mathbb{R}$ esetén $0 \le f(x) \le 1{,}5$ ($x \le 0$-ra $0 < f(x) \le 1$; $0 \le x \le 1$-re $1 \le f(x) \le 1{,}5$; $x > 1$-re $0 \le f(x) \le 1$), tehát $f$ alulról és felülről is korlátos $\mathbb{R}$-en.
 
 - **1/f — A ($\dfrac{1}{4}$).** Teleszkopikus sor: mivel $\frac{1}{n(n + 1)(n + 2)} = \frac{1}{2}\left(\frac{1}{n(n + 1)} - \frac{1}{(n + 1)(n + 2)}\right)$, az $N$-edik részletösszeg
   $$s_N = \frac{1}{2}\left(\frac{1}{1 \cdot 2} - \frac{1}{(N + 1)(N + 2)}\right) \xrightarrow{N \to \infty} \frac{1}{4}.$$
 
-- **1/g — N (nem).** A $\sum_{n=1}^{\infty} \frac{1}{n}$ harmonikus sor divergens ($\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$), hiszen a tagokat $2^k$-as blokkokba csoportosítva minden blokk összege legalább $\frac{1}{2}$, így $s_{2^k} \ge 1 + \frac{k}{2} \to +\infty$.
+- **1/g — N (nem).** A $\sum_{n=1}^{\infty} \frac{1}{n}$ harmonikus sor divergens ($\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$), hiszen a tagokat kettőhatvány-hosszú blokkokba ($\frac{1}{2^{j-1}+1} + \dots + \frac{1}{2^j}$, $j = 1, \dots, k$) csoportosítva minden blokk összege legalább $\frac{1}{2}$, így $s_{2^k} \ge 1 + \frac{k}{2} \to +\infty$.
 
 - **1/h — B ($\dfrac{1}{2}$).** Kétszeri L'Hospital-szabállyal (vagy $e^x = 1 + x + \frac{x^2}{2} + o(x^2)$ Taylor-formulával):
   $$\lim_{x \to 0} \frac{e^x - 1 - x}{x^2} \overset{\text{L'H}}{=} \lim_{x \to 0} \frac{e^x - 1}{2x} \overset{\text{L'H}}{=} \lim_{x \to 0} \frac{e^x}{2} = \frac{1}{2}.$$
@@ -102,7 +102,7 @@ c) Mutasson két különböző okból adódó példát arra, amikor a L'Hospital
    $$0 < \frac{1}{k^2} < \frac{1}{k(k - 1)} = \frac{1}{k - 1} - \frac{1}{k}.$$
    A részletösszegekre tehát ($n \ge 2$ esetén) teleszkopikus összegzéssel:
    $$s_n = \sum_{k=1}^{n} \frac{1}{k^2} < 1 + \sum_{k=2}^{n} \left(\frac{1}{k - 1} - \frac{1}{k}\right) = 1 + \left(1 - \frac{1}{n}\right) = 2 - \frac{1}{n} < 2$$
-   (és $n = 1$-re $s_1 = 1 < 2$). Mivel a pozitív tagú sor részletösszegei felülről korlátosak $2$-vel (illetve a konvergens $\sum_{k=2}^{\infty} \frac{1}{k(k-1)} = 1$ teleszkopikus sor majoránsa), a sor **konvergens**, és összege legfeljebb $2$. $\blacksquare$
+   (és $n = 1$-re $s_1 = 1 < 2$). Mivel a pozitív tagú sor részletösszegei felülről korlátosak $2$-vel (illetve $\sum_{k=2}^{\infty} \frac{1}{k^2}$-nek majoránsa a konvergens $\sum_{k=2}^{\infty} \frac{1}{k(k-1)} = 1$ teleszkopikus sor), a sor **konvergens**, és összege legfeljebb $2$. $\blacksquare$
 
 4. **A mértani sor összegképlete ($|q| < 1$):**
    Tekintsük a $\sum_{n=0}^{\infty} q^n$ sort. Ha $q \neq 1$, akkor az $N$-edik részletösszeg ($s_N = 1 + q + \dots + q^N$) kielégíti a $(1 - q)s_N = (1 + q + \dots + q^N) - (q + q^2 + \dots + q^{N+1}) = 1 - q^{N+1}$ teleszkopikus azonosságot, tehát:
@@ -363,7 +363,7 @@ A függvény grafikonját zárt téglalapok egymásba skatulyázott $F_0 \supset
 \end{adjustbox}
 \end{center}
 
-- **$k$-adik szint:** Minden $k$-adik szintű $T_k = [a_k, b_k] \times [c_k, d_k]$ zárt téglalapban — amelynek szélessége $\frac{1}{6^k} < \frac{1}{4^k}$, magassága $\frac{1}{2^k}$, és két átellenes sarka meg van jelölve — az $1$-es szint mintájára (ha a bal alsó és jobb felső sarok megjelölt, közvetlenül átskálázva; ha a bal felső és jobb alsó, akkor függőlegesen tükrözve) elhelyezünk $6$ darab, $\frac{1}{6^{k+1}}$ széles és $\frac{1}{2^{k+1}}$ magas zárt altéglalapot a megfelelő megjelölt sarkokkal. Legyen $F_{k+1}$ ezen $6^{k+1}$ darab $(k+1)$-edik szintű téglalap uniója.
+- **$k \to k + 1$ lépés ($k \ge 1$):** Minden $k$-adik szintű $T_k = [a_k, b_k] \times [c_k, d_k]$ zárt téglalapban — amelynek szélessége $\frac{1}{6^k} < \frac{1}{4^k}$ ($k \ge 1$), magassága $\frac{1}{2^k}$, és két átellenes sarka meg van jelölve — az $1$-es szint mintájára (ha a bal alsó és jobb felső sarok megjelölt, közvetlenül átskálázva; ha a bal felső és jobb alsó, akkor függőlegesen tükrözve) elhelyezünk $6$ darab, $\frac{1}{6^{k+1}}$ széles és $\frac{1}{2^{k+1}}$ magas zárt altéglalapot a megfelelő megjelölt sarkokkal. Legyen $F_{k+1}$ ezen $6^{k+1}$ darab $(k+1)$-edik szintű téglalap uniója.
 
 Minden $x \in [0, 1]$ esetén az $S_k(x) := \{t \in \mathbb{R} : (x, t) \in F_k\}$ függőleges metszet:
 - egyetlen $\frac{1}{2^k}$ hosszú zárt intervallum, ha $x$ nem esik $k$-adik szintű oldalegyenesre (vagy $x \in \{0, 1\}$);
@@ -394,7 +394,7 @@ Legyen $y_0 \in [0, 1]$. Az $1$-es szint téglalapjai közül:
 - ha $y_0 \in \left(\frac{1}{2}, 1\right]$, akkor $R_2$ és $R_6$
 olyan két zárt téglalap, amelyek $y$-vetülete tartalmazza $y_0$-t, míg $x$-vetületeik **diszjunkt** zárt intervallumok! Ugyanez a kettéágazás minden $T_n = I_{y_0, \omega|_n} \times [c_n, d_n]$ ($y_0 \in [c_n, d_n]$) téglalapon belül megismételhető (akár eredeti, akár tükrözött állású $T_n$ esetén az $1$-es és $4$-es, ill. a $2$-es és $6$-os altéglalapok diszjunkt $x$-vetületűek).
 
-Így minden végtelen $\omega = (\omega_1, \omega_2, \dots) \in \{0, 1\}^{\mathbb{N}}$ sorozathoz indukcióval kapunk egy $I_{y_0, \omega|_1} \supset I_{y_0, \omega|_2} \supset \dots$ egymásba skatulyázott zárt intervallumsorozatot, amelynek hossza $\frac{1}{6^n} \to 0$. A Cantor-tétel szerint metszetük egyetlen $\{x(\omega)\}$ pont, és mivel $(x(\omega), y_0) \in F_n$ minden $n$-re, ezért $f(x(\omega)) = y_0$. Ha $\omega \neq \omega'$, akkor az első eltérő $n$ indexnél $I_{y_0, \omega|_n} \cap I_{y_0, \omega'|_n} = \emptyset$, tehát $x(\omega) \neq x(\omega')$. Mivel $\omega \mapsto x(\omega)$ injektív leképezés a kontinuum számosságú $\{0, 1\}^{\mathbb{N}}$ halmazból $f^{-1}(y_0) \subseteq [0, 1]$-be, ezért $f^{-1}(y_0)$ kontinuum számosságú. $\blacksquare$
+Így minden végtelen $\omega = (\omega_1, \omega_2, \dots) \in \{0, 1\}^{\mathbb{N}^+}$ sorozathoz indukcióval kapunk egy $I_{y_0, \omega|_1} \supset I_{y_0, \omega|_2} \supset \dots$ egymásba skatulyázott zárt intervallumsorozatot, amelynek hossza $\frac{1}{6^n} \to 0$. A Cantor-tétel szerint metszetük egyetlen $\{x(\omega)\}$ pont, és mivel $(x(\omega), y_0) \in F_n$ minden $n$-re, ezért $f(x(\omega)) = y_0$. Ha $\omega \neq \omega'$, akkor az első eltérő $n$ indexnél $I_{y_0, \omega|_n} \cap I_{y_0, \omega'|_n} = \emptyset$, tehát $x(\omega) \neq x(\omega')$. Mivel $\omega \mapsto x(\omega)$ injektív leképezés a kontinuum számosságú $\{0, 1\}^{\mathbb{N}^+}$ halmazból $f^{-1}(y_0) \subseteq [0, 1]$-be, ezért $f^{-1}(y_0)$ kontinuum számosságú. $\blacksquare$
 
 ---
 
@@ -433,7 +433,7 @@ olyan két zárt téglalap, amelyek $y$-vetülete tartalmazza $y_0$-t, míg $x$-
    - **1. eset: $0 < y_0 < K$ (logisztikus növekedés, szigmoid görbe):**
      Ekkor $A = \frac{K - y_0}{y_0} > 0$, tehát $1 + A e^{-rt} > 1$ minden $t \in \mathbb{R}$-re. A megoldás a teljes $\mathbb{R}$-en értelmezett, $0 < y(t) < K$, $y'(t) > 0$ (szigorúan monoton növekedő), és
      $$\lim_{t \to -\infty} y(t) = 0, \qquad \lim_{t \to +\infty} y(t) = K.$$
-     A $y''(t)$ képletéből látszik, hogy $y < \frac{K}{2}$ esetén $y'' > 0$ (**konvex**, gyorsuló növekedés), $y > \frac{K}{2}$ esetén $y'' < 0$ (**konkáv**, lassuló növekedés), és az **inflexiós pont** pontosan az $y(t^*) = \dfrac{K}{2}$ szintnél van:
+     Az $y''(t)$ képletéből látszik, hogy $y < \frac{K}{2}$ esetén $y'' > 0$ (**konvex**, gyorsuló növekedés), $y > \frac{K}{2}$ esetén $y'' < 0$ (**konkáv**, lassuló növekedés), és az **inflexiós pont** pontosan az $y(t^*) = \dfrac{K}{2}$ szintnél van:
      $$\frac{K}{1 + A e^{-rt^*}} = \frac{K}{2} \iff A e^{-rt^*} = 1 \iff t^* = \frac{1}{r}\log A = \frac{1}{r}\log\frac{K - y_0}{y_0}.$$
      *(Ha $0 < y_0 < \frac{K}{2}$, akkor $t^* > 0$; ha $\frac{K}{2} < y_0 < K$, akkor $t^* < 0$, tehát $t \ge 0$-ra már végig konkáv.)* Az inflexiós pontban a növekedési sebesség maximális: $y'(t^*) = r\cdot\frac{K}{2}\cdot\frac{1}{2} = \frac{rK}{4}$.
 

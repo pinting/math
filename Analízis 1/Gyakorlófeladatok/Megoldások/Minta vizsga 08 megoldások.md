@@ -75,7 +75,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott, a $(-3, 4)$ interval
 - Intervallumon: $f' \ge 0 \iff f$ monoton nő ($f' > 0 \implies f$ szigorúan nő); $f' \le 0 \iff f$ monoton csökken ($f' < 0 \implies f$ szigorúan csökken).
 - $f'$ előjelet vált ($+ \to -$) $\implies f$ lokális maximuma; ($- \to +$) $\implies f$ lokális minimuma; $f'$ csak érinti az $x$-tengelyt előjelváltás nélkül $\implies$ nincs szélsőérték!
 - $f'$ növekszik $\iff f$ konvex; $f'$ csökken $\iff f$ konkáv.
-- $f'$ monotonitást vált (növekedésből csökkenésbe vagy fordítva) $\iff f$ inflexiós pontja! *(Szakaszonként monoton $f'$ esetén ezek pontosan $f'$ belső szigorú lokális szélsőértékhelyei.)*
+- $f'$ monotonitást vált (növekedésből csökkenésbe vagy fordítva) $\iff f$ inflexiós pontja! *(Szakaszonként szigorúan monoton $f'$ esetén ezek pontosan $f'$ belső szigorú lokális szélsőértékhelyei.)*
 :::
 
 ---
@@ -100,9 +100,9 @@ c) Mondja ki és bizonyítsa a Taylor-sorba fejthetőség elégséges feltétel�
 - **Szorzás:**
   - Ha $a_n \to c > 0$ (vagy $a_n \to +\infty$) és $b_n \to +\infty$, akkor $a_n b_n \to +\infty$.
   - Ha $a_n \to c < 0$ (vagy $a_n \to -\infty$) és $b_n \to +\infty$, akkor $a_n b_n \to -\infty$.
-  - Ha $a_n \to -\infty$ és $b_n \to -\infty$, akkor $a_n b_n \to +\infty$.
+  - Ha $a_n \to -\infty$ és $b_n \to -\infty$, akkor $a_n b_n \to +\infty$ *(hasonlóan $b_n \to -\infty$ és véges $c \neq 0$ esetén az előjelszabály szerint: $c > 0 \implies -\infty$, $c < 0 \implies +\infty$)*.
 - **Reciprok és osztás:**
-  - Ha $|a_n| \to +\infty$, akkor $\dfrac{1}{a_n} \to 0$ (így ha $b_n \to b \in \mathbb{R}$, akkor $\dfrac{b_n}{a_n} \to 0$).
+  - Ha $|a_n| \to +\infty$, akkor (elég nagy $n$-től $a_n \neq 0$, és) $\dfrac{1}{a_n} \to 0$ (így ha $b_n \to b \in \mathbb{R}$, akkor $\dfrac{b_n}{a_n} \to 0$).
   - Ha $a_n \to 0$ és $a_n > 0$ (minden $n$-re), akkor $\dfrac{1}{a_n} \to +\infty$ (ha $a_n < 0$, akkor $-\infty$; általában $a_n \neq 0$-ra $\dfrac{1}{|a_n|} \to +\infty$).
 
 *Két tétel bizonyítása:*
@@ -330,7 +330,7 @@ A teljes indukció elve alapján a Jensen-egyenlőtlenség minden $n \in \mathbb
 
 #### 1. A $\displaystyle\lim_{x \to \pm\infty} \left(1 + \frac{1}{x}\right)^x = e$ határérték
 
-*Bizonyítás ($x \to +\infty$):* Az átviteli elvet alkalmazzuk. Legyen $(x_n)$ tetszőleges sorozat, amelyre $x_n \to +\infty$ (elég nagy $n$-től $x_n \ge 1$). Legyen $k_n := [x_n] \in \mathbb{N}$, ekkor $k_n \le x_n < k_n + 1$ és $k_n \to +\infty$. Mivel $1 + \frac{1}{t} > 1$ csökkenő $t$-ben, és a hatványozás mind az alapban, mind az egynél nagyobb alapú kitevőben monoton növekedő:
+*Bizonyítás ($x \to +\infty$):* Az átviteli elvet alkalmazzuk. Legyen $(x_n)$ tetszőleges sorozat, amelyre $x_n \to +\infty$ (elég nagy $n$-től $x_n \ge 1$). Legyen $k_n := [x_n] \in \mathbb{N}$, ekkor $k_n \le x_n < k_n + 1$ és $k_n \to +\infty$. Mivel $t > 0$-ra $1 + \frac{1}{t} > 1$ szigorúan csökkenő, és a hatványozás pozitív kitevővel az alapban, illetve egynél nagyobb alappal a kitevőben szigorúan monoton növekedő:
 $$\left(1 + \frac{1}{k_n + 1}\right)^{k_n} < \left(1 + \frac{1}{x_n}\right)^{x_n} < \left(1 + \frac{1}{k_n}\right)^{k_n + 1}.$$
 Mivel $e_m = \left(1 + \frac{1}{m}\right)^m \to e$ és $k_n \to +\infty$ (egész számok), mindkét szélső sorozat $e$-hez tart:
 $$\left(1 + \frac{1}{k_n + 1}\right)^{k_n} = \left(1 + \frac{1}{k_n + 1}\right)^{k_n + 1} \cdot \left(1 + \frac{1}{k_n + 1}\right)^{-1} \to e \cdot 1 = e,$$

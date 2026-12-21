@@ -36,7 +36,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 - **1/b — N (nem).** A jobb oldali differenciahányados ($0 < x < 1$):
   $$\frac{f(x) - f(0)}{x - 0} = \frac{x\sin\!\left(\frac{3}{x}\right)}{x} = \sin\!\left(\frac{3}{x}\right).$$
-  Ha $x \to 0 + 0$, akkor $\sin\!\left(\frac{3}{x}\right)$ végtelen sokszor felveszi a $+1$ és a $-1$ értéket is (például $x_k = \frac{3}{\frac{\pi}{2} + 2k\pi} \to 0^+$ mentén $+1$, míg $y_k = \frac{3}{-\frac{\pi}{2} + 2k\pi} \to 0^+$ mentén $-1$), így a jobb oldali határérték — tehát $f'(0)$ — nem létezik. (A bal oldali derivált $f'_-(0) = 0$ létezik, de ez nem elég.)
+  Ha $x \to 0 + 0$, akkor $\sin\!\left(\frac{3}{x}\right)$ végtelen sokszor felveszi a $+1$ és a $-1$ értéket is (például $k \in \mathbb{N}$ ($k \ge 1$) esetén $x_k = \frac{3}{\frac{\pi}{2} + 2k\pi} \to 0^+$ mentén $+1$, míg $y_k = \frac{3}{-\frac{\pi}{2} + 2k\pi} \to 0^+$ mentén $-1$, és $x_k, y_k \in (0, 1)$), így a jobb oldali határérték — tehát $f'(0)$ — nem létezik. (A bal oldali derivált $f'_-(0) = 0$ létezik, de ez nem elég.)
 
 - **1/c — A (megszüntethető).** Az $x = 1$ egy pontozott környezetében $f(x) = x\sin\!\left(\frac{3}{x}\right)$ folytonos függvény, így létezik a véges kétoldali határérték:
   $$\lim_{x \to 1} f(x) = 1 \cdot \sin 3 \approx 0{,}1411.$$
@@ -76,8 +76,8 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 ::: elmelet
 **Elméleti háttér — a $0$-beli viselkedés finomságai (1/a–1/b):**
-- Az $x\sin(3/x)$ függvény klasszikus példa arra, hogy a folytonosságból **nem** következik a differenciálhatóság (az oszcilláció amplitúdója $0$-hoz tart, de a meredeksége nem csillapodik le).
-- Összehasonlításképpen: $x^2 \sin(3/x)$ már differenciálható a $0$-ban is ($f'(0) = 0$), de deriváltja nem folytonos a $0$-ban!
+- Az $x\sin(3/x)$ függvény (a $0$-ban $0$ értékkel kiegészítve) klasszikus példa arra, hogy a folytonosságból **nem** következik a differenciálhatóság (az oszcilláció amplitúdója $0$-hoz tart, de a meredeksége nem csillapodik le).
+- Összehasonlításképpen: $x^2 \sin(3/x)$ (a $0$-ban $0$ értékkel kiegészítve) már differenciálható a $0$-ban is ($f'(0) = 0$), de deriváltja nem folytonos a $0$-ban!
 :::
 
 ---
@@ -193,7 +193,7 @@ Mindkét egyenlet egyértelműségének kulcsa a Lagrange-középértéktétel k
 
 #### 2. A $h'(t) = -gt$ differenciálegyenlet összes megoldása $\mathbb{R}$-en
 
-**Az összes megoldás:** $h(t) = -\dfrac{gt^2}{2} + C$, ahol $C \in \mathbb{R}$ tetszőleges állandó (a $C = h(0)$ kezdeti magasság).
+**Az összes megoldás ($g \in \mathbb{R}$ állandó):** $h(t) = -\dfrac{gt^2}{2} + C$, ahol $C \in \mathbb{R}$ tetszőleges állandó (szabadesésnél a $C = h(0)$ kezdeti magasság).
 
 *Bizonyítás:*
 - **Minden ilyen függvény megoldás:** $\left(-\frac{gt^2}{2} + C\right)' = -\frac{g}{2}\cdot 2t + 0 = -gt$.
@@ -203,7 +203,7 @@ Mindkét egyenlet egyértelműségének kulcsa a Lagrange-középértéktétel k
 
 #### 3. Alkalmazási modell: radioaktív bomlás és kormeghatározás
 
-Egy radioaktív izotóp (például a $^{14}\mathrm{C}$ szénizotóp) esetén az időegység alatt elbomló atommagok száma arányos a még jelen lévő atommagok $f(t)$ mennyiségével:
+Egy radioaktív izotóp (például a $^{14}\mathrm{C}$ szénizotóp) esetén a bomlás pillanatnyi sebessége (az $f(t)$ mennyiség változási üteme) arányos a még jelen lévő atommagok $f(t)$ mennyiségével:
 $$f'(t) = k f(t), \qquad \text{ahol } k < 0 \text{ a bomlási állandó.}$$
 A fenti tétel szerint az $f(0) = m_0 > 0$ kezdeti mennyiséghez tartozó egyetlen megoldás:
 $$f(t) = m_0 e^{kt} \qquad (t \ge 0).$$
@@ -212,7 +212,7 @@ $$m_0 e^{k(t + T)} = \frac{1}{2} m_0 e^{kt} \implies e^{kT} = \frac{1}{2} \impli
 (ahol $\log$ a természetes logaritmus, és $m_0 > 0$ miatt egyszerűsíthettünk vele). Ezzel $f(t) = m_0 \cdot 2^{-t/T}$. A radiokarbonos kormeghatározásnál ($^{14}\mathrm{C}$ esetén $T \approx 5700$ év) a $t > 0$ korú leletben mért $r = \frac{f(t)}{m_0} \in (0, 1)$ arányból a lelet kora egyértelműen kiszámítható:
 $$e^{kt} = r \implies t = \frac{\log r}{k} = -T \cdot \frac{\log r}{\log 2}.$$
 
-*(Megjegyzés — Newton lehűlési törvénye röviden: állandó $T_\infty$ környezeti hőmérsékletben $T'(t) = k\bigl(T(t) - T_\infty\bigr)$ ($k < 0$), ami az $f(t) = T(t) - T_\infty$ eltolással $f'(t) = kf(t)$-re redukálódik, így az egyetlen megoldás $T(t) = T_\infty + (T_0 - T_\infty)e^{kt}$.)*
+*(Megjegyzés — Newton lehűlési törvénye röviden: állandó $T_\infty$ környezeti hőmérsékletben $T'(t) = k\bigl(T(t) - T_\infty\bigr)$ ($k < 0$), ami az $f(t) = T(t) - T_\infty$ eltolással $f'(t) = kf(t)$-re redukálódik, így a $T(0) = T_0$ kezdeti feltételhez tartozó egyetlen megoldás $T(t) = T_\infty + (T_0 - T_\infty)e^{kt}$.)*
 
 ---
 
@@ -330,7 +330,7 @@ Minden átlón véges sok (a $k + j = m$ átlón $m - 1$ darab) elem áll, és a
   az előző tétel szerint $\mathbb{Q}$ megszámlálhatóan végtelen.
 
 - **Az algebrai számok halmaza megszámlálható:**
-  Egy valós (vagy komplex) $\alpha$ szám **algebrai**, ha gyöke egy nem azonosan nulla, egész együtthatós $p(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_0$ ($a_i \in \mathbb{Z}$, $a_n \neq 0$) polinomnak. Definiáljuk a polinom **magasságát**:
+  Egy valós (vagy komplex) $\alpha$ szám **algebrai**, ha gyöke egy nem azonosan nulla, egész együtthatós $p(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_0$ ($n \in \mathbb{N}$, $a_i \in \mathbb{Z}$, $a_n \neq 0$) polinomnak. Definiáljuk a polinom **magasságát**:
   $$h(p) := n + |a_n| + |a_{n-1}| + \dots + |a_0| \in \mathbb{N}.$$
   Minden rögzített $h \in \mathbb{N}$ esetén csak **véges sok** $h$ magasságú egész együtthatós polinom létezik (hiszen $n \le h$ és minden $|a_i| \le h$, ami véges sok lehetőség). Mivel minden $n$-edfokú nem nulla polinomnak legfeljebb $n$ gyöke van, a $h$ magasságú polinomok gyökeinek $G_h$ halmaza **véges**.
   Az algebrai számok halmaza pontosan $\bigcup_{h=1}^{\infty} G_h$, amely megszámlálhatóan sok véges halmaz uniójaként **megszámlálható**. $\blacksquare$
@@ -395,7 +395,7 @@ Mindkét eset ellentmondásra vezet ($a \in A \iff a \notin A$). Tehát nem lét
 > **Tétel (láncszabály).** Tegyük fel, hogy a $g$ függvény differenciálható az $a \in \mathbb{R}$ pontban, az $f$ függvény pedig differenciálható a $b := g(a)$ pontban. Ekkor a $h := f \circ g$ összetett függvény ($h(x) = f(g(x))$) értelmezve van $a$ egy környezetében, differenciálható az $a$ pontban, és
 > $$(f \circ g)'(a) = f'\bigl(g(a)\bigr) \cdot g'(a).$$
 
-*Megjegyzés a klasszikus hibáról:* A naiv $\frac{f(g(x)) - f(g(a))}{x - a} = \frac{f(g(x)) - f(g(a))}{g(x) - g(a)}\cdot\frac{g(x) - g(a)}{x - a}$ átalakítás **hibás**, ha $a$ minden pontozott környezetében létezik olyan $x \neq a$, amelyre $g(x) = g(a)$ (például ha $g$ konstans, vagy $g(x) = x^2 \sin(1/x)$ a $0$-ban), mert akkor $0$-val osztanánk! Az $f^*$ segédfüggvény ezt a problémát **osztás nélkül**, teljes általánosságban kezeli.
+*Megjegyzés a klasszikus hibáról:* A naiv $\frac{f(g(x)) - f(g(a))}{x - a} = \frac{f(g(x)) - f(g(a))}{g(x) - g(a)}\cdot\frac{g(x) - g(a)}{x - a}$ átalakítás **hibás**, ha $a$ minden pontozott környezetében létezik olyan $x \neq a$, amelyre $g(x) = g(a)$ (például ha $g$ konstans, vagy $g(x) = x^2 \sin(1/x)$, $g(0) = 0$ a $0$-ban), mert akkor $0$-val osztanánk! Az $f^*$ segédfüggvény ezt a problémát **osztás nélkül**, teljes általánosságban kezeli.
 
 *Szigorú bizonyítás:*
 1. **A segédfüggvények felírása:**

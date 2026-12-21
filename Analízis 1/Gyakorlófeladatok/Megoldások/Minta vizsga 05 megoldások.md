@@ -39,7 +39,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
   $$f(-1) = 0 < 1 = g(-1), \qquad f(1) = 0{,}5 < 1 = g(1).$$
   Így minden $x \in [-1, 1]$-re $f(x) \le g(x)$. Bármely $x_1 < x_2 \in [-1, 1]$ és $\lambda \in (0, 1)$ esetén a $\lambda x_1 + (1 - \lambda)x_2$ belső pont a $(-1, 1)$ intervallumba esik, tehát:
   $$f\bigl(\lambda x_1 + (1 - \lambda)x_2\bigr) = g\bigl(\lambda x_1 + (1 - \lambda)x_2\bigr) \ge \lambda g(x_1) + (1 - \lambda)g(x_2) \ge \lambda f(x_1) + (1 - \lambda)f(x_2).$$
-  ($\lambda \in \{0, 1\}$-re egyenlőség áll.) Következésképpen $f$ **konkáv** a $[-1, 1]$ zárt intervallumon.
+  ($\lambda \in \{0, 1\}$ vagy $x_1 = x_2$ esetén egyenlőség áll, az $x_1 > x_2$ eset pedig a $\lambda \leftrightarrow 1 - \lambda$ szimmetriából adódik.) Következésképpen $f$ **konkáv** a $[-1, 1]$ zárt intervallumon.
 
 - **1/d — C ($1$).** Vizsgáljuk $h(f(x)) = [f(x)]$-et az $x = 1$ pont egy pontozott környezetében, például $0 < |x - 1| < 1$ esetén:
   - ha $x \in (0, 1)$, akkor $0 < x^2 < 1$, tehát $1 < f(x) = 2 - x^2 < 2$, amiből $[f(x)] = 1$;
@@ -48,7 +48,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 - **1/e — A ($0$).** Az $x = 2$ pont környezetében — a teljes $(1, 3)$ nyílt intervallumon — $f(x) = 1{,}5$ konstans függvény, így differenciálható $2$-ben és $f'(2) = 0$.
 
-- **1/f — I (igen).** Minden Cauchy-sorozat korlátos: az $\varepsilon = 1$-hez tartozó $n_1$ küszöbindex után $|a_m - a_{n_1}| < 1 \implies |a_m| < |a_{n_1}| + 1$, az első $n_1 - 1$ tag pedig véges sok (lásd részletesen a 4/a feladat bizonyításában).
+- **1/f — I (igen).** Minden Cauchy-sorozat korlátos: az $\varepsilon = 1$-hez tartozó $n_1$ küszöbindexet elérve ($m \ge n_1$) teljesül $|a_m - a_{n_1}| < 1 \implies |a_m| < |a_{n_1}| + 1$, az első $n_1 - 1$ tag pedig véges sok (lásd részletesen a 4/a feladat bizonyításában).
 
 - **1/g — B ($\dfrac{1}{2}$).** Osszuk el a számlálót és a nevezőt $n^2$-tel:
   $$\frac{3n^2 + 5n - 1}{6n^2 - n + 4} = \frac{3 + \frac{5}{n} - \frac{1}{n^2}}{6 - \frac{1}{n} + \frac{4}{n^2}} \xrightarrow{n \to \infty} \frac{3}{6} = \frac{1}{2}.$$
@@ -76,7 +76,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 ::: elmelet
 **Elméleti háttér — végponti ugrások és konvexitás/konkávitás:**
-- Konvex függvény zárt intervallum végpontjában **felfelé**, konkáv függvény pedig **lefelé** ugorhat anélkül, hogy elveszítené konvexitását, illetve konkávitását! Belső pontban azonban nyílt intervallumon konvex/konkáv függvény mindig folytonos (§57).
+- Véges végponti féloldali határérték esetén konvex függvény zárt intervallum végpontjában **felfelé**, konkáv függvény pedig **lefelé** ugorhat anélkül, hogy elveszítené konvexitását, illetve konkávitását! Belső pontban azonban nyílt intervallumon konvex/konkáv függvény mindig folytonos (§57).
 - A 1/d kérdésnél ismét látjuk a kompozíció finomságát: $\lim_{x\to 1} f(x)$ nem létezik, $\lim_{x\to 1} [f(x)] = 1$ mégis létezik, mert $f(x)$ az $1$ pontozott környezetében a $(1, 2)$ intervallumban marad, ahol az egészrész állandó $1$.
 :::
 
@@ -117,7 +117,7 @@ Minden $(a_n)$ valós sorozatra és $a \in \mathbb{R}$ számra a következő né
 
 *Rövid igazolás:*
 - Az (1) $\iff$ (2) $\iff$ (3) ekvivalenciák közvetlenek, hiszen minden $n$-re $|(a_n - a) - 0| = ||a_n - a| - 0| = |a_n - a|$, így mindhárom definícióban pontosan ugyanazt az $|a_n - a| < \varepsilon$ egyenlőtlenséget kell ellenőrizni.
-- (1) $\Rightarrow$ (4): adott $\varepsilon > 0$-hoz az $n_0$ küszöb után minden tag $B(a, \varepsilon)$-ban van, így kívül legfeljebb az $a_1, \dots, a_{n_0 - 1}$ indexű tagok eshetnek (véges sok).
+- (1) $\Rightarrow$ (4): adott $\varepsilon > 0$-hoz az $n_0$ küszöbindexet elérve ($n \ge n_0$) minden tag $B(a, \varepsilon)$-ban van, így kívül legfeljebb az $1, \dots, n_0 - 1$ indexű tagok eshetnek (ha $n_0 = 1$, egy sem), ami véges sok.
 - (4) $\Rightarrow$ (1): adott $\varepsilon > 0$-hoz az $\{n \in \mathbb{N} : a_n \notin B(a, \varepsilon)\}$ halmaz véges; ha üres, legyen $n_0 = 1$, különben legyen $n_0$ a legnagyobb ilyen index $+1$. Ekkor minden $n \ge n_0$-ra $a_n \in B(a, \varepsilon)$, azaz $|a_n - a| < \varepsilon$.
 
 #### 3. A határérték egyértelműsége
@@ -276,7 +276,7 @@ További alapazonosságok: $\arcsin x + \arccos x = \frac{\pi}{2}$ ($x \in [-1, 
 
 #### 3. A ferde aszimptota paramétereinek határérték-képletei
 
-> **Tétel.** Az $y = mx + b$ ($m, b \in \mathbb{R}$) egyenes pontosan akkor aszimptotája az $f$ függvénynek $+\infty$-ben, ha léteznek és végesek az alábbi határértékek, és értékeik $m$, illetve $b$:
+> **Tétel.** Legyen $f$ értelmezve $+\infty$ egy környezetében. Az $y = mx + b$ ($m, b \in \mathbb{R}$) egyenes pontosan akkor aszimptotája az $f$ függvénynek $+\infty$-ben, ha léteznek és végesek az alábbi határértékek, és értékeik $m$, illetve $b$:
 > $$m = \lim_{x \to +\infty} \frac{f(x)}{x}, \qquad b = \lim_{x \to +\infty}\bigl(f(x) - mx\bigr).$$
 > *(Hasonlóan a $-\infty$ esetre is.)*
 

@@ -65,7 +65,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 3] \to \mat
 - **1/l — A ($1 + 2x + 2x^2$).** Az $f(x) = e^{2x}$ deriváltjai a $0$-ban: $f(0) = 1$, $f'(x) = 2e^{2x} \implies f'(0) = 2$, $f''(x) = 4e^{2x} \implies f''(0) = 4$. A másodfokú Maclaurin- (Taylor-) polinom:
   $$T_2(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 = 1 + 2x + \frac{4}{2}x^2 = 1 + 2x + 2x^2.$$
 
-- **1/m — B ($[2, +\infty)$).** Számítsuk ki a deriváltakat: $f'(x) = 3x^2 - 12x$, $f''(x) = 6x - 12 = 6(x - 2)$. A kétszer differenciálható $f$ pontosan ott konvex, ahol $f''(x) \ge 0$, azaz $6(x - 2) \ge 0 \iff x \ge 2$, tehát a $[2, +\infty)$ intervallumon.
+- **1/m — B ($[2, +\infty)$).** Számítsuk ki a deriváltakat: $f'(x) = 3x^2 - 12x$, $f''(x) = 6x - 12 = 6(x - 2)$. A kétszer differenciálható $f$ egy intervallumon pontosan akkor konvex, ha ott $f''(x) \ge 0$; mivel $6(x - 2) \ge 0 \iff x \ge 2$, a legnagyobb ilyen intervallum (és a megadott opciók közül az egyetlen, amelyen $f$ konvex) a $[2, +\infty)$.
 
 - **1/n — B ($3/5$).** A nevezetes $\lim_{t \to 0}\frac{\sin t}{t} = 1$ határértéket a $t = 3x \to 0$ helyettesítéssel alkalmazva:
   $$\lim_{x \to 0}\frac{\sin(3x)}{5x} = \frac{3}{5}\lim_{x \to 0}\frac{\sin(3x)}{3x} = \frac{3}{5} \cdot 1 = \frac{3}{5}.$$
@@ -76,9 +76,9 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 3] \to \mat
 
 ::: elmelet
 **Elméleti háttér — a beugró teszt kulcsösszefüggései:**
-- *Végpontbeli ugrás és konvexitás (1/c):* Egy nyílt intervallumon konvex függvény a végpontban **felfelé** ugorhat a konvexitás megőrzésével, de **lefelé** nem — lefelé ugráskor a végponttal húzott húrok a grafikon alá kerülnek.
+- *Végpontbeli ugrás és konvexitás (1/c):* Egy nyílt intervallumon konvex, a végpontban véges féloldali határértékű függvény a végpontban **felfelé** ugorhat a konvexitás megőrzésével, de **lefelé** nem — lefelé ugráskor a végponttal húzott húrok a végpont közelében a grafikon alá kerülnek.
 - *Egészrész-kompozíció határértéke (1/e):* Mivel $[y]$ az egész számokban nem folytonos (jobbról folytonos, balról ugrik), a $\lim [f(x)]$ számításakor döntő, hogy $f(x)$ alulról vagy felülről közelíti-e az egész határértéket.
-- *Szükséges vs. elégséges feltételek (1/i, 1/k):* $\sum a_n$ konvergens $\implies a_n \to 0$, illetve belső lokális szélsőérték $\implies f'(a) = 0$; egyik implikáció sem fordítható meg!
+- *Szükséges vs. elégséges feltételek (1/i, 1/k):* $\sum a_n$ konvergens $\implies a_n \to 0$, illetve ha $f$ differenciálható az $a$ pontban és $a$ lokális szélsőértékhely, akkor $f'(a) = 0$; egyik implikáció sem fordítható meg!
 :::
 
 ---
@@ -214,7 +214,7 @@ Jelölje $x_n = \sqrt{n^2 + \sqrt[3]{n}} - n$ minden $n \in \mathbb{N}^+$ eseté
 2. **Az infimum meghatározása:**
    Bővítsük az $x_n$ kifejezést a konjugálttal (gyöktelenítés):
    $$x_n = \frac{\left(\sqrt{n^2 + \sqrt[3]{n}} - n\right)\left(\sqrt{n^2 + \sqrt[3]{n}} + n\right)}{\sqrt{n^2 + \sqrt[3]{n}} + n} = \frac{n^2 + \sqrt[3]{n} - n^2}{\sqrt{n^2 + \sqrt[3]{n}} + n} = \frac{n^{1/3}}{\sqrt{n^2 + n^{1/3}} + n}.$$
-   Osszuk el a számlálót és a nevezőt $n$-nel (vagy becsüljük egyszerűen a nevezőt alulról):
+   Becsüljük a nevezőt alulról a $\sqrt{n^2 + n^{1/3}} > n$ egyenlőtlenséggel:
    $$0 < x_n = \frac{n^{1/3}}{\sqrt{n^2 + n^{1/3}} + n} < \frac{n^{1/3}}{n + n} = \frac{1}{2n^{2/3}}.$$
    Mivel $n \to \infty$ esetén $\frac{1}{2n^{2/3}} \to 0$, a rendőrelv szerint $\lim_{n \to \infty} x_n = 0$.
 
@@ -254,7 +254,7 @@ hiszen $(a - bc^2)^2 \ge 0$, $(c - 1)^2 \ge 0$ és $2ab \ge 0$. *(Innen az egyen
 
 ::: elmelet
 **Elméleti háttér — gyöktelenítés és kétlépcsős AM–GM:**
-- Az $\inf H$ és $\min H$ közötti különbség klasszikus vizsgakérdés: $\min H$ pontosan akkor létezik, ha $\inf H \in H$.
+- Az $\inf H$ és $\min H$ közötti különbség klasszikus vizsgakérdés: $\min H$ pontosan akkor létezik, ha $\inf H$ létezik és $\inf H \in H$.
 - Többváltozós egyenlőtlenségeknél érdemes a változók fokszámait az AM–GM egyenlőtlenséggel párosítani ($a^2$ és $b^2 c^4$ mértani közepe pontosan $abc^2$, amely közös $2ab$ tényezőt emeltet ki a $2ab$ taggal).
 :::
 

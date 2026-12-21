@@ -70,7 +70,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 3] \to \mat
 
 ::: elmelet
 **Elméleti háttér — miért nem létezik maximum a $[-2, 3]$ intervallumon (1/b)?**
-A Weierstrass-tétel a korlátos zárt intervallumon való **folytonosságot** követeli meg: az ábrán látható $f$ függvény a $[-2, 3]$ zárt intervallumon korlátos ugyan, de az $x = 1$ helyen szakad, így nem kell felvennie a szuprémumát. Az 1/c kérdés pedig ismét mutatja, hogy az egészrész-függvénnyel való kompozíció eltüntetheti a belső függvény ugrását, ha mindkét oldali határérték közös $(k, k + 1)$ intervallumba esik (itt $(1, 2)$-be).
+A Weierstrass-tétel a korlátos zárt intervallumon való **folytonosságot** követeli meg: az ábrán látható $f$ függvény a $[-2, 3]$ zárt intervallumon korlátos ugyan, de az $x = 1$ helyen szakad, így nem kell felvennie a szuprémumát. Az 1/c kérdés pedig ismét mutatja, hogy az egészrész-függvénnyel való kompozíció eltüntetheti a belső függvény ugrását, ha a belső függvény értékei egy pontozott környezetben ugyanabba a $[k, k + 1)$ intervallumba esnek (itt a $(0, 2) \setminus \{1\}$ pontozott környezeten $1 < f(x) < 2$, még úgy is, hogy a bal oldali határérték éppen a $2$ jobb végpont, hiszen $f(x)$ alulról tart $2$-höz).
 :::
 
 ---
@@ -191,7 +191,7 @@ $$\mathbf{T(t) = T_0 + (T_{\text{kezdő}} - T_0)e^{-kt}} \qquad (t \in \mathbb{R
 1. **A megadott függvény megoldás:** Ha $T(t) = T_0 + (T_{\text{kezdő}} - T_0)e^{-kt}$, akkor:
    - $T'(t) = -k(T_{\text{kezdő}} - T_0)e^{-kt} = -k\bigl(T(t) - T_0\bigr)$ minden $t \in \mathbb{R}$-re;
    - $T(0) = T_0 + (T_{\text{kezdő}} - T_0)e^0 = T_{\text{kezdő}}$.
-2. **Egyértelműség (más megoldás nincs):** Tegyük fel, hogy $T : \mathbb{R} \to \mathbb{R}$ tetszőleges megoldása a kezdetiérték-problémának. Vezessük be a hőmérséklet-különbségre a $u(t) := T(t) - T_0$ segédfüggvényt; ekkor $u'(t) = T'(t) = -k\,u(t)$ és $u(0) = T_{\text{kezdő}} - T_0$.
+2. **Egyértelműség (más megoldás nincs):** Tegyük fel, hogy $T : \mathbb{R} \to \mathbb{R}$ tetszőleges megoldása a kezdetiérték-problémának. Vezessük be a hőmérséklet-különbségre az $u(t) := T(t) - T_0$ segédfüggvényt; ekkor $u'(t) = T'(t) = -k\,u(t)$ és $u(0) = T_{\text{kezdő}} - T_0$.
    Tekintsük most a
    $$g(t) := u(t)\,e^{kt} \qquad (t \in \mathbb{R})$$
    segédfüggvényt! A szorzat- és láncszabály szerint minden $t \in \mathbb{R}$-re:
@@ -220,7 +220,7 @@ függvény teljes függvényvizsgálatát (értelmezési tartomány, tengelymets
    Racionális törtfüggvényként $D_f$-en mindenütt folytonos és tetszőlegesen sokszor differenciálható.
 
 2. **Paritás, periodicitás:**
-   Mivel $D_f$ nem szimmetrikus az origóra ($-1 \in D_f$, de $1 \notin D_f$), a függvény **sem páros, sem páratlan** (és nem periodikus).
+   Mivel $D_f$ nem szimmetrikus az origóra ($-1 \in D_f$, de $1 \notin D_f$), a függvény **sem páros, sem páratlan**; továbbá nem periodikus (hiszen pl. egyetlen pólusa van, ill. $\lim_{x \to +\infty} f(x) = +\infty$).
 
 3. **Tengelymetszetek és előjel:**
    - $y$-tengelymetszet ($x = 0$): $f(0) = \frac{0}{-1} = 0 \implies (0;\, 0)$.
@@ -308,7 +308,7 @@ függvény teljes függvényvizsgálatát (értelmezési tartomány, tengelymets
 
 ::: elmelet
 **Elméleti háttér — az $(1;\, 2)$ középpontos szimmetria és a „lokális min $>$ lokális max” jelenség:**
-A $f(x) = x + 1 + \frac{1}{x - 1} = 2 + (x - 1) + \frac{1}{x - 1}$ átírás megmutatja, hogy a grafikon középpontosan szimmetrikus a két aszimptota metszéspontjára, az $(1;\, 2)$ pontra (hiszen $t = x - 1$-gyel $f(1 + t) - 2 = t + \frac{1}{t}$ páratlan!). A két ágat a függőleges aszimptota elválasztja egymástól, ezért fordulhat elő, hogy a lokális minimum értéke ($4$) nagyobb a lokális maximum értékénél ($0$).
+Az $f(x) = x + 1 + \frac{1}{x - 1} = 2 + (x - 1) + \frac{1}{x - 1}$ átírás megmutatja, hogy a grafikon középpontosan szimmetrikus a két aszimptota metszéspontjára, az $(1;\, 2)$ pontra (hiszen $t = x - 1$-gyel $f(1 + t) - 2 = t + \frac{1}{t}$ páratlan!). A két ágat a függőleges aszimptota elválasztja egymástól, ezért fordulhat elő, hogy a lokális minimum értéke ($4$) nagyobb a lokális maximum értékénél ($0$).
 :::
 
 ---
@@ -359,7 +359,7 @@ Először belátjuk a függvényhatárértékes általánosítást:
 > **Lemma.** $\displaystyle\lim_{t \to +\infty}\left(1 + \frac{1}{t}\right)^t = \lim_{t \to -\infty}\left(1 + \frac{1}{t}\right)^t = e$.
 
 *Bizonyítás.*
-- *$t \to +\infty$:* Legyen $t_n \to +\infty$ tetszőleges sorozat ($t_n \ge 1$), és $k_n := [t_n] \in \mathbb{N}^+$, tehát $k_n \le t_n < k_n + 1$ és $k_n \to +\infty$. A hatványozás monotonitása miatt:
+- *$t \to +\infty$:* Legyen $t_n \to +\infty$ tetszőleges sorozat; elég nagy $n$-től $t_n \ge 1$, ekkor $k_n := [t_n] \in \mathbb{N}^+$, tehát $k_n \le t_n < k_n + 1$ és $k_n \to +\infty$. Mivel $t > 0$-ra $1 + \frac{1}{t} > 1$ szigorúan csökkenő, és a hatványozás pozitív kitevővel az alapban, illetve egynél nagyobb alappal a kitevőben szigorúan monoton növekedő:
   $$\left(1 + \frac{1}{k_n + 1}\right)^{k_n} < \left(1 + \frac{1}{t_n}\right)^{t_n} < \left(1 + \frac{1}{k_n}\right)^{k_n + 1}.$$
   A bal oldal $\left(1 + \frac{1}{k_n + 1}\right)^{k_n + 1}\left(1 + \frac{1}{k_n + 1}\right)^{-1} \to e \cdot 1 = e$, a jobb oldal $\left(1 + \frac{1}{k_n}\right)^{k_n}\left(1 + \frac{1}{k_n}\right) \to e \cdot 1 = e$. A rendőrelv és az átviteli elv alapján $\lim_{t \to +\infty}\left(1 + \frac{1}{t}\right)^t = e$.
 - *$t \to -\infty$:* Az $s = -t \to +\infty$ ($s > 1$) helyettesítéssel:

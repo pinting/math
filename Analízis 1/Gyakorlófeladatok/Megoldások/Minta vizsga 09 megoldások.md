@@ -100,7 +100,7 @@ c) Mondja ki és a Lagrange-középértéktétel segítségével bizonyítsa a d
 > **Tétel (Cauchy-kritérium sorokra).** A $\sum_{k=1}^{\infty} a_k$ sor pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik olyan $n_0 \in \mathbb{N}^+$, hogy minden $m \ge n \ge n_0$ esetén
 > $$\left|\sum_{k=n}^{m} a_k\right| = |a_n + a_{n+1} + \dots + a_m| < \varepsilon.$$
 
-*Bizonyítás:* A sor definíció szerint pontosan akkor konvergens, ha az $(s_n)$ sorozat konvergens. A sorozatokra vonatkozó Cauchy-kritérium szerint $(s_n)$ pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik $N \in \mathbb{N}^+$ úgy, hogy minden $m > p \ge N$-re $|s_m - s_p| < \varepsilon$. A $p = n - 1$ jelöléssel ($n_0 := N + 1$, $m \ge n \ge n_0 \iff m > n - 1 \ge N$):
+*Bizonyítás:* A sor definíció szerint pontosan akkor konvergens, ha az $(s_n)$ sorozat konvergens. A sorozatokra vonatkozó Cauchy-kritérium szerint $(s_n)$ pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik $N \in \mathbb{N}^+$ úgy, hogy minden $m > p \ge N$-re $|s_m - s_p| < \varepsilon$. A $p = n - 1$ jelöléssel (a ($\Leftarrow$) irányban az általánosság megszorítása nélkül $n_0 \ge 2$ választható, így $N := n_0 - 1 \in \mathbb{N}^+$ és $m \ge n \ge n_0 \iff m > n - 1 \ge N$):
 $$s_m - s_{n - 1} = (a_1 + \dots + a_m) - (a_1 + \dots + a_{n - 1}) = \sum_{k=n}^{m} a_k.$$
 Ez pontosan a kívánt ekvivalenciát adja. $\blacksquare$
 
@@ -151,7 +151,7 @@ Tehát $\lim_{x \to c} f(x) = f(c)$, vagyis $f$ folytonos minden $c \in I$ pontb
 
 ### c) Monotonitási feltételek, állandó függvények és a második derivált próbája
 
-> **Tétel (monotonitási feltételek és állandó függvények).** Legyen $f$ folytonos az $[a, b]$ intervallumon (vagy általánosabban egy $I$ intervallumon) és differenciálható a belső $(a, b)$ pontokban. Ekkor:
+> **Tétel (monotonitási feltételek és állandó függvények).** Legyen $f$ folytonos az $[a, b]$ ($a < b$) intervallumon és differenciálható a belső $(a, b)$ pontokban (általánosabban egy $I$ intervallumon folytonos és annak belső pontjaiban differenciálható). Ekkor:
 > 1. $f$ monoton növekedő $[a, b]$-n $\iff f'(x) \ge 0$ minden $x \in (a, b)$-re (hasonlóan csökkenő $\iff f' \le 0$).
 > 2. Ha $f'(x) > 0$ minden $x \in (a, b)$-re, akkor $f$ **szigorúan** monoton növekedő $[a, b]$-n (ha $f' < 0$, szigorúan csökkenő).
 > 3. $f$ állandó $[a, b]$-n $\iff f'(x) = 0$ minden $x \in (a, b)$-re.
@@ -211,28 +211,28 @@ $$|\operatorname{arctg} x - \operatorname{arctg} y| = \frac{1}{1 + c^2}|x - y| \
 
 ---
 
-### c) A $x - \dfrac{x^2}{2} \le \log(1 + x) \le x - \dfrac{x^2}{2} + \dfrac{x^3}{3}$ egyenlőtlenség ($x \ge 0$)
+### c) Az $x - \dfrac{x^2}{2} \le \log(1 + x) \le x - \dfrac{x^2}{2} + \dfrac{x^3}{3}$ egyenlőtlenség ($x \ge 0$)
 
 Mindkét egyenlőtlenséget a monotonitási kritériummal bizonyítjuk a $[0, +\infty)$ intervallumon.
 
 1. **Bal oldali egyenlőtlenség:** Legyen
    $$f_1(x) := \log(1 + x) - x + \frac{x^2}{2} \qquad (x \ge 0).$$
-   Ekkor $f_1$ folytonos $[0, +\infty)$-en, differenciálható $(0, +\infty)$-en (sőt $[0, +\infty)$-en), $f_1(0) = \log 1 - 0 + 0 = 0$, és minden $x \ge 0$-ra:
+   Ekkor $f_1$ folytonos $[0, +\infty)$-en, differenciálható $(0, +\infty)$-en, $f_1(0) = \log 1 - 0 + 0 = 0$, és minden $x > 0$-ra:
    $$f_1'(x) = \frac{1}{1 + x} - 1 + x = \frac{1 - (1 - x)(1 + x)}{1 + x} = \frac{1 - (1 - x^2)}{1 + x} = \frac{x^2}{1 + x} \ge 0.$$
    Ezért $f_1$ monoton növekedő a $[0, +\infty)$ intervallumon, tehát minden $x \ge 0$-ra $f_1(x) \ge f_1(0) = 0$, azaz
    $$x - \frac{x^2}{2} \le \log(1 + x).$$
 
 2. **Jobb oldali egyenlőtlenség:** Legyen
    $$f_2(x) := x - \frac{x^2}{2} + \frac{x^3}{3} - \log(1 + x) \qquad (x \ge 0).$$
-   Ekkor $f_2$ folytonos $[0, +\infty)$-en, differenciálható $(0, +\infty)$-en, $f_2(0) = 0 - \log 1 = 0$, és minden $x \ge 0$-ra:
+   Ekkor $f_2$ folytonos $[0, +\infty)$-en, differenciálható $(0, +\infty)$-en, $f_2(0) = 0 - \log 1 = 0$, és minden $x > 0$-ra:
    $$f_2'(x) = 1 - x + x^2 - \frac{1}{1 + x} = \frac{(1 - x + x^2)(1 + x) - 1}{1 + x} = \frac{(1 + x^3) - 1}{1 + x} = \frac{x^3}{1 + x} \ge 0.$$
    Így $f_2$ is monoton növekedő a $[0, +\infty)$ intervallumon, tehát minden $x \ge 0$-ra $f_2(x) \ge f_2(0) = 0$, azaz
    $$\log(1 + x) \le x - \frac{x^2}{2} + \frac{x^3}{3}. \qquad \blacksquare$$
 
 ::: elmelet
 **Elméleti háttér — középértéktételek a gyakorlatban:**
-- *Rolle-tétel (3/a):* Ha $f^{(k)}$-nak legfeljebb $r$ különböző valós gyöke van, akkor $f$-nek legfeljebb $r + k$ lehet.
-- *Lagrange-tétel (3/b–3/c):* Korlátos derivált ($|f'| \le L$) mindig $L$-Lipschitz-tulajdonságot ad; nemnegatív derivált ($h' \ge 0$) és $h(0) = 0$ pedig $h(x) \ge 0$-t minden $x \ge 0$-ra. Figyeljük meg, hogy a 3/c egyenlőtlenség a $\log(1 + x)$ Taylor-sorának konvergenciasugarán ($x = 1$) túl, **minden $x \ge 0$-ra** fennáll!
+- *Rolle-tétel (3/a):* Egy intervallumon $k$-szor differenciálható $f$ esetén, ha $f^{(k)}$-nak legfeljebb $r$ különböző valós gyöke van, akkor $f$-nek legfeljebb $r + k$ lehet.
+- *Lagrange-tétel (3/b–3/c):* Intervallumon a korlátos derivált ($|f'| \le L$) mindig $L$-Lipschitz-tulajdonságot ad; $[0, +\infty)$-en folytonos és $(0, +\infty)$-en differenciálható $h$-ra pedig a nemnegatív derivált ($h' \ge 0$) és $h(0) = 0$ adja, hogy $h(x) \ge 0$ minden $x \ge 0$-ra. Figyeljük meg, hogy a 3/c egyenlőtlenség a $\log(1 + x)$ Taylor-sorának konvergenciasugarán ($x = 1$) túl, **minden $x \ge 0$-ra** fennáll!
 :::
 
 ---
@@ -344,5 +344,5 @@ $$A := \left(\sum_{k=1}^{n} |a_k|^p\right)^{1/p} \ge 0, \qquad B := \left(\sum_{
 ::: elmelet
 **Elméleti háttér — az egyenlőtlenségek logikai láncolata:**
 $$(\log x)'' = -\frac{1}{x^2} < 0 \implies \text{Jensen} \implies \text{súlyozott SZM–MM} \implies \text{Young} \implies \text{Hölder} \implies \text{Cauchy–Bunyakovszkij}.$$
-Minden egyes lépés szinte egyetlen soros, ha a $\log$ konkávitását és a normálási trükköt ($a_k/A$, $b_k/B$) használjuk — az utóbbi teszi láthatóvá, miért pontosan a $\frac{1}{p} + \frac{1}{q} = 1$ feltétel szerepel a Hölder-egyenlőtlenségben.
+Minden egyes lépés szinte egyetlen soros, ha a $\log$ konkávitását és a normálási trükköt ($|a_k|/A$, $|b_k|/B$) használjuk — az utóbbi teszi láthatóvá, miért pontosan a $\frac{1}{p} + \frac{1}{q} = 1$ feltétel szerepel a Hölder-egyenlőtlenségben.
 :::

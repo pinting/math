@@ -162,7 +162,7 @@ Az analízisben a szögeket ívmértékben (**radiánban**) mérjük: egy szög 
 - **$2\pi$-periodicitás:** Minden $x \in \mathbb{R}$-re $\sin(x + 2\pi) = \sin x$ és $\cos(x + 2\pi) = \cos x$ (és $2\pi$ a legkisebb pozitív periódus).
 - **Paritás:** A $-x$ ív végpontja az $x$ ív végpontjának tükörképe az $x$-tengelyre, így
   $$\cos(-x) = \cos x \quad (\text{páros}), \qquad \sin(-x) = -\sin x \quad (\text{páratlan}).$$
-- **Monotonitás:**
+- **Monotonitás ($k \in \mathbb{Z}$):**
   - $\cos x$ szigorúan monoton csökkenő $[0, \pi]$-n (és $[2k\pi, (2k+1)\pi]$-n), szigorúan monoton növekedő $[\pi, 2\pi]$-n (és $[(2k+1)\pi, (2k+2)\pi]$-n).
   - A $\sin x = \cos\!\left(\frac{\pi}{2} - x\right)$ kapcsolat alapján $\sin x$ szigorúan monoton növekedő $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$-n (és $\left[-\frac{\pi}{2} + 2k\pi, \frac{\pi}{2} + 2k\pi\right]$-n), szigorúan monoton csökkenő $\left[\frac{\pi}{2}, \frac{3\pi}{2}\right]$-n (és $\left[\frac{\pi}{2} + 2k\pi, \frac{3\pi}{2} + 2k\pi\right]$-n).
 - **Alapazonosság (Pitagorasz-tétel az egységkörön):** Mivel $P = (\cos x, \sin x)$ az $u^2 + v^2 = 1$ egységkör pontja, minden $x \in \mathbb{R}$-re
@@ -258,7 +258,7 @@ Bontsuk fel a természetes számok halmazát páros és páratlan indexekre (ez 
 - **Páratlan indexek ($n = 2k - 1$, $k \in \mathbb{N}$):** $(-1)^{2k - 1} = -1$, így
   $$a_{2k - 1} = -\left(2 + \frac{3}{2k - 1}\right) \xrightarrow{k \to \infty} -2.$$
 
-Bármely konvergens részsorozatnak vagy végtelen sok páros, vagy végtelen sok páratlan indexű tagja van, így más sűrűsödési érték nem létezhet. A sűrűsödési értékek halmaza tehát $S_a = \{-2, 2\}$, ahonnan:
+Bármely konvergens részsorozatnak vagy végtelen sok páros, vagy végtelen sok páratlan indexű tagja van, így más sűrűsödési érték nem létezhet. Mivel $(a_n)$ korlátos ($|a_n| = 2 + \frac{3}{n} \le 5$), a sűrűsödési értékek halmaza $S_a = \{-2, 2\}$, ahonnan:
 $$\liminf_{n \to \infty} a_n = \min S_a = -2, \qquad \limsup_{n \to \infty} a_n = \max S_a = 2.$$
 
 #### 2. A $(b_n)$ sorozat: $\mathbf{\liminf\limits_{n\to\infty} b_n = -2}$, $\mathbf{\limsup\limits_{n\to\infty} b_n = 4}$
@@ -278,7 +278,7 @@ Számítsuk ki egy teljes periódus négy tagját ($n = 4k + r$):
 | $(-1)^{\frac{n(n-1)}{2}}$ | $+1$ | $-1$ | $-1$ | $+1$ |
 | $b_n = 1 + 2(-1)^{n+1} + (-1)^{\frac{n(n-1)}{2}}$ | **$4$** | **$-2$** | **$2$** | **$0$** |
 
-A sorozat tehát végtelenül ismétli a $(4, -2, 2, 0)$ négyest. A négy állandó részsorozat lefedi $\mathbb{N}$-et, így a sűrűsödési értékek halmaza $S_b = \{-2, 0, 2, 4\}$. Ebből:
+A sorozat tehát végtelenül ismétli a $(4, -2, 2, 0)$ négyest (különösen korlátos). A négy állandó részsorozat lefedi $\mathbb{N}$-et, így a sűrűsödési értékek halmaza $S_b = \{-2, 0, 2, 4\}$. Ebből:
 $$\liminf_{n \to \infty} b_n = \min S_b = -2, \qquad \limsup_{n \to \infty} b_n = \max S_b = 4.$$
 
 ---
@@ -316,7 +316,7 @@ $$\sum_{n=1}^{\infty} \frac{1}{(3n - 2)(3n + 1)} = \lim_{N \to \infty} T_N = \fr
 
 ::: elmelet
 **Elméleti háttér — sűrűsödési értékek és nevezetes sorok:**
-- Ha $\mathbb{N} = I_1 \cup \dots \cup I_r$ véges felbontás, és az egyes indexhalmazokon a részsorozatok $L_1, \dots, L_r$ értékekhez tartanak, akkor a teljes sorozat sűrűsödési értékeinek halmaza pontosan $\{L_1, \dots, L_r\}$.
+- Ha $\mathbb{N} = I_1 \cup \dots \cup I_r$ végtelen indexhalmazokra való véges felbontás, és az egyes indexhalmazokon a részsorozatok $L_1, \dots, L_r$ értékekhez tartanak, akkor a teljes sorozat sűrűsödési értékeinek halmaza pontosan $\{L_1, \dots, L_r\}$.
 - Mértani sornál a kezdőindex ellenőrzése kulcsfontosságú: $\sum_{n=k}^\infty c q^n = \frac{cq^k}{1 - q}$ ($|q| < 1$). Teleszkopikus soroknál a részletösszeg zárt alakját kell felírni, majd annak $N \to \infty$ határértékét venni.
 :::
 
@@ -412,7 +412,7 @@ Ezzel a Bolzano–Weierstrass-tételt bebizonyítottuk. $\blacksquare$
 
 #### 2. A Taylor-formula Lagrange- és Cauchy-féle maradéktaggal
 
-> **Tétel (Taylor-formula).** Legyen $a \neq x \in \mathbb{R}$, és tegyük fel, hogy az $f$ függvény $(n + 1)$-szer differenciálható az $a$ és $x$ által határolt $I$ zárt intervallumon (zárt végpontokban féloldali deriváltat értve; valójában elég, ha $f^{(n)}$ folytonos $I$-n és $f^{(n+1)}$ létezik $I$ belsejében). Ekkor:
+> **Tétel (Taylor-formula).** Legyen $n \in \mathbb{N}_0$, $a \neq x \in \mathbb{R}$, és tegyük fel, hogy az $f$ függvény $(n + 1)$-szer differenciálható az $a$ és $x$ által határolt $I$ zárt intervallumon (zárt végpontokban féloldali deriváltat értve; valójában elég, ha $f^{(n)}$ folytonos $I$-n és $f^{(n+1)}$ létezik $I$ belsejében). Ekkor:
 > 1. **(Lagrange-féle maradéktag):** Létezik olyan $c$ szigorúan $a$ és $x$ között, amelyre
 >    $$f(x) = T_n(x) + \frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n + 1} = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k + \frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n + 1}.$$
 > 2. **(Cauchy-féle maradéktag):** Létezik olyan $d$ szigorúan $a$ és $x$ között, amelyre
@@ -452,6 +452,6 @@ $$R(t) := \left[f(t) + \frac{f'(t)}{1!}(x - t) + \frac{f''(t)}{2!}(x - t)^2 + \d
 ::: elmelet
 **Elméleti háttér — miért kétféle maradéktag és mi a kapcsolat a középértéktételekkel?**
 - A Taylor-formula $n = 0$ esete pontosan a Lagrange-féle középértéktétel: $f(x) = f(a) + f'(c)(x - a)$.
-- A **Lagrange-maradéktag** a leggyakrabban használt alak numerikus hibabecslésekhez és pl. $e^x$, $\sin x$, $\cos x$ Taylor-sorának konvergenciájához, míg a **Cauchy-maradéktag** elengedhetetlen például $\log(1 + x)$ Maclaurin-sorfejtésének a $(-1, 0)$ intervallumon való igazolásához.
+- A **Lagrange-maradéktag** a leggyakrabban használt alak numerikus hibabecslésekhez és pl. $e^x$, $\sin x$, $\cos x$ Taylor-sorának konvergenciájához, míg a **Cauchy-maradéktag** a Lagrange-maradéktag helyett szükséges például $\log(1 + x)$ Maclaurin-sorfejtésének a $(-1, 0)$ (speciálisan a $(-1, -\frac{1}{2}]$) intervallumon való igazolásához.
 - Mindkét maradéktag ugyanannak a bizonyításnak a speciális esete a $h_p(t) = (x - t)^p$ ($p = n + 1$, illetve $p = 1$) választással (Schlömilch-féle maradéktag).
 :::

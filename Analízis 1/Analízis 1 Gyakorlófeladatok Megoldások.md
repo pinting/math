@@ -67,7 +67,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 3] \to \mat
 - **1/l — A ($1 + 2x + 2x^2$).** Az $f(x) = e^{2x}$ deriváltjai a $0$-ban: $f(0) = 1$, $f'(x) = 2e^{2x} \implies f'(0) = 2$, $f''(x) = 4e^{2x} \implies f''(0) = 4$. A másodfokú Maclaurin- (Taylor-) polinom:
   $$T_2(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 = 1 + 2x + \frac{4}{2}x^2 = 1 + 2x + 2x^2.$$
 
-- **1/m — B ($[2, +\infty)$).** Számítsuk ki a deriváltakat: $f'(x) = 3x^2 - 12x$, $f''(x) = 6x - 12 = 6(x - 2)$. A kétszer differenciálható $f$ pontosan ott konvex, ahol $f''(x) \ge 0$, azaz $6(x - 2) \ge 0 \iff x \ge 2$, tehát a $[2, +\infty)$ intervallumon.
+- **1/m — B ($[2, +\infty)$).** Számítsuk ki a deriváltakat: $f'(x) = 3x^2 - 12x$, $f''(x) = 6x - 12 = 6(x - 2)$. A kétszer differenciálható $f$ egy intervallumon pontosan akkor konvex, ha ott $f''(x) \ge 0$; mivel $6(x - 2) \ge 0 \iff x \ge 2$, a legnagyobb ilyen intervallum (és a megadott opciók közül az egyetlen, amelyen $f$ konvex) a $[2, +\infty)$.
 
 - **1/n — B ($3/5$).** A nevezetes $\lim_{t \to 0}\frac{\sin t}{t} = 1$ határértéket a $t = 3x \to 0$ helyettesítéssel alkalmazva:
   $$\lim_{x \to 0}\frac{\sin(3x)}{5x} = \frac{3}{5}\lim_{x \to 0}\frac{\sin(3x)}{3x} = \frac{3}{5} \cdot 1 = \frac{3}{5}.$$
@@ -78,9 +78,9 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 3] \to \mat
 
 ::: elmelet
 **Elméleti háttér — a beugró teszt kulcsösszefüggései:**
-- *Végpontbeli ugrás és konvexitás (1/c):* Egy nyílt intervallumon konvex függvény a végpontban **felfelé** ugorhat a konvexitás megőrzésével, de **lefelé** nem — lefelé ugráskor a végponttal húzott húrok a grafikon alá kerülnek.
+- *Végpontbeli ugrás és konvexitás (1/c):* Egy nyílt intervallumon konvex, a végpontban véges féloldali határértékű függvény a végpontban **felfelé** ugorhat a konvexitás megőrzésével, de **lefelé** nem — lefelé ugráskor a végponttal húzott húrok a végpont közelében a grafikon alá kerülnek.
 - *Egészrész-kompozíció határértéke (1/e):* Mivel $[y]$ az egész számokban nem folytonos (jobbról folytonos, balról ugrik), a $\lim [f(x)]$ számításakor döntő, hogy $f(x)$ alulról vagy felülről közelíti-e az egész határértéket.
-- *Szükséges vs. elégséges feltételek (1/i, 1/k):* $\sum a_n$ konvergens $\implies a_n \to 0$, illetve belső lokális szélsőérték $\implies f'(a) = 0$; egyik implikáció sem fordítható meg!
+- *Szükséges vs. elégséges feltételek (1/i, 1/k):* $\sum a_n$ konvergens $\implies a_n \to 0$, illetve ha $f$ differenciálható az $a$ pontban és $a$ lokális szélsőértékhely, akkor $f'(a) = 0$; egyik implikáció sem fordítható meg!
 :::
 
 ---
@@ -216,7 +216,7 @@ Jelölje $x_n = \sqrt{n^2 + \sqrt[3]{n}} - n$ minden $n \in \mathbb{N}^+$ eseté
 2. **Az infimum meghatározása:**
    Bővítsük az $x_n$ kifejezést a konjugálttal (gyöktelenítés):
    $$x_n = \frac{\left(\sqrt{n^2 + \sqrt[3]{n}} - n\right)\left(\sqrt{n^2 + \sqrt[3]{n}} + n\right)}{\sqrt{n^2 + \sqrt[3]{n}} + n} = \frac{n^2 + \sqrt[3]{n} - n^2}{\sqrt{n^2 + \sqrt[3]{n}} + n} = \frac{n^{1/3}}{\sqrt{n^2 + n^{1/3}} + n}.$$
-   Osszuk el a számlálót és a nevezőt $n$-nel (vagy becsüljük egyszerűen a nevezőt alulról):
+   Becsüljük a nevezőt alulról a $\sqrt{n^2 + n^{1/3}} > n$ egyenlőtlenséggel:
    $$0 < x_n = \frac{n^{1/3}}{\sqrt{n^2 + n^{1/3}} + n} < \frac{n^{1/3}}{n + n} = \frac{1}{2n^{2/3}}.$$
    Mivel $n \to \infty$ esetén $\frac{1}{2n^{2/3}} \to 0$, a rendőrelv szerint $\lim_{n \to \infty} x_n = 0$.
 
@@ -256,7 +256,7 @@ hiszen $(a - bc^2)^2 \ge 0$, $(c - 1)^2 \ge 0$ és $2ab \ge 0$. *(Innen az egyen
 
 ::: elmelet
 **Elméleti háttér — gyöktelenítés és kétlépcsős AM–GM:**
-- Az $\inf H$ és $\min H$ közötti különbség klasszikus vizsgakérdés: $\min H$ pontosan akkor létezik, ha $\inf H \in H$.
+- Az $\inf H$ és $\min H$ közötti különbség klasszikus vizsgakérdés: $\min H$ pontosan akkor létezik, ha $\inf H$ létezik és $\inf H \in H$.
 - Többváltozós egyenlőtlenségeknél érdemes a változók fokszámait az AM–GM egyenlőtlenséggel párosítani ($a^2$ és $b^2 c^4$ mértani közepe pontosan $abc^2$, amely közös $2ab$ tényezőt emeltet ki a $2ab$ taggal).
 :::
 
@@ -789,9 +789,9 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 2] \to \mat
 - **1/h — C ($5$).** A nevezetes $\lim_{t \to 0}\frac{\log(1 + t)}{t} = 1$ határértékkel ($t = 5x \to 0$) vagy L'Hospital-szabállyal („$0/0$” alak):
   $$\lim_{x \to 0}\frac{\log(1 + 5x)}{x} = 5\lim_{x \to 0}\frac{\log(1 + 5x)}{5x} = 5 \cdot 1 = 5.$$
 
-- **1/i — I (igen).** Minden $n \ge 2$ esetén $0 < \frac{1}{n^2} < \frac{1}{n(n - 1)} = \frac{1}{n - 1} - \frac{1}{n}$. Így a pozitív tagú sor részletösszegei felülről korlátosak:
-  $$S_N = 1 + \sum_{n=2}^{N}\frac{1}{n^2} < 1 + \sum_{n=2}^{N}\left(\frac{1}{n - 1} - \frac{1}{n}\right) = 2 - \frac{1}{N} < 2.$$
-  Mivel $(S_N)$ monoton növekedő és felülről korlátos, a sor konvergens *(összege $\frac{\pi^2}{6}$)*.
+- **1/i — I (igen).** Minden $n \ge 2$ esetén $0 < \frac{1}{n^2} < \frac{1}{n(n - 1)} = \frac{1}{n - 1} - \frac{1}{n}$. Így a pozitív tagú sor részletösszegei felülről korlátosak: minden $N \ge 2$-re
+  $$S_N = 1 + \sum_{n=2}^{N}\frac{1}{n^2} < 1 + \sum_{n=2}^{N}\left(\frac{1}{n - 1} - \frac{1}{n}\right) = 2 - \frac{1}{N} < 2$$
+  (míg $N = 1$-re $S_1 = 1 < 2$). Mivel $(S_N)$ monoton növekedő és felülről korlátos, a sor konvergens *(összege $\frac{\pi^2}{6}$)*.
 
 - **1/j — $\dfrac{3}{\sqrt{1 - 9x^2}}$.** A láncszabállyal és az $(\arcsin u)' = \frac{1}{\sqrt{1 - u^2}}$ képlettel:
   $$\bigl(\arcsin(3x)\bigr)' = \frac{1}{\sqrt{1 - (3x)^2}} \cdot (3x)' = \frac{3}{\sqrt{1 - 9x^2}}.$$
@@ -812,8 +812,8 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 2] \to \mat
 
 ::: elmelet
 **Elméleti háttér — a beugró teszt kulcsösszefüggései:**
-- *Konkávitás és végponti ugrás (1/d):* Pontosan tükörképe a konvexitásnak: egy konkáv függvény a zárt végpontban **lefelé** ugorhat a konkávitás elvesztése nélkül (felfelé viszont nem).
-- *Inflexiós pont (1/m):* Az $f''(a) = 0$ csak szükséges feltétel; görbületváltáshoz $f''$-nek előjelet kell váltania $a$-ban (vagy az első nem nulla magasabb derivált rendjének páratlannak kell lennie).
+- *Konkávitás és végponti ugrás (1/d):* Pontosan tükörképe a konvexitásnak: egy nyílt intervallumon konkáv, a végpontban véges féloldali határértékű függvény a zárt végpontban **lefelé** ugorhat a konkávitás elvesztése nélkül (felfelé viszont nem).
+- *Inflexiós pont (1/m):* Kétszer differenciálható függvénynél az $f''(a) = 0$ csak szükséges (de nem elégséges) feltétel; az inflexiós ponthoz görbületváltás szükséges. Ha $f''$ létezik $a$ egy pontozott környezetében, ehhez elegendő, ha $f''$ előjelet vált $a$-ban (speciálisan elegendő, ha az első nem nulla $k \ge 3$ rendű derivált létezik $a$-ban és $k$ páratlan).
 :::
 
 ---
@@ -869,7 +869,7 @@ Speciálisan $b_1$ felső korlátja $A$-nak, így a **teljességi axióma** szer
 
 #### 1. Folytonossági definíciók
 - **Pontbeli folytonosság:** Az $f$ függvény **folytonos** az $a \in \mathbb{R}$ pontban, ha értelmezve van $a$ egy környezetében és $\lim_{x \to a} f(x) = f(a)$, azaz $\forall \varepsilon > 0\ \exists \delta > 0$ úgy, hogy $B(a, \delta) \subset D(f)$ és $\forall x \in B(a, \delta): |f(x) - f(a)| < \varepsilon$.
-- **Féloldali folytonosság:** Az $f$ **jobbról**, illetve **balról folytonos** $a$-ban, ha értelmezve van egy $[a, a + \delta_0)$, ill. $(a - \delta_0, a]$ intervallumon, és $\lim_{x \to a + 0} f(x) = f(a)$, ill. $\lim_{x \to a - 0} f(x) = f(a)$.
+- **Féloldali folytonosság:** Az $f$ **jobbról**, illetve **balról folytonos** $a$-ban, ha értelmezve van egy $[a, a + \delta_0)$, ill. $(a - \delta_0, a]$ ($\delta_0 > 0$) intervallumon, és $\lim_{x \to a + 0} f(x) = f(a)$, ill. $\lim_{x \to a - 0} f(x) = f(a)$.
 - **Folytonosság $H \subset D(f)$ halmazon:** Az $f$ **folytonos $H$-n** ($f \in C(H)$), ha $H$ minden $a$ pontjában folytonos a $H$-ra szorítkozva, azaz:
   $$\forall a \in H\ \forall \varepsilon > 0\ \exists \delta > 0\ \forall x \in H : |x - a| < \delta \implies |f(x) - f(a)| < \varepsilon.$$
   *(Izolált pontokban ez automatikusan teljesül; $H = [a, b]$ zárt intervallumon pontosan azt jelenti, hogy $(a, b)$ belső pontjaiban folytonos, $a$-ban jobbról, $b$-ben balról folytonos.)*
@@ -900,15 +900,15 @@ Tehát $f \circ g$ folytonos az $a$ pontban. $\blacksquare$
 
 ### c) Az inverz függvény differenciálási szabálya
 
-> **Tétel (inverz függvény deriváltja).** Legyen $f$ szigorúan monoton és folytonos az $[a, b]$ intervallumon (vagy egy $I$ intervallumon), $c \in (a, b)$ belső pont, és tegyük fel, hogy $f$ differenciálható $c$-ben és $f'(c) \neq 0$. Ekkor az $f^{-1}$ inverz függvény differenciálható a $d = f(c)$ pontban, és
+> **Tétel (inverz függvény deriváltja).** Legyen $f$ szigorúan monoton és folytonos az $[a, b]$ ($a < b$) intervallumon (általános $I$ intervallum esetén egy $c$-t belsejében tartalmazó $[a, b] \subset I$ részintervallumra szorítkozva), $c \in (a, b)$ belső pont, és tegyük fel, hogy $f$ differenciálható $c$-ben és $f'(c) \neq 0$. Ekkor az $f^{-1}$ inverz függvény differenciálható a $d = f(c)$ pontban, és
 > $$\bigl(f^{-1}\bigr)'(d) = \frac{1}{f'(c)} = \frac{1}{f'\bigl(f^{-1}(d)\bigr)}.$$
 
 *Bizonyítás:*
 Jelölje $\varphi := f^{-1}$. Mivel $f$ folytonos és szigorúan monoton $[a, b]$-n, az inverz függvény folytonosságáról szóló tétel szerint $\varphi$ értelmezett és folytonos az $f(a)$ és $f(b)$ által határolt zárt intervallumon, amelynek $d = f(c)$ belső pontja; így $\lim_{y \to d} \varphi(y) = \varphi(d) = c$.
 
-Továbbá $\varphi$ szigorúan monoton (injektív), tehát minden $y \neq d$ pontban $\varphi(y) \neq \varphi(d) = c$. Ezért $y \neq d$-re az $y = f(\varphi(y))$ egyenlőséggel a $\varphi$ differenciahányadosa felírható a következő alakban:
+Továbbá $\varphi$ szigorúan monoton (injektív), tehát minden $y \in D(\varphi) \setminus \{d\}$ pontban $\varphi(y) \neq \varphi(d) = c$. Ezért $y \in D(\varphi) \setminus \{d\}$-re az $y = f(\varphi(y))$ egyenlőséggel a $\varphi$ differenciahányadosa felírható a következő alakban:
 $$\frac{\varphi(y) - \varphi(d)}{y - d} = \frac{\varphi(y) - c}{f\bigl(\varphi(y)\bigr) - f(c)} = \frac{1}{\dfrac{f\bigl(\varphi(y)\bigr) - f(c)}{\varphi(y) - c}}.$$
-Definiáljuk a $h(x) := \frac{f(x) - f(c)}{x - c}$ függvényt $x \neq c$-re! Mivel $f$ differenciálható $c$-ben, $\lim_{x \to c} h(x) = f'(c) \neq 0$. Mivel $\lim_{y \to d} \varphi(y) = c$ és $\varphi(y) \neq c$ ($y \neq d$), az összetett függvény határértékére vonatkozó tétel szerint:
+Definiáljuk a $h(x) := \frac{f(x) - f(c)}{x - c}$ függvényt $x \in [a, b] \setminus \{c\}$-re! Mivel $f$ differenciálható $c$-ben, $\lim_{x \to c} h(x) = f'(c) \neq 0$. Mivel $\lim_{y \to d} \varphi(y) = c$ és $\varphi(y) \neq c$ ($y \in D(\varphi) \setminus \{d\}$), az összetett függvény határértékére vonatkozó tétel szerint:
 $$\lim_{y \to d} h\bigl(\varphi(y)\bigr) = \lim_{x \to c} h(x) = f'(c) \neq 0.$$
 A hányados határértékére vonatkozó tételből végül:
 $$\varphi'(d) = \lim_{y \to d} \frac{\varphi(y) - \varphi(d)}{y - d} = \lim_{y \to d} \frac{1}{h\bigl(\varphi(y)\bigr)} = \frac{1}{f'(c)} = \frac{1}{f'\bigl(\varphi(d)\bigr)}. \qquad \blacksquare$$
@@ -974,7 +974,7 @@ Legyen $a_1 = 0$, $a_{n+1} = \dfrac{1}{8} + a_n^2$, továbbá $b_1 = 0$, $b_{n+1
 
 ::: elmelet
 **Elméleti háttér — az $x_{n+1} = c + x_n^2$ rekurzió bifurkációja:**
-- Az $L^2 - L + c = 0$ fixpontegyenlet diszkriminánsa $D = 1 - 4c$: ha $0 \le c \le \frac{1}{4}$ (itt $c = \frac{1}{8}$), két valós fixpont van, és $0$-ból indulva a sorozat a kisebbik fixponthoz konvergál; ha $c > \frac{1}{4}$ (itt $c = \frac{9}{10}$), nincs valós fixpont, mert $x^2 - x + c \ge c - \frac{1}{4} > 0$, így a sorozat minden lépésben legalább $c - \frac{1}{4}$-gyel nő és $+\infty$-be tart.
+- Az $L^2 - L + c = 0$ fixpontegyenlet diszkriminánsa $D = 1 - 4c$: ha $0 \le c < \frac{1}{4}$ (itt $c = \frac{1}{8}$), két különböző valós fixpont van, és $0$-ból indulva a sorozat a kisebbik fixponthoz konvergál (a $c = \frac{1}{4}$ határesetben egyetlen, kétszeres valós fixpont van, $L = \frac{1}{2}$, és a sorozat ehhez tart); ha $c > \frac{1}{4}$ (itt $c = \frac{9}{10}$), nincs valós fixpont, mert $x^2 - x + c \ge c - \frac{1}{4} > 0$, így a sorozat minden lépésben legalább $c - \frac{1}{4}$-gyel nő és $+\infty$-be tart.
 :::
 
 ---
@@ -1263,7 +1263,7 @@ Az analízisben a szögeket ívmértékben (**radiánban**) mérjük: egy szög 
 - **$2\pi$-periodicitás:** Minden $x \in \mathbb{R}$-re $\sin(x + 2\pi) = \sin x$ és $\cos(x + 2\pi) = \cos x$ (és $2\pi$ a legkisebb pozitív periódus).
 - **Paritás:** A $-x$ ív végpontja az $x$ ív végpontjának tükörképe az $x$-tengelyre, így
   $$\cos(-x) = \cos x \quad (\text{páros}), \qquad \sin(-x) = -\sin x \quad (\text{páratlan}).$$
-- **Monotonitás:**
+- **Monotonitás ($k \in \mathbb{Z}$):**
   - $\cos x$ szigorúan monoton csökkenő $[0, \pi]$-n (és $[2k\pi, (2k+1)\pi]$-n), szigorúan monoton növekedő $[\pi, 2\pi]$-n (és $[(2k+1)\pi, (2k+2)\pi]$-n).
   - A $\sin x = \cos\!\left(\frac{\pi}{2} - x\right)$ kapcsolat alapján $\sin x$ szigorúan monoton növekedő $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$-n (és $\left[-\frac{\pi}{2} + 2k\pi, \frac{\pi}{2} + 2k\pi\right]$-n), szigorúan monoton csökkenő $\left[\frac{\pi}{2}, \frac{3\pi}{2}\right]$-n (és $\left[\frac{\pi}{2} + 2k\pi, \frac{3\pi}{2} + 2k\pi\right]$-n).
 - **Alapazonosság (Pitagorasz-tétel az egységkörön):** Mivel $P = (\cos x, \sin x)$ az $u^2 + v^2 = 1$ egységkör pontja, minden $x \in \mathbb{R}$-re
@@ -1359,7 +1359,7 @@ Bontsuk fel a természetes számok halmazát páros és páratlan indexekre (ez 
 - **Páratlan indexek ($n = 2k - 1$, $k \in \mathbb{N}$):** $(-1)^{2k - 1} = -1$, így
   $$a_{2k - 1} = -\left(2 + \frac{3}{2k - 1}\right) \xrightarrow{k \to \infty} -2.$$
 
-Bármely konvergens részsorozatnak vagy végtelen sok páros, vagy végtelen sok páratlan indexű tagja van, így más sűrűsödési érték nem létezhet. A sűrűsödési értékek halmaza tehát $S_a = \{-2, 2\}$, ahonnan:
+Bármely konvergens részsorozatnak vagy végtelen sok páros, vagy végtelen sok páratlan indexű tagja van, így más sűrűsödési érték nem létezhet. Mivel $(a_n)$ korlátos ($|a_n| = 2 + \frac{3}{n} \le 5$), a sűrűsödési értékek halmaza $S_a = \{-2, 2\}$, ahonnan:
 $$\liminf_{n \to \infty} a_n = \min S_a = -2, \qquad \limsup_{n \to \infty} a_n = \max S_a = 2.$$
 
 #### 2. A $(b_n)$ sorozat: $\mathbf{\liminf\limits_{n\to\infty} b_n = -2}$, $\mathbf{\limsup\limits_{n\to\infty} b_n = 4}$
@@ -1379,7 +1379,7 @@ Számítsuk ki egy teljes periódus négy tagját ($n = 4k + r$):
 | $(-1)^{\frac{n(n-1)}{2}}$ | $+1$ | $-1$ | $-1$ | $+1$ |
 | $b_n = 1 + 2(-1)^{n+1} + (-1)^{\frac{n(n-1)}{2}}$ | **$4$** | **$-2$** | **$2$** | **$0$** |
 
-A sorozat tehát végtelenül ismétli a $(4, -2, 2, 0)$ négyest. A négy állandó részsorozat lefedi $\mathbb{N}$-et, így a sűrűsödési értékek halmaza $S_b = \{-2, 0, 2, 4\}$. Ebből:
+A sorozat tehát végtelenül ismétli a $(4, -2, 2, 0)$ négyest (különösen korlátos). A négy állandó részsorozat lefedi $\mathbb{N}$-et, így a sűrűsödési értékek halmaza $S_b = \{-2, 0, 2, 4\}$. Ebből:
 $$\liminf_{n \to \infty} b_n = \min S_b = -2, \qquad \limsup_{n \to \infty} b_n = \max S_b = 4.$$
 
 ---
@@ -1417,7 +1417,7 @@ $$\sum_{n=1}^{\infty} \frac{1}{(3n - 2)(3n + 1)} = \lim_{N \to \infty} T_N = \fr
 
 ::: elmelet
 **Elméleti háttér — sűrűsödési értékek és nevezetes sorok:**
-- Ha $\mathbb{N} = I_1 \cup \dots \cup I_r$ véges felbontás, és az egyes indexhalmazokon a részsorozatok $L_1, \dots, L_r$ értékekhez tartanak, akkor a teljes sorozat sűrűsödési értékeinek halmaza pontosan $\{L_1, \dots, L_r\}$.
+- Ha $\mathbb{N} = I_1 \cup \dots \cup I_r$ végtelen indexhalmazokra való véges felbontás, és az egyes indexhalmazokon a részsorozatok $L_1, \dots, L_r$ értékekhez tartanak, akkor a teljes sorozat sűrűsödési értékeinek halmaza pontosan $\{L_1, \dots, L_r\}$.
 - Mértani sornál a kezdőindex ellenőrzése kulcsfontosságú: $\sum_{n=k}^\infty c q^n = \frac{cq^k}{1 - q}$ ($|q| < 1$). Teleszkopikus soroknál a részletösszeg zárt alakját kell felírni, majd annak $N \to \infty$ határértékét venni.
 :::
 
@@ -1513,7 +1513,7 @@ Ezzel a Bolzano–Weierstrass-tételt bebizonyítottuk. $\blacksquare$
 
 #### 2. A Taylor-formula Lagrange- és Cauchy-féle maradéktaggal
 
-> **Tétel (Taylor-formula).** Legyen $a \neq x \in \mathbb{R}$, és tegyük fel, hogy az $f$ függvény $(n + 1)$-szer differenciálható az $a$ és $x$ által határolt $I$ zárt intervallumon (zárt végpontokban féloldali deriváltat értve; valójában elég, ha $f^{(n)}$ folytonos $I$-n és $f^{(n+1)}$ létezik $I$ belsejében). Ekkor:
+> **Tétel (Taylor-formula).** Legyen $n \in \mathbb{N}_0$, $a \neq x \in \mathbb{R}$, és tegyük fel, hogy az $f$ függvény $(n + 1)$-szer differenciálható az $a$ és $x$ által határolt $I$ zárt intervallumon (zárt végpontokban féloldali deriváltat értve; valójában elég, ha $f^{(n)}$ folytonos $I$-n és $f^{(n+1)}$ létezik $I$ belsejében). Ekkor:
 > 1. **(Lagrange-féle maradéktag):** Létezik olyan $c$ szigorúan $a$ és $x$ között, amelyre
 >    $$f(x) = T_n(x) + \frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n + 1} = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k + \frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n + 1}.$$
 > 2. **(Cauchy-féle maradéktag):** Létezik olyan $d$ szigorúan $a$ és $x$ között, amelyre
@@ -1553,7 +1553,7 @@ $$R(t) := \left[f(t) + \frac{f'(t)}{1!}(x - t) + \frac{f''(t)}{2!}(x - t)^2 + \d
 ::: elmelet
 **Elméleti háttér — miért kétféle maradéktag és mi a kapcsolat a középértéktételekkel?**
 - A Taylor-formula $n = 0$ esete pontosan a Lagrange-féle középértéktétel: $f(x) = f(a) + f'(c)(x - a)$.
-- A **Lagrange-maradéktag** a leggyakrabban használt alak numerikus hibabecslésekhez és pl. $e^x$, $\sin x$, $\cos x$ Taylor-sorának konvergenciájához, míg a **Cauchy-maradéktag** elengedhetetlen például $\log(1 + x)$ Maclaurin-sorfejtésének a $(-1, 0)$ intervallumon való igazolásához.
+- A **Lagrange-maradéktag** a leggyakrabban használt alak numerikus hibabecslésekhez és pl. $e^x$, $\sin x$, $\cos x$ Taylor-sorának konvergenciájához, míg a **Cauchy-maradéktag** a Lagrange-maradéktag helyett szükséges például $\log(1 + x)$ Maclaurin-sorfejtésének a $(-1, 0)$ (speciálisan a $(-1, -\frac{1}{2}]$) intervallumon való igazolásához.
 - Mindkét maradéktag ugyanannak a bizonyításnak a speciális esete a $h_p(t) = (x - t)^p$ ($p = n + 1$, illetve $p = 1$) választással (Schlömilch-féle maradéktag).
 :::
 
@@ -1598,7 +1598,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
   $$f(-1) = 0 < 1 = g(-1), \qquad f(1) = 0{,}5 < 1 = g(1).$$
   Így minden $x \in [-1, 1]$-re $f(x) \le g(x)$. Bármely $x_1 < x_2 \in [-1, 1]$ és $\lambda \in (0, 1)$ esetén a $\lambda x_1 + (1 - \lambda)x_2$ belső pont a $(-1, 1)$ intervallumba esik, tehát:
   $$f\bigl(\lambda x_1 + (1 - \lambda)x_2\bigr) = g\bigl(\lambda x_1 + (1 - \lambda)x_2\bigr) \ge \lambda g(x_1) + (1 - \lambda)g(x_2) \ge \lambda f(x_1) + (1 - \lambda)f(x_2).$$
-  ($\lambda \in \{0, 1\}$-re egyenlőség áll.) Következésképpen $f$ **konkáv** a $[-1, 1]$ zárt intervallumon.
+  ($\lambda \in \{0, 1\}$ vagy $x_1 = x_2$ esetén egyenlőség áll, az $x_1 > x_2$ eset pedig a $\lambda \leftrightarrow 1 - \lambda$ szimmetriából adódik.) Következésképpen $f$ **konkáv** a $[-1, 1]$ zárt intervallumon.
 
 - **1/d — C ($1$).** Vizsgáljuk $h(f(x)) = [f(x)]$-et az $x = 1$ pont egy pontozott környezetében, például $0 < |x - 1| < 1$ esetén:
   - ha $x \in (0, 1)$, akkor $0 < x^2 < 1$, tehát $1 < f(x) = 2 - x^2 < 2$, amiből $[f(x)] = 1$;
@@ -1607,7 +1607,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 - **1/e — A ($0$).** Az $x = 2$ pont környezetében — a teljes $(1, 3)$ nyílt intervallumon — $f(x) = 1{,}5$ konstans függvény, így differenciálható $2$-ben és $f'(2) = 0$.
 
-- **1/f — I (igen).** Minden Cauchy-sorozat korlátos: az $\varepsilon = 1$-hez tartozó $n_1$ küszöbindex után $|a_m - a_{n_1}| < 1 \implies |a_m| < |a_{n_1}| + 1$, az első $n_1 - 1$ tag pedig véges sok (lásd részletesen a 4/a feladat bizonyításában).
+- **1/f — I (igen).** Minden Cauchy-sorozat korlátos: az $\varepsilon = 1$-hez tartozó $n_1$ küszöbindexet elérve ($m \ge n_1$) teljesül $|a_m - a_{n_1}| < 1 \implies |a_m| < |a_{n_1}| + 1$, az első $n_1 - 1$ tag pedig véges sok (lásd részletesen a 4/a feladat bizonyításában).
 
 - **1/g — B ($\dfrac{1}{2}$).** Osszuk el a számlálót és a nevezőt $n^2$-tel:
   $$\frac{3n^2 + 5n - 1}{6n^2 - n + 4} = \frac{3 + \frac{5}{n} - \frac{1}{n^2}}{6 - \frac{1}{n} + \frac{4}{n^2}} \xrightarrow{n \to \infty} \frac{3}{6} = \frac{1}{2}.$$
@@ -1635,7 +1635,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 ::: elmelet
 **Elméleti háttér — végponti ugrások és konvexitás/konkávitás:**
-- Konvex függvény zárt intervallum végpontjában **felfelé**, konkáv függvény pedig **lefelé** ugorhat anélkül, hogy elveszítené konvexitását, illetve konkávitását! Belső pontban azonban nyílt intervallumon konvex/konkáv függvény mindig folytonos (§57).
+- Véges végponti féloldali határérték esetén konvex függvény zárt intervallum végpontjában **felfelé**, konkáv függvény pedig **lefelé** ugorhat anélkül, hogy elveszítené konvexitását, illetve konkávitását! Belső pontban azonban nyílt intervallumon konvex/konkáv függvény mindig folytonos (§57).
 - A 1/d kérdésnél ismét látjuk a kompozíció finomságát: $\lim_{x\to 1} f(x)$ nem létezik, $\lim_{x\to 1} [f(x)] = 1$ mégis létezik, mert $f(x)$ az $1$ pontozott környezetében a $(1, 2)$ intervallumban marad, ahol az egészrész állandó $1$.
 :::
 
@@ -1676,7 +1676,7 @@ Minden $(a_n)$ valós sorozatra és $a \in \mathbb{R}$ számra a következő né
 
 *Rövid igazolás:*
 - Az (1) $\iff$ (2) $\iff$ (3) ekvivalenciák közvetlenek, hiszen minden $n$-re $|(a_n - a) - 0| = ||a_n - a| - 0| = |a_n - a|$, így mindhárom definícióban pontosan ugyanazt az $|a_n - a| < \varepsilon$ egyenlőtlenséget kell ellenőrizni.
-- (1) $\Rightarrow$ (4): adott $\varepsilon > 0$-hoz az $n_0$ küszöb után minden tag $B(a, \varepsilon)$-ban van, így kívül legfeljebb az $a_1, \dots, a_{n_0 - 1}$ indexű tagok eshetnek (véges sok).
+- (1) $\Rightarrow$ (4): adott $\varepsilon > 0$-hoz az $n_0$ küszöbindexet elérve ($n \ge n_0$) minden tag $B(a, \varepsilon)$-ban van, így kívül legfeljebb az $1, \dots, n_0 - 1$ indexű tagok eshetnek (ha $n_0 = 1$, egy sem), ami véges sok.
 - (4) $\Rightarrow$ (1): adott $\varepsilon > 0$-hoz az $\{n \in \mathbb{N} : a_n \notin B(a, \varepsilon)\}$ halmaz véges; ha üres, legyen $n_0 = 1$, különben legyen $n_0$ a legnagyobb ilyen index $+1$. Ekkor minden $n \ge n_0$-ra $a_n \in B(a, \varepsilon)$, azaz $|a_n - a| < \varepsilon$.
 
 #### 3. A határérték egyértelműsége
@@ -1835,7 +1835,7 @@ További alapazonosságok: $\arcsin x + \arccos x = \frac{\pi}{2}$ ($x \in [-1, 
 
 #### 3. A ferde aszimptota paramétereinek határérték-képletei
 
-> **Tétel.** Az $y = mx + b$ ($m, b \in \mathbb{R}$) egyenes pontosan akkor aszimptotája az $f$ függvénynek $+\infty$-ben, ha léteznek és végesek az alábbi határértékek, és értékeik $m$, illetve $b$:
+> **Tétel.** Legyen $f$ értelmezve $+\infty$ egy környezetében. Az $y = mx + b$ ($m, b \in \mathbb{R}$) egyenes pontosan akkor aszimptotája az $f$ függvénynek $+\infty$-ben, ha léteznek és végesek az alábbi határértékek, és értékeik $m$, illetve $b$:
 > $$m = \lim_{x \to +\infty} \frac{f(x)}{x}, \qquad b = \lim_{x \to +\infty}\bigl(f(x) - mx\bigr).$$
 > *(Hasonlóan a $-\infty$ esetre is.)*
 
@@ -2076,7 +2076,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 - **1/b — N (nem).** A jobb oldali differenciahányados ($0 < x < 1$):
   $$\frac{f(x) - f(0)}{x - 0} = \frac{x\sin\!\left(\frac{3}{x}\right)}{x} = \sin\!\left(\frac{3}{x}\right).$$
-  Ha $x \to 0 + 0$, akkor $\sin\!\left(\frac{3}{x}\right)$ végtelen sokszor felveszi a $+1$ és a $-1$ értéket is (például $x_k = \frac{3}{\frac{\pi}{2} + 2k\pi} \to 0^+$ mentén $+1$, míg $y_k = \frac{3}{-\frac{\pi}{2} + 2k\pi} \to 0^+$ mentén $-1$), így a jobb oldali határérték — tehát $f'(0)$ — nem létezik. (A bal oldali derivált $f'_-(0) = 0$ létezik, de ez nem elég.)
+  Ha $x \to 0 + 0$, akkor $\sin\!\left(\frac{3}{x}\right)$ végtelen sokszor felveszi a $+1$ és a $-1$ értéket is (például $k \in \mathbb{N}$ ($k \ge 1$) esetén $x_k = \frac{3}{\frac{\pi}{2} + 2k\pi} \to 0^+$ mentén $+1$, míg $y_k = \frac{3}{-\frac{\pi}{2} + 2k\pi} \to 0^+$ mentén $-1$, és $x_k, y_k \in (0, 1)$), így a jobb oldali határérték — tehát $f'(0)$ — nem létezik. (A bal oldali derivált $f'_-(0) = 0$ létezik, de ez nem elég.)
 
 - **1/c — A (megszüntethető).** Az $x = 1$ egy pontozott környezetében $f(x) = x\sin\!\left(\frac{3}{x}\right)$ folytonos függvény, így létezik a véges kétoldali határérték:
   $$\lim_{x \to 1} f(x) = 1 \cdot \sin 3 \approx 0{,}1411.$$
@@ -2116,8 +2116,8 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 ::: elmelet
 **Elméleti háttér — a $0$-beli viselkedés finomságai (1/a–1/b):**
-- Az $x\sin(3/x)$ függvény klasszikus példa arra, hogy a folytonosságból **nem** következik a differenciálhatóság (az oszcilláció amplitúdója $0$-hoz tart, de a meredeksége nem csillapodik le).
-- Összehasonlításképpen: $x^2 \sin(3/x)$ már differenciálható a $0$-ban is ($f'(0) = 0$), de deriváltja nem folytonos a $0$-ban!
+- Az $x\sin(3/x)$ függvény (a $0$-ban $0$ értékkel kiegészítve) klasszikus példa arra, hogy a folytonosságból **nem** következik a differenciálhatóság (az oszcilláció amplitúdója $0$-hoz tart, de a meredeksége nem csillapodik le).
+- Összehasonlításképpen: $x^2 \sin(3/x)$ (a $0$-ban $0$ értékkel kiegészítve) már differenciálható a $0$-ban is ($f'(0) = 0$), de deriváltja nem folytonos a $0$-ban!
 :::
 
 ---
@@ -2233,7 +2233,7 @@ Mindkét egyenlet egyértelműségének kulcsa a Lagrange-középértéktétel k
 
 #### 2. A $h'(t) = -gt$ differenciálegyenlet összes megoldása $\mathbb{R}$-en
 
-**Az összes megoldás:** $h(t) = -\dfrac{gt^2}{2} + C$, ahol $C \in \mathbb{R}$ tetszőleges állandó (a $C = h(0)$ kezdeti magasság).
+**Az összes megoldás ($g \in \mathbb{R}$ állandó):** $h(t) = -\dfrac{gt^2}{2} + C$, ahol $C \in \mathbb{R}$ tetszőleges állandó (szabadesésnél a $C = h(0)$ kezdeti magasság).
 
 *Bizonyítás:*
 - **Minden ilyen függvény megoldás:** $\left(-\frac{gt^2}{2} + C\right)' = -\frac{g}{2}\cdot 2t + 0 = -gt$.
@@ -2243,7 +2243,7 @@ Mindkét egyenlet egyértelműségének kulcsa a Lagrange-középértéktétel k
 
 #### 3. Alkalmazási modell: radioaktív bomlás és kormeghatározás
 
-Egy radioaktív izotóp (például a $^{14}\mathrm{C}$ szénizotóp) esetén az időegység alatt elbomló atommagok száma arányos a még jelen lévő atommagok $f(t)$ mennyiségével:
+Egy radioaktív izotóp (például a $^{14}\mathrm{C}$ szénizotóp) esetén a bomlás pillanatnyi sebessége (az $f(t)$ mennyiség változási üteme) arányos a még jelen lévő atommagok $f(t)$ mennyiségével:
 $$f'(t) = k f(t), \qquad \text{ahol } k < 0 \text{ a bomlási állandó.}$$
 A fenti tétel szerint az $f(0) = m_0 > 0$ kezdeti mennyiséghez tartozó egyetlen megoldás:
 $$f(t) = m_0 e^{kt} \qquad (t \ge 0).$$
@@ -2252,7 +2252,7 @@ $$m_0 e^{k(t + T)} = \frac{1}{2} m_0 e^{kt} \implies e^{kT} = \frac{1}{2} \impli
 (ahol $\log$ a természetes logaritmus, és $m_0 > 0$ miatt egyszerűsíthettünk vele). Ezzel $f(t) = m_0 \cdot 2^{-t/T}$. A radiokarbonos kormeghatározásnál ($^{14}\mathrm{C}$ esetén $T \approx 5700$ év) a $t > 0$ korú leletben mért $r = \frac{f(t)}{m_0} \in (0, 1)$ arányból a lelet kora egyértelműen kiszámítható:
 $$e^{kt} = r \implies t = \frac{\log r}{k} = -T \cdot \frac{\log r}{\log 2}.$$
 
-*(Megjegyzés — Newton lehűlési törvénye röviden: állandó $T_\infty$ környezeti hőmérsékletben $T'(t) = k\bigl(T(t) - T_\infty\bigr)$ ($k < 0$), ami az $f(t) = T(t) - T_\infty$ eltolással $f'(t) = kf(t)$-re redukálódik, így az egyetlen megoldás $T(t) = T_\infty + (T_0 - T_\infty)e^{kt}$.)*
+*(Megjegyzés — Newton lehűlési törvénye röviden: állandó $T_\infty$ környezeti hőmérsékletben $T'(t) = k\bigl(T(t) - T_\infty\bigr)$ ($k < 0$), ami az $f(t) = T(t) - T_\infty$ eltolással $f'(t) = kf(t)$-re redukálódik, így a $T(0) = T_0$ kezdeti feltételhez tartozó egyetlen megoldás $T(t) = T_\infty + (T_0 - T_\infty)e^{kt}$.)*
 
 ---
 
@@ -2370,7 +2370,7 @@ Minden átlón véges sok (a $k + j = m$ átlón $m - 1$ darab) elem áll, és a
   az előző tétel szerint $\mathbb{Q}$ megszámlálhatóan végtelen.
 
 - **Az algebrai számok halmaza megszámlálható:**
-  Egy valós (vagy komplex) $\alpha$ szám **algebrai**, ha gyöke egy nem azonosan nulla, egész együtthatós $p(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_0$ ($a_i \in \mathbb{Z}$, $a_n \neq 0$) polinomnak. Definiáljuk a polinom **magasságát**:
+  Egy valós (vagy komplex) $\alpha$ szám **algebrai**, ha gyöke egy nem azonosan nulla, egész együtthatós $p(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_0$ ($n \in \mathbb{N}$, $a_i \in \mathbb{Z}$, $a_n \neq 0$) polinomnak. Definiáljuk a polinom **magasságát**:
   $$h(p) := n + |a_n| + |a_{n-1}| + \dots + |a_0| \in \mathbb{N}.$$
   Minden rögzített $h \in \mathbb{N}$ esetén csak **véges sok** $h$ magasságú egész együtthatós polinom létezik (hiszen $n \le h$ és minden $|a_i| \le h$, ami véges sok lehetőség). Mivel minden $n$-edfokú nem nulla polinomnak legfeljebb $n$ gyöke van, a $h$ magasságú polinomok gyökeinek $G_h$ halmaza **véges**.
   Az algebrai számok halmaza pontosan $\bigcup_{h=1}^{\infty} G_h$, amely megszámlálhatóan sok véges halmaz uniójaként **megszámlálható**. $\blacksquare$
@@ -2435,7 +2435,7 @@ Mindkét eset ellentmondásra vezet ($a \in A \iff a \notin A$). Tehát nem lét
 > **Tétel (láncszabály).** Tegyük fel, hogy a $g$ függvény differenciálható az $a \in \mathbb{R}$ pontban, az $f$ függvény pedig differenciálható a $b := g(a)$ pontban. Ekkor a $h := f \circ g$ összetett függvény ($h(x) = f(g(x))$) értelmezve van $a$ egy környezetében, differenciálható az $a$ pontban, és
 > $$(f \circ g)'(a) = f'\bigl(g(a)\bigr) \cdot g'(a).$$
 
-*Megjegyzés a klasszikus hibáról:* A naiv $\frac{f(g(x)) - f(g(a))}{x - a} = \frac{f(g(x)) - f(g(a))}{g(x) - g(a)}\cdot\frac{g(x) - g(a)}{x - a}$ átalakítás **hibás**, ha $a$ minden pontozott környezetében létezik olyan $x \neq a$, amelyre $g(x) = g(a)$ (például ha $g$ konstans, vagy $g(x) = x^2 \sin(1/x)$ a $0$-ban), mert akkor $0$-val osztanánk! Az $f^*$ segédfüggvény ezt a problémát **osztás nélkül**, teljes általánosságban kezeli.
+*Megjegyzés a klasszikus hibáról:* A naiv $\frac{f(g(x)) - f(g(a))}{x - a} = \frac{f(g(x)) - f(g(a))}{g(x) - g(a)}\cdot\frac{g(x) - g(a)}{x - a}$ átalakítás **hibás**, ha $a$ minden pontozott környezetében létezik olyan $x \neq a$, amelyre $g(x) = g(a)$ (például ha $g$ konstans, vagy $g(x) = x^2 \sin(1/x)$, $g(0) = 0$ a $0$-ban), mert akkor $0$-val osztanánk! Az $f^*$ segédfüggvény ezt a problémát **osztás nélkül**, teljes általánosságban kezeli.
 
 *Szigorú bizonyítás:*
 1. **A segédfüggvények felírása:**
@@ -2631,6 +2631,7 @@ Tehát $b_n = a_{\varphi(n)} \to a$. *(Ugyanez a gondolatmenet a $B(\pm\infty, K
 - **Határértékek és értékkészlet:**
   - $\alpha > 0$: $\displaystyle\lim_{x \to 0+0} x^\alpha = 0$ (mert $0 < x < \varepsilon^{1/\alpha} \implies x^\alpha < \varepsilon$) és $\displaystyle\lim_{x \to +\infty} x^\alpha = +\infty$ (mert minden $K > 0$-ra $x > K^{1/\alpha} \implies x^\alpha > K$, míg $K \le 0$-ra $x^\alpha > 0 \ge K$ triviális).
   - $\alpha < 0$: $\displaystyle\lim_{x \to 0+0} x^\alpha = +\infty$ és $\displaystyle\lim_{x \to +\infty} x^\alpha = 0$.
+  - $\alpha = 0$: mindkét határérték $1$, és $R(g) = \{1\}$.
   - $\alpha \neq 0$ esetén a Bolzano–Darboux-tétel szerint az értékkészlet $R(g) = (0, +\infty)$. *(Ha $\alpha > 1$, szigorúan konvex; ha $0 < \alpha < 1$, szigorúan konkáv; ha $\alpha < 0$, szigorúan konvex.)*
 
 #### 3. Grafikonok vázolása
@@ -2801,7 +2802,7 @@ b) Legyen $f : [a, b] \to \mathbb{R}$ folytonos függvény, amelyre minden $x \i
 
 ---
 
-### b) Zérushely létezése a $[a, b]$ korlátos zárt intervallumon
+### b) Zérushely létezése az $[a, b]$ korlátos zárt intervallumon
 
 *1. bizonyítás (Weierstrass-tétellel — legrövidebb út):*
 
@@ -2946,7 +2947,7 @@ $$\lim_{h \to 0} \frac{\cos h - 1}{h} = \lim_{h \to 0} \left(-\sin\frac{h}{2} \c
 ::: elmelet
 **Elméleti háttér — miért nem szabad L'Hospital-szabállyal bizonyítani $\lim_{x \to 0}\frac{\sin x}{x} = 1$-et?**
 - A $\sin' x = \cos x$ képlet levezetésében pontosan a $\lim_{x \to 0} \frac{\sin x}{x} = 1$ határértéket használjuk fel! Ha ezt a határértéket a L'Hospital-szabállyal „bizonyítanánk” ($\frac{\cos x}{1} \to 1$), az **körben forgó érvelés** (circulus vitiosus) volna.
-- Az $\arcsin$ végpontjaiban ($x = \pm 1$) azért nincs véges derivált, mert ott $y = \pm \frac{\pi}{2}$, ahol $\sin'(y) = \cos(\pm\frac{\pi}{2}) = 0$ (az inverz grafikonjának függőleges az érintője).
+- Az $\arcsin$ végpontjaiban ($x = \pm 1$) azért nincs véges (egyoldali) derivált, mert ott $y = \pm \frac{\pi}{2}$, ahol $\sin'(y) = \cos(\pm\frac{\pi}{2}) = 0$ (az inverz grafikonjának függőleges az érintője).
 :::
 
 # Minta vizsga 08 megoldások
@@ -3026,7 +3027,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott, a $(-3, 4)$ interval
 - Intervallumon: $f' \ge 0 \iff f$ monoton nő ($f' > 0 \implies f$ szigorúan nő); $f' \le 0 \iff f$ monoton csökken ($f' < 0 \implies f$ szigorúan csökken).
 - $f'$ előjelet vált ($+ \to -$) $\implies f$ lokális maximuma; ($- \to +$) $\implies f$ lokális minimuma; $f'$ csak érinti az $x$-tengelyt előjelváltás nélkül $\implies$ nincs szélsőérték!
 - $f'$ növekszik $\iff f$ konvex; $f'$ csökken $\iff f$ konkáv.
-- $f'$ monotonitást vált (növekedésből csökkenésbe vagy fordítva) $\iff f$ inflexiós pontja! *(Szakaszonként monoton $f'$ esetén ezek pontosan $f'$ belső szigorú lokális szélsőértékhelyei.)*
+- $f'$ monotonitást vált (növekedésből csökkenésbe vagy fordítva) $\iff f$ inflexiós pontja! *(Szakaszonként szigorúan monoton $f'$ esetén ezek pontosan $f'$ belső szigorú lokális szélsőértékhelyei.)*
 :::
 
 ---
@@ -3051,9 +3052,9 @@ c) Mondja ki és bizonyítsa a Taylor-sorba fejthetőség elégséges feltétel�
 - **Szorzás:**
   - Ha $a_n \to c > 0$ (vagy $a_n \to +\infty$) és $b_n \to +\infty$, akkor $a_n b_n \to +\infty$.
   - Ha $a_n \to c < 0$ (vagy $a_n \to -\infty$) és $b_n \to +\infty$, akkor $a_n b_n \to -\infty$.
-  - Ha $a_n \to -\infty$ és $b_n \to -\infty$, akkor $a_n b_n \to +\infty$.
+  - Ha $a_n \to -\infty$ és $b_n \to -\infty$, akkor $a_n b_n \to +\infty$ *(hasonlóan $b_n \to -\infty$ és véges $c \neq 0$ esetén az előjelszabály szerint: $c > 0 \implies -\infty$, $c < 0 \implies +\infty$)*.
 - **Reciprok és osztás:**
-  - Ha $|a_n| \to +\infty$, akkor $\dfrac{1}{a_n} \to 0$ (így ha $b_n \to b \in \mathbb{R}$, akkor $\dfrac{b_n}{a_n} \to 0$).
+  - Ha $|a_n| \to +\infty$, akkor (elég nagy $n$-től $a_n \neq 0$, és) $\dfrac{1}{a_n} \to 0$ (így ha $b_n \to b \in \mathbb{R}$, akkor $\dfrac{b_n}{a_n} \to 0$).
   - Ha $a_n \to 0$ és $a_n > 0$ (minden $n$-re), akkor $\dfrac{1}{a_n} \to +\infty$ (ha $a_n < 0$, akkor $-\infty$; általában $a_n \neq 0$-ra $\dfrac{1}{|a_n|} \to +\infty$).
 
 *Két tétel bizonyítása:*
@@ -3281,7 +3282,7 @@ A teljes indukció elve alapján a Jensen-egyenlőtlenség minden $n \in \mathbb
 
 #### 1. A $\displaystyle\lim_{x \to \pm\infty} \left(1 + \frac{1}{x}\right)^x = e$ határérték
 
-*Bizonyítás ($x \to +\infty$):* Az átviteli elvet alkalmazzuk. Legyen $(x_n)$ tetszőleges sorozat, amelyre $x_n \to +\infty$ (elég nagy $n$-től $x_n \ge 1$). Legyen $k_n := [x_n] \in \mathbb{N}$, ekkor $k_n \le x_n < k_n + 1$ és $k_n \to +\infty$. Mivel $1 + \frac{1}{t} > 1$ csökkenő $t$-ben, és a hatványozás mind az alapban, mind az egynél nagyobb alapú kitevőben monoton növekedő:
+*Bizonyítás ($x \to +\infty$):* Az átviteli elvet alkalmazzuk. Legyen $(x_n)$ tetszőleges sorozat, amelyre $x_n \to +\infty$ (elég nagy $n$-től $x_n \ge 1$). Legyen $k_n := [x_n] \in \mathbb{N}$, ekkor $k_n \le x_n < k_n + 1$ és $k_n \to +\infty$. Mivel $t > 0$-ra $1 + \frac{1}{t} > 1$ szigorúan csökkenő, és a hatványozás pozitív kitevővel az alapban, illetve egynél nagyobb alappal a kitevőben szigorúan monoton növekedő:
 $$\left(1 + \frac{1}{k_n + 1}\right)^{k_n} < \left(1 + \frac{1}{x_n}\right)^{x_n} < \left(1 + \frac{1}{k_n}\right)^{k_n + 1}.$$
 Mivel $e_m = \left(1 + \frac{1}{m}\right)^m \to e$ és $k_n \to +\infty$ (egész számok), mindkét szélső sorozat $e$-hez tart:
 $$\left(1 + \frac{1}{k_n + 1}\right)^{k_n} = \left(1 + \frac{1}{k_n + 1}\right)^{k_n + 1} \cdot \left(1 + \frac{1}{k_n + 1}\right)^{-1} \to e \cdot 1 = e,$$
@@ -3430,7 +3431,7 @@ c) Mondja ki és a Lagrange-középértéktétel segítségével bizonyítsa a d
 > **Tétel (Cauchy-kritérium sorokra).** A $\sum_{k=1}^{\infty} a_k$ sor pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik olyan $n_0 \in \mathbb{N}^+$, hogy minden $m \ge n \ge n_0$ esetén
 > $$\left|\sum_{k=n}^{m} a_k\right| = |a_n + a_{n+1} + \dots + a_m| < \varepsilon.$$
 
-*Bizonyítás:* A sor definíció szerint pontosan akkor konvergens, ha az $(s_n)$ sorozat konvergens. A sorozatokra vonatkozó Cauchy-kritérium szerint $(s_n)$ pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik $N \in \mathbb{N}^+$ úgy, hogy minden $m > p \ge N$-re $|s_m - s_p| < \varepsilon$. A $p = n - 1$ jelöléssel ($n_0 := N + 1$, $m \ge n \ge n_0 \iff m > n - 1 \ge N$):
+*Bizonyítás:* A sor definíció szerint pontosan akkor konvergens, ha az $(s_n)$ sorozat konvergens. A sorozatokra vonatkozó Cauchy-kritérium szerint $(s_n)$ pontosan akkor konvergens, ha minden $\varepsilon > 0$-hoz létezik $N \in \mathbb{N}^+$ úgy, hogy minden $m > p \ge N$-re $|s_m - s_p| < \varepsilon$. A $p = n - 1$ jelöléssel (a ($\Leftarrow$) irányban az általánosság megszorítása nélkül $n_0 \ge 2$ választható, így $N := n_0 - 1 \in \mathbb{N}^+$ és $m \ge n \ge n_0 \iff m > n - 1 \ge N$):
 $$s_m - s_{n - 1} = (a_1 + \dots + a_m) - (a_1 + \dots + a_{n - 1}) = \sum_{k=n}^{m} a_k.$$
 Ez pontosan a kívánt ekvivalenciát adja. $\blacksquare$
 
@@ -3481,7 +3482,7 @@ Tehát $\lim_{x \to c} f(x) = f(c)$, vagyis $f$ folytonos minden $c \in I$ pontb
 
 ### c) Monotonitási feltételek, állandó függvények és a második derivált próbája
 
-> **Tétel (monotonitási feltételek és állandó függvények).** Legyen $f$ folytonos az $[a, b]$ intervallumon (vagy általánosabban egy $I$ intervallumon) és differenciálható a belső $(a, b)$ pontokban. Ekkor:
+> **Tétel (monotonitási feltételek és állandó függvények).** Legyen $f$ folytonos az $[a, b]$ ($a < b$) intervallumon és differenciálható a belső $(a, b)$ pontokban (általánosabban egy $I$ intervallumon folytonos és annak belső pontjaiban differenciálható). Ekkor:
 > 1. $f$ monoton növekedő $[a, b]$-n $\iff f'(x) \ge 0$ minden $x \in (a, b)$-re (hasonlóan csökkenő $\iff f' \le 0$).
 > 2. Ha $f'(x) > 0$ minden $x \in (a, b)$-re, akkor $f$ **szigorúan** monoton növekedő $[a, b]$-n (ha $f' < 0$, szigorúan csökkenő).
 > 3. $f$ állandó $[a, b]$-n $\iff f'(x) = 0$ minden $x \in (a, b)$-re.
@@ -3541,28 +3542,28 @@ $$|\operatorname{arctg} x - \operatorname{arctg} y| = \frac{1}{1 + c^2}|x - y| \
 
 ---
 
-### c) A $x - \dfrac{x^2}{2} \le \log(1 + x) \le x - \dfrac{x^2}{2} + \dfrac{x^3}{3}$ egyenlőtlenség ($x \ge 0$)
+### c) Az $x - \dfrac{x^2}{2} \le \log(1 + x) \le x - \dfrac{x^2}{2} + \dfrac{x^3}{3}$ egyenlőtlenség ($x \ge 0$)
 
 Mindkét egyenlőtlenséget a monotonitási kritériummal bizonyítjuk a $[0, +\infty)$ intervallumon.
 
 1. **Bal oldali egyenlőtlenség:** Legyen
    $$f_1(x) := \log(1 + x) - x + \frac{x^2}{2} \qquad (x \ge 0).$$
-   Ekkor $f_1$ folytonos $[0, +\infty)$-en, differenciálható $(0, +\infty)$-en (sőt $[0, +\infty)$-en), $f_1(0) = \log 1 - 0 + 0 = 0$, és minden $x \ge 0$-ra:
+   Ekkor $f_1$ folytonos $[0, +\infty)$-en, differenciálható $(0, +\infty)$-en, $f_1(0) = \log 1 - 0 + 0 = 0$, és minden $x > 0$-ra:
    $$f_1'(x) = \frac{1}{1 + x} - 1 + x = \frac{1 - (1 - x)(1 + x)}{1 + x} = \frac{1 - (1 - x^2)}{1 + x} = \frac{x^2}{1 + x} \ge 0.$$
    Ezért $f_1$ monoton növekedő a $[0, +\infty)$ intervallumon, tehát minden $x \ge 0$-ra $f_1(x) \ge f_1(0) = 0$, azaz
    $$x - \frac{x^2}{2} \le \log(1 + x).$$
 
 2. **Jobb oldali egyenlőtlenség:** Legyen
    $$f_2(x) := x - \frac{x^2}{2} + \frac{x^3}{3} - \log(1 + x) \qquad (x \ge 0).$$
-   Ekkor $f_2$ folytonos $[0, +\infty)$-en, differenciálható $(0, +\infty)$-en, $f_2(0) = 0 - \log 1 = 0$, és minden $x \ge 0$-ra:
+   Ekkor $f_2$ folytonos $[0, +\infty)$-en, differenciálható $(0, +\infty)$-en, $f_2(0) = 0 - \log 1 = 0$, és minden $x > 0$-ra:
    $$f_2'(x) = 1 - x + x^2 - \frac{1}{1 + x} = \frac{(1 - x + x^2)(1 + x) - 1}{1 + x} = \frac{(1 + x^3) - 1}{1 + x} = \frac{x^3}{1 + x} \ge 0.$$
    Így $f_2$ is monoton növekedő a $[0, +\infty)$ intervallumon, tehát minden $x \ge 0$-ra $f_2(x) \ge f_2(0) = 0$, azaz
    $$\log(1 + x) \le x - \frac{x^2}{2} + \frac{x^3}{3}. \qquad \blacksquare$$
 
 ::: elmelet
 **Elméleti háttér — középértéktételek a gyakorlatban:**
-- *Rolle-tétel (3/a):* Ha $f^{(k)}$-nak legfeljebb $r$ különböző valós gyöke van, akkor $f$-nek legfeljebb $r + k$ lehet.
-- *Lagrange-tétel (3/b–3/c):* Korlátos derivált ($|f'| \le L$) mindig $L$-Lipschitz-tulajdonságot ad; nemnegatív derivált ($h' \ge 0$) és $h(0) = 0$ pedig $h(x) \ge 0$-t minden $x \ge 0$-ra. Figyeljük meg, hogy a 3/c egyenlőtlenség a $\log(1 + x)$ Taylor-sorának konvergenciasugarán ($x = 1$) túl, **minden $x \ge 0$-ra** fennáll!
+- *Rolle-tétel (3/a):* Egy intervallumon $k$-szor differenciálható $f$ esetén, ha $f^{(k)}$-nak legfeljebb $r$ különböző valós gyöke van, akkor $f$-nek legfeljebb $r + k$ lehet.
+- *Lagrange-tétel (3/b–3/c):* Intervallumon a korlátos derivált ($|f'| \le L$) mindig $L$-Lipschitz-tulajdonságot ad; $[0, +\infty)$-en folytonos és $(0, +\infty)$-en differenciálható $h$-ra pedig a nemnegatív derivált ($h' \ge 0$) és $h(0) = 0$ adja, hogy $h(x) \ge 0$ minden $x \ge 0$-ra. Figyeljük meg, hogy a 3/c egyenlőtlenség a $\log(1 + x)$ Taylor-sorának konvergenciasugarán ($x = 1$) túl, **minden $x \ge 0$-ra** fennáll!
 :::
 
 ---
@@ -3674,7 +3675,7 @@ $$A := \left(\sum_{k=1}^{n} |a_k|^p\right)^{1/p} \ge 0, \qquad B := \left(\sum_{
 ::: elmelet
 **Elméleti háttér — az egyenlőtlenségek logikai láncolata:**
 $$(\log x)'' = -\frac{1}{x^2} < 0 \implies \text{Jensen} \implies \text{súlyozott SZM–MM} \implies \text{Young} \implies \text{Hölder} \implies \text{Cauchy–Bunyakovszkij}.$$
-Minden egyes lépés szinte egyetlen soros, ha a $\log$ konkávitását és a normálási trükköt ($a_k/A$, $b_k/B$) használjuk — az utóbbi teszi láthatóvá, miért pontosan a $\frac{1}{p} + \frac{1}{q} = 1$ feltétel szerepel a Hölder-egyenlőtlenségben.
+Minden egyes lépés szinte egyetlen soros, ha a $\log$ konkávitását és a normálási trükköt ($|a_k|/A$, $|b_k|/B$) használjuk — az utóbbi teszi láthatóvá, miért pontosan a $\frac{1}{p} + \frac{1}{q} = 1$ feltétel szerepel a Hölder-egyenlőtlenségben.
 :::
 
 # Minta vizsga 10 megoldások
@@ -3769,14 +3770,14 @@ c) Mondja ki és bizonyítsa a Darboux-tételt (minden intervallumon differenci�
 
 ### a) A Bernoulli-egyenlőtlenség természetes és racionális kitevőre
 
-> **Tétel (Bernoulli-egyenlőtlenség természetes kitevőre).** Minden $x \ge -1$ valós számra és minden $n \in \mathbb{N}$ ($n \ge 1$) esetén
+> **Tétel (Bernoulli-egyenlőtlenség természetes kitevőre).** Minden $x \ge -1$ valós számra és minden $n \in \mathbb{N}^+$ esetén
 > $$(1 + x)^n \ge 1 + nx.$$
 
-*Bizonyítás (teljes indukcióval $n$-re):*
+*Bizonyítás (teljes indukcióval $n \in \mathbb{N}^+$-ra):*
 - **Kezdőlépés ($n = 1$):** $(1 + x)^1 = 1 + 1 \cdot x$, egyenlőséggel teljesül.
-- **Indukciós lépés:** Tegyük fel, hogy valamely $n \in \mathbb{N}$ esetén $(1 + x)^n \ge 1 + nx$. Mivel $x \ge -1$, ezért $1 + x \ge 0$, így ezzel szorozva az egyenlőtlenség iránya megmarad:
+- **Indukciós lépés:** Tegyük fel, hogy valamely $n \in \mathbb{N}^+$ esetén $(1 + x)^n \ge 1 + nx$. Mivel $x \ge -1$, ezért $1 + x \ge 0$, így ezzel szorozva az egyenlőtlenség iránya megmarad:
   $$(1 + x)^{n+1} = (1 + x)(1 + x)^n \ge (1 + x)(1 + nx) = 1 + (n + 1)x + nx^2 \ge 1 + (n + 1)x,$$
-  mivel $nx^2 \ge 0$. A teljes indukció elve szerint az állítás minden $n \in \mathbb{N}$-re igaz. $\blacksquare$
+  mivel $nx^2 \ge 0$. A teljes indukció elve szerint az állítás minden $n \in \mathbb{N}^+$-ra igaz. $\blacksquare$
 
 > **Tétel (racionális kitevős változat, $0 < r < 1$).** Ha $x \ge -1$ és $r \in \mathbb{Q}$, $0 < r < 1$, akkor
 > $$(1 + x)^r \le 1 + rx$$
@@ -3865,7 +3866,7 @@ $$f(x) = \begin{cases} x^2 \sin\!\dfrac{1}{x}, & \text{ha } x \neq 0, \\ 0, & \t
 
 ::: elmelet
 **Elméleti háttér — miért erős a Darboux-tétel és a Fourier-trükk?**
-- *Fourier bizonyítása (2/b):* A $q!$-sal való szorzás egyszerre teszi egésszé az $e$ racionális alakját és az első $q + 1$ tagot, míg a maradéksor a $(q+1)$-es mértani sorral könnyen $1/q$ alá becsülhető.
+- *Fourier bizonyítása (2/b):* A $q!$-sal való szorzás egyszerre teszi egésszé az $e$ racionális alakját és az első $q + 1$ tagot, míg a maradéksor a $\frac{1}{q+1}$ hányadosú mértani sorral könnyen $1/q$ alá becsülhető.
 - *Darboux-tétel (2/c):* A tétel kizárja, hogy egy derivált függvénynek ugrásos (elsőfajú) szakadása legyen; ha egy derivált szakad (mint $2x\sin\frac{1}{x} - \cos\frac{1}{x}$ a $0$-ban), akkor csak másodfajú, oszcilláló szakadása lehet.
 :::
 
@@ -3963,7 +3964,7 @@ $$\log(1 + x) = \sum_{k=1}^{\infty} (-1)^{k-1}\frac{x^k}{k}$$
 
 #### 1. Az inverz függvény folytonossága
 
-> **Tétel (az inverz függvény folytonossága).** Ha $f : [a, b] \to \mathbb{R}$ szigorúan monoton növekedő és folytonos az $[a, b]$ korlátos zárt intervallumon, akkor:
+> **Tétel (az inverz függvény folytonossága).** Ha $f : [a, b] \to \mathbb{R}$ szigorúan monoton növekedő és folytonos az $[a, b]$ ($a < b$) korlátos zárt intervallumon, akkor:
 > 1. $R(f) = [f(a), f(b)]$;
 > 2. $f$ invertálható, azaz létezik $f^{-1} : [f(a), f(b)] \to [a, b]$;
 > 3. $f^{-1}$ szigorúan monoton növekedő a $[f(a), f(b)]$ intervallumon;
@@ -3985,7 +3986,7 @@ $$\log(1 + x) = \sum_{k=1}^{\infty} (-1)^{k-1}\frac{x^k}{k}$$
      Alkalmazva a szigorúan monoton növekedő $f^{-1}$ függvényt az egyenlőtlenség-láncra:
      $$x_0 - \varepsilon < f^{-1}(y) < x_0 + \varepsilon \implies \bigl|f^{-1}(y) - f^{-1}(y_0)\bigr| < \varepsilon.$$
      Tehát $f^{-1}$ folytonos $y_0$-ban.
-   - *Végpontokban:* Például $y_0 = f(a)$ (azaz $x_0 = a$) esetén adott $0 < \varepsilon < b - a$-hoz válasszuk $\delta := f(a + \varepsilon) - f(a) > 0$-t. Ha $y \in [f(a), f(a) + \delta)$, akkor $f(a) \le y < f(a + \varepsilon)$, amiből $a \le f^{-1}(y) < a + \varepsilon$, tehát $f^{-1}$ jobbról folytonos $f(a)$-ban. A $y_0 = f(b)$ bal oldali folytonossága ugyanígy igazolható $\delta := f(b) - f(b - \varepsilon) > 0$ választással. $\blacksquare$
+   - *Végpontokban:* Például $y_0 = f(a)$ (azaz $x_0 = a$) esetén tetszőleges $\varepsilon > 0$-ra (a fentiekhez hasonlóan feltehető, hogy $\varepsilon < b - a$) válasszuk $\delta := f(a + \varepsilon) - f(a) > 0$-t. Ha $y \in [f(a), f(a) + \delta)$, akkor $f(a) \le y < f(a + \varepsilon)$, amiből $a \le f^{-1}(y) < a + \varepsilon$, tehát $f^{-1}$ jobbról folytonos $f(a)$-ban. A $y_0 = f(b)$ bal oldali folytonossága ugyanígy igazolható $\delta := f(b) - f(b - \varepsilon) > 0$ választással. $\blacksquare$
 
 ---
 
@@ -4013,7 +4014,7 @@ Megmutatjuk, hogy az $r : S \to \mathbb{Q}$ leképezés **injektív**. Legyenek 
 $$f(a + 0) = \inf_{t \in (a, d)} f(t) \le f(x) \le \sup_{t \in (c, a')} f(t) = f(a' - 0).$$
 Ebből következik, hogy a két nyílt intervallum diszjunkt ($J_a \cap J_{a'} = \emptyset$), tehát
 $$r(a) < f(a + 0) \le f(a' - 0) < r(a') \implies r(a) \neq r(a').$$
-Mivel $r : S \to \mathbb{Q}$ injektív leképezés a megszámlálható $\mathbb{Q}$ halmazba, $S$ részhalmazával áll bijekcióban $\mathbb{Q}$-nak, így $S$ legfeljebb megszámlálható. $\blacksquare$
+Mivel $r : S \to \mathbb{Q}$ injektív leképezés a megszámlálható $\mathbb{Q}$ halmazba, $S$ a $\mathbb{Q}$ egy részhalmazával áll bijekcióban, így $S$ legfeljebb megszámlálható. $\blacksquare$
 
 ---
 
@@ -4148,7 +4149,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 3] \to \mat
 
 ::: elmelet
 **Elméleti háttér — miért nem létezik maximum a $[-2, 3]$ intervallumon (1/b)?**
-A Weierstrass-tétel a korlátos zárt intervallumon való **folytonosságot** követeli meg: az ábrán látható $f$ függvény a $[-2, 3]$ zárt intervallumon korlátos ugyan, de az $x = 1$ helyen szakad, így nem kell felvennie a szuprémumát. Az 1/c kérdés pedig ismét mutatja, hogy az egészrész-függvénnyel való kompozíció eltüntetheti a belső függvény ugrását, ha mindkét oldali határérték közös $(k, k + 1)$ intervallumba esik (itt $(1, 2)$-be).
+A Weierstrass-tétel a korlátos zárt intervallumon való **folytonosságot** követeli meg: az ábrán látható $f$ függvény a $[-2, 3]$ zárt intervallumon korlátos ugyan, de az $x = 1$ helyen szakad, így nem kell felvennie a szuprémumát. Az 1/c kérdés pedig ismét mutatja, hogy az egészrész-függvénnyel való kompozíció eltüntetheti a belső függvény ugrását, ha a belső függvény értékei egy pontozott környezetben ugyanabba a $[k, k + 1)$ intervallumba esnek (itt a $(0, 2) \setminus \{1\}$ pontozott környezeten $1 < f(x) < 2$, még úgy is, hogy a bal oldali határérték éppen a $2$ jobb végpont, hiszen $f(x)$ alulról tart $2$-höz).
 :::
 
 ---
@@ -4269,7 +4270,7 @@ $$\mathbf{T(t) = T_0 + (T_{\text{kezdő}} - T_0)e^{-kt}} \qquad (t \in \mathbb{R
 1. **A megadott függvény megoldás:** Ha $T(t) = T_0 + (T_{\text{kezdő}} - T_0)e^{-kt}$, akkor:
    - $T'(t) = -k(T_{\text{kezdő}} - T_0)e^{-kt} = -k\bigl(T(t) - T_0\bigr)$ minden $t \in \mathbb{R}$-re;
    - $T(0) = T_0 + (T_{\text{kezdő}} - T_0)e^0 = T_{\text{kezdő}}$.
-2. **Egyértelműség (más megoldás nincs):** Tegyük fel, hogy $T : \mathbb{R} \to \mathbb{R}$ tetszőleges megoldása a kezdetiérték-problémának. Vezessük be a hőmérséklet-különbségre a $u(t) := T(t) - T_0$ segédfüggvényt; ekkor $u'(t) = T'(t) = -k\,u(t)$ és $u(0) = T_{\text{kezdő}} - T_0$.
+2. **Egyértelműség (más megoldás nincs):** Tegyük fel, hogy $T : \mathbb{R} \to \mathbb{R}$ tetszőleges megoldása a kezdetiérték-problémának. Vezessük be a hőmérséklet-különbségre az $u(t) := T(t) - T_0$ segédfüggvényt; ekkor $u'(t) = T'(t) = -k\,u(t)$ és $u(0) = T_{\text{kezdő}} - T_0$.
    Tekintsük most a
    $$g(t) := u(t)\,e^{kt} \qquad (t \in \mathbb{R})$$
    segédfüggvényt! A szorzat- és láncszabály szerint minden $t \in \mathbb{R}$-re:
@@ -4298,7 +4299,7 @@ függvény teljes függvényvizsgálatát (értelmezési tartomány, tengelymets
    Racionális törtfüggvényként $D_f$-en mindenütt folytonos és tetszőlegesen sokszor differenciálható.
 
 2. **Paritás, periodicitás:**
-   Mivel $D_f$ nem szimmetrikus az origóra ($-1 \in D_f$, de $1 \notin D_f$), a függvény **sem páros, sem páratlan** (és nem periodikus).
+   Mivel $D_f$ nem szimmetrikus az origóra ($-1 \in D_f$, de $1 \notin D_f$), a függvény **sem páros, sem páratlan**; továbbá nem periodikus (hiszen pl. egyetlen pólusa van, ill. $\lim_{x \to +\infty} f(x) = +\infty$).
 
 3. **Tengelymetszetek és előjel:**
    - $y$-tengelymetszet ($x = 0$): $f(0) = \frac{0}{-1} = 0 \implies (0;\, 0)$.
@@ -4386,7 +4387,7 @@ függvény teljes függvényvizsgálatát (értelmezési tartomány, tengelymets
 
 ::: elmelet
 **Elméleti háttér — az $(1;\, 2)$ középpontos szimmetria és a „lokális min $>$ lokális max” jelenség:**
-A $f(x) = x + 1 + \frac{1}{x - 1} = 2 + (x - 1) + \frac{1}{x - 1}$ átírás megmutatja, hogy a grafikon középpontosan szimmetrikus a két aszimptota metszéspontjára, az $(1;\, 2)$ pontra (hiszen $t = x - 1$-gyel $f(1 + t) - 2 = t + \frac{1}{t}$ páratlan!). A két ágat a függőleges aszimptota elválasztja egymástól, ezért fordulhat elő, hogy a lokális minimum értéke ($4$) nagyobb a lokális maximum értékénél ($0$).
+Az $f(x) = x + 1 + \frac{1}{x - 1} = 2 + (x - 1) + \frac{1}{x - 1}$ átírás megmutatja, hogy a grafikon középpontosan szimmetrikus a két aszimptota metszéspontjára, az $(1;\, 2)$ pontra (hiszen $t = x - 1$-gyel $f(1 + t) - 2 = t + \frac{1}{t}$ páratlan!). A két ágat a függőleges aszimptota elválasztja egymástól, ezért fordulhat elő, hogy a lokális minimum értéke ($4$) nagyobb a lokális maximum értékénél ($0$).
 :::
 
 ---
@@ -4437,7 +4438,7 @@ Először belátjuk a függvényhatárértékes általánosítást:
 > **Lemma.** $\displaystyle\lim_{t \to +\infty}\left(1 + \frac{1}{t}\right)^t = \lim_{t \to -\infty}\left(1 + \frac{1}{t}\right)^t = e$.
 
 *Bizonyítás.*
-- *$t \to +\infty$:* Legyen $t_n \to +\infty$ tetszőleges sorozat ($t_n \ge 1$), és $k_n := [t_n] \in \mathbb{N}^+$, tehát $k_n \le t_n < k_n + 1$ és $k_n \to +\infty$. A hatványozás monotonitása miatt:
+- *$t \to +\infty$:* Legyen $t_n \to +\infty$ tetszőleges sorozat; elég nagy $n$-től $t_n \ge 1$, ekkor $k_n := [t_n] \in \mathbb{N}^+$, tehát $k_n \le t_n < k_n + 1$ és $k_n \to +\infty$. Mivel $t > 0$-ra $1 + \frac{1}{t} > 1$ szigorúan csökkenő, és a hatványozás pozitív kitevővel az alapban, illetve egynél nagyobb alappal a kitevőben szigorúan monoton növekedő:
   $$\left(1 + \frac{1}{k_n + 1}\right)^{k_n} < \left(1 + \frac{1}{t_n}\right)^{t_n} < \left(1 + \frac{1}{k_n}\right)^{k_n + 1}.$$
   A bal oldal $\left(1 + \frac{1}{k_n + 1}\right)^{k_n + 1}\left(1 + \frac{1}{k_n + 1}\right)^{-1} \to e \cdot 1 = e$, a jobb oldal $\left(1 + \frac{1}{k_n}\right)^{k_n}\left(1 + \frac{1}{k_n}\right) \to e \cdot 1 = e$. A rendőrelv és az átviteli elv alapján $\lim_{t \to +\infty}\left(1 + \frac{1}{t}\right)^t = e$.
 - *$t \to -\infty$:* Az $s = -t \to +\infty$ ($s > 1$) helyettesítéssel:
@@ -4549,16 +4550,16 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : \mathbb{R} \to \
 
 - **1/b — C (elsőfajú / ugrás).** Az $x = 1$ pontban mindkét féloldali határérték létezik és véges, de különböznek: $f(1 - 0) = f(1) = 1{,}5$, míg $f(1 + 0) = 1$. Ez pontosan az elsőfajú, ugrásos szakadási hely definíciója (az ugrás nagysága $1 - 1{,}5 = -0{,}5$).
 
-- **1/c — I (igen).** Az $x = 0$ pontban a grafikon simán csatlakozik (létezik az érintő: $f'_-(0) = f'_+(0) = 1$), balról ($x < 0$) szigorúan konvex, jobbról ($0 < x < 1$) pedig szigorúan konkáv, tehát görbületet vált: az $(0;\, 1)$ pont inflexiós pontja $f$-nek.
+- **1/c — I (igen).** Az $x = 0$ pontban a grafikon simán csatlakozik (létezik az érintő: $f'_-(0) = f'_+(0) = 1$), balról ($x < 0$) szigorúan konvex, jobbról ($0 < x < 1$) pedig szigorúan konkáv, tehát görbületet vált: a $(0;\, 1)$ pont inflexiós pontja $f$-nek.
 
-- **1/d — E (N.L.).** Az $x > 1$ félegyenesen $f$ periodikusan hullámzik $0$ és $1$ között (például $x_k = 2k \to +\infty$ mentén $f(x_k) = 0$, míg $y_k = 2k + 1 \to +\infty$ mentén $f(y_k) = 1$), ezért az átviteli elv szerint $\lim_{x \to +\infty} f(x)$ nem létezik.
+- **1/d — E (N.L.).** Az $x > 1$ félegyenesen $f$ periodikusan hullámzik $0$ és $1$ között (például $k \in \mathbb{N}^+$-ra $x_k = 2k \to +\infty$ mentén $f(x_k) = 0$, míg $y_k = 2k + 1 \to +\infty$ mentén $f(y_k) = 1$), ezért az átviteli elv szerint $\lim_{x \to +\infty} f(x)$ nem létezik.
 
 - **1/e — I (igen).** Minden $x \in \mathbb{R}$ esetén $0 \le f(x) \le 1{,}5$ ($x \le 0$-ra $0 < f(x) \le 1$; $0 \le x \le 1$-re $1 \le f(x) \le 1{,}5$; $x > 1$-re $0 \le f(x) \le 1$), tehát $f$ alulról és felülről is korlátos $\mathbb{R}$-en.
 
 - **1/f — A ($\dfrac{1}{4}$).** Teleszkopikus sor: mivel $\frac{1}{n(n + 1)(n + 2)} = \frac{1}{2}\left(\frac{1}{n(n + 1)} - \frac{1}{(n + 1)(n + 2)}\right)$, az $N$-edik részletösszeg
   $$s_N = \frac{1}{2}\left(\frac{1}{1 \cdot 2} - \frac{1}{(N + 1)(N + 2)}\right) \xrightarrow{N \to \infty} \frac{1}{4}.$$
 
-- **1/g — N (nem).** A $\sum_{n=1}^{\infty} \frac{1}{n}$ harmonikus sor divergens ($\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$), hiszen a tagokat $2^k$-as blokkokba csoportosítva minden blokk összege legalább $\frac{1}{2}$, így $s_{2^k} \ge 1 + \frac{k}{2} \to +\infty$.
+- **1/g — N (nem).** A $\sum_{n=1}^{\infty} \frac{1}{n}$ harmonikus sor divergens ($\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$), hiszen a tagokat kettőhatvány-hosszú blokkokba ($\frac{1}{2^{j-1}+1} + \dots + \frac{1}{2^j}$, $j = 1, \dots, k$) csoportosítva minden blokk összege legalább $\frac{1}{2}$, így $s_{2^k} \ge 1 + \frac{k}{2} \to +\infty$.
 
 - **1/h — B ($\dfrac{1}{2}$).** Kétszeri L'Hospital-szabállyal (vagy $e^x = 1 + x + \frac{x^2}{2} + o(x^2)$ Taylor-formulával):
   $$\lim_{x \to 0} \frac{e^x - 1 - x}{x^2} \overset{\text{L'H}}{=} \lim_{x \to 0} \frac{e^x - 1}{2x} \overset{\text{L'H}}{=} \lim_{x \to 0} \frac{e^x}{2} = \frac{1}{2}.$$
@@ -4618,7 +4619,7 @@ c) Mutasson két különböző okból adódó példát arra, amikor a L'Hospital
    $$0 < \frac{1}{k^2} < \frac{1}{k(k - 1)} = \frac{1}{k - 1} - \frac{1}{k}.$$
    A részletösszegekre tehát ($n \ge 2$ esetén) teleszkopikus összegzéssel:
    $$s_n = \sum_{k=1}^{n} \frac{1}{k^2} < 1 + \sum_{k=2}^{n} \left(\frac{1}{k - 1} - \frac{1}{k}\right) = 1 + \left(1 - \frac{1}{n}\right) = 2 - \frac{1}{n} < 2$$
-   (és $n = 1$-re $s_1 = 1 < 2$). Mivel a pozitív tagú sor részletösszegei felülről korlátosak $2$-vel (illetve a konvergens $\sum_{k=2}^{\infty} \frac{1}{k(k-1)} = 1$ teleszkopikus sor majoránsa), a sor **konvergens**, és összege legfeljebb $2$. $\blacksquare$
+   (és $n = 1$-re $s_1 = 1 < 2$). Mivel a pozitív tagú sor részletösszegei felülről korlátosak $2$-vel (illetve $\sum_{k=2}^{\infty} \frac{1}{k^2}$-nek majoránsa a konvergens $\sum_{k=2}^{\infty} \frac{1}{k(k-1)} = 1$ teleszkopikus sor), a sor **konvergens**, és összege legfeljebb $2$. $\blacksquare$
 
 4. **A mértani sor összegképlete ($|q| < 1$):**
    Tekintsük a $\sum_{n=0}^{\infty} q^n$ sort. Ha $q \neq 1$, akkor az $N$-edik részletösszeg ($s_N = 1 + q + \dots + q^N$) kielégíti a $(1 - q)s_N = (1 + q + \dots + q^N) - (q + q^2 + \dots + q^{N+1}) = 1 - q^{N+1}$ teleszkopikus azonosságot, tehát:
@@ -4879,7 +4880,7 @@ A függvény grafikonját zárt téglalapok egymásba skatulyázott $F_0 \supset
 \end{adjustbox}
 \end{center}
 
-- **$k$-adik szint:** Minden $k$-adik szintű $T_k = [a_k, b_k] \times [c_k, d_k]$ zárt téglalapban — amelynek szélessége $\frac{1}{6^k} < \frac{1}{4^k}$, magassága $\frac{1}{2^k}$, és két átellenes sarka meg van jelölve — az $1$-es szint mintájára (ha a bal alsó és jobb felső sarok megjelölt, közvetlenül átskálázva; ha a bal felső és jobb alsó, akkor függőlegesen tükrözve) elhelyezünk $6$ darab, $\frac{1}{6^{k+1}}$ széles és $\frac{1}{2^{k+1}}$ magas zárt altéglalapot a megfelelő megjelölt sarkokkal. Legyen $F_{k+1}$ ezen $6^{k+1}$ darab $(k+1)$-edik szintű téglalap uniója.
+- **$k \to k + 1$ lépés ($k \ge 1$):** Minden $k$-adik szintű $T_k = [a_k, b_k] \times [c_k, d_k]$ zárt téglalapban — amelynek szélessége $\frac{1}{6^k} < \frac{1}{4^k}$ ($k \ge 1$), magassága $\frac{1}{2^k}$, és két átellenes sarka meg van jelölve — az $1$-es szint mintájára (ha a bal alsó és jobb felső sarok megjelölt, közvetlenül átskálázva; ha a bal felső és jobb alsó, akkor függőlegesen tükrözve) elhelyezünk $6$ darab, $\frac{1}{6^{k+1}}$ széles és $\frac{1}{2^{k+1}}$ magas zárt altéglalapot a megfelelő megjelölt sarkokkal. Legyen $F_{k+1}$ ezen $6^{k+1}$ darab $(k+1)$-edik szintű téglalap uniója.
 
 Minden $x \in [0, 1]$ esetén az $S_k(x) := \{t \in \mathbb{R} : (x, t) \in F_k\}$ függőleges metszet:
 - egyetlen $\frac{1}{2^k}$ hosszú zárt intervallum, ha $x$ nem esik $k$-adik szintű oldalegyenesre (vagy $x \in \{0, 1\}$);
@@ -4910,7 +4911,7 @@ Legyen $y_0 \in [0, 1]$. Az $1$-es szint téglalapjai közül:
 - ha $y_0 \in \left(\frac{1}{2}, 1\right]$, akkor $R_2$ és $R_6$
 olyan két zárt téglalap, amelyek $y$-vetülete tartalmazza $y_0$-t, míg $x$-vetületeik **diszjunkt** zárt intervallumok! Ugyanez a kettéágazás minden $T_n = I_{y_0, \omega|_n} \times [c_n, d_n]$ ($y_0 \in [c_n, d_n]$) téglalapon belül megismételhető (akár eredeti, akár tükrözött állású $T_n$ esetén az $1$-es és $4$-es, ill. a $2$-es és $6$-os altéglalapok diszjunkt $x$-vetületűek).
 
-Így minden végtelen $\omega = (\omega_1, \omega_2, \dots) \in \{0, 1\}^{\mathbb{N}}$ sorozathoz indukcióval kapunk egy $I_{y_0, \omega|_1} \supset I_{y_0, \omega|_2} \supset \dots$ egymásba skatulyázott zárt intervallumsorozatot, amelynek hossza $\frac{1}{6^n} \to 0$. A Cantor-tétel szerint metszetük egyetlen $\{x(\omega)\}$ pont, és mivel $(x(\omega), y_0) \in F_n$ minden $n$-re, ezért $f(x(\omega)) = y_0$. Ha $\omega \neq \omega'$, akkor az első eltérő $n$ indexnél $I_{y_0, \omega|_n} \cap I_{y_0, \omega'|_n} = \emptyset$, tehát $x(\omega) \neq x(\omega')$. Mivel $\omega \mapsto x(\omega)$ injektív leképezés a kontinuum számosságú $\{0, 1\}^{\mathbb{N}}$ halmazból $f^{-1}(y_0) \subseteq [0, 1]$-be, ezért $f^{-1}(y_0)$ kontinuum számosságú. $\blacksquare$
+Így minden végtelen $\omega = (\omega_1, \omega_2, \dots) \in \{0, 1\}^{\mathbb{N}^+}$ sorozathoz indukcióval kapunk egy $I_{y_0, \omega|_1} \supset I_{y_0, \omega|_2} \supset \dots$ egymásba skatulyázott zárt intervallumsorozatot, amelynek hossza $\frac{1}{6^n} \to 0$. A Cantor-tétel szerint metszetük egyetlen $\{x(\omega)\}$ pont, és mivel $(x(\omega), y_0) \in F_n$ minden $n$-re, ezért $f(x(\omega)) = y_0$. Ha $\omega \neq \omega'$, akkor az első eltérő $n$ indexnél $I_{y_0, \omega|_n} \cap I_{y_0, \omega'|_n} = \emptyset$, tehát $x(\omega) \neq x(\omega')$. Mivel $\omega \mapsto x(\omega)$ injektív leképezés a kontinuum számosságú $\{0, 1\}^{\mathbb{N}^+}$ halmazból $f^{-1}(y_0) \subseteq [0, 1]$-be, ezért $f^{-1}(y_0)$ kontinuum számosságú. $\blacksquare$
 
 ---
 
@@ -4949,7 +4950,7 @@ olyan két zárt téglalap, amelyek $y$-vetülete tartalmazza $y_0$-t, míg $x$-
    - **1. eset: $0 < y_0 < K$ (logisztikus növekedés, szigmoid görbe):**
      Ekkor $A = \frac{K - y_0}{y_0} > 0$, tehát $1 + A e^{-rt} > 1$ minden $t \in \mathbb{R}$-re. A megoldás a teljes $\mathbb{R}$-en értelmezett, $0 < y(t) < K$, $y'(t) > 0$ (szigorúan monoton növekedő), és
      $$\lim_{t \to -\infty} y(t) = 0, \qquad \lim_{t \to +\infty} y(t) = K.$$
-     A $y''(t)$ képletéből látszik, hogy $y < \frac{K}{2}$ esetén $y'' > 0$ (**konvex**, gyorsuló növekedés), $y > \frac{K}{2}$ esetén $y'' < 0$ (**konkáv**, lassuló növekedés), és az **inflexiós pont** pontosan az $y(t^*) = \dfrac{K}{2}$ szintnél van:
+     Az $y''(t)$ képletéből látszik, hogy $y < \frac{K}{2}$ esetén $y'' > 0$ (**konvex**, gyorsuló növekedés), $y > \frac{K}{2}$ esetén $y'' < 0$ (**konkáv**, lassuló növekedés), és az **inflexiós pont** pontosan az $y(t^*) = \dfrac{K}{2}$ szintnél van:
      $$\frac{K}{1 + A e^{-rt^*}} = \frac{K}{2} \iff A e^{-rt^*} = 1 \iff t^* = \frac{1}{r}\log A = \frac{1}{r}\log\frac{K - y_0}{y_0}.$$
      *(Ha $0 < y_0 < \frac{K}{2}$, akkor $t^* > 0$; ha $\frac{K}{2} < y_0 < K$, akkor $t^* < 0$, tehát $t \ge 0$-ra már végig konkáv.)* Az inflexiós pontban a növekedési sebesség maximális: $y'(t^*) = r\cdot\frac{K}{2}\cdot\frac{1}{2} = \frac{rK}{4}$.
 
