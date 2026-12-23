@@ -60,6 +60,7 @@
 - [2026 - normál - Gyakorló (Függvényvizsgálat)](./Gyakorlat/Feladatlapok/2026%20-%20norm%C3%A1l%20-%20Gyakorl%C3%B3%20%28F%C3%BCggv%C3%A9nyvizsg%C3%A1lat%29.md) — [megoldások](./Gyakorlat/Megold%C3%A1sok/2026%20-%20norm%C3%A1l%20-%20Gyakorl%C3%B3%20%28F%C3%BCggv%C3%A9nyvizsg%C3%A1lat%29%20megold%C3%A1sok.md)
 - [2026 - normál - Gyakorló (L'Hospital-szabály)](./Gyakorlat/Feladatlapok/2026%20-%20norm%C3%A1l%20-%20Gyakorl%C3%B3%20%28L%27Hospital-szab%C3%A1ly%29.md) — [megoldások](./Gyakorlat/Megold%C3%A1sok/2026%20-%20norm%C3%A1l%20-%20Gyakorl%C3%B3%20%28L%27Hospital-szab%C3%A1ly%29%20megold%C3%A1sok.md)
 - [2026 - normál - Gyakorló (Szélsőérték-feladatok)](./Gyakorlat/Feladatlapok/2026%20-%20norm%C3%A1l%20-%20Gyakorl%C3%B3%20%28Sz%C3%A9ls%C5%91%C3%A9rt%C3%A9k-feladatok%29.md) — [megoldások](./Gyakorlat/Megold%C3%A1sok/2026%20-%20norm%C3%A1l%20-%20Gyakorl%C3%B3%20%28Sz%C3%A9ls%C5%91%C3%A9rt%C3%A9k-feladatok%29%20megold%C3%A1sok.md)
+- [2026 - normál - Vizsga 1](./Gyakorlat/Feladatlapok/2026%20-%20norm%C3%A1l%20-%20Vizsga%201.md) — [megoldások](./Gyakorlat/Megold%C3%A1sok/2026%20-%20norm%C3%A1l%20-%20Vizsga%201%20megold%C3%A1sok.md)
 - [2026 - normál - ZH 1](./Gyakorlat/Feladatlapok/2026%20-%20norm%C3%A1l%20-%20ZH%201.md) — [megoldások](./Gyakorlat/Megold%C3%A1sok/2026%20-%20norm%C3%A1l%20-%20ZH%201%20megold%C3%A1sok.md)
 - [2026 - normál - ZH 2](./Gyakorlat/Feladatlapok/2026%20-%20norm%C3%A1l%20-%20ZH%202.md) — [megoldások](./Gyakorlat/Megold%C3%A1sok/2026%20-%20norm%C3%A1l%20-%20ZH%202%20megold%C3%A1sok.md)
 
