@@ -1194,7 +1194,7 @@ M.det()
 
 ### 9.2. A determinánsok szorzástétele
 
-A tétel előtt egy megjegyzés: **a Gauss-elimináció sorműveletei egy mátrixszal való balról szorzással írhatók le.** Ha például egy $4 \times 4$-es $A$ mátrix harmadik sorából kivonjuk az első sor négyszeresét, akkor a kapott $B$ mátrixra
+Előbb egy hasznos megjegyzés: **a Gauss-elimináció sorműveletei egy mátrixszal való balról szorzással írhatók le.** Ha például egy $4 \times 4$-es $A$ mátrix harmadik sorából kivonjuk az első sor négyszeresét, akkor a kapott $B$ mátrixra
 $$B = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ -4 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} A = VA,$$
 ahol a $V$ mátrix csak magától az elimináció lépésétől függ (az egységmátrixon végrehajtott ugyanazon sorművelet eredménye). Két sor cseréje is ilyen: például a második és harmadik sor cseréje a
 $$V = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}$$
@@ -1203,17 +1203,19 @@ mátrixszal való balról szorzásnak felel meg. Ha több elimináció-lépést 
 > **9.3 Tétel (a determinánsok szorzástétele).** Ha $A, B \in T^{n \times n}$, akkor
 > $$\det(AB) = \det A \cdot \det B.$$
 
-*Bizonyítás.* **1. lépés: $A$ háromszög alakra hozása.** Az $A$ mátrixon végezzünk Gauss-eliminációt **kizárólag** „egy sorhoz egy másik sor többszörösét adjuk” típusú sorműveletekkel, amíg egy $A_1$ felső háromszögmátrixot nem kapunk. (Ez mindig lehetséges: ha egy oszlopban a vezérelem helyén $0$ áll, de alatta van nem nulla elem, akkor annak a sornak a hozzáadásával nem nullát hozhatunk létre a vezérelem helyén; ha alatta is minden $0$, az oszlop már rendben van.) Ezek a lépések nem változtatják a determinánst: $\det A_1 = \det A$. A lépések együtt egy $V$ mátrixszal való balról szorzást jelentenek: $A_1 = VA$.
+*Bizonyítás.* Jelölje $b_1, \dots, b_n$ a $B$ mátrix sorvektorait. A mátrixszorzás definíciója szerint $AB$ $i$-edik sora ezek lineáris kombinációja, az együtthatók az $A$ $i$-edik sorának elemei:
+$$a_{i,1}b_1 + a_{i,2}b_2 + \dots + a_{i,n}b_n.$$
 
-Ha ugyanezeket a lépéseket a $C = AB$ mátrixon végezzük, egy $C_1 = VC$ mátrixot kapunk, amelyre $\det C_1 = \det C$, és
-$$C_1 = VC = VAB = A_1B.$$
+**1. lépés (linearitás).** A determináns minden sorában lineáris (4. és 5. tulajdonság). Ezt $AB$ mind az $n$ sorára alkalmazva
+$$\det(AB) = \sum_{j_1 = 1}^n\cdots\sum_{j_n = 1}^n a_{1,j_1}a_{2,j_2}\cdots a_{n,j_n}\det(b_{j_1}, b_{j_2}, \dots, b_{j_n}),$$
+ahol $\det(b_{j_1}, \dots, b_{j_n})$ annak a mátrixnak a determinánsa, amelynek sorai rendre $b_{j_1}, \dots, b_{j_n}$. Ha a $j_1, \dots, j_n$ indexek között van két egyenlő, akkor ennek a mátrixnak két azonos sora van, tehát a determinánsa $0$ (3. tulajdonság). Csak azok a tagok maradnak, amelyekben $j_1, \dots, j_n$ mind különbözők, vagyis $j_i = \pi(i)$ egy $\pi \in S_n$ permutációval:
+$$\det(AB) = \sum_{\pi \in S_n} a_{1,\pi(1)}a_{2,\pi(2)}\cdots a_{n,\pi(n)}\det(b_{\pi(1)}, b_{\pi(2)}, \dots, b_{\pi(n)}).$$
 
-**2. lépés: $B$ háromszög alakra hozása oszlopműveletekkel.** A $B$ mátrixon végezzünk hasonló **oszlopműveleteket** (egy oszlophoz egy másik oszlop többszörösét adjuk), amíg egy $B_1$ felső háromszögmátrixot nem kapunk. (Ezúttal az utolsó sorral kezdünk: az utolsó oszlop elemével kinullázzuk az utolsó sor többi elemét, majd az utolsó előtti sorban az utolsó előtti oszlop elemével, és így tovább.) Ekkor $\det B_1 = \det B$, és $B_1 = BR$ alkalmas $R$ mátrixszal. Ugyanezeket a lépéseket $C_1$-en végezve $C_2 = C_1R$, $\det C_2 = \det C_1$, és
-$$C_2 = C_1R = A_1BR = A_1B_1.$$
+**2. lépés (a sorok rendezése).** A $b_{\pi(1)}, \dots, b_{\pi(n)}$ sorokat sorcserékkel az eredeti $b_1, \dots, b_n$ sorrendbe rendezhetjük. Minden sorcsere megváltoztatja a determináns előjelét (2. tulajdonság), és ugyanígy a sorrendet leíró permutáció előjelét is (8.3. Tétel, hiszen egy csere előjele $-1$). A végén a permutáció az identitás, amelynek előjele $+1$, a determináns pedig $\det B$; ezért
+$$\det(b_{\pi(1)}, \dots, b_{\pi(n)}) = \operatorname{sgn}(\pi)\det B.$$
 
-**3. lépés: háromszögmátrixok.** Összefoglalva: $C_2 = A_1B_1$, ahol $\det C_2 = \det C_1 = \det C$, $\det A_1 = \det A$ és $\det B_1 = \det B$. Két felső háromszögmátrix szorzata is felső háromszögmátrix, és a főátlójában a megfelelő átlóelemek szorzatai állnak (hiszen $(A_1B_1)_{ii} = \sum_k (A_1)_{ik}(B_1)_{ki}$, és itt csak a $k = i$ tag nem nulla). Felső háromszögmátrixokra tehát a szorzástétel triviálisan teljesül:
-$$\det C_2 = \prod_i (A_1)_{ii}(B_1)_{ii} = \det A_1 \cdot \det B_1.$$
-Vagyis $\det C = \det A \cdot \det B$. $\blacksquare$
+**Összefoglalva:**
+$$\det(AB) = \left(\sum_{\pi \in S_n}\operatorname{sgn}(\pi)\,a_{1,\pi(1)}a_{2,\pi(2)}\cdots a_{n,\pi(n)}\right)\det B = \det A \cdot \det B. \ \blacksquare$$
 
 ### Az adjungált mátrix és az inverz
 
@@ -1315,7 +1317,7 @@ nem triviális előállítása a nullvektornak ($v_j$ együtthatója $-1 \ne 0$)
 
 > **10.4 Definíció (vektorrendszer rangja).** A $v_1, \dots, v_k$ vektorrendszer **rangja** ($\operatorname{rang}(v_1, \dots, v_k)$) a rendszerből kiválasztható lineárisan független vektorok maximális száma.
 
-**A rang a Gauss-elimináció lépései során nem változik.** Ha a vektorokat egy mátrix soraiként írjuk fel, akkor a Gauss-elimináció lépései — egy vektorhoz egy másik skalárszorosának hozzáadása, egy vektor nem nulla számmal való szorzása, a vektorok sorrendjének cseréje — elemi sorműveletek, és ezek nem változtatják meg, hogy a sorok által „kifeszített” vektorok halmaza (a lineáris kombinációk összessége) mi; így a független vektorok maximális száma sem változik.
+**A rang a Gauss-elimináció lépései során nem változik.** Ha a vektorokat egy mátrix soraiként írjuk fel, akkor a Gauss-elimináció lépései — egy vektorhoz egy másik skalárszorosának hozzáadása, egy vektor nem nulla számmal való szorzása, a vektorok sorrendjének cseréje — elemi sorműveletek, és ezek nem változtatják meg, hogy a sorok által „kifeszített” vektorok halmaza (a lineáris kombinációk összessége) mi; így a független vektorok maximális száma sem változik (részletesen lásd a rangtétel bizonyításánál).
 
 **Példa: egy négydimenziós vektorrendszer rangja.** Legyen
 $$w_1 = (1, 0, 1, 0), \quad w_2 = (0, 1, 1, 1), \quad w_3 = (1, 1, 2, 1), \quad w_4 = (2, 1, 3, 1).$$
@@ -1361,7 +1363,7 @@ Nyilvánvalóan
 $$\lambda_1v_1 + \dots + \lambda_kv_k = 0 \iff \lambda_1v_1' + \dots + \lambda_kv_k' = 0,$$
 hiszen az új rendszer első komponense a régi első és második komponensének kombinációja, a többi változatlan (és a lépés visszafordítható). Vagyis az oszlopvektorok közötti lineáris összefüggések nem változnak a sorműveletek során — ez az oszlopvektorok bármely részhalmazára is igaz —, így az oszloprang sem változik. (Sorcserére és sor nem nulla számmal való szorzására ugyanez nyilvánvaló.)
 
-**Az oszloprang oszlopműveletek során sem változik.** Ha az oszlopvektorok helyett a $v_1 - \alpha v_2, v_2, \dots, v_k$ vektorokat vesszük, akkor ezek ugyanazokat a lineáris kombinációkat állítják elő, mint az eredetiek ($v_1 = (v_1 - \alpha v_2) + \alpha v_2$), így a maximális független részrendszer elemszáma ugyanaz.
+**Az oszloprang oszlopműveletek során sem változik.** Ha az oszlopvektorok helyett a $v_1 - \alpha v_2, v_2, \dots, v_k$ vektorokat vesszük, akkor ezek ugyanazokat a lineáris kombinációkat állítják elő, mint az eredetiek ($v_1 = (v_1 - \alpha v_2) + \alpha v_2$). Ebből következik, hogy a rang is ugyanaz. Legyen ugyanis az új rendszer rangja $s$, és $w_1, \dots, w_s$ egy maximális független részrendszere; ezekkel az új rendszer minden vektora kifejezhető, tehát a régi rendszer minden vektora is. Vegyünk a régi rendszerből $s + 1$ vektort, $u_i = \sum_{j=1}^s c_{ij}w_j$-t ($i = 1, \dots, s + 1$). Az $\sum_i x_iu_i = 0$ egyenlőség biztosan teljesül, ha $\sum_i c_{ij}x_i = 0$ minden $j = 1, \dots, s$-re; ez $s$ homogén egyenlet $s + 1$ ismeretlennel, így van nem triviális megoldása (2.5. pont). Tehát a régi rendszerben bármely $s + 1$ vektor lineárisan függő, vagyis a régi rang legfeljebb $s$. A két rendszer szerepe felcserélhető, így a két rang egyenlő.
 
 **Ugyanez igaz a sorrangra** (az előző két állítás a transzponáltra alkalmazva) **és a determinánsrangra.**
 
@@ -1535,9 +1537,7 @@ Integritási tartomány például $\mathbb{Z}$, $\mathbb{Z}[i]$, $\mathbb{R}[x]$
 
 *Bizonyítás.* 1. Ha $n$ összetett, $n = ab$ ($1 < a, b < n$), akkor $\mathbb{Z}_n$-ben $a \cdot b = 0$, de $a \ne 0$ és $b \ne 0$; tehát $\mathbb{Z}_n$ nem nullosztómentes.
 
-2. Ha $n$ prím, tegyük fel, hogy $\mathbb{Z}_n$-ben $ab = 0$, azaz $ab \equiv 0 \pmod n$, és $a \ne 0$. Mivel $n$ prím, $(a, n) = 1$, így a kis Fermat-tétel szerint $a^{n-1} \equiv 1 \pmod n$. Az $ab \equiv 0$ kongruenciát $a^{n-2}$-vel szorozva
-$$a^{n-1}b \equiv 0, \qquad b \equiv 0 \pmod n.$$
-Tehát $\mathbb{Z}_n$ nullosztómentes. (Eukleidész I. tételével rövidebben: $n \mid ab$ és $n \nmid a$ esetén $n \mid b$.) $\blacksquare$
+2. Ha $n$ prím, és $\mathbb{Z}_n$-ben $ab = 0$, azaz $n \mid ab$, akkor Eukleidész I. tétele szerint $n \mid a$ vagy $n \mid b$, vagyis $\mathbb{Z}_n$-ben $a = 0$ vagy $b = 0$. Tehát $\mathbb{Z}_n$ nullosztómentes. $\blacksquare$
 
 > **11.14 Következmény.** $\mathbb{Z}_n$ pontosan akkor test, ha $n$ prím.
 
@@ -1595,7 +1595,7 @@ Következmény: ha $\alpha$ többszörös gyöke $f$-nek, akkor $f'$-nek is gyö
 $$\bar{a}_n\bar{\alpha}^n + \dots + \bar{a}_1\bar{\alpha} + \bar{a}_0 = 0.$$
 Mivel az $a_i$-k valósak, $\bar{a}_i = a_i$, így $f(\bar{\alpha}) = 0$. $\blacksquare$
 
-A tétel szerint egy valós együtthatós $f$ polinom nem valós gyökei párokba rendezhetők: $\alpha$ párja $\bar{\alpha}$. Ha $f$ összes gyöke (multiplicitással; az algebra alaptétele szerint ennyi van) valós gyökök: $\alpha_1, \dots, \alpha_s$, nem valósak: $\alpha_{s+1}, \bar{\alpha}_{s+1}, \dots, \alpha_r, \bar{\alpha}_r$, akkor (normált $f$ esetén)
+A tétel szerint egy valós együtthatós $f$ polinom nem valós gyökei párokba rendezhetők: $\alpha$ párja $\bar{\alpha}$. (Multiplicitással együtt is: $f$-ből a valós együtthatós $(x - \alpha)(x - \bar{\alpha})$ szorzatot kiemelve a hányados is valós együtthatós, és erre az eljárás megismételhető.) Ha $f$ összes gyöke (multiplicitással; az algebra alaptétele szerint ennyi van) valós gyökök: $\alpha_1, \dots, \alpha_s$, nem valósak: $\alpha_{s+1}, \bar{\alpha}_{s+1}, \dots, \alpha_r, \bar{\alpha}_r$, akkor (normált $f$ esetén)
 $$f(x) = \prod_{j=1}^s(x - \alpha_j)\prod_{j=s+1}^r(x - \alpha_j)(x - \bar{\alpha}_j).$$
 Itt az $x - \alpha_j$ ($j \le s$) és az $(x - \alpha_j)(x - \bar{\alpha}_j)$ tényezők mind valós együtthatósak, hiszen $\alpha_j = a + bi$ esetén
 $$(x - \alpha_j)(x - \bar{\alpha}_j) = x^2 - (\alpha_j + \bar{\alpha}_j)x + \alpha_j\bar{\alpha}_j = x^2 - 2ax + (a^2 + b^2).$$
@@ -1658,6 +1658,12 @@ Szemléletesen: rendezzük $g$ és $h$ együtthatóit egy $(r + 1) \times (s + 1
 $$p \nmid a_i.$$
 Mivel $i \le r < n$, az $a_i$ nem a főegyüttható, így a feltétel szerint $p \mid a_i$ — ellentmondás. $\blacksquare$
 
+**Mi a helyzet $\mathbb{Q}$ felett?** A kritérium egész együtthatós tényezőkről szól, de a következő tétel szerint ebből már a $\mathbb{Q}[x]$-beli irreducibilitás is következik.
+
+> **Tétel (Gauss-lemma).** Ha egy $f \in \mathbb{Z}[x]$ polinom felbontható két kisebb fokú *racionális* együtthatós polinom szorzatára, akkor felbontható két ugyanilyen fokú *egész* együtthatós polinom szorzatára is.
+
+*Bizonyítás.* A racionális tényezőket a nevezőikkel felszorozva $Nf = gh$ adódik, ahol $N$ pozitív egész, $g, h \in \mathbb{Z}[x]$, és a fokok nem változtak. Válasszuk az ilyen felírások közül azt, amelyben $N$ a legkisebb. Ha $N > 1$ volna, legyen $q$ az $N$ egy prímosztója. Modulo $q$ véve az együtthatókat $gh = Nf$ a nullapolinom; mivel $\mathbb{Z}_q[x]$ nullosztómentes (11.13. és 12.1. Tétel), $g$ vagy $h$ minden együtthatója osztható $q$-val. Ezt a tényezőt $q$-val osztva $\frac{N}{q}f$ felbontását kapnánk, ami ellentmond $N$ minimalitásának. Tehát $N = 1$, és $f = gh$. $\blacksquare$
+
 **Példa.** Az $x^4 + 3x^3 + 6x^2 + 9x + 21$ polinom irreducibilis $\mathbb{Z}[x]$-ben: a $p = 3$ választással $3 \nmid 1$, de $3 \mid 3, 6, 9, 21$, és $9 \nmid 21$.
 
 **További példák.** $x^n - 2$ minden $n \ge 1$-re irreducibilis ($p = 2$) — így minden fokszámban van irreducibilis polinom $\mathbb{Q}$ felett. Az $x^4 + 1$-re a kritérium közvetlenül nem alkalmazható, de az $x \to x + 1$ helyettesítés után igen: $(x + 1)^4 + 1 = x^4 + 4x^3 + 6x^2 + 4x + 2$, amely $p = 2$-vel Eisenstein-polinom. (Ha $f(x)$ felbontható volna, $f(x + 1)$ is felbontható volna, ugyanakkora fokú tényezőkre.) Ugyanezt a trükköt használja a következő, első ránézésre meglepő állítás.
@@ -1668,10 +1674,7 @@ Mivel $i \le r < n$, az $a_i$ nem a főegyüttható, így a feltétel szerint $p
 
 *Bizonyítás.* Az $f(x)$ polinom pontosan akkor irreducibilis, amikor $f(x + 1)$. Mivel $f(x) = \frac{x^p - 1}{x - 1}$,
 $$f(x + 1) = \frac{(x + 1)^p - 1}{x} = \sum_{i=0}^{p-1}\binom{p}{i + 1}x^i = x^{p-1} + \binom{p}{p-1}x^{p-2} + \dots + \binom{p}{2}x + \binom{p}{1}.$$
-(Ugyanez a jegyzetben közvetlenül is levezetésre kerül: $f(x + 1) = \sum_{k=0}^{p-1}(x + 1)^k$, és itt $x^i$ együtthatója $\binom{p-1}{i} + \binom{p-2}{i} + \dots + \binom{i}{i} = \binom{p}{i+1}$.) Itt $p \nmid \binom{p}{p} = 1$ (főegyüttható), $p \mid \binom{p}{i+1}$, ha $0 \le i \le p - 2$, és végül $p^2 \nmid \binom{p}{1} = p$. Tehát $f(x + 1)$ — és így $f(x)$ is — irreducibilis. $\blacksquare$
-
-**A felhasznált azonosság.** $\binom{p-1}{i} + \binom{p-2}{i} + \dots + \binom{i}{i} = \binom{p}{i+1}$ (a „hokiütő-azonosság”) kombinatorikusan így látható: $\binom{p}{i+1}$ azt adja meg, hányféleképpen választhatunk ki $i + 1$ elemet az $\{1, 2, \dots, p\}$ halmazból. Jelölje $j$ a kiválasztott legnagyobb elemet; ez az $\{i + 1, i + 2, \dots, p\}$ halmaz eleme lehet, és a $j$-n kívüli $i$ elemet a $j$-nél kisebbek közül $\binom{j - 1}{i}$-féleképpen választhatjuk. Így
-$$\sum_{j=i+1}^p\binom{j - 1}{i} = \binom{p}{i + 1}.$$
+Itt $p \nmid \binom{p}{p} = 1$ (főegyüttható), $p \mid \binom{p}{i+1}$, ha $0 \le i \le p - 2$ (ezt a Frobenius-azonosságnál láttuk), és végül $p^2 \nmid \binom{p}{1} = p$. Tehát $f(x + 1)$ — és így $f(x)$ is — irreducibilis. $\blacksquare$
 
 **Példa.** $p = 5$: $f(x) = x^4 + x^3 + x^2 + x + 1$, és $f(x + 1) = x^4 + 5x^3 + 10x^2 + 10x + 5$, amely $p = 5$-tel Eisenstein-polinom.
 
@@ -1865,20 +1868,16 @@ $$3e_3 = p_3 - p_1p_2 + \frac{1}{2}(p_1^2 - p_2)p_1 = p_3 - \frac{3}{2}p_1p_2 + 
 **Ellenőrzés az $(1, 2, 3)$ gyökökkel:** $p_1 = 6$, $p_2 = 14$, $p_3 = 36$, és $\frac{216}{6} - \frac{6 \cdot 14}{2} + \frac{36}{3} = 36 - 42 + 12 = 6 = e_3$. ✓ Fordítva, a Newton-azonossággal a hatványösszegek az együtthatókból számolhatók: $p_3 = e_1p_2 - e_2p_1 + 3e_3 = 6 \cdot 14 - 11 \cdot 6 + 18 = 36 = 1 + 8 + 27$. ✓
 
 ::: kiegeszites
-**Kiegészítés: a Newton-azonosságok bizonyítása (generátorfüggvénnyel).** Az érdeklődő olvasónak részletezzük a jegyzetben szereplő bizonyítást.
+**Kiegészítés: a Newton-azonosságok bizonyítása.** Rögzített $k \le n$ mellett jelölje $e_m^{(i)}$ az $m$-edik elemi szimmetrikus polinomot a $\lambda_i$-n *kívüli* $n - 1$ változóban, és legyen
+$$r_j = \sum_{i=1}^n\lambda_i^j\,e_{k-j}^{(i)} \qquad (j = 1, 2, \dots, k).$$
 
-*1. Generátorfüggvény és logaritmikus derivált.* Legyen
-$$E(t) = t^nP(1/t) = \sum_{k=0}^n(-1)^ke_kt^k = \prod_{i=1}^n(1 - \lambda_it).$$
-Logaritmikus deriváltja (kis $|t|$-re):
-$$\frac{E'(t)}{E(t)} = \sum_{i=1}^n\frac{d}{dt}\ln(1 - \lambda_it) = \sum_{i=1}^n\frac{-\lambda_i}{1 - \lambda_it}.$$
+*1. A két szélső érték.* $e_0^{(i)} = 1$ miatt $r_k = p_k$. Az $r_1 = \sum_i\lambda_ie_{k-1}^{(i)}$ összegben $e_k$ minden $\lambda_{i_1}\cdots\lambda_{i_k}$ tagja pontosan $k$-szor szerepel (aszerint, hogy melyik tényezőjét emeltük ki), így $r_1 = k\,e_k$.
 
-*2. Mértani sor.* Az $\frac{1}{1 - r} = \sum_{k=0}^\infty r^k$ képletet ($r = \lambda_it$) használva:
-$$\frac{E'(t)}{E(t)} = \sum_{i=1}^n(-\lambda_i)\sum_{k=0}^\infty(\lambda_it)^k = -\sum_{k=0}^\infty\left(\sum_{i=1}^n\lambda_i^{k+1}\right)t^k = -\sum_{j=1}^\infty p_jt^{j-1}.$$
+*2. A közbülső tagok.* Az $e_{k-j}$ tagjait aszerint szétválasztva, hogy szerepel-e bennük $\lambda_i$, $e_{k-j} = e_{k-j}^{(i)} + \lambda_ie_{k-j-1}^{(i)}$ ($1 \le j \le k - 1$). Ezt $\lambda_i^j$-nel szorozva, és $i$-re összegezve
+$$e_{k-j}\,p_j = r_j + r_{j+1}.$$
 
-*3. Együtthatók összehasonlítása.* $E(t)$-vel szorozva $E'(t) = -E(t)\sum_{j \ge 1}p_jt^{j-1}$, azaz
-$$\sum_{k=1}^n(-1)^kk\,e_kt^{k-1} = -\left(\sum_{i=0}^n(-1)^ie_it^i\right)\left(\sum_{j=1}^\infty p_jt^{j-1}\right).$$
-A $t^{k-1}$ együtthatóját összehasonlítva ($k \le n$): a bal oldalon $(-1)^kk\,e_k$, a jobb oldalon $-\sum_{i=0}^{k-1}(-1)^ie_ip_{k-i}$. Tehát (mivel $e_0 = 1$)
-$$(-1)^kk\,e_k = -\big(p_k - e_1p_{k-1} + e_2p_{k-2} - \dots + (-1)^{k-1}e_{k-1}p_1\big),$$
+*3. Összegzés.* A váltakozó előjelű összegben a szomszédos tagok kiejtik egymást:
+$$\begin{aligned} &p_k - e_1p_{k-1} + e_2p_{k-2} - \dots + (-1)^{k-1}e_{k-1}p_1 \\ &\quad = r_k - (r_{k-1} + r_k) + (r_{k-2} + r_{k-1}) - \dots + (-1)^{k-1}(r_1 + r_2) \\ &\quad = (-1)^{k-1}r_1 = (-1)^{k-1}k\,e_k, \end{aligned}$$
 ami átrendezve éppen a Newton-azonosság. $\blacksquare$
 :::
 
@@ -1970,7 +1969,7 @@ $$(u + v)^3 + a(u + v) + b = 0, \qquad u^3 + v^3 + 3uv(u + v) + a(u + v) + b = 0
 $$u^3 + v^3 + (3uv + a)(u + v) + b = 0. \qquad (17.1)$$
 Mivel $u$-t és $v$-t szabadon választhattuk, feltehetjük, hogy úgy választjuk őket, hogy
 $$3uv = -a$$
-teljesüljön. Ekkor (17.1)-ből $u^3 + v^3 + b = 0$ marad. Tehát
+teljesüljön (ilyen $u, v$ mindig van: a $t^2 - yt - \frac{a}{3} = 0$ egyenlet két komplex gyökének összege $y$, szorzata $-\frac{a}{3}$). Ekkor (17.1)-ből $u^3 + v^3 + b = 0$ marad. Tehát
 $$u^3 + v^3 = -b, \qquad u^3v^3 = \left(-\frac{a}{3}\right)^3.$$
 A Viète-formulák szerint $u^3$ és $v^3$ tehát a
 $$z^2 + bz - \left(\frac{a}{3}\right)^3 = 0$$
@@ -2078,7 +2077,7 @@ Továbbá prím $p$-re $\Phi_p(x) = \frac{x^p - 1}{x - 1} = x^{p-1} + x^{p-2} + 
 
 > **18.3 Tétel (az irreducibilitás tétele).** Minden $\Phi_n(x)$ körosztási polinom irreducibilis a racionális együtthatós polinomok gyűrűjében, $\mathbb{Q}[x]$-ben.
 
-**Megjegyzés.** A tétel általános bizonyítása (prím $n$-re már Gauss igazolta, az általános esetet Richard Dedekind bizonyította 1857-ben) a $\mathbb{Z}[x]$-beli irreducibilitás belátásán (az úgynevezett Gauss-lemma alkalmazásán) és a gyökök tulajdonságain alapul; ez az algebrai számelmélet egyik fontos tétele. Prím $n = p$ esetén a 13.2. Következményben bebizonyítottuk.
+**Megjegyzés.** A tétel általános bizonyítása (prím $n$-re már Gauss igazolta, az általános esetet Richard Dedekind bizonyította 1857-ben) a $\mathbb{Z}[x]$-beli irreducibilitás belátásán (az úgynevezett Gauss-lemma alkalmazásán) és a gyökök tulajdonságain alapul; ez az algebrai számelmélet egyik fontos tétele. Prím $n = p$ esetén a 13.2. Következményben (a 13. fejezet Gauss-lemmájával együtt) bebizonyítottuk.
 
 ## Az V. rész összefoglalása
 
@@ -2170,7 +2169,7 @@ Mivel a szerkesztés minden egyes lépése (körök és egyenesek metszéspontja
 
 ### 20.1. Az ókori problémák algebrai bukása
 
-**A kockakettőzés (déloszi probléma).** Egy egységnyi élű kocka térfogata $1$. A kétszer akkora térfogatú kocka $x$ élhosszára $x^3 = 2$, azaz $x = \sqrt[3]{2}$. Ennek $\mathbb{Q}$ feletti minimálpolinomja $f(x) = x^3 - 2$, amely a Schönemann–Eisenstein-kritérium szerint ($p = 2$) irreducibilis $\mathbb{Q}[x]$-ben. Így $\sqrt[3]{2}$ foka pontosan $3$, ami nem kettőhatvány. A Wantzel-kritérium szerint tehát: **a kockakettőzés körzővel és vonalzóval lehetetlen!**
+**A kockakettőzés (déloszi probléma).** Egy egységnyi élű kocka térfogata $1$. A kétszer akkora térfogatú kocka $x$ élhosszára $x^3 = 2$, azaz $x = \sqrt[3]{2}$. Ennek $\mathbb{Q}$ feletti minimálpolinomja $f(x) = x^3 - 2$, amely a Schönemann–Eisenstein-kritérium és a Gauss-lemma szerint ($p = 2$) irreducibilis $\mathbb{Q}[x]$-ben. Így $\sqrt[3]{2}$ foka pontosan $3$, ami nem kettőhatvány. A Wantzel-kritérium szerint tehát: **a kockakettőzés körzővel és vonalzóval lehetetlen!**
 
 **A szögharmadolás rejtélye.** Felosztható-e minden szög három egyenlő részre? Megmutatjuk, hogy a $60°$-os szög **nem** harmadolható, azaz a $20°$-os szög nem szerkeszthető. A trigonometriából ismert háromszoros szög képlete:
 $$\cos(3\alpha) = 4\cos^3\alpha - 3\cos\alpha.$$

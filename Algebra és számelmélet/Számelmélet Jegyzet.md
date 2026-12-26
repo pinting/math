@@ -1563,23 +1563,23 @@ Ebből az $n = 4$ eset azonnal következik, hiszen $x^4 + y^4 = z^4$ megoldásá
 
 **(a) Relatív prímség.** Ha $(x, y) > 1$, akkor $x$-nek és $y$-nak van közös $p$ prímosztója. Ekkor $p^4 \mid x^4 + y^4 = z^2$, amiből (a SzAT szerint, a kitevőket nézve) $p^2 \mid z$, és
 $$\left(\frac{x}{p}\right)^4 + \left(\frac{y}{p}\right)^4 = \left(\frac{z}{p^2}\right)^2$$
-egy kisebb $z$-jű megoldás volna. Tehát $(x, y) = 1$. Ebből $(x, z) = (y, z) = 1$ is következik: ha $p \mid x$ és $p \mid z$, akkor $p \mid z^2 - x^4 = y^4$, így $p \mid y$.
+egy kisebb $z$-jű megoldás volna. Tehát $(x, y) = 1$.
 
-**(b) $z$ páratlan.** Ha $z$ páros volna, akkor $(x, z) = (y, z) = 1$ miatt $x$ és $y$ páratlan, és $x^4 + y^4 \equiv 1 + 1 = 2 \pmod 4$, holott $z^2 \equiv 0 \pmod 4$ — ellentmondás. Tehát $z$ páratlan, és ekkor $x$ és $y$ közül pontosan az egyik páros; mondjuk **$x$ páros, $y$ páratlan**.
+**(b) Az első pitagoraszi hármas.** Mivel $(x^2)^2 + (y^2)^2 = z^2$ és $(x^2, y^2) = 1$, az $(x^2, y^2, z)$ primitív pitagoraszi számhármas. A 11.1. Tétel szerint $x^2$ és $y^2$ közül az egyik páros, a másik páratlan; legyen **$x$ páros, $y$ páratlan**. Ekkor vannak olyan $u > v$ relatív prím pozitív egészek, amelyekre
+$$x^2 = 2uv, \qquad y^2 = u^2 - v^2, \qquad z = u^2 + v^2.$$
 
-**(c) Szorzattá alakítás.** Átrendezve
-$$x^4 = z^2 - y^4 = (z - y^2)(z + y^2).$$
-A jobb oldalon mindkét tényező páros ($z$ és $y$ páratlan), és pozitív ($z > y^2$, mert $z^2 > y^4$). Ha volna $2$-nél nagyobb közös osztójuk — vagyis egy páratlan prím vagy a $4$ —, akkor az osztaná az összegüket, $2z$-t, és a különbségüket, $2y^2$-et is; páratlan $p$ prím esetén $p \mid z$ és $p \mid y$, a $4$ esetén $2 \mid z$ adódna, mindkettő lehetetlen. Így **a két tényező legnagyobb közös osztója $2$**: $z - y^2 = 2A$, $z + y^2 = 2B$, ahol $(A, B) = 1$. Mivel $x$ páros, $x = 2x_1$, és $16x_1^4 = 4AB$, azaz $AB = 4x_1^4$. A relatív prím $A$, $B$ közül az egyik páratlan; a lemma gondolatmenete (a prímkitevőket vizsgálva) szerint a páratlan tényező negyedik hatvány, a páros pedig egy negyedik hatvány $4$-szerese. Ez kétféleképpen valósulhat meg.
+**(c) A második pitagoraszi hármas.** A középső egyenlőség szerint $v^2 + y^2 = u^2$, és $(u, v) = 1$ miatt $(v, y, u)$ is primitív pitagoraszi számhármas, amelyben $y$ páratlan, tehát $v$ a páros befogó. Újra a 11.1. Tételt alkalmazva vannak olyan $r > s$ relatív prím pozitív egészek, amelyekre
+$$v = 2rs, \qquad u = r^2 + s^2.$$
 
-**Első eset:** $z - y^2 = 2a^4$, $z + y^2 = 8b^4$ alkalmas $a, b$ pozitív egészekkel, ahol $a$ páratlan. Ekkor kivonva $2y^2 = 8b^4 - 2a^4$, azaz
-$$y^2 = 4b^4 - a^4 \equiv -1 \pmod 4,$$
-hiszen $a$ páratlan, így $a^4 \equiv 1 \pmod 4$. Ez lehetetlen, mert egy négyzetszám maradéka modulo $4$ csak $0$ vagy $1$ lehet.
-
-**Második eset:** $z - y^2 = 8a^4$, $z + y^2 = 2b^4$ alkalmas $a, b$ pozitív egészekkel, ahol $b$ páratlan. Ekkor $y^2 = b^4 - 4a^4$, azaz
-$$4a^4 = b^4 - y^2 = (b^2 - y)(b^2 + y).$$
-A két tényező pozitív ($y^2 < b^4$) és páros ($b, y$ páratlan), tehát $2$ közös osztójuk. Ha $2$-nél nagyobb közös osztójuk volna — egy páratlan $p$ prím vagy a $4$ —, akkor az osztaná a különbségüket, $2y$-t, és az összegüket, $2b^2$-et is. A $4$ esetén $y$ páros volna, ami nem igaz; egy páratlan $p$ esetén pedig $p \mid y$ és $p \mid b$, és ekkor $z = 2b^4 - y^2$ miatt $p \mid (y, z)$ — amit kizártunk. Így, mint az előbb, $b^2 - y = 2C$, $b^2 + y = 2D$, $(C, D) = 1$, és $4a^4 = 4CD$, azaz $CD = a^4$. A lemma negyedik hatványokra vonatkozó változata szerint $C = c^4$, $D = d^4$ alkalmas $c, d$ pozitív egészekkel, és
-$$c^4 + d^4 = C + D = b^2.$$
-Ezzel az eredeti egyenlethez hasonlót kaptunk, a $(c, d, b)$ megoldást. Végül $b < z$: valóban, $y^4 < z^2$ miatt $y^2 < z$, és $z + y^2 = 2b^4$ miatt $2b^4 < 2z$, így $b \le b^4 < z$. Ez ellentmond $z$ minimalitásának. $\blacksquare$
+**(d) A leszállás.** Az előzőeket $x^2 = 2uv$-be írva $x^2 = 4rs(r^2 + s^2)$, azaz
+$$\left(\frac{x}{2}\right)^2 = r \cdot s \cdot (r^2 + s^2).$$
+Itt $r$, $s$ és $r^2 + s^2$ páronként relatív prímek ($(r, s) = 1$, és ha egy $p$ prím osztaná $r$-et és $r^2 + s^2$-et, akkor $s$-et is; $s$-re ugyanígy). Szorzatuk négyzetszám, így a 11. fejezet lemmája szerint (kétszer alkalmazva) mindhárom négyzetszám:
+$$r = c^2, \qquad s = d^2, \qquad r^2 + s^2 = b^2$$
+alkalmas $b, c, d$ pozitív egészekkel. Ezekre
+$$c^4 + d^4 = r^2 + s^2 = b^2,$$
+tehát $(c, d, b)$ is az eredeti egyenlet megoldása. Végül
+$$b \le b^2 = r^2 + s^2 = u < u^2 + v^2 = z,$$
+ami ellentmond $z$ minimalitásának. $\blacksquare$
 
 **Egyéb részeredmények.** Az $n = 3$ esetet Euler (1770, egy később kijavított hiánnyal), az $n = 5$ esetet Dirichlet és Legendre (1825), az $n = 7$ esetet Lamé (1839) igazolta. Ernst Kummer 1847-ben az úgynevezett reguláris prímekre bizonyította a sejtést — ehhez éppen a 4. fejezetben látott jelenséget, az egyértelmű faktorizáció hiányát kellett leküzdenie.
 
@@ -1591,7 +1591,7 @@ A Fermat-sejtést Andrew Wilesnak sikerült bebizonyítania. A bizonyításon h�
 
 Egy legenda szerint Paul Friedrich Wolfskehl német matematikus életét a Fermat-sejtés mentette meg. Szerelmi csalódás érte, ezért elhatározta, hogy pontban éjfélkor véget vet életének. Hogy addig gyorsabban teljen az idő, a könyvtárában lévő matematikai könyveket és cikkeket olvasgatta, és a kezébe akadt Kummer írása, amely egy hibát mutatott ki Cauchy és Lamé Fermat-sejtésre adott bizonyítási kísérletében. Wolfskehl hajnalig próbálta kijavítani a hibás bizonyítást — és reggelre visszanyerte az életkedvét. Végrendeletében $100\,000$ márka jutalmat ajánlott fel annak, aki bebizonyítja a tételt; a díjat (inflációtól megtépázott összegben) 1997-ben Wiles vehette át.
 
-1994. április 1-jén a matematikusok között körbejárt egy e-mail, amely bejelentette, hogy Noam Elkies, a Harvard Egyetem professzora igen nagy számokból álló ellenpéldát talált a sejtésre. Sok matematikus nem figyelt a dátumra, és továbbküldte kollégáinak a szakszövegnek álcázott tréfát.
+1994\. április 1-jén a matematikusok között körbejárt egy e-mail, amely bejelentette, hogy Noam Elkies, a Harvard Egyetem professzora igen nagy számokból álló ellenpéldát talált a sejtésre. Sok matematikus nem figyelt a dátumra, és továbbküldte kollégáinak a szakszövegnek álcázott tréfát.
 
 ## A III. rész összefoglalása
 
@@ -3019,13 +3019,11 @@ $$\prod_{p \le n} p = \prod_{p \le n - 1} p < 4^{n-1} < 4^n.$$
 $$\prod_{p \le 2k+1} p = \left(\prod_{p \le k + 1} p\right)\left(\prod_{k + 2 \le p \le 2k + 1} p\right). \qquad (25.1)$$
 Az indukciós feltevés szerint (mivel $k + 1 < 2k + 1$) az első zárójelben álló szorzat kisebb, mint $4^{k+1}$. A második zárójelben álló prímek mind osztói a
 $$(k + 2)(k + 3)\cdots(2k + 1) = \frac{(2k + 1)!}{(k + 1)!} = k!\binom{2k + 1}{k}$$
-számnak. Mivel ezek a prímek nagyobbak $k$-nál, relatív prímek $k!$-hoz, így (Eukleidész I. tétele szerint) osztói $\binom{2k+1}{k}$-nak; különböző prímek lévén a szorzatuk is osztója. Becsüljük tehát $\binom{2k+1}{k}$-t:
-$$\binom{2k + 1}{k} = \frac{(2k+1)!}{k!\,(k+1)!} = \frac{(2 \cdot 4 \cdots 2k)\cdot(3 \cdot 5 \cdots (2k + 1))}{k!\,(k+1)!} = \frac{2^k \cdot 3 \cdot 5 \cdots (2k + 1)}{2 \cdot 3 \cdots (k + 1)} < \frac{2^k \cdot 4 \cdot 6 \cdots (2k + 2)}{2 \cdot 3 \cdots (k + 1)} = 2^k \cdot 2^k = 4^k.$$
-(A harmadik lépésben $2 \cdot 4 \cdots 2k = 2^k k!$-sal egyszerűsítettünk, a negyedikben a páratlan tényezőket eggyel nagyobbra cseréltük, végül $4 \cdot 6 \cdots (2k + 2) = 2^k \cdot 2 \cdot 3 \cdots (k+1)$.) Így (25.1) alapján
+számnak. Mivel ezek a prímek nagyobbak $k$-nál, relatív prímek $k!$-hoz, így (Eukleidész I. tétele szerint) osztói $\binom{2k+1}{k}$-nak; különböző prímek lévén a szorzatuk is osztója. Becsüljük tehát $\binom{2k+1}{k}$-t! Az $(1 + 1)^{2k+1} = 2^{2k+1}$ binomiális kifejtésében a $\binom{2k+1}{k}$ és a vele egyenlő $\binom{2k+1}{k+1}$ is szerepel, ezért
+$$2\binom{2k + 1}{k} = \binom{2k+1}{k} + \binom{2k+1}{k+1} \le 2^{2k+1}, \qquad \text{azaz} \qquad \binom{2k + 1}{k} \le 4^k.$$
+Így (25.1) alapján
 $$\prod_{p \le 2k + 1} p < 4^{k+1} \cdot 4^k = 4^{2k + 1},$$
 ami éppen a bizonyítandó állítás. $\blacksquare$
-
-(Ugyanez a becslés rövidebben is megkapható: $\binom{2k+1}{k} = \binom{2k+1}{k+1}$, és ez a két tag szerepel az $(1 + 1)^{2k+1} = 2^{2k+1}$ binomiális kifejtésében, így $2\binom{2k+1}{k} \le 2^{2k+1}$, azaz $\binom{2k+1}{k} \le 4^k$.)
 
 *A 25.1. Tétel felső becslésének bizonyítása (Erdős és Kalmár).* A 25.5. Tétel szerint
 $$4^x > \prod_{\sqrt{x} < p \le x} p \ge \left(\sqrt{x}\right)^{\pi(x) - \pi(\sqrt{x})} \ge \left(\sqrt{x}\right)^{\pi(x) - \sqrt{x}},$$
@@ -3120,7 +3118,7 @@ Megközelítettük tehát, de még nem bizonyítottuk be a híres **ikerprím-se
 
 ## A VIII. rész összefoglalása
 
-- **Csebisev:** $0{,}34\frac{x}{\log x} < \pi(x) < 4\frac{x}{\log x}$. A felső becslés kulcsa (Erdős–Kalmár): $\prod_{p \le x} p < 4^x$, mert a $(k+1, 2k+1]$ intervallum prímjeinek szorzata osztja $\binom{2k+1}{k} < 4^k$-t. Az alsó becslés (Landau): $\binom{2n}{n}$ minden prímhatvány-tényezője legfeljebb $2n$ (Legendre-formula), és $\binom{2n}{n} \ge \frac{4^n}{2n}$.
+- **Csebisev:** $0{,}34\frac{x}{\log x} < \pi(x) < 4\frac{x}{\log x}$. A felső becslés kulcsa (Erdős–Kalmár): $\prod_{p \le x} p < 4^x$, mert a $(k+1, 2k+1]$ intervallum prímjeinek szorzata osztja $\binom{2k+1}{k} \le 4^k$-t. Az alsó becslés (Landau): $\binom{2n}{n}$ minden prímhatvány-tényezője legfeljebb $2n$ (Legendre-formula), és $\binom{2n}{n} \ge \frac{4^n}{2n}$.
 - **Prímszámtétel** (Hadamard, de la Vallée Poussin, 1896): $\pi(x) \sim \frac{x}{\log x}$, $p_n \sim n\log n$; jobb közelítés $\operatorname{Li}(x)$. A Riemann-sejtés a hibatag nagyságrendjéről szól.
 - **Bertrand-posztulátum:** $n$ és $2n$ között mindig van prím. **Dirichlet:** relatív prím $a, b$-re az $a + kb$ sorozatban végtelen sok prím van. **Green–Tao:** tetszőlegesen hosszú számtani sorozatok a prímek között. **Prímhézagok:** $p_{n+1} - p_n \le 246$ végtelen sokszor.
 
