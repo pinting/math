@@ -10,7 +10,9 @@ University mathematics lecture notes, problem sets with solutions, interactive a
 
 ## Build
 
-Install the required dependencies (Arch Linux) and build the PDFs with `make`.
+Install the required dependencies, then build the PDFs with `make`.
+
+**Arch Linux** (`pacman`):
 
 ```bash
 sudo pacman -S \
@@ -25,7 +27,29 @@ sudo pacman -S \
   texlive-fontsextra \
   texlive-science \
   gnu-free-fonts
+```
 
+**Ubuntu / Debian** (`apt`):
+
+```bash
+sudo apt install \
+  make \
+  pandoc \
+  texlive-base \
+  texlive-latex-base \
+  texlive-latex-recommended \
+  texlive-latex-extra \
+  texlive-xetex \
+  texlive-pictures \
+  texlive-fonts-recommended \
+  texlive-fonts-extra \
+  texlive-science \
+  fonts-freefont-otf
+```
+
+**Build:**
+
+```bash
 make                          # Build all PDFs (A4, A5, A6) into out/
 # make a4                     # Render only one paper size (a4, a5 or a6)
 # make render FILE="path.md"  # Render a single Markdown file

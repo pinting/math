@@ -15,11 +15,17 @@ GEOMETRY_a4 ?= a4paper,top=16mm,bottom=18mm,left=16mm,right=16mm,footskip=8mm
 GEOMETRY_a5 ?= a5paper,top=11mm,bottom=13mm,left=11mm,right=11mm,footskip=6mm
 GEOMETRY_a6 ?= a6paper,top=8mm,bottom=9mm,left=8mm,right=8mm,footskip=4.5mm
 
+# Newer FreeFont releases (e.g. on Ubuntu) split accented letters into a base
+# glyph and a combining accent, which breaks searching and copying in the PDF;
+# turning off `ccmp` keeps the precomposed glyphs.
+FONT_OPTIONS := RawFeature=-ccmp
+
 PANDOC_FLAGS = \
   --pdf-engine=$(PDF_ENGINE) \
   --toc --toc-depth=2 -V toc-title=Tartalomjegyzék \
   -V documentclass=extarticle -V fontsize=11pt \
   -V mainfont=FreeSerif -V sansfont=FreeSans -V monofont=FreeMono \
+  -V mainfontoptions=$(FONT_OPTIONS) -V sansfontoptions=$(FONT_OPTIONS) -V monofontoptions=$(FONT_OPTIONS) \
   -V colorlinks=false \
   -H header.tex --lua-filter=extension.lua
 

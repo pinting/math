@@ -1475,9 +1475,7 @@ A független választás elve szerint rögzített $k$ mellett $C_{k-1}\,C_{n-k}$
 
 *A rekurzió.* Számozzuk meg a sokszög csúcsait körbe $1$-től $m$-ig ($m \ge 3$). Az $\{1, m\}$ oldal minden háromszögelésben pontosan egy háromszöghöz tartozik; ennek harmadik csúcsa legyen $k$, ahol $2 \le k \le m - 1$. Ez a háromszög a sokszöget két részre vágja: az $1, 2, \dots, k$ csúcsú $k$-szögre és a $k, k+1, \dots, m$ csúcsú $(m-k+1)$-szögre, amelyeket egymástól függetlenül kell háromszögelni. Ha $k = 2$ (vagy $k = m-1$), az egyik rész egyetlen szakasszá fajul; ezt úgy vehetjük figyelembe, hogy megállapodás szerint $T_2 = 1$. Így
 $$T_m = \sum_{k=2}^{m-1} T_k\,T_{m-k+1}.$$
-Legyen $t_j = T_{j+2}$ ($j \ge 0$), tehát $t_0 = T_2 = 1$. Az $m = n + 2$ helyettesítéssel és $i = k - 2$ jelöléssel
-$$t_n = T_{n+2} = \sum_{i=0}^{n-1} T_{i+2}\,T_{n-i+1} = \sum_{i=0}^{n-1} t_i\,t_{n-1-i} = \sum_{k=1}^{n} t_{k-1}\,t_{n-k}.$$
-Ez éppen a Catalan-rekurzió, tehát a lemma szerint $t_n = C_n$, vagyis $T_n = C_{n-2}$. $\blacksquare$
+Mivel $m - k + 1 = m + 1 - k$, ez a $T_2 = 1$ kezdőértékkel együtt éppen a fenti lemma 4. pontjának rekurziója, tehát $T_n = C_{n-2}$ minden $n \ge 2$-re. $\blacksquare$
 :::
 
 \begin{center}
@@ -2112,7 +2110,7 @@ Az utolsó megfigyelés általános érvényű:
 
 > **Állítás.** Ha a $T$ címkézett fában az $i$ csúcs fokszáma $\deg(i)$, akkor az $i$ szám a $T$ Prüfer-kódjában pontosan $\deg(i) - 1$-szer szerepel.
 
-*Bizonyítás.* Az $i$ szám pontosan akkor kerül be a kódba, amikor egy **szomszédját** tépjük le. Kövessük az $i$ csúcs $\deg(i)$ darab élét az eljárás során. Amíg $i$-nek legalább két éle van, $i$ nem levél, így ha egy élét letépjük, akkor a másik végpontja a letépett levél, és $i$ bekerül a kódba. Az $i$ **utolsó** éle viszont nem ilyen: vagy $i$ maga válik levéllé, és **őt** tépjük le (ekkor a szomszédja kerül a kódba, nem $i$), vagy ez az él az eljárás végén megmaradó él, amely nem kerül a kódba. Így $i$ pontosan $\deg(i) - 1$-szer szerepel. $\blacksquare$
+*Bizonyítás.* Az $i$ szám pontosan akkor kerül be a kódba, amikor egy **szomszédját** tépjük le. Kövessük az $i$ csúcs $\deg(i)$ darab élét az eljárás során. Amíg $i$-nek legalább két éle van, $i$ nem levél, így ha egy élét letépjük, akkor a másik végpontja a letépett levél, és $i$ bekerül a kódba. Az $i$ **utolsó** éle viszont nem ilyen: vagy $i$ maga válik levéllé, és **őt** tépjük le (ekkor a szomszédja kerül a kódba, nem $i$), vagy ez az él az eljárás végén megmaradó él, amely nem kerül a kódba. (Az utolsó él másik végpontját nem téphetjük le $i$ helyett: két szomszédos levél csak a $2$ csúcsú fában van, ott pedig az eljárás már véget ért.) Így $i$ pontosan $\deg(i) - 1$-szer szerepel. $\blacksquare$
 
 Speciálisan: **a levelek pontosan azok a csúcsok, amelyek nem szerepelnek a kódban.**
 
@@ -2200,36 +2198,27 @@ Az előadáson elhangzott, hogy a megfordítás „majdnem” igaz, de kell még
 > $$d_n + d_{n-1} + \dots + d_{n-k+1} \le k(k-1) + \sum_{i=1}^{n-k}\min(d_i, k).$$
 
 ::: kiegeszites
-**Kiegészítés — az Erdős–Gallai-tétel bizonyítása.** A bizonyításban kényelmesebb **csökkenő** sorrendben indexelni: legyen $D_1 \ge D_2 \ge \dots \ge D_n$ (vagyis $D_i = d_{n+1-i}$). Jelölje
-$$L_k(D) = \sum_{i=1}^{k} D_i, \qquad R_k(D) = k(k-1) + \sum_{i=k+1}^{n}\min(D_i, k).$$
-A feltétel: $\sum_i D_i$ páros, és $L_k(D) \le R_k(D)$ minden $k$-ra. Az ilyen sorozatot röviden **EG-sorozatnak** nevezzük.
+**Kiegészítés — az Erdős–Gallai-tétel bizonyítása** (az elégségesség Tripathi, Venugopalan és West gondolatmenete nyomán). A bizonyításban kényelmesebb **csökkenő** sorrendben indexelni: legyen $D_1 \ge D_2 \ge \dots \ge D_n$ (vagyis $D_i = d_{n+1-i}$). A feltétel ekkor: $\sum_i D_i$ páros, és minden $k = 1, \dots, n$ esetén
+$$\sum_{i=1}^{k} D_i \le k(k-1) + \sum_{i=k+1}^{n}\min(D_i, k). \qquad (*)$$
 
-**Szükségesség.** Legyen $G$ egy realizáció, $\deg(v_i) = D_i$, és $S = \{v_1, \dots, v_k\}$. Az $L_k(D)$ összeg az $S$-en belüli éleket kétszer, az $S$-ből kifelé menőket egyszer számolja. Az $S$-en belüli élek száma legfeljebb $\binom{k}{2}$, ez $k(k-1)$-et ad. Egy $v_i \notin S$ csúcs legfeljebb $D_i$ élt küldhet $S$-be, de mivel mindegyik $S$-beli csúcshoz legfeljebb egyet, legfeljebb $k$-t is; így legfeljebb $\min(D_i, k)$-t. Ezért $L_k(D) \le R_k(D)$.
+**Szükségesség.** Legyen $G$ egy realizáció, $\deg(v_i) = D_i$, és $K = \{v_1, \dots, v_k\}$. A bal oldali összeg a $K$-n belüli éleket kétszer, a $K$-ból kifelé menőket egyszer számolja. A $K$-n belüli élek száma legfeljebb $\binom{k}{2}$, ez legfeljebb $k(k-1)$-et ad. Egy $v_i \notin K$ csúcs legfeljebb $D_i$ élt küldhet $K$-ba, de mivel mindegyik $K$-beli csúcshoz legfeljebb egyet, legfeljebb $k$-t is; így legfeljebb $\min(D_i, k)$-t.
 
-**Elégségesség.** Teljes indukció a $\sum_i D_i$ összeg szerint. Ha az összeg $0$, az üres (él nélküli) gráf megfelel. A $0$ tagokat elhagyhatjuk (az $R_k$ összegekhez nem járulnak hozzá, a realizációhoz pedig utólag izolált csúcsokként hozzávehetők), tehát feltehetjük, hogy minden $D_i \ge 1$. A $k = 1$ feltétel szerint $D_1 \le \sum_{i \ge 2}\min(D_i, 1) = n - 1$.
+**Elégségesség.** Az él nélküli gráfból indulva, lépésenként építjük fel a realizációt. Közben mindig olyan egyszerű gráfunk van a $v_1, \dots, v_n$ csúcsokon, amelyben $\deg(v_i) \le D_i$ minden $i$-re. A csúcsokat sorban elégítjük ki: legyen $r$ a legkisebb index, amelyre $\deg(v_r) < D_r$, tehát $v_1, \dots, v_{r-1}$ már „kész”. (Ha nincs ilyen $r$, megvan a realizáció.) A $D_r - \deg(v_r)$ számot $v_r$ **hiányának** nevezzük, az utána következő csúcsok halmazát pedig $S = \{v_{r+1}, \dots, v_n\}$ jelöli. Végig ügyelünk arra, hogy **$S$-en belül ne legyen él**; ez kezdetben igaz, és $r$ növelésekor igaz marad, mert $S$ csak szűkül.
 
-Legyen $m = D_1$, és $t$ a legnagyobb olyan index, amelyre $D_1 = D_2 = \dots = D_t$; ha ez $t = n$ volna (minden tag egyenlő), legyen $t = n - 1$. Így $1 \le t \le n - 1$, $D_1 = \dots = D_t = m$, és vagy $D_t > D_{t+1}$, vagy $t = n - 1$. Képezzük az $E$ sorozatot: $E_t = D_t - 1$, $E_n = D_n - 1$, a többi tag változatlan. Az $E$ sorozat nemnegatív, csökkenő (a $t$-edik tag csökkentése nem rontja el a sorrendet, mert $D_t > D_{t+1}$ vagy $t + 1 = n$), és összege $\sum D_i - 2$, páros.
+Megmutatjuk, hogy amíg $v_r$ hiánya pozitív, addig **csökkenthető úgy, hogy a kész csúcsok foka nem változik**, a többi csúcs foka nem lépi túl az igényét, és $S$-en belül nem keletkezik él. Ebből a tétel következik: véges sok lépés után minden csúcs kész.
 
-**1. lépés: $E$ is EG-sorozat.** Három esetet vizsgálunk.
+Előbb egy észrevétel. Ha $i < r$, akkor $\deg(v_i) = D_i \ge D_r > \deg(v_r)$, vagyis $v_i$-nek több szomszédja van, mint $v_r$-nek. Ezért **van $v_i$-nek olyan $u \ne v_r$ szomszédja, amely nem szomszédja $v_r$-nek** (ha $v_i$ és $v_r$ szomszédosak, egymást mindkét oldalon elhagyva a számok viszonya nem változik). Jelöljük ezt $u_i$-vel. Ha az $u_iv_i$ élt az $u_iv_r$ élre cseréljük, akkor $u_i$ foka nem változik, $v_r$ foka $1$-gyel nő, $v_i$ foka pedig $1$-gyel csökken — ezt a hiányzó egyet kell $v_i$-nek visszaadni. Minden alábbi eset azt feltételezi, hogy az előzők nem állnak fenn.
 
-- *$t \le k \le n - 1$.* Ekkor $L_k(E) = L_k(D) - 1$. Az $R_k$ összegben csak az $i = n$ tag változhat, legfeljebb $1$-gyel, így $R_k(E) \ge R_k(D) - 1 \ge L_k(D) - 1 = L_k(E)$.
-- *$k = n$.* $L_n(E) = L_n(D) - 2 \le R_n(D) = n(n-1) = R_n(E)$.
-- *$1 \le k < t$.* Ekkor $L_k(E) = L_k(D) = km$.
-  - Ha $m \le k - 1$: $km \le k(k-1) \le R_k(E)$.
-  - Ha $m = k$: elég, hogy $\sum_{i > k}\min(E_i, k) \ge k$. Ha $t \ge k + 2$, ezt már az $E_{k+1} = m = k$ tag biztosítja. Ha $t = k + 1$, az $E_t = k - 1$ tag $k - 1$-et ad, és kell még legalább $1$: ha van $t < i < n$ index, az $E_i = D_i \ge 1$ tag megadja; ha nincs, akkor $n = k + 2$, és az $E_n = D_n - 1$ tag kell, hogy pozitív legyen. Ha pedig $D_n = 1$ volna, a sorozat $(k, \dots, k, 1)$ lenne $k + 1$ darab $k$-val, összege $k(k+1) + 1$ páratlan — ez kizárt.
-  - Ha $m \ge k + 1$: az $E_t = m - 1 \ge k$ tag miatt $\min(E_t, k) = k = \min(D_t, k)$, tehát $R_k$-ban csak az $i = n$ tag változhat, és az is csak akkor (pontosan $1$-gyel csökken), ha $D_n \le k$. Ha $D_n > k$, akkor $R_k(E) = R_k(D) \ge L_k(E)$. Ha $D_n \le k$, megmutatjuk, hogy $L_k(D) < R_k(D)$, és ekkor $L_k(E) = L_k(D) \le R_k(D) - 1 = R_k(E)$.
+- **0. eset: van olyan $v_k$, amely nem szomszédja $v_r$-nek, és $\deg(v_k) < D_k$ ($k \ne r$).** Kössük össze $v_r$-rel.
+- **1. eset: valamelyik $i < r$-re $v_i$ nem szomszédja $v_r$-nek.** Cseréljük az $u_iv_i$ élt az $u_iv_r$ élre, és húzzuk be a $v_iv_r$ élt is. Ezzel $v_i$ foka helyreáll, $v_r$ foka pedig $2$-vel nő; ez jó, ha $v_r$ hiánya legalább $2$. Ha a hiány csak $1$, akkor $\sum_i D_i$ és $\sum_i \deg(v_i)$ párossága miatt van még egy $v_k$ csúcs, amelyre $\deg(v_k) < D_k$; ez $S$-ben van, és a 0. eset kizárása miatt szomszédja $v_r$-nek (tehát $v_k \ne u_i$). Ekkor a csere mellett a $v_rv_k$ élt is töröljük: $v_r$ foka összesen $1$-gyel nő.
+- **2. eset: van olyan $v_k \in S$, amelyre $\deg(v_k) < \min(r, D_k)$.** A 0. eset kizárása miatt $v_k$ szomszédja $v_r$-nek. Mivel $v_k$-nak $r$-nél kevesebb szomszédja van, van olyan $i < r$, hogy $v_i$ nem szomszédja $v_k$-nak. Cseréljük az $u_iv_i$ élt az $u_iv_r$ élre, és húzzuk be a $v_iv_k$ élt ($v_k \ne u_i$, mert $v_k$ szomszédja $v_r$-nek).
+- **3. eset: valamely $i < j < r$-re $v_i$ és $v_j$ nem szomszédosak.** Az 1. eset kizárása miatt $v_1, \dots, v_{r-1}$ mind szomszédja $v_r$-nek, tehát $u_i, u_j \in S$. Cseréljük az $u_iv_i$ élt az $u_iv_r$ élre, töröljük az $u_jv_j$ élt, és húzzuk be a $v_iv_j$ élt. Így $v_i$ és $v_j$ foka nem változik, $v_r$ foka $1$-gyel nő, $u_j$ foka $1$-gyel csökken (akkor is, ha $u_i = u_j$).
 
-    Tegyük fel indirekten, hogy $L_k(D) = R_k(D)$. A $D_{k+1} = \dots = D_t = m \ge k + 1$ tagok egyenként $k$-t adnak $R_k(D)$-hez, így
-    $$km = k(k-1) + (t-k)k + \sum_{i>t}\min(D_i, k), \quad \text{azaz} \quad \sum_{i>t}\min(D_i, k) = k(m - t + 1).$$
-    Minden $i > t$-re $\min(D_i, t) \le \frac{t}{k}\min(D_i, k)$ (ha $D_i \le k$, a bal oldal $D_i$, ha $D_i > k$, legfeljebb $t = \frac{t}{k}\cdot k$), és az $i = n$ indexre szigorú egyenlőtlenség áll, mert ott $\min(D_n, t) = D_n < \frac{t}{k}D_n$. Így
-    $$R_t(D) = t(t-1) + \sum_{i>t}\min(D_i, t) < t(t-1) + \frac{t}{k}\cdot k(m - t + 1) = tm = L_t(D),$$
-    ami ellentmond annak, hogy $D$ EG-sorozat.
+Minden új él legalább egyik végpontja $v_1, \dots, v_r$ közül való, tehát $S$-en belül valóban nem keletkezik él.
 
-**2. lépés: $D$ realizálása.** Az indukciós feltevés szerint van olyan $G'$ egyszerű gráf, amelyben $\deg(v_i) = E_i$. Ha $v_t$ és $v_n$ nem szomszédos $G'$-ben, kössük össze őket: a kapott gráf $D$-t realizálja.
-
-Ha szomszédosak, „cserélgetünk”. A $v_t$ csúcsnak $v_n$-en kívül $E_t - 1 = m - 2$ szomszédja van, ami kevesebb, mint a $v_t$-n és $v_n$-en kívüli csúcsok száma, $n - 2$ (hiszen $m \le n - 1$). Van tehát olyan $x \ne v_t, v_n$ csúcs, amely nem szomszédja $v_t$-nek; $x = v_i$ valamilyen $i \notin \{t, n\}$ indexszel, így $\deg_{G'}(x) = D_i \ge D_n$. A $v_n$ csúcsnak $D_n - 1$ szomszédja van, köztük $v_t$, amely nem szomszédja $x$-nek; így $x$ és $v_n$ közös szomszédainak száma legfeljebb $D_n - 2$. Ezért $x$-nek a legalább $D_n$ szomszédja között van olyan $y$, amely nem szomszédja $v_n$-nek, és $y \ne v_n$ (legfeljebb $D_n - 2$ közös szomszéd, és legfeljebb maga $v_n$ esik ki). Mivel $v_t$ nem szomszédja $x$-nek, $y \ne v_t$.
-
-Töröljük az $xy$ élt, és vegyük hozzá a $v_tx$ és $v_ny$ éleket (ezek eddig nem voltak élek). Az $x$ és $y$ foka nem változik, $v_t$ és $v_n$ foka $1$-gyel nő. Az így kapott egyszerű gráf $D$-t realizálja. $\blacksquare$
+**Ha egyik eset sem áll fenn**, akkor $v_1, \dots, v_r$ páronként szomszédosak (1. és 3. eset). Egy $v_k \in S$ csúcsnak csak $v_1, \dots, v_r$ között lehet szomszédja, ezért $\deg(v_k) \le \min(r, D_k)$, a 2. eset kizárása miatt pedig itt egyenlőség áll. A $v_1, \dots, v_r$ csúcsok fokszámösszege tehát
+$$\sum_{i=1}^{r}\deg(v_i) = r(r-1) + \sum_{k=r+1}^{n}\min(D_k, r) \ge \sum_{i=1}^{r} D_i$$
+a $k = r$-re felírt $(*)$ feltétel szerint. Ez ellentmond annak, hogy $\deg(v_i) \le D_i$ minden $i$-re és $\deg(v_r) < D_r$. Amíg tehát $v_r$ hiánya pozitív, valamelyik eset mindig fennáll. $\blacksquare$
 :::
 
 ### A Havel–Hakimi-algoritmus
@@ -2747,29 +2736,29 @@ Meglepő és mély tény, hogy ezen a két triviális eseten kívül **nincs má
 > $$\chi(G) \le \Delta(G).$$
 
 ::: kiegeszites
-**Kiegészítés — a Brooks-tétel bizonyítása** (Lovász László 1975-ös gondolatmenete). A mohó színezésnél a csúcsok sorrendje tetszőleges volt, és a legrosszabb esetben $\Delta + 1$ szín kellett. A bizonyítás kulcsa, hogy a sorrendet **a gráf szerkezetéhez igazítva** választjuk meg úgy, hogy egyik csúcs se lássa „maga előtt” mind a $\Delta$ szomszédját kiszínezve. Legyen $\Delta = \Delta(G)$.
+**Kiegészítés — a Brooks-tétel bizonyítása** (Mariusz Zając gondolatmenete nyomán). A mohó színezésnél a csúcsok sorrendje tetszőleges volt, és a legrosszabb esetben $\Delta + 1$ szín kellett. A bizonyítás kulcsa, hogy a sorrendet **a gráf szerkezetéhez igazítva** választjuk meg úgy, hogy egyik csúcs se lássa „maga előtt” mind a $\Delta$ szomszédját különböző színekkel kiszínezve. Legyen $\Delta = \Delta(G)$.
 
 *A kis esetek.* Ha $\Delta \le 2$, akkor az összefüggő $G$ egy út vagy egy kör (a $2$-reguláris gráfokról a 29. szakaszban mondottak szerint). $\Delta = 0$ esetén $G = K_1$, $\Delta = 1$ esetén $G = K_2$ — mindkettő teljes gráf, ezeket kizártuk. $\Delta = 2$ esetén $G$ egy legalább $3$ csúcsú út vagy páros kör (a páratlan kört kizártuk), ezek $2 = \Delta$ színnel színezhetők. A továbbiakban $\Delta \ge 3$.
 
-**Segédállítás (fa-sorrend).** *Legyen $H$ összefüggő gráf, amelyben minden fok legfeljebb $\Delta$, és $r$ egy csúcsa. Rendezzük $H$ csúcsait egy $r$ gyökerű feszítőfa szerint a gyökértől mért (fabeli) távolság csökkenő sorrendjében; $r$ kerüljön utoljára. Ekkor a mohó színezés minden $r$-től különböző csúcsot a $\{1, \dots, \Delta\}$ színek valamelyikével színez.*
+**Állítás.** *Legyen $d \ge 3$, és $G$ olyan egyszerű gráf, amelyben minden fok legfeljebb $d$, és amely nem tartalmaz $K_{d+1}$ részgráfot. Ekkor $G$ kiszínezhető $d$ színnel.*
 
-*Bizonyítás.* Egy $w \ne r$ csúcs szülője a fában közelebb van a gyökérhez, tehát a sorrendben $w$ után jön. Így $w$-nek legfeljebb $\deg(w) - 1 \le \Delta - 1$ szomszédja van kiszínezve, amikor rá kerül a sor, és a $\Delta$ szín közül legalább egy szabad. $\blacksquare$
+Ebből a tétel $d = \Delta$-val következik: ha az összefüggő $G$ tartalmazna egy $K_{\Delta+1}$-et, akkor annak minden csúcsa már a $K_{\Delta+1}$-en belül elérné a $\Delta$ fokot, így nem vezetne belőle ki él, vagyis $G = K_{\Delta+1}$ volna, amit kizártunk.
 
-**1. eset: $G$ nem $\Delta$-reguláris.** Van olyan $r$ csúcs, amelyre $\deg(r) \le \Delta - 1$. A segédállítás szerinti sorrendben a mohó színezés minden $r$-től különböző csúcsnak talál színt $\{1, \dots, \Delta\}$-ből, és $r$-nek is, hiszen neki összesen is legfeljebb $\Delta - 1$ szomszédja van. Tehát $\chi(G) \le \Delta$.
+*Az állítás bizonyítása.* Teljes indukció a csúcsok száma szerint; egy csúcsra nyilvánvaló. Ha $G$ nem összefüggő, a komponensei külön-külön színezhetők az indukciós feltevés szerint, tehát feltehető, hogy $G$ összefüggő. Végig a következő egyszerű **alapelvet** használjuk, amikor a csúcsokat sorban, egyenként színezzük:
 
-**2. eset: $G$ $\Delta$-reguláris, és van elvágó csúcsa** (olyan $x$ csúcs, amelynek törlésével a gráf szétesik). Legyen $C$ a $G - x$ egyik komponense, $G_1$ a $C \cup \{x\}$ által feszített részgráf, $G_2$ pedig a $G - C$ gráf. Mindkettő összefüggő, a fokok legfeljebb $\Delta$-k, és $x$ foka mindkettőben kisebb $\Delta$-nál, hiszen $x$-nek mindkét oldalon van szomszédja. Az 1. eset gondolatmenete (amely csak ennyit használt) szerint $G_1$ és $G_2$ is színezhető $\Delta$ színnel. A $G_2$ színezésében a színeket átnevezve elérhetjük, hogy $x$ ugyanazt a színt kapja, mint $G_1$-ben; a két színezés együtt $G$ jó színezése, mert $G_1 - x$ és $G_2 - x$ között nem fut él.
+*Ha egy csúcs színezésekor van még színezetlen szomszédja, vagy van két azonos színű szomszédja, akkor a szomszédai legfeljebb $d - 1$ színt foglalnak le, tehát jut neki szín a $d$ közül.*
 
-**3. eset: $G$ $\Delta$-reguláris ($\Delta \ge 3$), és nincs elvágó csúcsa (2-szeresen összefüggő).** Megmutatjuk, hogy van olyan $v$ csúcs és annak két **nem szomszédos** $x, y$ szomszédja, hogy $G - \{x, y\}$ összefüggő. Ebből a tétel így következik: a sorrend legyen $v_1 = x$, $v_2 = y$, utánuk a $G - \{x, y\}$ csúcsai egy $v$ gyökerű feszítőfa szerint, a segédállításban leírt módon, $v_n = v$-vel a végén. Az $x$ és az $y$ is az $1$-es színt kapja (nem szomszédosak). A közbülső csúcsoknak a segédállítás szerint jut szín. Végül $v$-nek $\Delta$ szomszédja van, de közülük $x$ és $y$ azonos színű, így a szomszédai legfeljebb $\Delta - 1$ színt foglalnak, és $v$ is kap színt a $\{1, \dots, \Delta\}$ halmazból.
+**1. eset: van $d$-nél kisebb fokú $r$ csúcs.** Színezzük a csúcsokat egy $r$ gyökerű feszítőfa szerint, a gyökértől mért (fabeli) távolság csökkenő sorrendjében; $r$ kerül sorra utoljára. Minden $r$-től különböző csúcsnak a fabeli szülője még színezetlen, amikor sorra kerül, ezért az alapelv szerint jut neki szín. Végül $r$-nek összesen is legfeljebb $d - 1$ szomszédja van, így neki is.
 
-*A megfelelő $v, x, y$ létezése.* Két esetet különböztetünk meg.
+**2. eset: $G$ $d$-reguláris.** Ekkor $G$ nem teljes gráf (egy $d$-reguláris teljes gráf éppen $K_{d+1}$), ezért van két nem szomszédos csúcsa. Egy ilyen csúcspár közötti legrövidebb út első három csúcsa legyen $v_1, v_2, v_3$; ekkor $v_1$ és $v_3$ nem szomszédos. Hosszabbítsuk a $v_1v_2v_3$ utat a $v_3$ felőli végén, amíg csak lehet. A kapott $v_1v_2 \dots v_r$ út már nem hosszabbítható, tehát **$v_r$ minden szomszédja az úton van**.
 
-- *Ha $G$ 3-szorosan összefüggő* (két csúcs törlésével sem esik szét): mivel $G$ nem teljes gráf, van két nem szomszédos csúcsa; tekintsük közöttük egy legrövidebb utat, és legyen $x, v, y$ az út első három csúcsa. Az $x$ és az $y$ nem szomszédos (különben rövidebb út volna), és $G - \{x, y\}$ összefüggő.
-- *Ha $G$ nem 3-szorosan összefüggő*, van két csúcs, $v$ és $w$, amelyek együttes törlésével a gráf szétesik; ekkor $G - v$ összefüggő, de $w$ elvágó csúcsa. Használjuk a **blokkok** fogalmát: egy összefüggő gráf blokkjai a maximális elvágó csúcs nélküli részgráfjai; két blokk legfeljebb egy (elvágó) csúcsban metszi egymást, és a blokkok az elvágó csúcsokon keresztül fa-szerkezetben kapcsolódnak. Mivel $G - v$-nek van elvágó csúcsa, legalább két blokkja van, így legalább két **levélblokkja** is ($B_1$ és $B_2$), amelyek csak egy-egy elvágó csúcsot tartalmaznak, $c_1$-et, illetve $c_2$-t.
-  - A $v$-nek van szomszédja $B_1 - c_1$-ben: különben $c_1$ a $G$-ben is elválasztaná $B_1 - c_1$-et a többi csúcstól, de $G$-nek nincs elvágó csúcsa. Legyen $x$ egy ilyen szomszéd, és ugyanígy $y$ egy szomszédja $B_2 - c_2$-ben.
-  - Az $x$ és az $y$ nem szomszédos: egy él egyetlen blokkban fekszik, $x$ viszont csak $B_1$-hez, $y$ csak $B_2$-höz tartozik.
-  - $G - \{x, y\}$ összefüggő. A $B_1$ blokk legalább $3$ csúcsú: ha csak a $c_1x$ élből állna, $x$-nek $c_1$-en és esetleg $v$-n kívül nem volna szomszédja, de $\deg x = \Delta \ge 3$. Egy legalább $3$ csúcsú, elvágó csúcs nélküli gráfból egy csúcsot törölve összefüggő gráf marad, így $B_1 - x$ összefüggő és tartalmazza $c_1$-et; ugyanígy $B_2 - y$. A többi blokk érintetlen, ezért a blokkok fa-szerkezete miatt $G - \{v, x, y\}$ összefüggő. Végül $v$-nek $\Delta \ge 3$ szomszédja van, köztük $x$-en és $y$-on kívül is legalább egy, így $v$ is kapcsolódik a többihez.
+*(A) Az út $G$ minden csúcsát tartalmazza.* A $v_2$ csúcs foka $d \ge 3$, tehát van $v_1$-en és $v_3$-on kívül is szomszédja: egy $v_j$, ahol $j \ge 4$. Kapja $v_1$ és $v_3$ is az $1$-es színt (nem szomszédosak), majd színezzünk ebben a sorrendben:
+$$v_4, v_5, \dots, v_{j-1}, \qquad v_r, v_{r-1}, \dots, v_{j+1}, v_j, \qquad v_2.$$
+Az első csoportban minden csúcsnak színezetlen még az úton utána következő szomszédja, a második csoportban $v_r, \dots, v_{j+1}$ mindegyikének az úton előtte álló szomszédja, $v_j$-nek pedig a $v_2$ szomszédja. Végül $v_2$-nek van két azonos színű szomszédja, $v_1$ és $v_3$. Az alapelv szerint tehát mindegyik csúcsnak jut szín.
 
-Ezzel mindhárom esetben $\chi(G) \le \Delta$. $\blacksquare$
+*(B) Az út nem tartalmazza $G$ minden csúcsát.* Legyen $v_j$ a $v_r$ legkisebb indexű szomszédja. Ekkor $C = v_jv_{j+1} \dots v_rv_j$ kör (legalább $d + 1 \ge 4$ csúcsú), és $v_r$ minden szomszédja $C$-n van. A $C$ nem tartalmaz minden csúcsot, és $G$ összefüggő, így $C$ valamelyik csúcsának van $C$-n kívüli szomszédja; $v_r$-nek viszont nincs. A körön körbehaladva ezért találunk két **szomszédos** csúcsot, $u$-t és $u'$-t úgy, hogy $u$-nak van egy $C$-n kívüli $w$ szomszédja, $u'$-nek pedig nincs $C$-n kívüli szomszédja.
+
+A $C$ csúcsainak törlésével kapott gráf az indukciós feltevés szerint kiszínezhető $d$ színnel. Kapja $u'$ a $w$ színét: ez megengedett, mert $u'$ minden szomszédja a még színezetlen $C$-n van. Innen haladjunk végig a körön $u'$-ből az $u$-val **ellentétes** irányba, és sorban színezzük a csúcsokat; így $u$ marad utoljára. Minden $u$ előtti csúcsnak színezetlen még a körön utána következő szomszédja, $u$-nak pedig van két azonos színű szomszédja, $w$ és $u'$. Az alapelv szerint mindegyiknek jut szín. $\blacksquare$
 :::
 
 ### Színosztályok és független halmazok
@@ -4239,7 +4228,7 @@ Ekkor viszont
 $$|X| = |T'| + 1 = |T| + 1 > |T| = |N(X)|,$$
 ami ellentmond a Hall-feltételnek. Tehát ha már nincs javító út, akkor minden $A$-beli csúcs fedett: az algoritmus $A$-t fedő párosítást talált. $\blacksquare$
 
-A bizonyításból az is kiderül, hogy **egy párosítás pontosan akkor maximális, ha nincs hozzá javító út** — ez páros gráfokban a maximális párosítás keresésének alapja (magyar módszer, Kőnig Dénes és Egerváry Jenő nyomán). Sőt, ha már nincs javító út, ugyanez az ábra a következő szakaszban közvetlenül elvezet Kőnig $\nu = \tau$ tételének bizonyításához is.
+Az algoritmus akkor is használható, ha a Hall-feltétel nem teljesül: páros gráfban **egy párosítás pontosan akkor maximális, ha nincs hozzá javító út** — ez a maximális párosítás keresésének alapja (magyar módszer, Kőnig Dénes és Egerváry Jenő nyomán). Az egyik irányt már láttuk: ha van javító út, a párosítás növelhető. A másik irány a fenti bizonyításból önmagában csak a Hall-feltétel mellett következik; általában a 48. szakaszban, Kőnig $\nu = \tau$ tételének 1. bizonyításában igazoljuk, ugyanezzel az ábrával: ha nincs javító út, akkor van a párosítással azonos méretű lefogó csúcshalmaz, így nagyobb párosítás nem létezhet.
 
 ### A Frobenius-tétel bizonyítása
 
@@ -5328,7 +5317,7 @@ Ez bizonyítja, hogy $10$ csúcsra biztosan teljesül, de **lehet, hogy kevesebb
 
 Mivel *bármely* csúcs kinevezhető kedvenc csúcsnak, csak akkor maradhatna el a piros $K_3$ és a kék $K_4$, ha **minden** csúcsból pontosan $3$ piros (és $5$ kék) él indulna ki. Ekkor azonban a piros élek gráfjában $9$ csúcs mindegyikének foka $3$ volna, így a fokszámösszeg $9 \cdot 3 = 27$ — páratlan! Ez ellentmond a kézfogási lemmának. Tehát $n = 9$ is elég. $\blacksquare$
 
-*(Feladat: $n = 8$-ra már nem igaz — ezt lentebb a $K_8$ színezésével és $R(4,4)=18$ segítségével is belátjuk.)*
+*(Feladat: $n = 8$-ra már nem igaz — ezt lentebb a $K_8$ egy színezésével, majd az $R(4, 4) > 17$ alsó becslésből is belátjuk.)*
 
 ### Az Erdős–Szekeres-egyenlőtlenség és a binomiális felső becslés
 
@@ -5344,7 +5333,7 @@ Most lássuk ugyanezt a gondolatmenetet általánosan!
   kék él indul belőle. A kék szomszédok legalább $R(k, l - 1)$ elemű halmazában az $R(k, l - 1)$ definíciója szerint vagy van piros $K_k$ ($\checkmark$), vagy van kék $K_{l-1}$, amelyhez a kedvenc csúcsot hozzávéve kék $K_l$-t kapunk ($\checkmark$).
 - **II. eset:** a kedvenc csúcsból legalább $R(k - 1, l)$ piros él indul. E piros szomszédok között az $R(k - 1, l)$ definíciója szerint vagy van piros $K_{k-1}$ — amely a kedvenc csúccsal együtt piros $K_k$-t ad ($\checkmark$) —, vagy van kék $K_l$ ($\checkmark$). $\blacksquare$
 
-Ez a tétel egyúttal Ramsey tételének véges bizonyítását is adja ($k + l$ szerinti teljes indukcióval). Ha az $R(k, l)$-re kapott rekurzív felső korlátokat táblázatba foglaljuk ($k, l \ge 2$), a táblázatban éppen **az 1-esek nélküli Pascal-háromszög** jelenik meg (minden mező a felette és a tőle balra álló mező összege):
+Ez a tétel egyúttal **Ramsey tételének bizonyítását is adja**, $k + l$ szerinti teljes indukcióval. A bizonyítás ugyanis csak annyit használt, hogy a két kisebb Ramsey-szám, $R(k - 1, l)$ és $R(k, l - 1)$ létezik — ez az indukciós feltevés —, és ebből megkaptuk, hogy $R(k, l)$ is létezik; a kezdő esetek ($R(1, l) = R(k, 1) = 1$, $R(2, l) = l$, $R(k, 2) = k$) pedig közvetlenül láthatók. Ha az $R(k, l)$-re kapott rekurzív felső korlátokat táblázatba foglaljuk ($k, l \ge 2$), a táblázatban éppen **az 1-esek nélküli Pascal-háromszög** jelenik meg (minden mező a felette és a tőle balra álló mező összege):
 
 | $k \backslash l$ | $2$ | $3$ | $4$ | $5$ |
 |:-:|:-:|:-:|:-:|:-:|
@@ -5430,7 +5419,7 @@ Kiemelendő, hogy $R(3, 6) = 18$-at magyar matematikus, **Kéry Gerzson** (1964;
 
 ### Alsó becslések és konkrét színezések: $R(4, 4) = 18$ és $R(3, 4) = 9$
 
-**1. $R(4, 4) = 18$ és a Paley-gráf.** A felső korlát $R(4, 4) \le R(3, 4) + R(4, 3) = 9 + 9 = 18$. Hogy $17$ csúcs még nem elég, azt a $17$-csúcsú **Paley-gráf** mutatja:
+**1. $R(4, 4) = 18$ és a Paley-gráf.** A felső korláthoz csak a már igazolt $R(3, 4) \le 9$ becslés kell: $R(4, 4) \le R(3, 4) + R(4, 3) \le 9 + 9 = 18$. Hogy $17$ csúcs még nem elég, azt a $17$-csúcsú **Paley-gráf** mutatja:
 
 - A csúcsok a $\bmod\ 17$ maradékosztályok ($\{0, 1, \dots, 16\}$).
 - Két csúcs között akkor van **piros** él, ha a különbségük **kvadratikus maradék** modulo $17$ (különben kék az él).
@@ -5451,7 +5440,7 @@ $$2 - 1 = 1 \in Q, \qquad 9 - 1 = 8 \in Q, \qquad 16 - 1 = 15 \in Q$$
 **2. $R(3, 4) = 9$ alsó korlátja kétféleképpen.**
 
 - **Konstruktívan ($K_8$ színezése):** A $K_8$ csúcsait számozzuk körbe $0, 1, \dots, 7$-tel, és kössük össze $i$-t $j$-vel **piros** éllel, ha a nyolcszög oldaláról vagy hosszú (fő) átlójáról van szó — vagyis $j - i \equiv \pm 1$ vagy $4 \pmod 8$ —, a többi él legyen kék. Piros háromszög nincs (két különböző piros szomszéd különbsége modulo $8$ csak $\pm 2$ vagy $\pm 3$ lehet — egyik sem piros). Kék $K_4$ sincs, mert az $\{0, \dots, 7\}$ halmaznak csak két olyan $4$ elemű részhalmaza van, amelyben semelyik két elem nem szomszédos a körön: $\{0, 2, 4, 6\}$ és $\{1, 3, 5, 7\}$, és mindkettőben van $4$ különbségű, azaz piros pár. Tehát $R(3, 4) > 8$.
-- **Közvetve az $R(4, 4) = 18$ értékéből:** Mivel $18 = R(4, 4) \le R(3, 4) + R(4, 3) = 2\,R(3, 4)$, $8$ nem lehet, mert akkor $R(4, 4) \le 8 + 8 = 16$ volna! Az $R(3, 4) \le 9$ becsléssel együtt tehát ismét $R(3, 4) = 9$ adódik.
+- **Közvetve, a Paley-gráfból:** A $17$ csúcsú Paley-gráf szerint $R(4, 4) \ge 18$ (ehhez az $R(3, 4)$ értékét nem használtuk). Ezért $18 \le R(4, 4) \le R(3, 4) + R(4, 3) = 2\,R(3, 4)$, vagyis $R(3, 4) \ge 9$. Az $R(3, 4) \le 9$ becsléssel együtt tehát ismét $R(3, 4) = 9$ adódik.
 
 ### Végtelen Ramsey-tétel és gráf-Ramsey
 
@@ -5995,7 +5984,7 @@ A két bizonyítás közös gondolata: a kombinatorikus feltételek (méretek, m
 
 - **Menger-tételek:** irányított és irányítatlan gráfokban is igaz (mind él-, mind belsőleg csúcsdiszjunkt változatban, utóbbinál a két végpont közötti közvetlen él hiányában), hogy két csúcs közötti diszjunkt utak maximális száma egyenlő az összes ilyen utat lefogó élek, illetve belső csúcsok minimális számával ($\max \le \min$ nyilvánvaló, az egyenlőség Menger tétele).
 - **Többszörös összefüggőség:** $G$ $k$-szorosan csúcsösszefüggő, ha legalább $k+1$ csúcsú, és bármely $k - 1$ csúcs törlése után összefüggő marad; $k$-szorosan élösszefüggő, ha legalább $2$ csúcsú, és legfeljebb $k - 1$ él törlése után összefüggő marad ($k = 1$ mindkettőnél a közönséges összefüggőség). $\kappa(G)$ és $\kappa'(G)$ a legnagyobb ilyen $k$ (nem teljes gráfra: a legkisebb elvágó csúcs-, illetve élhalmaz mérete). A csúcsösszefüggőség erősebb: $\kappa \le \kappa' \le \delta$ (**Whitney**), fordítva nem igaz (pl. három $K_4$ egy közös csúccsal: $\kappa = 1$, $\kappa' = 3$, vagy két $K_6$ egy közös csúccsal: $\kappa = 1$, $\kappa' = 5$; híd megléte kizárja a $2$-él- és a $2$-csúcsösszefüggőséget is). Páros fokú gráfban $\kappa'$ páros. Menger tételéből: $k$-szorosan élösszefüggő $\iff$ bármely két csúcs között $k$ éldiszjunkt út; $k$-szorosan csúcsösszefüggő $\iff$ legalább $k+1$ csúcsú és bármely két csúcs között $k$ belsőleg csúcsdiszjunkt út. $n \ge 3$-ra: $2$-szeresen összefüggő $\iff$ bármely két csúcs (bármely két él) közös körön van.
-- **Ramsey:** $R(k, l)$ a legkisebb $n$, amelyre a $K_n$ bármely kétszínezésében van piros $K_k$ vagy kék $K_l$. $R(3,3) = 6$, $R(3,4) = 9$ ($K_8$ színezése, ill. $18 \le 2 R(3,4)$), $R(3,6) = 18$ (Kéry Gerzson), $R(4,4) = 18$ (alsó korlát: $17$-csúcsú Paley-gráf). Felső becslés: $R(k,l) \le R(k-1,l) + R(k,l-1) \le \binom{k+l-2}{k-1}$. Erdős alsó becslése: $R(k, k) > 2^{\frac{k-1}{2}}$, összességében $(\sqrt{2})^k < R(k, k) < 4^k$. Aszimmetrikus eset: $R(3, t) < t^2$ (Ajtai–Komlós–Szemerédi és Kim: $\Theta(t^2 / \log t)$), $R(4, t) < t^3$ (Mattheus–Verstraete: $\Omega(t^3 / \log^4 t)$), $R(s, t) \lesssim t^{s-1}$ ($s \ge 5$: Bradač). Végtelen Ramsey-tétel ($K_\infty$, Komjáth Péter) és gráf-Ramsey ($F \to (H, H)$). Egy konkrét színezés csak alsó becslést ad.
+- **Ramsey:** $R(k, l)$ a legkisebb $n$, amelyre a $K_n$ bármely kétszínezésében van piros $K_k$ vagy kék $K_l$. $R(3,3) = 6$, $R(3,4) = 9$ ($K_8$ színezése, ill. a Paley-gráfból $18 \le R(4,4) \le 2 R(3,4)$), $R(3,6) = 18$ (Kéry Gerzson), $R(4,4) = 18$ (alsó korlát: $17$-csúcsú Paley-gráf). Felső becslés: $R(k,l) \le R(k-1,l) + R(k,l-1) \le \binom{k+l-2}{k-1}$. Erdős alsó becslése: $R(k, k) > 2^{\frac{k-1}{2}}$, összességében $(\sqrt{2})^k < R(k, k) < 4^k$. Aszimmetrikus eset: $R(3, t) < t^2$ (Ajtai–Komlós–Szemerédi és Kim: $\Theta(t^2 / \log t)$), $R(4, t) < t^3$ (Mattheus–Verstraete: $\Omega(t^3 / \log^4 t)$), $R(s, t) \lesssim t^{s-1}$ ($s \ge 5$: Bradač). Végtelen Ramsey-tétel ($K_\infty$, Komjáth Péter) és gráf-Ramsey ($F \to (H, H)$). Egy konkrét színezés csak alsó becslést ad.
 - **Többszínű Ramsey:** $R(k_1,\dots,k_s)$ létezése színösszevonással: $R(k_1, k_2, \dots, k_s) \le R\big(R(k_1, k_2), k_3, \dots, k_s\big)$. $R(3,3,3) = 17$; $R_t \le t(R_{t-1} - 1) + 2 = t R_{t-1} - t + 2$, $R_t \le 1 + \lfloor e \cdot t! \rfloor$ (az előadáson biz. nélkül). Általános felső becslés: $R(k_1, \dots, k_s) \le \sum_i R(\dots, k_i - 1, \dots) - s + 2$. **Schur:** $[n]$ bármely $t$-színezésében van egyszínű $x + y = z$, ha $n \ge R_t - 1$.
 - **Mantel:** háromszögmentes gráfnak legfeljebb $\lfloor n^2/4 \rfloor$ éle van (bizonyítás: $\deg(x)+\deg(y)\le n$ összegezve és $\mathrm{Sz} \le \mathrm{N}$), egyenlőség csak $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$-re. $C_4$-mentes gráfnak legfeljebb $\frac{n}{4}(1 + \sqrt{4n-3})$ éle van (cseresznyék kettős leszámlálása).
 - **Turán:** $T(n, r)$ a kiegyenlített teljes $r$ osztályú gráf, $e(T(n,r)) = \binom{n}{2} - \sum_i \binom{n_i}{2} \le (1 - \frac1r)\frac{n^2}{2}$; az $r$ osztályú gráfok között ennek a legtöbb az éle. Turán tétele: $K_{r+1}$-mentes $n$ csúcsú gráfnak legfeljebb $e(T(n,r))$ éle van. $e(T(10,5)) = 40$, $e(T(11,4)) = 45$.
