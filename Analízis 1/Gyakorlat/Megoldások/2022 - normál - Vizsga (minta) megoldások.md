@@ -269,21 +269,13 @@ Mivel ez minden $a_n \in \dot{U}_1$, $a_n \to \alpha$ sorozatra teljesül, az á
 *Bizonyítás:*
 
 - **Szükségesség ($\Rightarrow$):** Tegyük fel, hogy $f$ konvex az $I$ intervallumon, és legyenek $a, x \in I$.
-  - Ha $x = a$, mindkét oldal $f(a)$, így egyenlőség teljesül.
-  - Ha $x > a$, akkor tetszőleges $\lambda \in (0, 1)$ esetén az $x_\lambda = (1 - \lambda)a + \lambda x = a + \lambda(x - a)$ pont az $(a, x) \subset I$ intervallumba esik. A konvexitás definíciója szerint:
-    $$f\bigl(a + \lambda(x - a)\bigr) \le (1 - \lambda)f(a) + \lambda f(x) = f(a) + \lambda\bigl(f(x) - f(a)\bigr).$$
-    Kivonva $f(a)$-t és elosztva a pozitív $\lambda(x - a)$ számmal:
-    $$\frac{f\bigl(a + \lambda(x - a)\bigr) - f(a)}{\lambda(x - a)} \le \frac{f(x) - f(a)}{x - a}.$$
-    Ha $\lambda \to 0 + 0$, akkor $x_\lambda \to a + 0$, így a bal oldal $f'(a)$-hoz tart. A határérték rendezéstartása miatt:
-    $$f'(a) \le \frac{f(x) - f(a)}{x - a}.$$
-    Beszorozva a pozitív $(x - a)$ tényezővel és átrendezve:
-    $$f(a) + f'(a)(x - a) \le f(x).$$
-  - Ha $x < a$, akkor tetszőleges $\lambda \in (0, 1)$ esetén $x_\lambda = (1 - \lambda)a + \lambda x = a + \lambda(x - a) \in (x, a) \subset I$, és a konvexitásból ismét
-    $$f(x_\lambda) - f(a) \le \lambda\bigl(f(x) - f(a)\bigr).$$
-    Most $x_\lambda - a = \lambda(x - a) < 0$, ezért ezzel elosztva az egyenlőtlenség megfordul:
-    $$\frac{f(x_\lambda) - f(a)}{x_\lambda - a} \ge \frac{f(x) - f(a)}{x - a}.$$
-    $\lambda \to 0 + 0$ esetén $x_\lambda \to a - 0$, így a bal oldal $f'(a)$-hoz tart, amiből $f'(a) \ge \frac{f(x) - f(a)}{x - a}$. A negatív $(x - a)$ tényezővel beszorozva az egyenlőtlenség visszafordul:
-    $$f'(a)(x - a) \le f(x) - f(a) \implies f(a) + f'(a)(x - a) \le f(x).$$
+  Ha $x = a$, mindkét oldal $f(a)$, így egyenlőség teljesül. Ha $x \neq a$, akkor a konvexitás definíciója szerint minden $\lambda \in (0, 1)$ esetén
+  $$f\bigl(a + \lambda(x - a)\bigr) = f\bigl((1 - \lambda)a + \lambda x\bigr) \le (1 - \lambda)f(a) + \lambda f(x) = f(a) + \lambda\bigl(f(x) - f(a)\bigr).$$
+  Kivonva $f(a)$-t és elosztva a pozitív $\lambda$ számmal:
+  $$\frac{f\bigl(a + \lambda(x - a)\bigr) - f(a)}{\lambda(x - a)} \cdot (x - a) \le f(x) - f(a).$$
+  Ha $\lambda \to 0 + 0$, akkor $a + \lambda(x - a) \to a$ (az $x$ felőli oldalról), így a bal oldali tört — az $f$ egy $a$-beli differenciahányadosa — $f'(a)$-hoz tart. A határérték rendezéstartása miatt
+  $$f'(a)(x - a) \le f(x) - f(a), \qquad \text{azaz} \qquad f(a) + f'(a)(x - a) \le f(x).$$
+  *(Mivel csak a pozitív $\lambda$-val osztottunk, az $x > a$ és az $x < a$ esetet nem kell külön kezelni.)*
 
 - **Elégségesség ($\Leftarrow$):** Tegyük fel, hogy minden $a, x \in I$ esetén $f(x) \ge f(a) + f'(a)(x - a)$.
   Legyenek $x_1, x_2 \in I$ tetszőleges pontok és $\lambda \in [0, 1]$, továbbá jelölje

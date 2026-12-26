@@ -32,6 +32,10 @@
 % unicode-math maps \setminus to U+29F5, which Latin Modern Math lacks.
 \AtBeginDocument{\renewcommand{\setminus}{\mathbin{\backslash}}}
 
+% \mathbf takes its glyphs from the bold text font, which has no math Greek;
+% \symbf uses the math font, so \mathbf{\delta = ...} keeps its letters.
+\AtBeginDocument{\renewcommand{\mathbf}[1]{\symbf{#1}}}
+
 % Wrap long code lines instead of running off the narrow page.
 \fvset{breaklines=true,breakanywhere=true,fontsize=\small}
 

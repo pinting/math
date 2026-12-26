@@ -51,8 +51,9 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 2] \to \mat
   $$7 < \sqrt[n]{3^n + 7^n} < 7\sqrt[n]{2}.$$
   Mivel $\sqrt[n]{2} \to 1$, a jobb oldal $7$-hez tart, tehát a rendőrelv szerint $\lim_{n \to \infty}\sqrt[n]{3^n + 7^n} = 7$.
 
-- **1/h — C ($5$).** A nevezetes $\lim_{t \to 0}\frac{\log(1 + t)}{t} = 1$ határértékkel ($t = 5x \to 0$) vagy L'Hospital-szabállyal („$0/0$” alak):
+- **1/h — C ($5$).** A nevezetes $\lim_{t \to 0}\frac{\log(1 + t)}{t} = 1$ határértékkel ($t = 5x \to 0$):
   $$\lim_{x \to 0}\frac{\log(1 + 5x)}{x} = 5\lim_{x \to 0}\frac{\log(1 + 5x)}{5x} = 5 \cdot 1 = 5.$$
+  *(A L'Hospital-szabály ellenőrzésnek jó, de bizonyításnak körben forgó volna: a $(\log x)' = \frac{1}{x}$ képletet éppen ebből a nevezetes határértékből vezetjük le.)*
 
 - **1/i — I (igen).** Minden $n \ge 2$ esetén $0 < \frac{1}{n^2} < \frac{1}{n(n - 1)} = \frac{1}{n - 1} - \frac{1}{n}$. Így a pozitív tagú sor részletösszegei felülről korlátosak: minden $N \ge 2$-re
   $$S_N = 1 + \sum_{n=2}^{N}\frac{1}{n^2} < 1 + \sum_{n=2}^{N}\left(\frac{1}{n - 1} - \frac{1}{n}\right) = 2 - \frac{1}{N} < 2$$

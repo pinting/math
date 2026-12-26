@@ -48,7 +48,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 - **1/g — I (igen).** Ez pontosan a **monoton sorozatok konvergenciatétele**: minden felülről korlátos, monoton növekedő valós számsorozat konvergens, és határértéke $\sup\{a_n : n \in \mathbb{N}\}$.
 
-- **1/h — A ($0$).** A faktoriális gyorsabban nő minden exponenciális függvénynél ($k^n \ll n!$): például $n \ge 8$ esetén minden lépésben legalább felére csökken, hiszen $\frac{a_{n+1}}{a_n} = \frac{4}{n + 1} \le \frac{4}{9} < \frac{1}{2}$, tehát $0 < \frac{4^n}{n!} \le \frac{4^8}{8!}\left(\frac{1}{2}\right)^{n-8} \to 0$. *(Alternatívan: a $\sum_{n=0}^{\infty}\frac{4^n}{n!} = e^4$ sor konvergens, így az általános tagja $0$-hoz tart.)*
+- **1/h — A ($0$).** A faktoriális gyorsabban nő minden exponenciális függvénynél ($k^n \ll n!$): például $n \ge 8$ esetén minden lépésben legalább felére csökken, hiszen $\frac{a_{n+1}}{a_n} = \frac{4}{n + 1} \le \frac{4}{9} < \frac{1}{2}$, tehát $0 < \frac{4^n}{n!} \le \frac{4^8}{8!}\left(\frac{1}{2}\right)^{n-8} \to 0$. *(Az $e^4 = \sum_{n=0}^{\infty}\frac{4^n}{n!}$ sorfejtésre hivatkozni körben forgó érvelés volna: annak bizonyítása éppen a $\frac{k^n}{n!} \to 0$ határértéket használja.)*
 
 - **1/i — B ($\dfrac{2}{3}$).** Ez egy $a_0 = 1$ kezdőtagú, $q = -\frac{1}{2}$ hányadosú mértani sor. Mivel $|q| = \frac{1}{2} < 1$, a sor konvergens, és összege:
   $$\sum_{n=0}^{\infty} \left(-\frac{1}{2}\right)^n = \frac{1}{1 - \left(-\frac{1}{2}\right)} = \frac{1}{\frac{3}{2}} = \frac{2}{3}.$$

@@ -450,7 +450,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : (-\infty, 3] \to
 
 - **1/m — C ($1$).** A láncszabállyal $f'(x) = \frac{1}{x^2 + 1} \cdot 2x = \frac{2x}{x^2 + 1}$, így $f'(1) = \frac{2 \cdot 1}{1^2 + 1} = 1$.
 
-- **1/n — C ($3$).** A nevezetes $\lim_{t \to 0}\frac{e^t - 1}{t} = 1$ határérték alapján (vagy L'Hospital-szabállyal, hiszen „$0/0$” alakú):
+- **1/n — C ($3$).** A nevezetes $\lim_{t \to 0}\frac{e^t - 1}{t} = 1$ határérték alapján (ez éppen az $e^t$ függvény $0$-beli deriváltja, $e^0 = 1$, ezért L'Hospital-szabályra nincs szükség):
   $$\lim_{x \to 0}\frac{e^{3x} - 1}{x} = 3\lim_{x \to 0}\frac{e^{3x} - 1}{3x} = 3 \cdot 1 = 3.$$
 
 - **1/o — B ($p = 2,\ q = 2$).** A Hölder-egyenlőtlenségben $\frac{1}{p} + \frac{1}{q} = 1$; a $p = q = 2$ választás pontosan a $\sum |a_k b_k| \le \sqrt{\sum a_k^2}\sqrt{\sum b_k^2}$ Cauchy–Bunyakovszkij-egyenlőtlenséget adja.
@@ -786,8 +786,9 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : [-2, 2] \to \mat
   $$7 < \sqrt[n]{3^n + 7^n} < 7\sqrt[n]{2}.$$
   Mivel $\sqrt[n]{2} \to 1$, a jobb oldal $7$-hez tart, tehát a rendőrelv szerint $\lim_{n \to \infty}\sqrt[n]{3^n + 7^n} = 7$.
 
-- **1/h — C ($5$).** A nevezetes $\lim_{t \to 0}\frac{\log(1 + t)}{t} = 1$ határértékkel ($t = 5x \to 0$) vagy L'Hospital-szabállyal („$0/0$” alak):
+- **1/h — C ($5$).** A nevezetes $\lim_{t \to 0}\frac{\log(1 + t)}{t} = 1$ határértékkel ($t = 5x \to 0$):
   $$\lim_{x \to 0}\frac{\log(1 + 5x)}{x} = 5\lim_{x \to 0}\frac{\log(1 + 5x)}{5x} = 5 \cdot 1 = 5.$$
+  *(A L'Hospital-szabály ellenőrzésnek jó, de bizonyításnak körben forgó volna: a $(\log x)' = \frac{1}{x}$ képletet éppen ebből a nevezetes határértékből vezetjük le.)*
 
 - **1/i — I (igen).** Minden $n \ge 2$ esetén $0 < \frac{1}{n^2} < \frac{1}{n(n - 1)} = \frac{1}{n - 1} - \frac{1}{n}$. Így a pozitív tagú sor részletösszegei felülről korlátosak: minden $N \ge 2$-re
   $$S_N = 1 + \sum_{n=2}^{N}\frac{1}{n^2} < 1 + \sum_{n=2}^{N}\left(\frac{1}{n - 1} - \frac{1}{n}\right) = 2 - \frac{1}{N} < 2$$
@@ -3728,7 +3729,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f$ függvényre vona
 
 - **1/g — I (igen).** Ez pontosan a **monoton sorozatok konvergenciatétele**: minden felülről korlátos, monoton növekedő valós számsorozat konvergens, és határértéke $\sup\{a_n : n \in \mathbb{N}\}$.
 
-- **1/h — A ($0$).** A faktoriális gyorsabban nő minden exponenciális függvénynél ($k^n \ll n!$): például $n \ge 8$ esetén minden lépésben legalább felére csökken, hiszen $\frac{a_{n+1}}{a_n} = \frac{4}{n + 1} \le \frac{4}{9} < \frac{1}{2}$, tehát $0 < \frac{4^n}{n!} \le \frac{4^8}{8!}\left(\frac{1}{2}\right)^{n-8} \to 0$. *(Alternatívan: a $\sum_{n=0}^{\infty}\frac{4^n}{n!} = e^4$ sor konvergens, így az általános tagja $0$-hoz tart.)*
+- **1/h — A ($0$).** A faktoriális gyorsabban nő minden exponenciális függvénynél ($k^n \ll n!$): például $n \ge 8$ esetén minden lépésben legalább felére csökken, hiszen $\frac{a_{n+1}}{a_n} = \frac{4}{n + 1} \le \frac{4}{9} < \frac{1}{2}$, tehát $0 < \frac{4^n}{n!} \le \frac{4^8}{8!}\left(\frac{1}{2}\right)^{n-8} \to 0$. *(Az $e^4 = \sum_{n=0}^{\infty}\frac{4^n}{n!}$ sorfejtésre hivatkozni körben forgó érvelés volna: annak bizonyítása éppen a $\frac{k^n}{n!} \to 0$ határértéket használja.)*
 
 - **1/i — B ($\dfrac{2}{3}$).** Ez egy $a_0 = 1$ kezdőtagú, $q = -\frac{1}{2}$ hányadosú mértani sor. Mivel $|q| = \frac{1}{2} < 1$, a sor konvergens, és összege:
   $$\sum_{n=0}^{\infty} \left(-\frac{1}{2}\right)^n = \frac{1}{1 - \left(-\frac{1}{2}\right)} = \frac{1}{\frac{3}{2}} = \frac{2}{3}.$$

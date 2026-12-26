@@ -65,7 +65,7 @@ Beugró teszt: az 1/a–1/e kérdések az ábrán megadott $f : (-\infty, 3] \to
 
 - **1/m — C ($1$).** A láncszabállyal $f'(x) = \frac{1}{x^2 + 1} \cdot 2x = \frac{2x}{x^2 + 1}$, így $f'(1) = \frac{2 \cdot 1}{1^2 + 1} = 1$.
 
-- **1/n — C ($3$).** A nevezetes $\lim_{t \to 0}\frac{e^t - 1}{t} = 1$ határérték alapján (vagy L'Hospital-szabállyal, hiszen „$0/0$” alakú):
+- **1/n — C ($3$).** A nevezetes $\lim_{t \to 0}\frac{e^t - 1}{t} = 1$ határérték alapján (ez éppen az $e^t$ függvény $0$-beli deriváltja, $e^0 = 1$, ezért L'Hospital-szabályra nincs szükség):
   $$\lim_{x \to 0}\frac{e^{3x} - 1}{x} = 3\lim_{x \to 0}\frac{e^{3x} - 1}{3x} = 3 \cdot 1 = 3.$$
 
 - **1/o — B ($p = 2,\ q = 2$).** A Hölder-egyenlőtlenségben $\frac{1}{p} + \frac{1}{q} = 1$; a $p = q = 2$ választás pontosan a $\sum |a_k b_k| \le \sqrt{\sum a_k^2}\sqrt{\sum b_k^2}$ Cauchy–Bunyakovszkij-egyenlőtlenséget adja.
