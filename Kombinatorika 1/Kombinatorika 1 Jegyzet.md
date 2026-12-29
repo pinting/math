@@ -1660,6 +1660,65 @@ Egy gráf pontokból és az őket összekötő vonalakból áll. Rajzoljunk le n
 4. egy négyzet a két átlójával;
 5. egy háromszög, a belsejében egy ponttal, amely mindhárom csúcshoz hozzá van kötve.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick}
+]
+  \begin{scope}[xshift=-4.6cm]
+    \node[pt] (a) at (-1.2, 0) {};
+    \node[pt] (b) at (-0.6, 1) {};
+    \node[pt] (c) at (0, 0) {};
+    \node[pt] (d) at (0.6, 0.7) {};
+    \node[pt] (e) at (1.3, 0) {};
+    \node[pt] (f) at (0.7, -0.7) {};
+    \foreach \p/\q in {a/b, b/c, c/a, c/d, d/e, e/f, f/c} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.35) {\footnotesize 1. háromszög és négyszög};
+  \end{scope}
+  \begin{scope}[xshift=0cm]
+    \node[pt] (a) at (-1.3, 0.9) {};
+    \node[pt] (b) at (-0.6, 0.9) {};
+    \node[pt] (c) at (-1, -0.3) {};
+    \node[pt] (d) at (0.3, 0.1) {};
+    \node[pt] (e) at (1.2, 0.6) {};
+    \node[pt] (f) at (1.1, -0.5) {};
+    \node[pt] (g) at (-0.3, -0.6) {};
+    \node[pt] (h) at (0.4, 1) {};
+    \foreach \p/\q in {a/b, b/c, d/e, e/f} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.35) {\footnotesize 2. több darab, magányos pontok};
+  \end{scope}
+  \begin{scope}[xshift=4.6cm]
+    \node[pt] (a) at (-1, 0) {};
+    \node[pt] (b) at (0.2, 0.5) {};
+    \node[pt] (c) at (1, -0.5) {};
+    \draw[edge] (b) -- (c);
+    \draw[edge] (a) to[bend left=30] (b);
+    \draw[edge] (a) to[bend right=30] (b);
+    \draw[edge] (a) -- (b);
+    \draw[edge] (c) .. controls (1.9, 0.3) and (1.9, -1.3) .. (c);
+    \node[align=center] at (0, -1.35) {\footnotesize 3. hurokél, többszörös él};
+  \end{scope}
+  \begin{scope}[xshift=-2.1cm, yshift=-3.1cm]
+    \node[pt] (a) at (-0.8, -0.7) {};
+    \node[pt] (b) at (0.8, -0.7) {};
+    \node[pt] (c) at (0.8, 0.9) {};
+    \node[pt] (d) at (-0.8, 0.9) {};
+    \foreach \p/\q in {a/b, b/c, c/d, d/a, a/c, b/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.35) {\footnotesize 4. négyzet két átlóval};
+  \end{scope}
+  \begin{scope}[xshift=2.1cm, yshift=-3.1cm]
+    \node[pt] (a) at (-1.1, -0.7) {};
+    \node[pt] (b) at (1.1, -0.7) {};
+    \node[pt] (c) at (0, 1.1) {};
+    \node[pt] (d) at (0, -0.1) {};
+    \foreach \p/\q in {a/b, b/c, c/a, a/d, b/d, c/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.35) {\footnotesize 5. háromszög belső ponttal};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 A 4. és az 5. rajz első ránézésre különbözik, valójában azonban **ugyanazt** a szerkezetet ábrázolja: négy pontot, amelyek közül bármelyik kettő össze van kötve. A gráf tehát nem maga a rajz — a rajz csak egy szemléltetése.
 
 > **Definíció (gráf).** Egy $G = (V, E)$ **gráf** két részből áll: a **csúcsok** (vertices) $V = V(G)$ halmazából és az **élek** (edges) $E = E(G)$ halmazából. Minden élhez hozzá van rendelve két (nem feltétlenül különböző) csúcs, az él **végpontjai**; az $e$ él végpontjai $u$ és $v$ esetén $e = (u, v)$ vagy $e = uv$ jelöléssel élünk.
@@ -1753,6 +1812,69 @@ A sétában bármi ismétlődhet: csúcsok is, élek is. Ezen szigoríthatunk.
 
 Egyszerű gráfban a kör hossza legalább $3$. (Általános gráfban egy hurokél $1$ hosszú, két párhuzamos él $2$ hosszú kört alkot.)
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  thinedge/.style={draw=black!45, thin},
+  parr/.style={-{Stealth[scale=0.9]}, draw=red!75!black, very thick},
+  num/.style={midway, fill=white, inner sep=1pt, font=\scriptsize}
+]
+  \begin{scope}[xshift=-2.5cm]
+    \node[v] (a) at (-1.6, -0.7) {$a$};
+    \node[v] (b) at (-0.8, 0.5) {$b$};
+    \node[v] (c) at (0, -0.7) {$c$};
+    \node[v] (d) at (0.8, 0.5) {$d$};
+    \node[v] (e) at (1.6, -0.7) {$e$};
+    \foreach \p/\q in {c/d, b/d, d/e} { \draw[thinedge] (\p) -- (\q); }
+    \draw[parr] (a) -- node[num] {1} (b);
+    \draw[parr] (b) to[bend left=25] node[num] {2} (c);
+    \draw[parr] (c) to[bend left=25] node[num] {3} (b);
+    \draw[parr] (b) to[bend left=25] node[num] {4} (d);
+    \node[align=center] at (0, -1.84) {\footnotesize \textbf{séta:} $a, b, c, b, d$ \\ \footnotesize (a $bc$ él kétszer szerepel)};
+  \end{scope}
+  \begin{scope}[xshift=2.5cm]
+    \node[v] (a) at (-1.6, -0.7) {$a$};
+    \node[v] (b) at (-0.8, 0.5) {$b$};
+    \node[v] (c) at (0, -0.7) {$c$};
+    \node[v] (d) at (0.8, 0.5) {$d$};
+    \node[v] (e) at (1.6, -0.7) {$e$};
+    \draw[thinedge] (d) -- (e);
+    \draw[parr] (a) -- node[num] {1} (b);
+    \draw[parr] (b) -- node[num] {2} (c);
+    \draw[parr] (c) -- node[num] {3} (d);
+    \draw[parr] (d) -- node[num] {4} (b);
+    \node[align=center] at (0, -1.84) {\footnotesize \textbf{vonal:} $a, b, c, d, b$ \\ \footnotesize (él nem ismétlődik, a $b$ csúcs igen)};
+  \end{scope}
+  \begin{scope}[xshift=-2.5cm, yshift=-3.5cm]
+    \node[v] (a) at (-1.6, -0.7) {$a$};
+    \node[v] (b) at (-0.8, 0.5) {$b$};
+    \node[v] (c) at (0, -0.7) {$c$};
+    \node[v] (d) at (0.8, 0.5) {$d$};
+    \node[v] (e) at (1.6, -0.7) {$e$};
+    \draw[thinedge] (b) -- (d);
+    \draw[parr] (a) -- node[num] {1} (b);
+    \draw[parr] (b) -- node[num] {2} (c);
+    \draw[parr] (c) -- node[num] {3} (d);
+    \draw[parr] (d) -- node[num] {4} (e);
+    \node[align=center] at (0, -1.84) {\footnotesize \textbf{út:} $a, b, c, d, e$ \\ \footnotesize (csúcs sem ismétlődik)};
+  \end{scope}
+  \begin{scope}[xshift=2.5cm, yshift=-3.5cm]
+    \node[v] (a) at (-1.6, -0.7) {$a$};
+    \node[v] (b) at (-0.8, 0.5) {$b$};
+    \node[v] (c) at (0, -0.7) {$c$};
+    \node[v] (d) at (0.8, 0.5) {$d$};
+    \node[v] (e) at (1.6, -0.7) {$e$};
+    \foreach \p/\q in {a/b, d/e} { \draw[thinedge] (\p) -- (\q); }
+    \draw[parr] (b) -- node[num] {1} (c);
+    \draw[parr] (c) -- node[num] {2} (d);
+    \draw[parr] (d) -- node[num] {3} (b);
+    \node[align=center] at (0, -1.84) {\footnotesize \textbf{kör:} $b, c, d, b$ \\ \footnotesize (zárt, más ismétlődés nincs)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: kiegeszites
 **Kiegészítés — Lemma (sétából út).** *Ha a $G$ gráfban vezet séta az $u$ csúcsból a $v$ csúcsba, akkor vezet út is.*
 
@@ -1785,6 +1907,30 @@ A komponensek egy **relációval** is leírhatók. Ha $u, v \in V(G)$, akkor ír
 
 Egy ekvivalenciareláció az alaphalmazt **ekvivalenciaosztályokra** bontja. A $\sim$ reláció osztályai éppen a $G$ összefüggő komponensei.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  set/.style={draw=black!45, dashed, rounded corners=6pt}
+]
+  \draw[set] (-3.6, -1.1) rectangle (-0.6, 1.2);
+  \draw[set] (-0.2, -1.1) rectangle (1.7, 1.2);
+  \draw[set] (2.1, -1.1) rectangle (3.3, 1.2);
+  \node[v] (a) at (-3.1, 0.6) {$a$};
+  \node[v] (b) at (-3.1, -0.6) {$b$};
+  \node[v] (c) at (-2, 0) {$c$};
+  \node[v] (d) at (-1.1, 0.6) {$d$};
+  \node[v] (e) at (0.3, -0.6) {$e$};
+  \node[v] (f) at (1.2, -0.6) {$f$};
+  \node[v] (g) at (0.75, 0.6) {$g$};
+  \node[v] (h) at (2.7, 0) {$h$};
+  \foreach \p/\q in {a/b, b/c, a/c, c/d, e/f, f/g} { \draw[edge] (\p) -- (\q); }
+  \node[align=center] at (0, -1.99) {\footnotesize Egy gráf három komponense: $\{a, b, c, d\}$, $\{e, f, g\}$, $\{h\}$. \\ \footnotesize Például $a \sim d$ (az $a, c, d$ séta miatt), de $a \not\sim e$.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: kiegeszites
 **Kiegészítés — miért éppen a komponensek az osztályok?** Legyen $K$ egy ekvivalenciaosztály, és tekintsük a $K$-beli csúcsokat a köztük futó összes éllel.
 
@@ -1808,6 +1954,33 @@ A fák a „legtakarékosabb” összefüggő gráfok: épp elég élük van ahh
 | 3 | $3$ csúcsú út | 1 |
 | 4 | $4$ csúcsú út; „csillag” (egy csúcs, hozzá $3$ levél) | 2 |
 | 5 | $5$ csúcsú út; „villa” (egy $3$ fokú csúcs két levéllel és egy $2$ hosszú ággal); csillag (egy csúcs $4$ levéllel) | 3 |
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick}
+]
+  \begin{scope}[xshift=-3cm]
+    \node[pt] (a) at (0, 0) {};
+    \node[align=center] at (0, -0.6) {\footnotesize $n = 1$};
+  \end{scope}
+  \begin{scope}[xshift=-0.6cm]
+    \node[pt] (a) at (-0.5, 0) {};
+    \node[pt] (b) at (0.5, 0) {};
+    \draw[edge] (a) -- (b);
+    \node[align=center] at (0, -0.6) {\footnotesize $n = 2$};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm]
+    \node[pt] (a) at (-1, 0) {};
+    \node[pt] (b) at (0, 0) {};
+    \node[pt] (c) at (1, 0) {};
+    \foreach \p/\q in {a/b, b/c} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -0.6) {\footnotesize $n = 3$};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 \begin{center}
 \begin{adjustbox}{max width=\linewidth}
@@ -1895,6 +2068,45 @@ A táblázatból sejthető a válasz: az $n$ csúcsú fák mindegyikének $n - 1
 
 Az indukciós feltevés szerint $T'$-nek $n - 1$ éle van, így az eredeti $T$-nek $n$. $\blacksquare$
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  ptr/.style={circle, draw=red!75!black, fill=red!75!black, inner sep=2.4pt},
+  pto/.style={circle, draw=black!50, fill=white, inner sep=1.8pt},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  gone/.style={draw=black!40, thick, dotted},
+  arr/.style={-{Stealth[scale=0.9]}, draw=black!75, thick}
+]
+  \begin{scope}[xshift=-2.7cm]
+    \node[pt] (a) at (-1.3, 0.7) {};
+    \node[pt] (b) at (-1.3, -0.7) {};
+    \node[pt] (c) at (-0.5, 0) {};
+    \node[pt] (d) at (0.5, 0) {};
+    \node[pt] (e) at (1.3, 0.7) {};
+    \node[ptr] (l) at (1.3, -0.7) {};
+    \foreach \p/\q in {a/c, b/c, c/d, d/e} { \draw[edge] (\p) -- (\q); }
+    \draw[pe] (d) -- (l);
+    \node[right=2pt] at (l) {\footnotesize levél};
+    \node[align=center] at (0, -1.35) {\footnotesize $T$: $n + 1 = 6$ csúcs, $5$ él};
+  \end{scope}
+  \draw[arr] (-0.5, 0) -- node[midway, above=2pt] {\footnotesize letépés} (0.7, 0);
+  \begin{scope}[xshift=2.7cm]
+    \node[pt] (a) at (-1.3, 0.7) {};
+    \node[pt] (b) at (-1.3, -0.7) {};
+    \node[pt] (c) at (-0.5, 0) {};
+    \node[pt] (d) at (0.5, 0) {};
+    \node[pt] (e) at (1.3, 0.7) {};
+    \node[pto] (l) at (1.3, -0.7) {};
+    \foreach \p/\q in {a/c, b/c, c/d, d/e} { \draw[edge] (\p) -- (\q); }
+    \draw[gone] (d) -- (l);
+    \node[align=center] at (0, -1.35) {\footnotesize $T'$: $n = 5$ csúcs, $4$ él};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 A tétel szerint egy $1000$ csúcsú fának $999$ éle van — szemben egy $1000$ csúcsú egyszerű gráffal, amelynek akár félmillió éle is lehet.
 
 ## 23. Részgráfok és feszítőfák
@@ -1907,6 +2119,58 @@ Két fontos speciális eset van:
 - Ha **csak éleket** törlünk, **feszítő részgráfot** kapunk: minden csúcs megmarad.
 
 > **Definíció (feszítőfa).** A $G$ gráf **feszítőfája** egy olyan feszítő részgráfja, amely fa.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pto/.style={circle, draw=black!50, fill=white, inner sep=1.8pt},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  gone/.style={draw=black!40, thick, dotted}
+]
+  \begin{scope}[xshift=-2.4cm]
+    \node[v] (a) at (-0.8, -0.8) {$a$};
+    \node[v] (b) at (0.8, -0.8) {$b$};
+    \node[v] (c) at (0.8, 0.4) {$c$};
+    \node[v] (d) at (-0.8, 0.4) {$d$};
+    \node[v] (e) at (0, 1.3) {$e$};
+    \foreach \p/\q in {a/b, b/c, c/d, d/a, a/c, c/e, d/e} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.5) {\footnotesize a $G$ gráf};
+  \end{scope}
+  \begin{scope}[xshift=2.4cm]
+    \node[v] (a) at (-0.8, -0.8) {$a$};
+    \node[v] (b) at (0.8, -0.8) {$b$};
+    \node[v] (c) at (0.8, 0.4) {$c$};
+    \node[v] (d) at (-0.8, 0.4) {$d$};
+    \node[pto] (e) at (0, 1.3) {};
+    \foreach \p/\q in {a/b, b/c, c/d, d/a, a/c} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {c/e, d/e} { \draw[gone] (\p) -- (\q); }
+    \node[align=center] at (0, -1.74) {\footnotesize \textbf{feszített} részgráf \\ \footnotesize (csak az $e$ csúcsot töröltük)};
+  \end{scope}
+  \begin{scope}[xshift=-2.4cm, yshift=-4cm]
+    \node[v] (a) at (-0.8, -0.8) {$a$};
+    \node[v] (b) at (0.8, -0.8) {$b$};
+    \node[v] (c) at (0.8, 0.4) {$c$};
+    \node[v] (d) at (-0.8, 0.4) {$d$};
+    \node[v] (e) at (0, 1.3) {$e$};
+    \foreach \p/\q in {a/b, b/c, d/a, c/e, d/e} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {c/d, a/c} { \draw[gone] (\p) -- (\q); }
+    \node[align=center] at (0, -1.74) {\footnotesize \textbf{feszítő} részgráf \\ \footnotesize (csak éleket töröltünk)};
+  \end{scope}
+  \begin{scope}[xshift=2.4cm, yshift=-4cm]
+    \node[v] (a) at (-0.8, -0.8) {$a$};
+    \node[v] (b) at (0.8, -0.8) {$b$};
+    \node[v] (c) at (0.8, 0.4) {$c$};
+    \node[v] (d) at (-0.8, 0.4) {$d$};
+    \node[v] (e) at (0, 1.3) {$e$};
+    \foreach \p/\q in {a/b, a/c, c/d, c/e} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {b/c, d/a, d/e} { \draw[gone] (\p) -- (\q); }
+    \node[align=center] at (0, -1.74) {\footnotesize \textbf{feszítőfa} \\ \footnotesize (minden csúcs, $n - 1 = 4$ él)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 Egy feszítőfa tehát $G$ összes csúcsát összeköti, a lehető legkevesebb éllel. Nyilván csak összefüggő gráfnak lehet feszítőfája. Megfordítva:
 
@@ -1939,6 +2203,37 @@ A fát úgy definiáltuk, mint összefüggő, körmentes gráfot. Sok más, ezze
 > 6. $G$ bármely két csúcsa között **pontosan egy** út vezet.
 
 **Hány bizonyítás kell?** Hat állítás ekvivalenciájához elvben minden rendezett párra egy-egy implikáció kellene, ez $6 \cdot 5 = 30$ bizonyítás. Ennyi azonban fölösleges: ha az implikációkat egy olyan irányított gráf éleinek tekintjük, amelyben bármely állításból bármelyikbe el lehet jutni, az elég. Egy **csillag** (az 1. állításból mindegyikbe és mindegyikből az 1.-be) $10$, egy **kör** ($1 \Rightarrow 2 \Rightarrow \dots \Rightarrow 6 \Rightarrow 1$) mindössze $6$ bizonyítást igényel.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  arr/.style={-{Stealth[scale=0.9]}, draw=black!75, thick},
+  dbl/.style={<->, draw=black!75, thick}
+]
+  \begin{scope}[xshift=-2.6cm]
+    \node[v] (a) at (0, 0) {$1$};
+    \node[v] (b) at (0, 1.35) {$2$};
+    \node[v] (c) at (1.28, 0.42) {$3$};
+    \node[v] (d) at (0.79, -1.09) {$4$};
+    \node[v] (e) at (-0.79, -1.09) {$5$};
+    \node[v] (f) at (-1.28, 0.42) {$6$};
+    \foreach \p in {b, c, d, e, f} { \draw[dbl] (a) -- (\p); }
+    \node[align=center] at (0, -2.05) {\footnotesize csillag: $5 \cdot 2 = 10$ implikáció};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm]
+    \node[v] (a) at (0, 1.35) {$1$};
+    \node[v] (b) at (1.17, 0.67) {$2$};
+    \node[v] (c) at (1.17, -0.67) {$3$};
+    \node[v] (d) at (0, -1.35) {$4$};
+    \node[v] (e) at (-1.17, -0.67) {$5$};
+    \node[v] (f) at (-1.17, 0.68) {$6$};
+    \foreach \p/\q in {a/b, b/c, c/d, d/e, e/f, f/a} { \draw[arr] (\p) -- (\q); }
+    \node[align=center] at (0, -2.05) {\footnotesize kör: $6$ implikáció};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 Az előadáson néhány példát néztünk meg; a többi házi feladat volt.
 
@@ -2011,7 +2306,94 @@ $F$ tehát feszítőfa, és a 22. szakasz szerint az algoritmus pontosan $n - 1$
 
 A két algoritmus eredménye **nem feltétlenül egyezik meg**: ha egyenlő súlyú élek is vannak, több minimális összsúlyú feszítőfa is lehet, és a két algoritmus különbözőket találhat. (Például egy háromszögben, amelynek mindhárom éle egységnyi súlyú, mindhárom kétélű feszítőfa minimális.) Az összsúlyuk persze egyenlő.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  pe/.style={draw=red!75!black, very thick},
+  gone/.style={draw=black!40, thick, dotted}
+]
+  \begin{scope}[xshift=-2.8cm]
+    \node[pt] (a) at (-0.8, -0.5) {};
+    \node[pt] (b) at (0.8, -0.5) {};
+    \node[pt] (c) at (0, 0.8) {};
+    \foreach \p/\q in {a/b, b/c} { \draw[pe] (\p) -- (\q); }
+    \draw[gone] (a) -- (c);
+    \node[align=center] at (0, -1.05) {\footnotesize $1 + 1 = 2$};
+  \end{scope}
+  \begin{scope}[xshift=0cm]
+    \node[pt] (a) at (-0.8, -0.5) {};
+    \node[pt] (b) at (0.8, -0.5) {};
+    \node[pt] (c) at (0, 0.8) {};
+    \foreach \p/\q in {b/c, a/c} { \draw[pe] (\p) -- (\q); }
+    \draw[gone] (a) -- (b);
+    \node[align=center] at (0, -1.05) {\footnotesize $1 + 1 = 2$};
+  \end{scope}
+  \begin{scope}[xshift=2.8cm]
+    \node[pt] (a) at (-0.8, -0.5) {};
+    \node[pt] (b) at (0.8, -0.5) {};
+    \node[pt] (c) at (0, 0.8) {};
+    \foreach \p/\q in {a/b, a/c} { \draw[pe] (\p) -- (\q); }
+    \draw[gone] (b) -- (c);
+    \node[align=center] at (0, -1.05) {\footnotesize $1 + 1 = 2$};
+  \end{scope}
+  \node[align=center] at (0, -1.75) {\footnotesize Ha minden él súlya $1$, mindhárom feszítőfa minimális.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 *Példa.* Legyenek a csúcsok $a, b, c, d$, az élek és súlyaik: $ab$: $1$, $bc$: $2$, $ac$: $3$, $cd$: $4$, $bd$: $5$. Az optimista algoritmus megépíti az $ab$-t, majd a $bc$-t; az $ac$ kört zárna, ezért kimarad; végül megépíti a $cd$-t. Az eredmény $\{ab, bc, cd\}$, összsúlya $7$. A pesszimista algoritmus törli a $bd$-t (a $d$ a $c$-n át továbbra is elérhető), a $cd$-t nem törölheti (a $d$ elszakadna), az $ac$-t viszont igen (az $a$-$b$-$c$ út megmarad); ezután már semmit sem törölhet. Az eredmény ugyanaz a fa.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed},
+  gone/.style={draw=black!40, thick, dotted},
+  num/.style={midway, fill=white, inner sep=1pt, font=\scriptsize}
+]
+  \begin{scope}[xshift=-4.6cm]
+    \node[v] (a) at (-1.5, 0) {$a$};
+    \node[v] (b) at (0, 1.1) {$b$};
+    \node[v] (c) at (0, -1.1) {$c$};
+    \node[v] (d) at (1.5, 0) {$d$};
+    \draw[edge] (a) -- node[num] {$1$} (b);
+    \draw[edge] (b) -- node[num] {$2$} (c);
+    \draw[edge] (a) -- node[num] {$3$} (c);
+    \draw[edge] (c) -- node[num] {$4$} (d);
+    \draw[edge] (b) -- node[num] {$5$} (d);
+    \node[align=center] at (0, -1.95) {\footnotesize a $G$ gráf és a súlyok};
+  \end{scope}
+  \begin{scope}[xshift=0cm]
+    \node[v] (a) at (-1.5, 0) {$a$};
+    \node[v] (b) at (0, 1.1) {$b$};
+    \node[v] (c) at (0, -1.1) {$c$};
+    \node[v] (d) at (1.5, 0) {$d$};
+    \draw[pe] (a) -- node[num] {$1$} (b);
+    \draw[pe] (b) -- node[num] {$2$} (c);
+    \draw[pe] (c) -- node[num] {$4$} (d);
+    \draw[gone] (a) -- node[num] {$3$} (c);
+    \draw[gone] (b) -- node[num] {$5$} (d);
+    \node[align=center] at (0, -2.19) {\footnotesize optimista: megépíti \\ \footnotesize $ab$, $bc$, $cd$ (ebben a sorrendben)};
+  \end{scope}
+  \begin{scope}[xshift=4.6cm]
+    \node[v] (a) at (-1.5, 0) {$a$};
+    \node[v] (b) at (0, 1.1) {$b$};
+    \node[v] (c) at (0, -1.1) {$c$};
+    \node[v] (d) at (1.5, 0) {$d$};
+    \draw[edge] (a) -- node[num] {$1$} (b);
+    \draw[edge] (b) -- node[num] {$2$} (c);
+    \draw[edge] (c) -- node[num] {$4$} (d);
+    \draw[ke] (a) -- node[num] {$3$} (c);
+    \draw[ke] (b) -- node[num] {$5$} (d);
+    \node[align=center] at (0, -2.19) {\footnotesize pesszimista: törli \\ \footnotesize $bd$, $ac$ (ebben a sorrendben)};
+  \end{scope}
+  \node[align=center] at (0, -2.95) {\footnotesize Mindkét algoritmus eredménye az $\{ab, bc, cd\}$ fa, összsúlya $1 + 2 + 4 = 7$.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: kiegeszites
 **Kiegészítés — az optimista algoritmus helyességének bizonyítása.** Legyenek az algoritmus által megépített élek a kiválasztás sorrendjében $e_1, e_2, \dots, e_{n-1}$, és $T = \{e_1, \dots, e_{n-1}\}$. Tegyük fel, hogy $T$ nem minimális összsúlyú. A minimális összsúlyú feszítőfák közül válasszunk egy olyan $T^*$-ot, amely az $e_1, e_2, \dots$ sorozatnak a lehető leghosszabb kezdőszeletét tartalmazza: $e_1, \dots, e_{k-1} \in T^*$, de $e_k \notin T^*$. (Ha $T^*$ mind az $n - 1$ élt tartalmazná, akkor $T^* = T$ volna, hiszen mindkettő $n - 1$ élű.)
@@ -2045,6 +2427,59 @@ Számoljuk meg kis $n$-ekre!
 - $n = 3$: a fa egy $3$ csúcsú út, és csak az számít, hogy melyik csúcs van középen: $3$ fa. (Az $1$–$2$–$3$ és a $3$–$2$–$1$ út ugyanaz a fa.)
 - $n = 4$: az út $\frac{4!}{2} = 12$-féleképpen címkézhető (a $4!$ sorrendben minden utat kétszer, mindkét irányból számoltunk — tehénszabály); a csillag $4$-féleképpen (csak a középső csúcs címkéje számít). Összesen $16$.
 - $n = 5$: út: $\frac{5!}{2} = 60$; villa: a $3$ fokú csúcs $5$-féle, a hozzá kapcsolódó két levél $\binom{4}{2} = 6$-féle, a maradék két csúcs sorrendje a hosszabb ágon $2$-féle, ez $5 \cdot 6 \cdot 2 = 60$; csillag: $5$. Összesen $125$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  s/.style={circle, draw=black, fill=white, minimum size=11pt, inner sep=0pt, font=\scriptsize}
+]
+  \begin{scope}[xshift=-2.8cm]
+    \node[v] (a) at (-0.9, 0) {$1$};
+    \node[v] (b) at (0, 0) {$2$};
+    \node[v] (c) at (0.9, 0) {$3$};
+    \foreach \p/\q in {a/b, b/c} { \draw[edge] (\p) -- (\q); }
+  \end{scope}
+  \begin{scope}[xshift=0cm]
+    \node[v] (a) at (-0.9, 0) {$1$};
+    \node[v] (b) at (0, 0) {$3$};
+    \node[v] (c) at (0.9, 0) {$2$};
+    \foreach \p/\q in {a/b, b/c} { \draw[edge] (\p) -- (\q); }
+  \end{scope}
+  \begin{scope}[xshift=2.8cm]
+    \node[v] (a) at (-0.9, 0) {$2$};
+    \node[v] (b) at (0, 0) {$1$};
+    \node[v] (c) at (0.9, 0) {$3$};
+    \foreach \p/\q in {a/b, b/c} { \draw[edge] (\p) -- (\q); }
+  \end{scope}
+  \node[align=center] at (0, -0.75) {\footnotesize A $3$ címkézett fa $n = 3$-ra.};
+  \foreach \x/\y/\a/\b/\c/\d in {-4.2/-2/1/2/3/4, -2.52/-2/1/2/4/3, -0.84/-2/1/3/2/4,
+      0.84/-2/1/3/4/2, 2.52/-2/1/4/2/3, 4.2/-2/1/4/3/2,
+      -4.2/-3.55/2/1/3/4, -2.52/-3.55/2/1/4/3, -0.84/-3.55/2/3/1/4,
+      0.84/-3.55/2/4/1/3, 2.52/-3.55/3/1/2/4, 4.2/-3.55/3/2/1/4} {
+    \begin{scope}[xshift=\x cm, yshift=\y cm]
+      \node[s] (v1) at (-0.45, 0.45) {$1$};
+      \node[s] (v2) at (0.45, 0.45) {$2$};
+      \node[s] (v3) at (0.45, -0.45) {$3$};
+      \node[s] (v4) at (-0.45, -0.45) {$4$};
+      \draw[edge] (v\a) -- (v\b) -- (v\c) -- (v\d);
+    \end{scope}
+  }
+  \foreach \x/\y/\a/\b/\c/\d in {-2.52/-5.1/1/2/3/4, -0.84/-5.1/2/1/3/4, 0.84/-5.1/3/1/2/4, 2.52/-5.1/4/1/2/3} {
+    \begin{scope}[xshift=\x cm, yshift=\y cm]
+      \node[s] (v1) at (-0.45, 0.45) {$1$};
+      \node[s] (v2) at (0.45, 0.45) {$2$};
+      \node[s] (v3) at (0.45, -0.45) {$3$};
+      \node[s] (v4) at (-0.45, -0.45) {$4$};
+      \foreach \q in {\b, \c, \d} { \draw[pe] (v\a) -- (v\q); }
+    \end{scope}
+  }
+  \node[align=center] at (0, -6.2) {\footnotesize A $16$ címkézett fa $n = 4$-re: $12$ út (fekete) és $4$ csillag (piros).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 A sorozat: $1, 1, 3, 16, 125$ — vagyis $1^{-1}, 2^0, 3^1, 4^2, 5^3$.
 
@@ -2156,6 +2591,45 @@ Megfordítva, tegyük fel, hogy az összeg páros. Építsük meg a gráfot hár
 
 Az így kapott gráf fokszámsorozata éppen $d_1, \dots, d_n$. $\blacksquare$
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \begin{scope}[xshift=-3.2cm]
+    \node[v] (a) at (-1.8, 0) {$v_1$};
+    \node[v] (b) at (-0.6, 0) {$v_2$};
+    \node[v] (c) at (0.6, 0) {$v_3$};
+    \node[v] (d) at (1.8, 0) {$v_4$};
+    \draw[edge] (a) .. controls (-2.55, 1.35) and (-1.05, 1.35) .. (a);
+    \draw[edge] (b) .. controls (-1.35, 1.35) and (0.15, 1.35) .. (b);
+    \draw[edge] (c) .. controls (-0.15, 1.35) and (1.35, 1.35) .. (c);
+    \draw[edge] (c) .. controls (-0.15, -1.35) and (1.35, -1.35) .. (c);
+    \draw[edge] (d) .. controls (1.05, 1.35) and (2.55, 1.35) .. (d);
+    \draw[edge] (d) .. controls (1.05, -1.35) and (2.55, -1.35) .. (d);
+    \node[align=center] at (0, -1.7) {\footnotesize 1. hurokélek: a fokok $2, 2, 4, 4$};
+  \end{scope}
+  \begin{scope}[xshift=3.2cm]
+    \node[v] (a) at (-1.8, 0) {$v_1$};
+    \node[v] (b) at (-0.6, 0) {$v_2$};
+    \node[v] (c) at (0.6, 0) {$v_3$};
+    \node[v] (d) at (1.8, 0) {$v_4$};
+    \draw[edge] (a) .. controls (-2.55, 1.35) and (-1.05, 1.35) .. (a);
+    \draw[edge] (b) .. controls (-1.35, 1.35) and (0.15, 1.35) .. (b);
+    \draw[edge] (c) .. controls (-0.15, 1.35) and (1.35, 1.35) .. (c);
+    \draw[edge] (c) .. controls (-0.15, -1.35) and (1.35, -1.35) .. (c);
+    \draw[edge] (d) .. controls (1.05, 1.35) and (2.55, 1.35) .. (d);
+    \draw[edge] (d) .. controls (1.05, -1.35) and (2.55, -1.35) .. (d);
+    \draw[pe] (b) .. controls (-0.4, -1.75) and (1.6, -1.75) .. (d);
+    \node[align=center] at (0, -1.94) {\footnotesize 2–3. a két páratlan igényű \\ \footnotesize csúcs összekötve: $2, 3, 4, 5$};
+  \end{scope}
+  \node[align=center] at (0, -3) {\footnotesize Példa: a $2, 3, 4, 5$ fokszámsorozat megvalósítása hurokélekkel.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ### II. típus: hurokél nem, többszörös él megengedett
 
 Ha hurokél nem lehet, a feltétel szigorúbb: a legnagyobb fokú csúcs minden éle egy **másik** csúcsban végződik.
@@ -2173,6 +2647,44 @@ Ha hurokél nem lehet, a feltétel szigorúbb: a legnagyobb fokú csúcs minden 
 
 Miért van mindig két alkalmas csúcs? Amíg $S > d_n$, legalább két $v_1, \dots, v_{n-1}$ közötti csúcsnak van pozitív hátralévő igénye: ha csak egynek, mondjuk $v_i$-nek volna, akkor $S$ az ő hátralévő igénye volna, ami legfeljebb $d_i \le d_n$ — ellentmondás. $\blacksquare$
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  ke/.style={draw=blue!70!black, thick, dashed}
+]
+  \begin{scope}[xshift=-3cm]
+    \node[v] (a) at (-1.4, 0.9) {$v_1$};
+    \node[v] (b) at (-1.4, 0) {$v_2$};
+    \node[v] (c) at (-1.4, -0.9) {$v_3$};
+    \node[vr] (d) at (1, 0) {$v_4$};
+    \draw[edge] (a) -- (d);
+    \draw[edge] (b) to[bend left=12] (d);
+    \draw[edge] (b) to[bend right=12] (d);
+    \draw[edge] (c) to[bend left=18] (d);
+    \draw[edge] (c) to[bend right=18] (d);
+    \draw[edge] (c) -- (d);
+    \node[align=center] at (0, -1.75) {\footnotesize (A) $1, 2, 3, 6$: $\ 6 = 1 + 2 + 3$};
+  \end{scope}
+  \begin{scope}[xshift=3cm]
+    \node[v] (a) at (-1.4, 0.9) {$v_1$};
+    \node[v] (b) at (-1.4, 0) {$v_2$};
+    \node[v] (c) at (-1.4, -0.9) {$v_3$};
+    \node[vr] (d) at (1, 0) {$v_4$};
+    \foreach \p/\q in {a/d, c/d} { \draw[edge] (\p) -- (\q); }
+    \draw[edge] (b) to[bend left=12] (d);
+    \draw[edge] (b) to[bend right=12] (d);
+    \draw[ke] (b) -- (c);
+    \draw[ke] (a) to[bend right=55] (c);
+    \node[align=center] at (0, -1.75) {\footnotesize (B) $2, 3, 3, 4$: $\ 4 < 2 + 3 + 3$};
+  \end{scope}
+  \node[align=center] at (0, -2.99) {\footnotesize (B)-ben előbb a kék (szaggatott) éleket húzzuk be; ezután a hátralévő igények \\ \footnotesize $1, 2, 1$, összegük éppen $4$, innen az (A) eset következik.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ## 28. Egyszerű gráfok fokszámsorozatai
 
 ### III. típus: egyszerű gráfok
@@ -2184,6 +2696,47 @@ A legérdekesebb (és legnehezebb) eset az, amikor sem hurokél, sem többször�
 A párosság és a $d_n \le d_1 + \dots + d_{n-1}$ feltétel nyilván továbbra is szükséges, de már nem elég. Tekintsük az
 $$1, 1, 1, 1, 2, 2, 2, 6, 6, 6$$
 sorozatot! Az összeg $28$ páros, és $6 \le 22$, tehát a II. típusú gráf létezik. Egyszerű gráf azonban nem: a három $6$-os fokú csúcs egymás között legfeljebb $2$-$2$ fokszámot tud kielégíteni (egy háromszöget alkothatnak), így mindegyiküktől legalább $4$-$4$, összesen legalább $12$ élnek kell átmennie a „túloldalra”, a kis fokú csúcsokhoz. A túloldal azonban összesen csak $1 + 1 + 1 + 1 + 2 + 2 + 2 = 10$ élt tud fogadni.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  set/.style={draw=black!45, dashed, rounded corners=6pt},
+  stub/.style={-{Stealth[scale=0.7]}, draw=red!75!black, thick}
+]
+  \node[vr] (a) at (-2.9, 1.2) {$6$};
+  \node[vr] (b) at (-3.7, 0) {$6$};
+  \node[vr] (c) at (-2.9, -1.2) {$6$};
+  \foreach \p/\q in {a/b, b/c, a/c} { \draw[edge] (\p) -- (\q); }
+  \draw[stub] (a) -- (-1.4, 1.56);
+  \draw[stub] (a) -- (-1.4, 1.32);
+  \draw[stub] (a) -- (-1.4, 1.08);
+  \draw[stub] (a) -- (-1.4, 0.84);
+  \draw[stub] (b) -- (-2.2, 0.36);
+  \draw[stub] (b) -- (-2.2, 0.12);
+  \draw[stub] (b) -- (-2.2, -0.12);
+  \draw[stub] (b) -- (-2.2, -0.36);
+  \draw[stub] (c) -- (-1.4, -0.84);
+  \draw[stub] (c) -- (-1.4, -1.08);
+  \draw[stub] (c) -- (-1.4, -1.32);
+  \draw[stub] (c) -- (-1.4, -1.56);
+  \node[v] (r0) at (3.4, 1.95) {$2$};
+  \node[v] (r1) at (3.4, 1.3) {$2$};
+  \node[v] (r2) at (3.4, 0.65) {$2$};
+  \node[v] (r3) at (3.4, 0) {$1$};
+  \node[v] (r4) at (3.4, -0.65) {$1$};
+  \node[v] (r5) at (3.4, -1.3) {$1$};
+  \node[v] (r6) at (3.4, -1.95) {$1$};
+  \draw[set] (2.9, -2.35) rectangle (3.9, 2.35);
+  \node at (0.7, 0.55) {\footnotesize legalább $3 \cdot 4 = 12$ él indul,};
+  \node at (0.7, 0.1) {\footnotesize de legfeljebb $3 \cdot 2 + 4 \cdot 1 = 10$};
+  \node at (0.7, -0.35) {\footnotesize tud megérkezni};
+  \node[align=center] at (0, -2.8) {\footnotesize A $6$-os fokú csúcsok egymás között csak $2$-$2$ élt tudnak elhelyezni.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 Ez a gondolatmenet általánosítható. Tekintsük a $k$ legnagyobb fokú csúcsot. Ezek egymás között — egyszerű gráfban — legfeljebb $\binom{k}{2}$ élt alkothatnak, ami a fokszámösszegükből legfeljebb $k(k-1)$-et „nyel el”. A maradék $d_n + d_{n-1} + \dots + d_{n-k+1} - k(k-1)$ fokszámnak a kis fokú csúcsokhoz menő élekből kell kijönnie.
 
@@ -2248,6 +2801,37 @@ $$\dots,\ d_{n-d_n} - 1,\ \dots,\ d_{n-2} - 1,\ d_{n-1} - 1,\ d_n \to 0.$$
 
 Az algoritmus lefutott, tehát van ilyen egyszerű gráf, és a lépésekben behúzott élek meg is adják.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  num/.style={midway, fill=white, inner sep=1pt, font=\scriptsize}
+]
+  \node[v] (v3) at (-4.6, 0) {$v_3$};
+  \node[v] (v5) at (-3.1, 0) {$v_5$};
+  \node[v] (v4) at (1.6, 1) {$v_4$};
+  \node[v] (v6) at (1.6, -1) {$v_6$};
+  \node[v] (v1) at (3.4, -1) {$v_1$};
+  \node[v] (v2) at (3.4, 1) {$v_2$};
+  \node[vr] (v8) at (-1.6, 0) {$v_8$};
+  \node[vr] (v7) at (0, 1) {$v_7$};
+  \node[vr] (v9) at (0, -1) {$v_9$};
+  \draw[edge] (v9) -- node[num] {0} (v8);
+  \draw[edge] (v9) -- node[num] {0} (v7);
+  \draw[edge] (v9) -- node[num] {0} (v6);
+  \draw[edge] (v8) -- node[num] {1} (v7);
+  \draw[edge] (v8) -- node[num] {1} (v5);
+  \draw[edge] (v4) -- node[num] {2} (v7);
+  \draw[edge] (v4) -- node[num] {2} (v6);
+  \draw[edge] (v5) -- node[num] {3} (v3);
+  \draw[edge] (v2) -- node[num] {4} (v1);
+  \node[align=center] at (0, -2.24) {\footnotesize Az algoritmus által kapott gráf: az éleken az áll, melyik lépésben húztuk be őket. \\ \footnotesize $v_1, v_2, v_3$ foka $1$, $v_4, v_5, v_6$ foka $2$, $v_7, v_8, v_9$ foka $3$ (pirossal).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 *Ellenpélda.* Az $1, 1, 1, 1, 2, 2, 2, 6, 6, 6$ sorozatnál az első lépés után ($6$-ost összekötjük a $6, 6, 2, 2, 2, 1$ igényű csúcsokkal) az igények rendezve $0, 1, 1, 1, 1, 1, 1, 5, 5$. A következő $5$-öst összekötve a $5, 1, 1, 1, 1$ igényűekkel: $0, 0, 0, 0, 0, 1, 1, 4$. Most a $4$-es igényű csúcsot négy másikkal kellene összekötni, de csak két pozitív igényű csúcs maradt: az algoritmus elakad, **nincs ilyen egyszerű gráf** — összhangban azzal, amit korábban láttunk.
 
 Az előadás összegzése szerint ez **jó algoritmus: pont akkor kerül bajba, amikor baj van.** Ezt a következő tétel mondja ki pontosan.
@@ -2264,6 +2848,38 @@ Az előadás összegzése szerint ez **jó algoritmus: pont akkor kerül bajba, 
 Keresünk egy olyan $w$ szomszédját $v_b$-nek, amely nem szomszédja $v_a$-nak, és $w \ne v_a$. A $v_b$ szomszédai közül legfeljebb $d_a - 1$ tartozhat $N(v_a) \cup \{v_a\}$-hoz: $v_a$ szomszédai közül $v_n$ nem szomszédja $v_b$-nek, és ha $v_a$ és $v_b$ szomszédos, akkor $v_b \in N(v_a)$ nem szomszédja önmagának, viszont $v_a \in N(v_b)$ — ez a két hatás kiegyenlíti egymást. Így $v_b$-nek legalább $d_b - (d_a - 1) \ge 1$ alkalmas $w$ szomszédja van; $w \ne v_n$, mert $v_n$ nem szomszédja $v_b$-nek.
 
 Töröljük a $v_nv_a$ és $v_bw$ éleket, és vegyük hozzá a $v_nv_b$ és $v_aw$ éleket (ezek eddig nem voltak élek). Minden fokszám változatlan, tehát ez is realizáció, és benne $|N(v_n) \cap S|$ eggyel nagyobb — ellentmondás $G$ választásával. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  gone/.style={draw=black!40, thick, dotted},
+  arr/.style={-{Stealth[scale=0.9]}, draw=black!75, thick}
+]
+  \begin{scope}[xshift=-2.6cm]
+    \node[v] (n) at (-1, 0.8) {$v_n$};
+    \node[v] (a) at (1, 0.8) {$v_a$};
+    \node[v] (b) at (-1, -0.8) {$v_b$};
+    \node[v] (w) at (1, -0.8) {$w$};
+    \foreach \p/\q in {n/a, b/w} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {n/b, a/w} { \draw[gone] (\p) -- (\q); }
+    \node[align=center] at (0, -1.6) {\footnotesize előtte: $v_nv_a$ és $v_bw$ él};
+  \end{scope}
+  \draw[arr] (-0.6, 0) -- node[midway, above=2pt] {\footnotesize csere} (0.6, 0);
+  \begin{scope}[xshift=2.6cm]
+    \node[v] (n) at (-1, 0.8) {$v_n$};
+    \node[v] (a) at (1, 0.8) {$v_a$};
+    \node[v] (b) at (-1, -0.8) {$v_b$};
+    \node[v] (w) at (1, -0.8) {$w$};
+    \foreach \p/\q in {n/b, a/w} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {n/a, b/w} { \draw[gone] (\p) -- (\q); }
+    \node[align=center] at (0, -1.6) {\footnotesize utána: $v_nv_b$ és $v_aw$ él};
+  \end{scope}
+  \node[align=center] at (0, -2.3) {\footnotesize Minden csúcsnál egy él eltűnik és egy megjelenik: a fokszámok nem változnak.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **Miért helyes ebből az algoritmus?** A tétel szerint minden lépésben a sorozat pontosan akkor realizálható, ha a lépés után kapott rövidebb sorozat realizálható. Ha az algoritmus végigfut (minden igény $0$), az utolsó sorozatot az él nélküli gráf realizálja, és visszafelé haladva mindegyiket. Ha elakad, mert a legnagyobb igény nagyobb a többi csúcs számánál, vagy egy igény negatívvá válna (vagyis nincs elég pozitív igényű csúcs), akkor az aktuális sorozat nem realizálható, így — a tétel szerint visszafelé haladva — az eredeti sem.
 :::
@@ -2290,8 +2906,59 @@ $$\sum_{i=1}^{n}(d_i - 1) = \Big(\sum_{i=1}^{n} d_i\Big) - n = 2(n - 1) - n = n 
 
 *Példa.* $n = 4$-re a $\deg(1) = \deg(2) = \deg(3) = 1$, $\deg(4) = 3$ feltételnek $\frac{2!}{0!\,0!\,0!\,2!} = 1$ fa felel meg (a $4$ közepű csillag), a $\deg(1) = \deg(4) = 1$, $\deg(2) = \deg(3) = 2$ feltételnek pedig $\frac{2!}{0!\,1!\,1!\,0!} = 2$ (az $1$–$2$–$3$–$4$ és az $1$–$3$–$2$–$4$ út).
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick}
+]
+  \begin{scope}[xshift=-4.2cm]
+    \node[v] (a) at (-0.9, -0.6) {$1$};
+    \node[v] (b) at (0.9, -0.6) {$2$};
+    \node[v] (c) at (0, 1.1) {$3$};
+    \node[v] (d) at (0, 0) {$4$};
+    \foreach \p/\q in {a/d, b/d, c/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.4) {\footnotesize fokszámok: $1, 1, 1, 3$};
+  \end{scope}
+  \begin{scope}[xshift=-0.6cm]
+    \node[v] (a) at (-1.35, 0) {$1$};
+    \node[v] (b) at (-0.45, 0) {$2$};
+    \node[v] (c) at (0.45, 0) {$3$};
+    \node[v] (d) at (1.35, 0) {$4$};
+    \foreach \p/\q in {a/b, b/c, c/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.4) {\footnotesize fokszámok: $1, 2, 2, 1$};
+  \end{scope}
+  \begin{scope}[xshift=3.2cm]
+    \node[v] (a) at (-1.35, 0) {$1$};
+    \node[v] (b) at (-0.45, 0) {$3$};
+    \node[v] (c) at (0.45, 0) {$2$};
+    \node[v] (d) at (1.35, 0) {$4$};
+    \foreach \p/\q in {a/b, b/c, c/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.4) {\footnotesize fokszámok: $1, 2, 2, 1$};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: kiegeszites
 **Kiegészítés — miért kell, hogy minden $d_i \ge 1$?** Az előadáson ez hallgatólagos feltétel volt (a $d_i - 1$ darab ismétlés csak így értelmes), de lényeges: a $0, 2, 2, 2$ sorozatra $\sum d_i = 6 = 2(4 - 1)$, mégsem realizálja fa, hiszen egy legalább $2$ csúcsú fa összefüggő, így nincs $0$ fokú csúcsa. (Ezt a sorozatot egy háromszög és egy izolált csúcs realizálja.)
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick}
+]
+  \node[v] (a) at (-0.6, 0) {$0$};
+  \node[v] (b) at (0.8, -0.5) {$2$};
+  \node[v] (c) at (2.2, -0.5) {$2$};
+  \node[v] (d) at (1.5, 0.7) {$2$};
+  \foreach \p/\q in {b/c, c/d, d/b} { \draw[edge] (\p) -- (\q); }
+  \node[align=center] at (0.8, -1.54) {\footnotesize A $0, 2, 2, 2$ sorozatot egy háromszög és egy izolált csúcs \\ \footnotesize realizálja (a csúcsokban a fokszám áll); ez nem fa.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ### Reguláris gráfok
@@ -2305,6 +2972,64 @@ Nézzük az egyszerű reguláris gráfokat kis $r$-ekre!
 - **$2$-reguláris:** néhány **diszjunkt kör** uniója.
 - **$3$-reguláris:** a csúcsok száma **páros**; ilyen például a **kocka** élhálója ($8$ csúcs, $12$ él), vagy a teljes négypontú gráf.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick}
+]
+  \begin{scope}[xshift=-4.6cm]
+    \node[pt] (a) at (-0.6, 0.6) {};
+    \node[pt] (b) at (0.6, 0.6) {};
+    \node[pt] (c) at (-0.6, -0.6) {};
+    \node[pt] (d) at (0.6, -0.6) {};
+    \node[align=center] at (0, -1.5) {\footnotesize $0$-reguláris};
+  \end{scope}
+  \begin{scope}[xshift=-2.1cm]
+    \node[pt] (a) at (-0.5, 0.8) {};
+    \node[pt] (b) at (0.5, 0.8) {};
+    \node[pt] (c) at (-0.5, 0) {};
+    \node[pt] (d) at (0.5, 0) {};
+    \node[pt] (e) at (-0.5, -0.8) {};
+    \node[pt] (f) at (0.5, -0.8) {};
+    \foreach \p/\q in {a/b, c/d, e/f} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.5) {\footnotesize $1$-reguláris};
+  \end{scope}
+  \begin{scope}[xshift=1.2cm]
+    \node[pt] (a) at (-1.4, -0.6) {};
+    \node[pt] (b) at (-0.4, -0.6) {};
+    \node[pt] (c) at (-0.9, 0.5) {};
+    \node[pt] (d) at (0.3, -0.7) {};
+    \node[pt] (e) at (1.4, -0.7) {};
+    \node[pt] (f) at (1.4, 0.5) {};
+    \node[pt] (g) at (0.3, 0.5) {};
+    \foreach \p/\q in {a/b, b/c, c/a, d/e, e/f, f/g, g/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.5) {\footnotesize $2$-reguláris: $C_3$ és $C_4$};
+  \end{scope}
+  \begin{scope}[xshift=-2.1cm, yshift=-3.5cm]
+    \node[pt] (a) at (-1.1, -0.8) {};
+    \node[pt] (b) at (1.1, -0.8) {};
+    \node[pt] (c) at (0, 1.1) {};
+    \node[pt] (d) at (0, -0.15) {};
+    \foreach \p/\q in {a/b, b/c, c/a, a/d, b/d, c/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.55) {\footnotesize $3$-reguláris: $K_4$};
+  \end{scope}
+  \begin{scope}[xshift=1.2cm, yshift=-3.5cm]
+    \node[pt] (a) at (-1, -1) {};
+    \node[pt] (b) at (1, -1) {};
+    \node[pt] (c) at (1, 1) {};
+    \node[pt] (d) at (-1, 1) {};
+    \node[pt] (e) at (-0.45, -0.45) {};
+    \node[pt] (g) at (0.45, -0.45) {};
+    \node[pt] (h) at (0.45, 0.45) {};
+    \node[pt] (k) at (-0.45, 0.45) {};
+    \foreach \p/\q in {a/b, b/c, c/d, d/a, e/g, g/h, h/k, k/e, a/e, b/g, c/h, d/k} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.55) {\footnotesize $3$-reguláris: a kocka élhálója};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: kiegeszites
 **Kiegészítés — a $2$- és $3$-reguláris gráfokról elmondottak bizonyítása.**
 
@@ -2313,6 +3038,52 @@ Nézzük az egyszerű reguláris gráfokat kis $r$-ekre!
 *Egy $3$-reguláris gráf csúcsainak száma páros.* A kézfogási lemma szerint $3n = 2|E|$, tehát $3n$ páros, így $n$ is páros.
 
 *Minden páros $n \ge 4$-re van $n$ csúcsú, $3$-reguláris egyszerű gráf.* Vegyünk egy $n$ hosszú kört a $v_1, \dots, v_n$ csúcsokon, és kössük még össze a „szemközti” csúcsokat: $v_i$-t $v_{i + n/2}$-vel ($i = 1, \dots, n/2$). Minden csúcs kap egy új élt a két köréle mellé. $n = 4$-re ez a teljes négypontú gráf.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \begin{scope}[xshift=-3.6cm]
+    \node[v] (v1) at (0, 1.25) {$1$};
+    \node[v] (v2) at (1.25, 0) {$2$};
+    \node[v] (v3) at (0, -1.25) {$3$};
+    \node[v] (v4) at (-1.25, 0) {$4$};
+    \foreach \p/\q in {v1/v2, v2/v3, v3/v4, v4/v1} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {v1/v3, v2/v4} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.9) {\footnotesize $n = 4$};
+  \end{scope}
+  \begin{scope}[xshift=0cm]
+    \node[v] (v1) at (0, 1.25) {$1$};
+    \node[v] (v2) at (1.08, 0.62) {$2$};
+    \node[v] (v3) at (1.08, -0.62) {$3$};
+    \node[v] (v4) at (0, -1.25) {$4$};
+    \node[v] (v5) at (-1.08, -0.62) {$5$};
+    \node[v] (v6) at (-1.08, 0.63) {$6$};
+    \foreach \p/\q in {v1/v2, v2/v3, v3/v4, v4/v5, v5/v6, v6/v1} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {v1/v4, v2/v5, v3/v6} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.9) {\footnotesize $n = 6$};
+  \end{scope}
+  \begin{scope}[xshift=3.6cm]
+    \node[v] (v1) at (0, 1.25) {$1$};
+    \node[v] (v2) at (0.88, 0.88) {$2$};
+    \node[v] (v3) at (1.25, 0) {$3$};
+    \node[v] (v4) at (0.88, -0.88) {$4$};
+    \node[v] (v5) at (0, -1.25) {$5$};
+    \node[v] (v6) at (-0.88, -0.88) {$6$};
+    \node[v] (v7) at (-1.25, 0) {$7$};
+    \node[v] (v8) at (-0.88, 0.88) {$8$};
+    \foreach \p/\q in {v1/v2, v2/v3, v3/v4, v4/v5, v5/v6, v6/v7, v7/v8, v8/v1} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {v1/v5, v2/v6, v3/v7, v4/v8} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.9) {\footnotesize $n = 8$};
+  \end{scope}
+  \node[align=center] at (0, -2.5) {\footnotesize Kör (fekete) és a szemközti csúcsokat összekötő élek (piros).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ## 30. Euler-séták és Euler-körséták
@@ -2322,6 +3093,50 @@ Nézzük az egyszerű reguláris gráfokat kis $r$-ekre!
 A gráfelmélet születését egy **Leonhard Euler** által 1736-ban megoldott feladathoz kötik, a **königsbergi hidak problémájához**. Königsberg városát a Pregel folyó négy részre (két partra és két szigetre) osztotta, és a részeket hét híd kötötte össze. A kérdés: be lehet-e járni a várost úgy, hogy **minden hídon pontosan egyszer** menjünk át?
 
 Modellezzük gráffal: a csúcsok a négy városrész, az élek a hidak. (Ez a gráf nem egyszerű: két városrészt több híd is összeköthet, tehát **többszörös éleket** is megengedünk.) A nagyobbik szigetnek $5$ hídja van, a másik három városrésznek $3$-$3$: a gráf fokszámai $5, 3, 3, 3$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  br/.style={draw=orange!80!black, line width=2.2pt}
+]
+  \begin{scope}[xshift=-3.2cm]
+    \fill[blue!15] (-2.4, -0.95) rectangle (2.4, 0.95);
+    \draw[draw=blue!50] (-2.4, 0.95) -- (2.4, 0.95);
+    \draw[draw=blue!50] (-2.4, -0.95) -- (2.4, -0.95);
+    \draw[draw=black!60, fill=white] (-0.95, 0) ellipse (0.85 and 0.45);
+    \draw[draw=black!60, fill=white] (1.45, 0) ellipse (0.7 and 0.45);
+    \foreach \x in {-1.3, -0.6, 1.45} {
+      \draw[br] (\x, 0.3) -- (\x, 1.15);
+      \draw[br] (\x, -0.3) -- (\x, -1.15);
+    }
+    \draw[br] (-0.25, 0) -- (0.9, 0);
+    \node at (-0.95, 0) {\footnotesize N};
+    \node at (1.5, 0) {\footnotesize K};
+    \node at (0.4, 1.35) {\footnotesize É (északi part)};
+    \node at (0.4, -1.35) {\footnotesize D (déli part)};
+    \node[align=center] at (0, -2.1) {\footnotesize a hét híd (vázlatosan)};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm]
+    \node[v] (n) at (0, 1.3) {É};
+    \node[v] (s) at (0, -1.3) {D};
+    \node[v] (a) at (-0.9, 0) {N};
+    \node[v] (k) at (1.3, 0) {K};
+    \draw[edge] (a) to[bend left=22] (n);
+    \draw[edge] (a) to[bend right=22] (n);
+    \draw[edge] (a) to[bend left=22] (s);
+    \draw[edge] (a) to[bend right=22] (s);
+    \foreach \p/\q in {a/k, n/k, s/k} { \draw[edge] (\p) -- (\q); }
+    \node at (-1.45, 0) {\footnotesize $5$};
+    \node at (0.5, 1.45) {\footnotesize $3$};
+    \node at (0.5, -1.45) {\footnotesize $3$};
+    \node at (1.8, 0) {\footnotesize $3$};
+    \node[align=center] at (0, -2.1) {\footnotesize a gráf, a csúcsok mellett a fokszámok};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 > **Definíció.** Legyen $G$ egy gráf.
 >
@@ -2340,6 +3155,70 @@ Néhány példa:
 | ház a négyzet két átlójával | $3, 3, 4, 4, 2$ | van | nincs |
 | kör | $2, 2, \dots, 2$ | van | van |
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  arr/.style={-{Stealth[scale=0.9]}, draw=black!75, thick},
+  num/.style={midway, fill=white, inner sep=1pt, font=\scriptsize}
+]
+  \begin{scope}[xshift=-2.6cm]
+    \node[v] (BL) at (-0.9, -0.9) {$3$};
+    \node[v] (BR) at (0.9, -0.9) {$3$};
+    \node[v] (TR) at (0.9, 0.5) {$3$};
+    \node[v] (TL) at (-0.9, 0.5) {$3$};
+    \foreach \p/\q in {BL/BR, BR/TR, TR/TL, TL/BL, BL/TR, BR/TL} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.99) {\footnotesize négyzet a két átlójával: \\ \footnotesize négy páratlan fok, nincs Euler-séta};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm]
+    \node[v] (BL) at (-0.9, -0.9) {$2$};
+    \node[v] (BR) at (0.9, -0.9) {$2$};
+    \node[v] (TR) at (0.9, 0.5) {$3$};
+    \node[v] (TL) at (-0.9, 0.5) {$3$};
+    \node[v] (R) at (0, 1.4) {$2$};
+    \draw[arr] (TL) -- node[num] {1} (R);
+    \draw[arr] (R) -- node[num] {2} (TR);
+    \draw[arr] (TR) -- node[num] {3} (TL);
+    \draw[arr] (TL) -- node[num] {4} (BL);
+    \draw[arr] (BL) -- node[num] {5} (BR);
+    \draw[arr] (BR) -- node[num] {6} (TR);
+    \node[align=center] at (0, -1.99) {\footnotesize ház: két páratlan fok, \\ \footnotesize van (nyitott) Euler-séta};
+  \end{scope}
+  \begin{scope}[xshift=-2.6cm, yshift=-4.6cm]
+    \node[v] (BL) at (-0.9, -0.9) {$3$};
+    \node[v] (BR) at (0.9, -0.9) {$3$};
+    \node[v] (TR) at (0.9, 0.5) {$4$};
+    \node[v] (TL) at (-0.9, 0.5) {$4$};
+    \node[v] (R) at (0, 1.4) {$2$};
+    \draw[arr] (BL) -- node[num] {1} (TL);
+    \draw[arr] (TL) -- node[num] {2} (R);
+    \draw[arr] (R) -- node[num] {3} (TR);
+    \draw[arr] (TR) -- node[num] {4} (TL);
+    \draw[arr] (TL) -- node[num, pos=0.25] {5} (BR);
+    \draw[arr] (BR) -- node[num] {6} (TR);
+    \draw[arr] (TR) -- node[num, pos=0.25] {7} (BL);
+    \draw[arr] (BL) -- node[num] {8} (BR);
+    \node[align=center] at (0, -1.99) {\footnotesize ház a négyzet két átlójával: \\ \footnotesize két páratlan fok, van Euler-séta};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm, yshift=-4.6cm]
+    \node[v] (v1) at (0, 1.25) {$2$};
+    \node[v] (v2) at (1.19, 0.39) {$2$};
+    \node[v] (v3) at (0.73, -1.01) {$2$};
+    \node[v] (v4) at (-0.73, -1.01) {$2$};
+    \node[v] (v5) at (-1.19, 0.39) {$2$};
+    \draw[arr] (v1) -- node[num] {1} (v2);
+    \draw[arr] (v2) -- node[num] {2} (v3);
+    \draw[arr] (v3) -- node[num] {3} (v4);
+    \draw[arr] (v4) -- node[num] {4} (v5);
+    \draw[arr] (v5) -- node[num] {5} (v1);
+    \node[align=center] at (0, -1.99) {\footnotesize kör: minden fok páros, \\ \footnotesize van Euler-körséta};
+  \end{scope}
+  \node[align=center] at (0, -7.6) {\footnotesize A csúcsokban a fokszám, az éleken a bejárás sorrendje áll.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 > **Tétel (Euler).**
 >
 > - $G$-ben pontosan akkor van **Euler-körséta**, ha $G$ összefüggő, és **minden csúcs foka páros**.
@@ -2354,6 +3233,29 @@ A königsbergi gráfban mind a négy csúcs foka páratlan, tehát a hidakat nem
 *Ha egy $u$ csúcsból elindulunk, és vonalat építünk (minden lépésben egy még be nem járt élen haladunk tovább), akkor csak a kiindulópontban akadhatunk el.* Ha ugyanis egy $w \ne u$ csúcsba érkezünk, akkor $w$-ben eddig eggyel több élt használtunk el befelé, mint kifelé — páratlan sokat —, és mivel $w$ foka páros, marad még be nem járt éle, amelyen továbbmehetünk. Mivel az élek száma véges, egyszer elakadunk, és ez csak $u$-ban történhet: a vonal zárt, körvonal.
 
 Most nézzük a $G$ **leghosszabb körvonalát**, és tegyük fel indirekten, hogy van olyan éle $G$-nek, amelyet nem járt be. Mivel $G$ összefüggő, van olyan be nem járt él is, amelynek az egyik végpontja, $u$, a körvonalon fekszik. A körvonal minden csúcsnál **páros sok** élt használ, így a be nem járt élek gráfjában is minden fok páros. Induljunk el $u$-ból a be nem járt éleken: a megfigyelés szerint ez a vonal is csak $u$-ban akadhat el, tehát körvonal. Ezt az új körvonalat az $u$ csúcsnál „befűzhetjük” a régibe: a régi körvonalon haladva, amikor $u$-ba érünk, előbb bejárjuk az újat, majd a régin folytatjuk. Így a leghosszabbnál hosszabb körvonalat kaptunk — ellentmondás. Tehát a leghosszabb körvonal minden élt bejár: Euler-körséta. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  arr/.style={-{Stealth[scale=0.9]}, draw=black!75, thick},
+  parr/.style={-{Stealth[scale=0.9]}, draw=red!75!black, very thick}
+]
+  \node[v] (u) at (0, 0) {$u$};
+  \node[pt] (a) at (-1, 1) {};
+  \node[pt] (b) at (-2.2, 0.8) {};
+  \node[pt] (c) at (-2.2, -0.8) {};
+  \node[pt] (d) at (-1, -1) {};
+  \node[pt] (e) at (1.1, 0.9) {};
+  \node[pt] (g) at (2.1, 0) {};
+  \node[pt] (h) at (1.1, -0.9) {};
+  \foreach \p/\q in {u/a, a/b, b/c, c/d, d/u} { \draw[arr] (\p) -- (\q); }
+  \foreach \p/\q in {u/e, e/g, g/h, h/u} { \draw[parr] (\p) -- (\q); }
+  \node[align=center] at (0, -2.04) {\footnotesize A régi körvonal (fekete) és a be nem járt éleken talált új (piros) az $u$-nál összefűzve \\ \footnotesize egyetlen, hosszabb körvonalat ad.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: kiegeszites
 **Kiegészítés — az Euler-sétára vonatkozó rész bizonyítása.**
@@ -2393,10 +3295,87 @@ Gondoljunk a Hamilton-körre úgy, mint egy **nyakláncra**: ha $k$ szemet kisze
 
 A Hamilton-út egy (nem zárt) **lánc**: ha $k$ szemet kiszedünk belőle, legfeljebb $k + 1$ részre esik. A többi ugyanígy megy. $\blacksquare$
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  ptr/.style={circle, draw=red!75!black, fill=red!75!black, inner sep=2.4pt},
+  pto/.style={circle, draw=black!50, fill=white, inner sep=1.8pt},
+  edge/.style={draw=black!75, thick},
+  gone/.style={draw=black!40, thick, dotted}
+]
+  \begin{scope}[xshift=-3cm]
+    \node[pt] (v1) at (0, 1.3) {};
+    \node[pt] (v2) at (0.84, 1) {};
+    \node[pt] (v3) at (1.28, 0.23) {};
+    \node[pt] (v4) at (1.13, -0.65) {};
+    \node[pt] (v5) at (0.44, -1.22) {};
+    \node[pt] (v6) at (-0.44, -1.22) {};
+    \node[pt] (v7) at (-1.13, -0.65) {};
+    \node[pt] (v8) at (-1.28, 0.23) {};
+    \node[pt] (v9) at (-0.84, 1) {};
+    \node[ptr] (v1) at (0, 1.3) {};
+    \node[ptr] (v4) at (1.13, -0.65) {};
+    \node[ptr] (v6) at (-0.44, -1.22) {};
+    \foreach \p/\q in {v1/v2, v2/v3, v3/v4, v4/v5, v5/v6, v6/v7, v7/v8, v8/v9, v9/v1} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -2.19) {\footnotesize Hamilton-kör, benne \\ \footnotesize $k = 3$ törlendő csúcs (piros)};
+  \end{scope}
+  \begin{scope}[xshift=3cm]
+    \node[pt] (v2) at (0.84, 1) {};
+    \node[pt] (v3) at (1.28, 0.23) {};
+    \node[pt] (v5) at (0.44, -1.22) {};
+    \node[pt] (v7) at (-1.13, -0.65) {};
+    \node[pt] (v8) at (-1.28, 0.23) {};
+    \node[pt] (v9) at (-0.84, 1) {};
+    \node[pto] (v1) at (0, 1.3) {};
+    \node[pto] (v4) at (1.13, -0.65) {};
+    \node[pto] (v6) at (-0.44, -1.22) {};
+    \foreach \p/\q in {v2/v3, v7/v8, v8/v9} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {v1/v2, v3/v4, v4/v5, v5/v6, v6/v7, v9/v1} { \draw[gone] (\p) -- (\q); }
+    \node[align=center] at (0, -2.19) {\footnotesize a törlés után a kör \\ \footnotesize $3$ darabra esik};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: kiegeszites
 **Kiegészítés — két példa.**
 
 *A feltétel kizárhat Hamilton-kört.* Vegyünk két háromszöget, amelyeknek egy közös csúcsuk van (ez a „pillangó”, $5$ csúcs). A közös csúcsot törölve ($k = 1$) a gráf $2$ komponensre esik, tehát nincs Hamilton-köre. Hamilton-útja viszont van (az egyik háromszög két csúcsán át a közös csúcsba, onnan a másik háromszög két csúcsán át), összhangban azzal, hogy egy csúcs törlésével legfeljebb $1 + 1 = 2$ komponens keletkezik.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pto/.style={circle, draw=black!50, fill=white, inner sep=1.8pt},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  gone/.style={draw=black!40, thick, dotted}
+]
+  \begin{scope}[xshift=-2.7cm]
+    \node[v] (a) at (-1.5, 0.8) {$a$};
+    \node[v] (b) at (-1.5, -0.8) {$b$};
+    \node[v] (d) at (1.5, 0.8) {$d$};
+    \node[v] (e) at (1.5, -0.8) {$e$};
+    \node[vr] (c) at (0, 0) {$c$};
+    \foreach \p/\q in {a/b, b/c, c/d, d/e} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {a/c, c/e} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.89) {\footnotesize a pillangó, pirossal egy \\ \footnotesize Hamilton-út: $a, b, c, d, e$};
+  \end{scope}
+  \begin{scope}[xshift=2.7cm]
+    \node[v] (a) at (-1.5, 0.8) {$a$};
+    \node[v] (b) at (-1.5, -0.8) {$b$};
+    \node[v] (d) at (1.5, 0.8) {$d$};
+    \node[v] (e) at (1.5, -0.8) {$e$};
+    \node[pto] (c) at (0, 0) {};
+    \foreach \p/\q in {a/b, d/e} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {a/c, b/c, c/d, c/e} { \draw[gone] (\p) -- (\q); }
+    \node[align=center] at (0, -1.89) {\footnotesize $c$ törlése után $2$ komponens marad, \\ \footnotesize ezért nincs Hamilton-kör};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 *A feltétel nem elégséges.* Ismert, hogy a **Petersen-gráf** ($10$ csúcsú, $3$-reguláris gráf: egy ötszög, egy ötágú csillag, és a megfelelő csúcsaik összekötve) teljesíti a fenti szükséges feltételt, Hamilton-köre mégsincs. A szükséges feltétel teljesülése tehát még nem garantálja a Hamilton-kört.
 
@@ -2424,6 +3403,33 @@ A Hamilton-út egy (nem zárt) **lánc**: ha $k$ szemet kiszedünk belőle, legf
 
 - *$2$ küllő.* A külső ötszögön a két küllős csúcs $1$-$1$, a többi három $2$-$2$ ötszögélt használ $H$-ból, összesen $\frac{2 + 6}{2} = 4$ élt: $H$ külső része egy $5$ csúcsú út, amelynek két végpontja a két küllős csúcs, és ezek az ötszögön **szomszédosak** (a kimaradó él köti össze őket): $o_a, o_{a+1}$. Ugyanígy a belső részen a két küllős csúcs, $i_a$ és $i_{a+1}$ a csillagban szomszédos volna — de $i_a$ szomszédai $i_{a \pm 2}$. Ellentmondás.
 - *$4$ küllő.* Legyen $o_1i_1$ a kimaradó küllő (a szimmetria miatt feltehető). A külső részen $o_1$ két, a többi egy-egy ötszögélt használ: $\frac{2 + 4}{2} = 3$ él, köztük $o_5o_1$ és $o_1o_2$; a két kimaradó él nem szomszédos és nem illeszkedik $o_1$-re, tehát $o_2o_3$ és $o_4o_5$, így a harmadik használt él $o_3o_4$. Ugyanígy a belső részen ($i_1$ szomszédai $i_3$ és $i_4$) $H$ az $i_1i_3$, $i_1i_4$ és $i_2i_5$ éleket használja. Ekkor azonban $o_1, o_2, i_2, i_5, o_5, o_1$ egy $5$ hosszú kör $H$-ban — egy Hamilton-kör nem tartalmazhat rövidebb kört. Ellentmondás. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  thinedge/.style={draw=black!45, thin},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed}
+]
+  \node[v] (o1) at (0, 1.9) {$o_1$};
+  \node[v] (o2) at (1.81, 0.59) {$o_2$};
+  \node[v] (o3) at (1.12, -1.54) {$o_3$};
+  \node[v] (o4) at (-1.12, -1.54) {$o_4$};
+  \node[v] (o5) at (-1.81, 0.59) {$o_5$};
+  \node[v] (i1) at (0, 0.95) {$i_1$};
+  \node[v] (i2) at (0.9, 0.29) {$i_2$};
+  \node[v] (i3) at (0.56, -0.77) {$i_3$};
+  \node[v] (i4) at (-0.56, -0.77) {$i_4$};
+  \node[v] (i5) at (-0.9, 0.29) {$i_5$};
+  \foreach \p/\q in {o1/i1, o2/o3, o4/o5, i2/i4, i3/i5} { \draw[thinedge] (\p) -- (\q); }
+  \foreach \p/\q in {o1/o2, o2/i2, i2/i5, i5/o5, o5/o1} { \draw[pe] (\p) -- (\q); }
+  \foreach \p/\q in {o3/o4, o4/i4, i4/i1, i1/i3, i3/o3} { \draw[ke] (\p) -- (\q); }
+  \node[align=center] at (0, -2.54) {\footnotesize A kényszerű élek két külön ötszöget adnak (piros folytonos, illetve kék szaggatott), \\ \footnotesize nem pedig egy $10$ hosszú kört.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ## 32. Elégséges feltétel: a Dirac- és az Ore-tétel
@@ -2496,6 +3502,28 @@ A Dirac-tétel ennek speciális esete: ha minden fok legalább $\frac{n}{2}$, ak
 **Kiegészítés — miért működik a bizonyítás az Ore-feltétellel is?** Egyetlen pontot kell ellenőrizni: hogy az 1. lépésben a telítés megőrzi a feltételt. Ha két csúcs a telített gráfban nincs összekötve, akkor az eredetiben sem volt, így az eredeti gráfban $\deg(x) + \deg(y) \ge n$; a telítés közben a fokszámok csak nőttek, tehát a telített gráfban is $\deg(x) + \deg(y) \ge n$. A 2. és 3. lépés változtatás nélkül érvényes, és a 3. lépés végén az $n - 1 \ge \deg(x) + \deg(y) \ge n$ ellentmondásra jutunk.
 
 *A Dirac-tétel korlátja éles.* Az $\frac{n}{2}$ nem cserélhető kisebbre: ha $n = 2m + 1$ páratlan, vegyünk két $(m+1)$ csúcsú teljes gráfot, amelyeknek egy közös csúcsuk van. Minden fok legalább $m = \frac{n-1}{2}$, de a közös csúcsot törölve a gráf $2$ komponensre esik, így a 31. szakasz szükséges feltétele szerint nincs Hamilton-köre.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  ptr/.style={circle, draw=red!75!black, fill=red!75!black, inner sep=2.4pt},
+  edge/.style={draw=black!75, thick}
+]
+  \node[pt] (a1) at (-1.1, 1.1) {};
+  \node[pt] (a2) at (-2.2, 0) {};
+  \node[pt] (a3) at (-1.1, -1.1) {};
+  \node[pt] (b1) at (1.1, -1.1) {};
+  \node[pt] (b2) at (2.2, 0) {};
+  \node[pt] (b3) at (1.1, 1.1) {};
+  \node[ptr] (c) at (0, 0) {};
+  \foreach \p/\q in {c/a1, c/a2, c/a3, a1/a2, a1/a3, a2/a3} { \draw[edge] (\p) -- (\q); }
+  \foreach \p/\q in {c/b1, c/b2, c/b3, b1/b2, b1/b3, b2/b3} { \draw[edge] (\p) -- (\q); }
+  \node[align=center] at (0, -1.99) {\footnotesize $m = 3$: két $K_4$ egy közös (piros) csúccsal. $n = 7$, a legkisebb fok $3 = \frac{n - 1}{2}$, \\ \footnotesize és a piros csúcs törlése után a gráf $2$ részre esik.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ## 33. Gráfszínezések: csúcsszínezés és kromatikus szám
@@ -2507,6 +3535,25 @@ Színezési feladatokkal a mindennapi életben és a számítástudományban is 
 - **Vizsgabeosztás és órarendkészítés:** a kurzusok a csúcsok, és két kurzus közé élt húzunk, ha van közös hallgatójuk. Olyan időpontokat (színeket) kell a vizsgákhoz rendelni, hogy ütköző vizsgák ne essenek azonos időpontra.
 - **Frekvenciakiosztás:** a rádióadók vagy mobil adótornyok csúcsok; ha két adó közel van egymáshoz (interferálhatnak), élt húzunk közéjük. Az azonos frekvenciák a színek.
 - **Regiszterallokáció a fordítóprogramokban:** a programban szereplő változók közül melyek férnek el a processzor korlátozott számú hardver-regiszterében úgy, hogy az egyszerre élő változók ne ütközzenek.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  edge/.style={draw=black!75, thick},
+  c1/.style={rectangle, draw=red!75!black, fill=red!15, thick, inner sep=4pt, font=\footnotesize},
+  c2/.style={rectangle, draw=blue!70!black, fill=blue!15, thick, dashed, inner sep=4pt, font=\footnotesize},
+  c3/.style={rectangle, draw=black, fill=white, very thick, inner sep=4pt, font=\footnotesize}
+]
+  \node[c1] (an) at (-2.4, 0.9) {Analízis};
+  \node[c1] (ko) at (2.4, 0.9) {Kombinatorika};
+  \node[c2] (al) at (-2.4, -0.9) {Algebra};
+  \node[c2] (pr) at (0, 1.8) {Programozás};
+  \node[c3] (ge) at (0.4, -0.9) {Geometria};
+  \foreach \p/\q in {an/al, an/ge, al/ge, ge/ko, ko/pr, an/pr} { \draw[edge] (\p) -- (\q); }
+  \node[align=center] at (0, -2.19) {\footnotesize Vizsgabeosztás: az éllel összekötött kurzusoknak van közös hallgatójuk. \\ \footnotesize Három időpont elég: kedd (piros), szerda (kék), péntek (színezetlen).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 Első témakörünk a **csúcsok színezése**.
 
@@ -2831,6 +3878,31 @@ Az ilyen gráfokat már korábban elneveztük:
 A fenti ekvivalencia alapján:
 > Egy éllel rendelkező gráf pontosan akkor páros, ha $\chi(G) = 2$ (általában: $\chi(G) \le 2$).
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vb/.style={circle, draw=blue!70!black, fill=blue!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  set/.style={draw=black!45, dashed, rounded corners=6pt}
+]
+  \draw[set] (-2.6, 0.55) rectangle (2.6, 1.45);
+  \draw[set] (-2.6, -1.45) rectangle (2.6, -0.55);
+  \node[vr] (a1) at (-1.8, 1) {$1$};
+  \node[vr] (a2) at (-0.6, 1) {$1$};
+  \node[vr] (a3) at (0.6, 1) {$1$};
+  \node[vr] (a4) at (1.8, 1) {$1$};
+  \node[vb] (b1) at (-1.2, -1) {$2$};
+  \node[vb] (b2) at (0, -1) {$2$};
+  \node[vb] (b3) at (1.2, -1) {$2$};
+  \foreach \p/\q in {a1/b1, a1/b2, a2/b1, a2/b3, a3/b2, a4/b3, a4/b2} { \draw[edge] (\p) -- (\q); }
+  \node at (3, 1) {\footnotesize $A$};
+  \node at (3, -1) {\footnotesize $B$};
+  \node[align=center] at (0, -1.95) {\footnotesize Páros gráf: minden él $A$ és $B$ között fut, így két szín elég.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 Milyen belső szerkezeti tulajdonság dönti el, hogy egy gráf páros-e? Ezt mondja ki a páros gráfok alaptétele:
 
 > **Tétel (a páros gráfok karakterizációja).** Egy $G$ gráf pontosan akkor páros (azaz $\chi(G) \le 2$), ha **minden köre páros hosszúságú** (vagyis $G$-ben nincs páratlan kör).
@@ -2936,6 +4008,28 @@ Minden él tehát szükségképpen egy $A$-beli és egy $B$-beli csúcsot köt �
 > **Következmény (a fák páros gráfok).** Minden fa páros gráf.
 > Mivel a fa körmentes gráf, egyetlen kört sem tartalmaz — így speciálisan $0$ darab páratlan köre van. A tétel értelmében tehát minden fa $2$-színezhető.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vb/.style={circle, draw=blue!70!black, fill=blue!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick}
+]
+  \node[vr] (r) at (0, 1.6) {$1$};
+  \node[vr] (c) at (-1.8, -0.4) {$1$};
+  \node[vr] (d) at (-0.6, -0.4) {$1$};
+  \node[vr] (e) at (1.2, -0.4) {$1$};
+  \node[vb] (a) at (-1.2, 0.6) {$2$};
+  \node[vb] (b) at (1.2, 0.6) {$2$};
+  \node[vb] (f) at (0, 0.6) {$2$};
+  \node[vb] (g) at (0.6, -1.4) {$2$};
+  \node[vb] (h) at (1.8, -1.4) {$2$};
+  \foreach \p/\q in {r/a, r/f, r/b, a/c, a/d, b/e, e/g, e/h} { \draw[edge] (\p) -- (\q); }
+  \node[align=center] at (0, -2.1) {\footnotesize Egy fa $2$-színezése: a gyökértől szintenként váltjuk a színt.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ---
 
 ## 36. Számítási bonyolultság és élszínezés
@@ -2961,6 +4055,50 @@ Vajon garantálja-e egy kis klikkszám, hogy a kromatikus szám is kicsi? A vál
 *$\chi(M(G)) = k + 1$.* Felső becslés: $G$ egy jó $k$-színezését terjesszük ki úgy, hogy $u_i$ megkapja $v_i$ színét (ez jó, mert $u_i$ szomszédai $v_i$ szomszédai közül kerülnek ki), $w$ pedig egy új, $(k+1)$-edik színt. Alsó becslés: tegyük fel, hogy $M(G)$-nek van jó színezése $k$ színnel, és $w$ színe a $k$-adik szín. Ekkor egyik $u_i$ sem $k$-adik színű. Színezzük át $G$ minden olyan $v_i$ csúcsát, amely $k$-adik színű, az $u_i$ színére. Ez $G$ jó színezése $k - 1$ színnel: egy átszínezett $v_i$ és egy szomszédja, $v_j$ nem lehet azonos színű, mert ha $v_j$-t nem színeztük át, akkor $v_j$ az $u_i$-nek is szomszédja; ha pedig $v_j$-t is átszíneztük, akkor $v_i$ és $v_j$ eredetileg is azonos ($k$-adik) színű szomszédok lettek volna. Ez ellentmond $\chi(G) = k$-nak.
 
 A $K_2$-ből indulva $M(K_2)$ az ötszög ($C_5$, $\chi = 3$), $M(C_5)$ a $11$ csúcsú Grötzsch-gráf ($\chi = 4$), és így tovább: minden $k$-ra van $\chi = k$ kromatikus számú háromszögmentes gráf, miközben $\omega = 2$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vg/.style={circle, draw=black, fill=black!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed}
+]
+  \begin{scope}[xshift=-3.2cm]
+    \node[v] (v1) at (-0.8, -1.2) {$v_1$};
+    \node[v] (v2) at (0.8, -1.2) {$v_2$};
+    \node[vg] (u1) at (1.3, 0.3) {$u_1$};
+    \node[vg] (u2) at (-1.3, 0.3) {$u_2$};
+    \node[vr] (w) at (0, 1.4) {$w$};
+    \draw[edge] (v1) -- (v2);
+    \foreach \p/\q in {u1/v2, u2/v1} { \draw[ke] (\p) -- (\q); }
+    \foreach \p/\q in {w/u1, w/u2} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -2.2) {\footnotesize $M(K_2) = C_5$};
+  \end{scope}
+  \begin{scope}[xshift=2.2cm]
+    \node[v] (v1) at (0, 2) {$v_1$};
+    \node[v] (v2) at (1.9, 0.62) {$v_2$};
+    \node[v] (v3) at (1.18, -1.62) {$v_3$};
+    \node[v] (v4) at (-1.18, -1.62) {$v_4$};
+    \node[v] (v5) at (-1.9, 0.62) {$v_5$};
+    \node[vg] (u1) at (0, 1.05) {$u_1$};
+    \node[vg] (u2) at (1, 0.32) {$u_2$};
+    \node[vg] (u3) at (0.62, -0.85) {$u_3$};
+    \node[vg] (u4) at (-0.62, -0.85) {$u_4$};
+    \node[vg] (u5) at (-1, 0.32) {$u_5$};
+    \node[vr] (w) at (0, 0) {$w$};
+    \foreach \p/\q in {v1/v2, v2/v3, v3/v4, v4/v5, v5/v1} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {u1/v2, u1/v5, u2/v3, u2/v1, u3/v4, u3/v2, u4/v5, u4/v3, u5/v1, u5/v4} { \draw[ke] (\p) -- (\q); }
+    \foreach \p/\q in {w/u1, w/u2, w/u3, w/u4, w/u5} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -2.49) {\footnotesize $M(C_5)$: a Grötzsch-gráf \\ \footnotesize ($11$ csúcs, $5 + 10 + 5 = 20$ él)};
+  \end{scope}
+  \node[align=center] at (0, -3.4) {\footnotesize Fekete: $G$ élei; kék szaggatott: az árnyékok ($u_i$) élei; piros: $w$ élei.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ### Számítási bonyolultság: mi könnyű és mi nehéz?
@@ -3082,6 +4220,44 @@ Az $u$-nál legfeljebb $\Delta - 1$ színezett él van, így van egy $\alpha$ sz
 *Az út nem jut el $u$-hoz.* Legyen $u \in A$, $v \in B$ a két osztály. Az út csúcsai felváltva vannak $B$-ben és $A$-ban: $v \in B$, a második csúcs $A$-ban, a harmadik $B$-ben, … — és minden $A$-beli csúcsba $\alpha$ színű élen érkezünk (a páratlanadik élek $\alpha$ színűek). Az $u$-nál viszont $\alpha$ hiányzik, így $u$-ba nem érkezhetünk.
 
 Cseréljük fel $P$ mentén az $\alpha$ és $\beta$ színeket. A színezés jó marad: $P$ belső csúcsainál a két szín helyet cserél, a végpontjainál pedig az új szín éppen ott hiányzott (különben az út folytatódna). Most $\alpha$ hiányzik $v$-nél, és továbbra is hiányzik $u$-nál (az $u$-t nem érintettük), így az $uv$ élt $\alpha$-ra színezhetjük. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed},
+  gone/.style={draw=black!40, thick, dotted},
+  num/.style={midway, fill=white, inner sep=1pt, font=\scriptsize}
+]
+  \begin{scope}[xshift=0cm]
+    \node[v] (u) at (-2.6, 0.8) {$u$};
+    \node[v] (v) at (-2.6, -0.8) {$v$};
+    \node[v] (a) at (-0.9, 0.8) {$a_1$};
+    \node[v] (b) at (0.8, -0.8) {$b_1$};
+    \node[v] (c) at (2.5, 0.8) {$a_2$};
+    \draw[gone] (u) -- node[num] {$?$} (v);
+    \draw[pe] (v) -- node[num] {$\alpha$} (a);
+    \draw[pe] (b) -- node[num] {$\alpha$} (c);
+    \draw[ke] (a) -- node[num] {$\beta$} (b);
+    \node[align=center] at (0, -1.5) {\footnotesize előtte: $u$-nál $\alpha$, $v$-nél $\beta$ hiányzik};
+  \end{scope}
+  \begin{scope}[xshift=0cm, yshift=-3.3cm]
+    \node[v] (u) at (-2.6, 0.8) {$u$};
+    \node[v] (v) at (-2.6, -0.8) {$v$};
+    \node[v] (a) at (-0.9, 0.8) {$a_1$};
+    \node[v] (b) at (0.8, -0.8) {$b_1$};
+    \node[v] (c) at (2.5, 0.8) {$a_2$};
+    \draw[pe] (u) -- node[num] {$\alpha$} (v);
+    \draw[pe] (a) -- node[num] {$\alpha$} (b);
+    \draw[ke] (v) -- node[num] {$\beta$} (a);
+    \draw[ke] (b) -- node[num] {$\beta$} (c);
+    \node[align=center] at (0, -1.5) {\footnotesize csere után: $v$-nél is $\alpha$ hiányzik, ezt kapja az $uv$ él};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 > **Megjegyzés a számítási bonyolultságról.** Bár a Vizing-tétel szerint csak két lehetséges érték van, Ian Holyer (1981) bebizonyította, hogy annak eldöntése, hogy egy adott egyszerű gráf 1. vagy 2. osztályú-e, **NP-teljes feladat**! Még 3-reguláris gráfokra is NP-teljes eldönteni, hogy $\chi' = 3$ vagy $\chi' = 4$.
@@ -3089,6 +4265,40 @@ Cseréljük fel $P$ mentén az $\alpha$ és $\beta$ színeket. A színezés jó 
 ::: kiegeszites
 **Kiegészítés — többszörös élek és a Shannon-tétel.**
 Ha a gráf nem egyszerű, hanem többszörös éleket is tartalmazhat, a Vizing-tétel ebben a formában már nem érvényes: ha két csúcs között $3$ párhuzamos él fut, akkor még $\chi' = 3 = \Delta$, de ha egy háromszög minden élét megkettőzzük, akkor $\Delta = 4$, ám mind a $6$ él páronként szomszédos, így $\chi' = 6 > \Delta + 1$. Hurokélmentes többszörös élű gráfokra Claude Shannon 1949-es tétele érvényes: $\chi'(G) \le \lfloor \frac{3}{2}\Delta(G) \rfloor$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed},
+  num/.style={midway, fill=white, inner sep=1pt, font=\scriptsize}
+]
+  \begin{scope}[xshift=-2.8cm]
+    \node[pt] (a) at (-1.2, 0) {};
+    \node[pt] (b) at (1.2, 0) {};
+    \draw[pe] (a) to[bend left=40] node[num] {1} (b);
+    \draw[edge] (a) -- node[num] {2} (b);
+    \draw[ke] (a) to[bend right=40] node[num] {3} (b);
+    \node[align=center] at (0, -1.5) {\footnotesize $\Delta = 3$, $\ \chi' = 3$};
+  \end{scope}
+  \begin{scope}[xshift=2.8cm]
+    \node[pt] (a) at (-1.4, -0.8) {};
+    \node[pt] (b) at (1.4, -0.8) {};
+    \node[pt] (c) at (0, 1.4) {};
+    \draw[edge] (a) to[bend left=16] node[num] {1} (b);
+    \draw[edge] (a) to[bend right=16] node[num] {2} (b);
+    \draw[edge] (b) to[bend left=16] node[num] {3} (c);
+    \draw[edge] (b) to[bend right=16] node[num] {4} (c);
+    \draw[edge] (c) to[bend left=16] node[num] {5} (a);
+    \draw[edge] (c) to[bend right=16] node[num] {6} (a);
+    \node[align=center] at (0, -1.5) {\footnotesize $\Delta = 4$, $\ \chi' = 6$};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ::: kiegeszites
@@ -3097,6 +4307,47 @@ Ha a gráf nem egyszerű, hanem többszörös éleket is tartalmazhat, a Vizing-
 *Legyező.* Az $u$ csúcs különböző szomszédainak egy $y_0 = v, y_1, \dots, y_\ell$ sorozatát **legyezőnek** nevezzük, ha minden $1 \le i \le \ell$-re az $uy_i$ él színe hiányzik $y_{i-1}$-nél. Vegyünk egy olyan legyezőt, amely nem hosszabbítható meg.
 
 *Forgatás.* Ha egy $y_0, \dots, y_j$ legyező végén, $y_j$-nél, és $u$-nál is hiányzik ugyanaz a $d$ szín, akkor a legyezőt „elforgathatjuk”: minden $1 \le i \le j$-re az $uy_{i-1}$ él megkapja az $uy_i$ régi színét, az $uy_j$ él pedig a $d$ színt. A színezés jó marad: $y_{i-1}$-nél az új szín a legyező definíciója szerint hiányzott; $u$-nál a színek halmaza csak a $d$-vel bővült, ami ott hiányzott; $y_j$-nél $d$ hiányzott. Így az $uv = uy_0$ él is színt kapott.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  gone/.style={draw=black!40, thick, dotted},
+  num/.style={midway, fill=white, inner sep=1pt, font=\scriptsize}
+]
+  \begin{scope}[xshift=-3.2cm]
+    \node[v] (u) at (0, -1.3) {$u$};
+    \node[v] (y0) at (-2.4, 0.6) {$y_0$};
+    \node[v] (y1) at (-0.8, 1.1) {$y_1$};
+    \node[v] (y2) at (0.8, 1.1) {$y_2$};
+    \node[v] (y3) at (2.4, 0.6) {$y_3$};
+    \draw[gone] (u) -- node[num] {$?$} (y0);
+    \draw[edge] (u) -- node[num] {$1$} (y1);
+    \draw[edge] (u) -- node[num] {$2$} (y2);
+    \draw[edge] (u) -- node[num] {$3$} (y3);
+    \node at (-2.4, 1.1) {\scriptsize nincs $1$};
+    \node at (-0.8, 1.6) {\scriptsize nincs $2$};
+    \node at (0.8, 1.6) {\scriptsize nincs $3$};
+    \node at (2.4, 1.1) {\scriptsize nincs $d$};
+    \node[align=center] at (0, -2.19) {\footnotesize a legyező: az $uy_i$ él színe \\ \footnotesize hiányzik $y_{i-1}$-nél};
+  \end{scope}
+  \begin{scope}[xshift=3.2cm]
+    \node[v] (u) at (0, -1.3) {$u$};
+    \node[v] (y0) at (-2.4, 0.6) {$y_0$};
+    \node[v] (y1) at (-0.8, 1.1) {$y_1$};
+    \node[v] (y2) at (0.8, 1.1) {$y_2$};
+    \node[v] (y3) at (2.4, 0.6) {$y_3$};
+    \draw[pe] (u) -- node[num] {$1$} (y0);
+    \draw[pe] (u) -- node[num] {$2$} (y1);
+    \draw[pe] (u) -- node[num] {$3$} (y2);
+    \draw[pe] (u) -- node[num] {$d$} (y3);
+    \node[align=center] at (0, -2.19) {\footnotesize forgatás után: minden szín \\ \footnotesize egy hellyel balra lépett};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 *A forgatás előkészítése.* Legyen $c$ egy $u$-nál, $d$ egy $y_\ell$-nél hiányzó szín. Ha $d$ $u$-nál is hiányzik, forgassuk el a teljes legyezőt. Különben van egy $d$ színű $uz$ él. Ha $z$ nem volna a legyezőben, $y_{\ell+1} = z$-vel meghosszabbíthatnánk — tehát $z = y_j$ valamilyen $1 \le j < \ell$-re (ha $j = \ell$ volna, a $d$ nem hiányozna $y_\ell$-nél), és $d$ hiányzik $y_{j-1}$-nél.
 
@@ -3463,6 +4714,24 @@ $$6 - 3n + 3e \le 2e \iff 3e - 2e \le 3n - 6 \iff e \le 3n - 6. \quad \blacksqua
 
 > **Következmény (triangulációk).** Egy $n \ge 3$ csúcsú egyszerű síkgráfban pontosan akkor áll fenn az $e = 3n - 6$ egyenlőség, ha a gráf minden tartománya háromszög ($3t = 2e$). Az ilyen gráfokat **maximális síkgráfoknak** vagy **triangulációknak** nevezzük.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick}
+]
+  \node[pt] (a) at (-2.6, -1.2) {};
+  \node[pt] (b) at (2.6, -1.2) {};
+  \node[pt] (c) at (0, 2.2) {};
+  \node[pt] (d) at (-0.7, -0.2) {};
+  \node[pt] (e) at (0.7, -0.2) {};
+  \node[pt] (g) at (0, 0.8) {};
+  \foreach \p/\q in {a/b, b/c, c/a, d/e, e/g, g/d, a/d, b/e, c/g, a/e, b/g, c/d} { \draw[edge] (\p) -- (\q); }
+  \node[align=center] at (0, -2.14) {\footnotesize Trianguláció: $n = 6$, $\ e = 12 = 3 \cdot 6 - 6$, $\ t = 8$, és minden tartomány \\ \footnotesize (a külső is) háromszög.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 > **Következmény (kis fokú csúcs létezése).** Minden egyszerű síkbarajzolható gráfban létezik olyan csúcs, amelynek foka legfeljebb $5$:
 > $$\delta(G) \le 5.$$
 > **Bizonyítás.** A kézfogási lemma szerint a fokszámok összege $2e$. Felhasználva az élszám-korlátot:
@@ -3491,6 +4760,26 @@ Ha pedig a gráf körmentes (erdő), akkor $n \ge 3$ mellett az $e \le n - 1 \le
 
 > **Tétel (páros és háromszögmentes síkgráfok élszáma).** Minden $n \ge 3$ csúcsú egyszerű háromszögmentes (speciálisan minden páros) síkbarajzolható gráfra:
 > $$e \le 2n - 4.$$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick}
+]
+  \node[pt] (a) at (-1.4, -1.4) {};
+  \node[pt] (b) at (1.4, -1.4) {};
+  \node[pt] (c) at (1.4, 1.4) {};
+  \node[pt] (d) at (-1.4, 1.4) {};
+  \node[pt] (e) at (-0.6, -0.6) {};
+  \node[pt] (g) at (0.6, -0.6) {};
+  \node[pt] (h) at (0.6, 0.6) {};
+  \node[pt] (k) at (-0.6, 0.6) {};
+  \foreach \p/\q in {a/b, b/c, c/d, d/a, e/g, g/h, h/k, k/e, a/e, b/g, c/h, d/k} { \draw[edge] (\p) -- (\q); }
+  \node[align=center] at (0, -2.29) {\footnotesize A kocka gráfja páros síkgráf, és eléri a korlátot: \\ \footnotesize $n = 8$, $\ e = 12 = 2 \cdot 8 - 4$, minden tartománya négyszög.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ---
 
@@ -3609,6 +4898,51 @@ A tétel két iránya közötti különbség alapvető:
 - **$\implies$ (a könnyű irány):** Ha $G$ tartalmaz felosztott $K_5$-öt vagy $K_{3,3}$-at, akkor $G$ nem lehet síkbarajzolható. Ha ugyanis $G$ lerajzolható lenne metszések nélkül, akkor a részgráfja is síkban lenne, és a $2$-fokú osztópontokat „kiegyenesítve” $K_5$ vagy $K_{3,3}$ metszésmentes síkrajzát kapnánk, amiről már beláttuk, hogy lehetetlen!
 - **$\impliedby$ (a nehéz irány):** Ha egy gráf nem síkbarajzolható, akkor **szükségképpen tartalmaz** egy felosztott $K_5$ vagy $K_{3,3}$ részgráfot. Ennek bizonyítása jóval mélyebb gráfelméleti és topológiai eszközöket igényel.
 
+*Példa.* A 31. szakaszban látott Petersen-gráf ($n = 10$, $e = 15$) nem síkbarajzolható, pedig az $e \le 3n - 6 = 24$ korlát ezt nem zárja ki. Két élét elhagyva egy felosztott $K_{3,3}$ marad: az egyik osztály $\{i_1, i_5, o_3\}$, a másik $\{i_2, i_3, o_5\}$, a $2$-fokú osztópontok $i_4, o_1, o_2, o_4$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vb/.style={circle, draw=blue!70!black, fill=blue!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  gone/.style={draw=black!40, thick, dotted}
+]
+  \begin{scope}[xshift=-3cm]
+    \node[vr] (i1) at (0, 0.95) {$i_1$};
+    \node[vr] (i5) at (-0.9, 0.29) {$i_5$};
+    \node[vr] (o3) at (1.12, -1.54) {$o_3$};
+    \node[vb] (i2) at (0.9, 0.29) {$i_2$};
+    \node[vb] (i3) at (0.56, -0.77) {$i_3$};
+    \node[vb] (o5) at (-1.81, 0.59) {$o_5$};
+    \node[v] (o1) at (0, 1.9) {$o_1$};
+    \node[v] (o2) at (1.81, 0.59) {$o_2$};
+    \node[v] (o4) at (-1.12, -1.54) {$o_4$};
+    \node[v] (i4) at (-0.56, -0.77) {$i_4$};
+    \foreach \p/\q in {o2/o3, o3/o4, o4/o5, o5/o1, i1/i3, i2/i4, i3/i5, i4/i1, i5/i2, o1/i1, o2/i2, o3/i3, o5/i5} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {o1/o2, o4/i4} { \draw[gone] (\p) -- (\q); }
+    \node[align=center] at (0, -2.64) {\footnotesize a Petersen-gráf \\ \footnotesize (a két pontozott élt elhagyjuk)};
+  \end{scope}
+  \begin{scope}[xshift=3cm]
+    \node[vr] (i1) at (-2.2, 1.9) {$i_1$};
+    \node[vr] (i5) at (0, 1.9) {$i_5$};
+    \node[vr] (o3) at (2.2, 1.9) {$o_3$};
+    \node[vb] (i2) at (-2.2, -1.7) {$i_2$};
+    \node[vb] (i3) at (0, -1.7) {$i_3$};
+    \node[vb] (o5) at (2.2, -1.7) {$o_5$};
+    \node[v] (i4) at (-2.2, 0.1) {$i_4$};
+    \node[v] (o1) at (-1.232, 1.108) {$o_1$};
+    \node[v] (o2) at (1.232, 1.108) {$o_2$};
+    \node[v] (o4) at (2.2, 0.1) {$o_4$};
+    \foreach \p/\q in {i1/i4, i4/i2, i1/i3, i1/o1, o1/o5, i5/i2, i5/i3, i5/o5, o3/i3, o3/o2, o2/i2, o3/o4, o4/o5} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -2.64) {\footnotesize ugyanez átrendezve: \\ \footnotesize felosztott $K_{3,3}$};
+  \end{scope}
+  \node[align=center] at (0, -3.6) {\footnotesize Mind a $9$ piros–kék pár között út vezet, és ezek belül diszjunktak.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: kiegeszites
 **Kiegészítés — a Kuratowski-tétel nehéz irányának bizonyítása** (Thomassen gondolatmenete, Diestel tankönyvének felépítésében). A felosztott $K_5$-öt és $K_{3,3}$-at röviden **Kuratowski-részgráfnak** nevezzük. Azt kell belátnunk, hogy *ha $G$-ben nincs Kuratowski-részgráf, akkor $G$ síkbarajzolható*. Egy topológiai tényt bizonyítás nélkül használunk: *egy 2-szeresen összefüggő síkgráf minden tartományát egy kör határolja* (ez a Jordan-féle görbetétel következménye).
 
@@ -3704,16 +5038,123 @@ A tórusz (úszógumi) felületén több hely van: az élek a „fül” körül
 
 A $K_5$-re ez könnyen látható: a $K_5$-ből egy élt elhagyva síkbarajzolható gráfot kapunk (próbáljuk ki!), ezt a tórusz egy darabjára rajzolva a hiányzó élt a „fül” körül vezethetjük át.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed}
+]
+  \begin{scope}[xshift=-3.6cm]
+    \fill[black!15] (1.75, 2) circle (0.28);
+    \fill[black!15] (0.78, -0.25) circle (0.18);
+    \draw[draw=black!60] (1.75, 2) circle (0.28);
+    \draw[draw=black!60] (0.78, -0.25) circle (0.18);
+    \node[v] (a) at (-2.1, -1.1) {$a$};
+    \node[v] (b) at (2.1, -1.1) {$b$};
+    \node[v] (c) at (0, 0.7) {$c$};
+    \node[v] (u) at (0, 2.3) {$u$};
+    \node[v] (v) at (0, -0.45) {$v$};
+    \foreach \p/\q in {a/b, a/c, b/c, a/u, b/u, c/u, c/v, a/v, b/v} { \draw[edge] (\p) -- (\q); }
+    \draw[ke] (u) -- (1.47, 2.03);
+    \draw[ke] (0.6, -0.3) -- (v);
+    \node at (2.4, 2) {\footnotesize fül};
+    \node[align=center] at (0, -2.09) {\footnotesize $K_5 - uv$ a síkban; az $uv$ él az egyik \\ \footnotesize szürke körben belép a fülbe, a másikban kilép};
+  \end{scope}
+  \begin{scope}[xshift=3.6cm]
+    \draw[draw=black!50] (-2.1, -1.4) rectangle (2.1, 2);
+    \node[v] (a) at (-1.3, -0.1) {$a$};
+    \node[v] (b) at (1.3, -0.1) {$b$};
+    \node[v] (c) at (0, 0.55) {$c$};
+    \node[v] (u) at (0, 1.5) {$u$};
+    \node[v] (v) at (0, -0.9) {$v$};
+    \foreach \p/\q in {a/c, b/c, a/u, b/u, c/u, c/v, a/v, b/v} { \draw[edge] (\p) -- (\q); }
+    \draw[ke] (u) -- (0, 2);
+    \draw[ke] (0, -1.4) -- (v);
+    \draw[pe] (a) -- (-2.1, -0.1);
+    \draw[pe] (b) -- (2.1, -0.1);
+    \node[align=center] at (0, -2.09) {\footnotesize $K_5$ a tóruszon: a szemközti oldalak össze vannak \\ \footnotesize ragasztva; $uv$ (kék) és $ab$ (piros) átlép rajtuk};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 **Feladat.** Síkban és gömbön $n - e + t = 2$, ebből jött ki, hogy $e \le 3n - 6$. Mennyi lesz a tóruszon $n - e + t$, és mit kapunk ebből $e$-re? Ez a szám a **felületre jellemző**: nem függ attól, milyen gráfot rajzoltunk a felületre.
 
 ::: kiegeszites
 **Kiegészítés — a feladat megoldása.** Képzeljük el a tóruszt egy négyzetként, amelynek szemközti oldalait (az irányítást megtartva) összeragasztottuk. Rajzoljuk fel a négyzet négy csúcsát (ez a ragasztás után egyetlen pont) és két oldalát (a ragasztás után két kör, egy „hosszanti” és egy „keresztirányú”): $n = 1$, $e = 2$, és a négyzet belseje az egyetlen tartomány, $t = 1$. Tehát
 $$n - e + t = 1 - 2 + 1 = 0.$$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed},
+  parr/.style={-{Stealth[scale=0.9]}, draw=red!75!black, very thick},
+  karr/.style={-{Stealth[scale=0.9]}, draw=blue!70!black, thick}
+]
+  \fill[black!8] (-1.2, -1.2) rectangle (1.2, 1.2);
+  \draw[pe] (-1.2, 1.2) -- (1.2, 1.2);
+  \draw[pe] (-1.2, -1.2) -- (1.2, -1.2);
+  \draw[ke] (-1.2, -1.2) -- (-1.2, 1.2);
+  \draw[ke] (1.2, -1.2) -- (1.2, 1.2);
+  \draw[parr] (-0.2, 1.2) -- (0.15, 1.2);
+  \draw[parr] (-0.2, -1.2) -- (0.15, -1.2);
+  \draw[karr] (-1.2, -0.1) -- (-1.2, 0.15);
+  \draw[karr] (1.2, -0.1) -- (1.2, 0.15);
+  \node[v] (p) at (-1.2, -1.2) {$P$};
+  \node[v] (q) at (1.2, -1.2) {$P$};
+  \node[v] (r) at (1.2, 1.2) {$P$};
+  \node[v] (s) at (-1.2, 1.2) {$P$};
+  \node at (0, 1.55) {\footnotesize $e_1$};
+  \node at (0, -1.55) {\footnotesize $e_1$};
+  \node at (-1.6, 0) {\footnotesize $e_2$};
+  \node at (1.6, 0) {\footnotesize $e_2$};
+  \node at (0, 0) {\footnotesize $T$};
+  \node[align=center] at (0, -2.54) {\footnotesize A négy sarok ugyanaz a $P$ csúcs, az egyforma színű szemközti oldalak ugyanaz az él: \\ \footnotesize $n = 1$, $e = 2$ ($e_1$ és $e_2$), $t = 1$ (a $T$ tartomány).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 Általában is igaz, hogy minden olyan tóruszra rajzolt összefüggő gráfra, amelynek minden tartománya egy körlappal egyenértékű (nem „kerüli meg” a fület), $n - e + t = 0$, a többire pedig $n - e + t \ge 0$; ezt az Euler-formula bizonyításához hasonló invariáns-érveléssel lehet igazolni. A $g$ fülű („$g$ lyukú”) felületen a megfelelő szám $2 - 2g$ — ez a felület **Euler-karakterisztikája** (a gömbre $g = 0$, a tóruszra $g = 1$).
 
 *Élszám-korlát.* Egyszerű gráf tóruszra rajzolt képében minden tartományt legalább $3$ él határol, így a 39. szakasz kettős leszámlálása szerint $3t \le 2e$. Az $n - e + t \ge 0$ egyenlőtlenségbe $t \le \frac{2e}{3}$-ot írva $n - e + \frac{2e}{3} \ge 0$, azaz
 $$e \le 3n.$$
 A $K_7$-nek $n = 7$ csúcsa és $e = 21 = 3 \cdot 7$ éle van: éppen a korlátot éri el (a tóruszra rajzolva $14$ háromszög tartománya van, $7 - 21 + 14 = 0$). A $K_8$-nak viszont $28 > 24$ éle van, tehát **a $K_8$ már nem rajzolható a tóruszra.** (A tóruszra rajzolt gráfok kromatikus száma legfeljebb $7$, és a $K_7$ mutatja, hogy ez éles — Heawood tétele.)
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=1.1,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick}
+]
+  \draw[draw=black!50] (0, 0) rectangle (4, 4);
+  \foreach \a/\b/\c/\d in {
+      0.29/0.29/0.43/0, 0.43/4/0.86/3.14, 0.29/0.29/1.43/2, 0.29/0.29/2/0.86,
+      0.86/3.14/1.43/2, 1.43/0/2/0.86, 0.86/3.14/1.43/4, 0.86/3.14/2.57/3.71,
+      1.43/2/2/0.86, 1.43/2/2.57/3.71, 1.43/2/3.14/2.57, 2/0.86/2.43/0,
+      2.43/4/2.57/3.71, 2/0.86/3.14/2.57, 2/0.86/3.71/1.43, 2.57/3.71/3.14/2.57,
+      2.76/0/3.71/1.43, 2.57/3.71/2.76/4, 0/0.19/0.29/0.29, 3.43/0/4/0.19,
+      2.57/3.71/3.43/4, 3.14/2.57/3.71/1.43, 0.1/0/0.29/0.29, 0/3.86/0.1/4,
+      3.14/2.57/4/3.86, 0/2.86/0.86/3.14, 3.14/2.57/4/2.86, 0/0.86/0.29/0.29,
+      3.71/1.43/4/0.86, 0/1.86/0.86/3.14, 3.71/1.43/4/1.86, 0/1.52/1.43/2,
+      3.71/1.43/4/1.52} {
+    \draw[edge] (\a, \b) -- (\c, \d);
+  }
+  \node[v] (w1) at (0.29, 0.29) {$1$};
+  \node[v] (w2) at (0.86, 3.14) {$2$};
+  \node[v] (w3) at (1.43, 2) {$3$};
+  \node[v] (w4) at (2, 0.86) {$4$};
+  \node[v] (w5) at (2.57, 3.71) {$5$};
+  \node[v] (w6) at (3.14, 2.57) {$6$};
+  \node[v] (w7) at (3.71, 1.43) {$7$};
+  \node[align=center] at (2, -0.94) {\footnotesize A $K_7$ a tóruszon (a négyzet szemközti oldalai össze vannak ragasztva): amelyik él \\ \footnotesize az egyik oldalon kilép, a szemközti oldalon ugyanott folytatódik. Minden tartomány háromszög.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ## 42. Az Euler-féle poliédertétel és a szabályos testek
@@ -3787,6 +5228,74 @@ Ha $p, q \ge 3$, és mindkettő legalább $4$ volna, akkor $\frac1p + \frac1q \l
 | $(5, 3)$ | dodekaéder | 20 | 30 | 12 |
 | $(3, 5)$ | ikozaéder | 12 | 30 | 20 |
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick}
+]
+  \begin{scope}[xshift=-4.4cm]
+    \node[pt] (a0) at (0, 1.9) {};
+    \node[pt] (a1) at (-1.65, -0.95) {};
+    \node[pt] (a2) at (1.65, -0.95) {};
+    \node[pt] (b0) at (0.48, 0.27) {};
+    \node[pt] (b1) at (-0.48, 0.27) {};
+    \node[pt] (b2) at (0, -0.55) {};
+    \foreach \p/\q in {a0/a1, a1/a2, a2/a0, b0/b1, b1/b2, b2/b0, a0/b0, a0/b1, a1/b1, a1/b2, a2/b2, a2/b0} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.99) {\footnotesize oktaéder \\ \footnotesize $6$ csúcs, $12$ él, $8$ lap};
+  \end{scope}
+  \begin{scope}[xshift=0cm]
+    \node[pt] (a0) at (0, 1.9) {};
+    \node[pt] (a1) at (-1.81, 0.59) {};
+    \node[pt] (a2) at (-1.12, -1.54) {};
+    \node[pt] (a3) at (1.12, -1.54) {};
+    \node[pt] (a4) at (1.81, 0.59) {};
+    \node[pt] (b0) at (0, 1.4) {};
+    \node[pt] (b1) at (-1.33, 0.43) {};
+    \node[pt] (b2) at (-0.82, -1.13) {};
+    \node[pt] (b3) at (0.82, -1.13) {};
+    \node[pt] (b4) at (1.33, 0.43) {};
+    \node[pt] (c0) at (-0.62, 0.85) {};
+    \node[pt] (c1) at (-1, -0.32) {};
+    \node[pt] (c2) at (0, -1.05) {};
+    \node[pt] (c3) at (1, -0.32) {};
+    \node[pt] (c4) at (0.62, 0.85) {};
+    \node[pt] (d0) at (-0.32, 0.44) {};
+    \node[pt] (d1) at (-0.52, -0.17) {};
+    \node[pt] (d2) at (0, -0.55) {};
+    \node[pt] (d3) at (0.52, -0.17) {};
+    \node[pt] (d4) at (0.32, 0.44) {};
+    \foreach \p/\q in {a0/a1, a1/a2, a2/a3, a3/a4, a4/a0} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {d0/d1, d1/d2, d2/d3, d3/d4, d4/d0} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {a0/b0, a1/b1, a2/b2, a3/b3, a4/b4} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {b0/c0, b1/c1, b2/c2, b3/c3, b4/c4, c0/b1, c1/b2, c2/b3, c3/b4, c4/b0} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {c0/d0, c1/d1, c2/d2, c3/d3, c4/d4} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -2.39) {\footnotesize dodekaéder \\ \footnotesize $20$ csúcs, $30$ él, $12$ lap};
+  \end{scope}
+  \begin{scope}[xshift=4.4cm]
+    \node[pt] (a0) at (0, 2.2) {};
+    \node[pt] (a1) at (-1.91, -1.1) {};
+    \node[pt] (a2) at (1.91, -1.1) {};
+    \node[pt] (b0) at (0, 0.88) {};
+    \node[pt] (b1) at (-0.76, 0.44) {};
+    \node[pt] (b2) at (-0.76, -0.44) {};
+    \node[pt] (b3) at (0, -0.88) {};
+    \node[pt] (b4) at (0.76, -0.44) {};
+    \node[pt] (b5) at (0.76, 0.44) {};
+    \node[pt] (c0) at (0.31, 0.18) {};
+    \node[pt] (c1) at (-0.31, 0.18) {};
+    \node[pt] (c2) at (0, -0.36) {};
+    \foreach \p/\q in {a0/a1, a1/a2, a2/a0, c0/c1, c1/c2, c2/c0} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {b0/b1, b1/b2, b2/b3, b3/b4, b4/b5, b5/b0} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {a0/b5, a0/b0, a0/b1, a1/b1, a1/b2, a1/b3, a2/b3, a2/b4, a2/b5} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {c0/b4, c0/b5, c0/b0, c1/b0, c1/b1, c1/b2, c2/b2, c2/b3, c2/b4} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.99) {\footnotesize ikozaéder \\ \footnotesize $12$ csúcs, $30$ él, $20$ lap};
+  \end{scope}
+  \node[align=center] at (0, -3.35) {\footnotesize A három további szabályos test élgráfja síkba rajzolva (a külső tartomány is egy lap).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 Mind az öt test valóban létezik (megszerkeszthető). $\blacksquare$
 
 Figyeljük meg a táblázat szimmetriáját: a $(p, q)$ és a $(q, p)$ pár szerepet cserél, a csúcsok és a lapok száma helyet cserél. A kocka és az oktaéder, illetve a dodekaéder és az ikozaéder egymás **duálisai**, a tetraéder önmaga duálisa — erről a 43. szakaszban a duális gráf kapcsán még lesz szó.
@@ -3798,6 +5307,67 @@ Az Euler-féle poliédertétel $n$ dimenzióban is érvényes. Az $n$ dimenziós
 **Példa: a kockák.** Egy $1$ dimenziós „kocka” egy szakasz. Ha egy egységnyi szakasz a rá merőleges irányban egy egységnyit mozdul, végigsöpör egy négyzetet; ha a négyzet a rá merőleges irányban mozdul el egy egységnyit, egy kockát söpör végig; a kocka egy negyedik, mindháromra merőleges irányban elmozdulva a $4$ dimenziós kockát (tesszeraktot) söpri végig. Egy söprésnél az $n$ dimenziós kocka minden $k$ dimenziós lapja kétszer jelenik meg (a kiinduló és a végső helyzetben), a $(k-1)$ dimenziós lapjai pedig egy-egy új $k$ dimenziós lapot söpörnek végig:
 $$f_k(Q_{n+1}) = 2f_k(Q_n) + f_{k-1}(Q_n).$$
 Így például a $3$ dimenziós kocka éleinek száma $2 \cdot 4 + 4 = 12$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick},
+  ke/.style={draw=blue!70!black, thick, dashed}
+]
+  \begin{scope}[xshift=-5.2cm]
+    \node[pt] (q0) at (-0.5, 0) {};
+    \node[pt] (q1) at (0.5, 0) {};
+    \draw[ke] (q0) -- (q1);
+    \node[align=center] at (0, -1.94) {\footnotesize $1$D: szakasz \\ \footnotesize $2$ csúcs, $1$ él};
+  \end{scope}
+  \begin{scope}[xshift=-2.7cm]
+    \node[pt] (q00) at (-0.55, -0.55) {};
+    \node[pt] (q01) at (-0.55, 0.55) {};
+    \node[pt] (q10) at (0.55, -0.55) {};
+    \node[pt] (q11) at (0.55, 0.55) {};
+    \foreach \p/\q in {q00/q10, q01/q11} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {q00/q01, q10/q11} { \draw[ke] (\p) -- (\q); }
+    \node[align=center] at (0, -1.94) {\footnotesize $2$D: négyzet \\ \footnotesize $4$ csúcs, $4$ él};
+  \end{scope}
+  \begin{scope}[xshift=0.2cm]
+    \node[pt] (q000) at (-0.92, -0.88) {};
+    \node[pt] (q001) at (-0.38, -0.42) {};
+    \node[pt] (q010) at (-0.92, 0.42) {};
+    \node[pt] (q011) at (-0.38, 0.88) {};
+    \node[pt] (q100) at (0.38, -0.88) {};
+    \node[pt] (q101) at (0.92, -0.42) {};
+    \node[pt] (q110) at (0.38, 0.42) {};
+    \node[pt] (q111) at (0.92, 0.88) {};
+    \foreach \p/\q in {q000/q010, q000/q100, q001/q011, q001/q101, q010/q110, q011/q111, q100/q110, q101/q111} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {q000/q001, q010/q011, q100/q101, q110/q111} { \draw[ke] (\p) -- (\q); }
+    \node[align=center] at (0, -1.94) {\footnotesize $3$D: kocka \\ \footnotesize $8$ csúcs, $12$ él};
+  \end{scope}
+  \begin{scope}[xshift=4.3cm]
+    \node[pt] (q0000) at (-1.9, -0.66) {};
+    \node[pt] (q0001) at (0.05, -1.11) {};
+    \node[pt] (q0010) at (-1.35, -0.19) {};
+    \node[pt] (q0011) at (0.6, -0.64) {};
+    \node[pt] (q0100) at (-1.9, 0.64) {};
+    \node[pt] (q0101) at (0.05, 0.19) {};
+    \node[pt] (q0110) at (-1.35, 1.11) {};
+    \node[pt] (q0111) at (0.6, 0.66) {};
+    \node[pt] (q1000) at (-0.6, -0.66) {};
+    \node[pt] (q1001) at (1.35, -1.11) {};
+    \node[pt] (q1010) at (-0.05, -0.19) {};
+    \node[pt] (q1011) at (1.9, -0.64) {};
+    \node[pt] (q1100) at (-0.6, 0.64) {};
+    \node[pt] (q1101) at (1.35, 0.19) {};
+    \node[pt] (q1110) at (-0.05, 1.11) {};
+    \node[pt] (q1111) at (1.9, 0.66) {};
+    \foreach \p/\q in {q0000/q0010, q0000/q0100, q0000/q1000, q0001/q0011, q0001/q0101, q0001/q1001, q0010/q0110, q0010/q1010, q0011/q0111, q0011/q1011, q0100/q0110, q0100/q1100, q0101/q0111, q0101/q1101, q0110/q1110, q0111/q1111, q1000/q1010, q1000/q1100, q1001/q1011, q1001/q1101, q1010/q1110, q1011/q1111, q1100/q1110, q1101/q1111} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {q0000/q0001, q0010/q0011, q0100/q0101, q0110/q0111, q1000/q1001, q1010/q1011, q1100/q1101, q1110/q1111} { \draw[ke] (\p) -- (\q); }
+    \node[align=center] at (0, -1.94) {\footnotesize $4$D: tesszerakt \\ \footnotesize $16$ csúcs, $32$ él};
+  \end{scope}
+  \node[align=center] at (0, -2.9) {\footnotesize Söprés: az előző kocka két példánya (fekete), és a csúcsok által söpört új élek (kék, szaggatott).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 | | csúcs | él | lap | $3$D lap | váltakozó összeg |
 |:-:|:-:|:-:|:-:|:-:|:-:|
@@ -3831,6 +5401,32 @@ Most visszatérünk a 36. szakasz végén elhalasztott kérdéshez. Egy síkba r
 > **A tartományszínezés feltétele.** A **közös élben** szomszédos tartományok színe különböző.
 
 Csak a közös *élben* való szomszédosság számít: ha két tartománynak csak egy közös *csúcsa* van, kaphatják ugyanazt a színt. Ha ezt is megtiltanánk, egy csúcs körül összefutó $k$ tartománynak (mint egy $k$ szeletre vágott torta szeleteinek) páronként különböző színt kellene kapnia, és így tetszőlegesen sok szín kellhetne.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick}
+]
+  \fill[red!25] (0, 0) -- (0:1.4) -- (60:1.4) -- cycle;
+  \fill[blue!25] (0, 0) -- (60:1.4) -- (120:1.4) -- cycle;
+  \fill[red!25] (0, 0) -- (120:1.4) -- (180:1.4) -- cycle;
+  \fill[blue!25] (0, 0) -- (180:1.4) -- (240:1.4) -- cycle;
+  \fill[red!25] (0, 0) -- (240:1.4) -- (300:1.4) -- cycle;
+  \fill[blue!25] (0, 0) -- (300:1.4) -- (360:1.4) -- cycle;
+  \draw[edge] (0:1.4) -- (60:1.4) -- (120:1.4) -- (180:1.4) -- (240:1.4) -- (300:1.4) -- cycle;
+  \foreach \a in {0, 60, 120, 180, 240, 300} { \draw[edge] (0, 0) -- (\a:1.4); }
+  \node at (30:0.85) {\footnotesize $1$};
+  \node at (90:0.85) {\footnotesize $2$};
+  \node at (150:0.85) {\footnotesize $1$};
+  \node at (210:0.85) {\footnotesize $2$};
+  \node at (270:0.85) {\footnotesize $1$};
+  \node at (330:0.85) {\footnotesize $2$};
+  \node[pt] (c) at (0, 0) {};
+  \node[align=center] at (0, -1.99) {\footnotesize Hat tartomány egy közös csúcs körül: csak az élben szomszédosaknak \\ \footnotesize kell különbözniük, ezért itt a belső tartományokra két szín is elég.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 (Feltesszük, hogy a gráfban nincs **híd**, vagyis olyan él, amelynek mindkét oldalán ugyanaz a tartomány fekszik — egy ilyen tartomány önmagával volna „szomszédos”, és semmilyen színezés nem volna jó.)
 
@@ -3875,6 +5471,52 @@ Két tartomány között **annyi** élt húzunk, ahány közös élük van (mind
 
 Összefüggő $G$ esetén a duális paraméterei $n^* = t$ és $e^* = e$, az Euler-formula szerint pedig $t^* = 2 - n^* + e^* = 2 - t + e = n$: a duálisnak éppen annyi tartománya van, ahány csúcsa $G$-nek. A szabályos testek élgráfjainál: a kocka duálisa az oktaéder (a kocka $6$ lapja az oktaéder $6$ csúcsa), a dodekaéderé az ikozaéder, a tetraéderé önmaga.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  ptr/.style={circle, draw=red!75!black, fill=red!75!black, inner sep=2.4pt},
+  pto/.style={circle, draw=black!50, fill=white, inner sep=1.8pt},
+  edge/.style={draw=black!75, thick},
+  thinedge/.style={draw=black!45, thin},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \begin{scope}[xshift=-3cm]
+    \node[pto] (a) at (-1.4, -1.4) {};
+    \node[pto] (b) at (1.4, -1.4) {};
+    \node[pto] (c) at (1.4, 1.4) {};
+    \node[pto] (d) at (-1.4, 1.4) {};
+    \node[pto] (e) at (-0.5, -0.5) {};
+    \node[pto] (g) at (0.5, -0.5) {};
+    \node[pto] (h) at (0.5, 0.5) {};
+    \node[pto] (k) at (-0.5, 0.5) {};
+    \foreach \p/\q in {a/b, b/c, c/d, d/a, e/g, g/h, h/k, k/e, a/e, b/g, c/h, d/k} { \draw[thinedge] (\p) -- (\q); }
+    \node[ptr] (s) at (0, 0) {};
+    \node[ptr] (p) at (0, 0.95) {};
+    \node[ptr] (q) at (0.95, 0) {};
+    \node[ptr] (r) at (0, -0.95) {};
+    \node[ptr] (t) at (-0.95, 0) {};
+    \node[ptr] (k) at (0, 2.3) {};
+    \foreach \p/\q in {s/p, s/q, s/r, s/t, p/q, q/r, r/t, t/p, p/k} { \draw[pe] (\p) -- (\q); }
+    \draw[pe] (t) .. controls (-2.1, 0.2) and (-1.8, 1.8) .. (k);
+    \draw[pe] (q) .. controls (2.1, 0.2) and (1.8, 1.8) .. (k);
+    \draw[pe] (r) .. controls (0, -2.1) and (1.4, -2.3) .. (2, -1.2) .. controls (2.6, 0) and (2, 2.1) .. (k);
+    \node[align=center] at (0, -2.64) {\footnotesize a kocka élgráfja (szürke) \\ \footnotesize és a duálisa (piros)};
+  \end{scope}
+  \begin{scope}[xshift=3cm]
+    \node[pt] (a0) at (0, 1.9) {};
+    \node[pt] (a1) at (-1.65, -0.95) {};
+    \node[pt] (a2) at (1.65, -0.95) {};
+    \node[pt] (b0) at (0.48, 0.27) {};
+    \node[pt] (b1) at (-0.48, 0.27) {};
+    \node[pt] (b2) at (0, -0.55) {};
+    \foreach \p/\q in {a0/a1, a1/a2, a2/a0, b0/b1, b1/b2, b2/b0, a0/b0, a0/b1, a1/b1, a1/b2, a2/b2, a2/b0} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.84) {\footnotesize a duális kiegyenesítve: \\ \footnotesize az oktaéder élgráfja ($6$ csúcs, $12$ él)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 **A kapcsolat a színezéssel.** Két tartomány pontosan akkor szomszédos egy közös élben, ha a nekik megfelelő duális csúcsok össze vannak kötve. Tehát:
 
 > **$G$ tartományainak jó színezése $\iff$ $G^*$ csúcsainak jó színezése.**
@@ -3907,6 +5549,44 @@ A baj akkor van, ha $\deg(v) = 5$: ekkor a szomszédai, $u_1, \dots, u_5$ elvben
 
 Ebből az $(x, y, v)$ hármasból **élösszehúzással** egy „szupercsúcsot” készítünk: az $xv$ és az $yv$ élt összehúzzuk, vagyis $x$-et és $y$-t „becsúsztatjuk” $v$-be. A három csúcs helyére egyetlen $s$ csúcs kerül, amely $x$, $y$ és $v$ minden (rajtuk kívüli) szomszédjával szomszédos; a keletkező többszörös éleket egyszeresnek vesszük. (Hurokél nem keletkezik, mert $x$ és $y$ nem szomszédosak.) Az összehúzás a síkrajzon az élek mentén is elvégezhető, így a kapott $G'$ gráf **egyszerű, síkbarajzolható**, és $n - 2$ csúcsa van. Az indukciós feltevés szerint $G'$ kiszínezhető $5$ színnel.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  arr/.style={-{Stealth[scale=0.9]}, draw=black!75, thick}
+]
+  \begin{scope}[xshift=-3cm]
+    \node[v] (u2) at (-1.19, 0.39) {$u_2$};
+    \node[v] (u4) at (0.73, -1.01) {$u_4$};
+    \node[v] (u5) at (1.19, 0.39) {$u_5$};
+    \node[v] (v) at (0, 0) {$v$};
+    \node[vr] (x) at (0, 1.25) {$x$};
+    \node[vr] (y) at (-0.73, -1.01) {$y$};
+    \node[pt] (p) at (0.9, 2) {};
+    \node[pt] (q) at (-1.7, -1.7) {};
+    \foreach \p/\q in {v/u2, v/u4, v/u5, x/p, y/q, x/u5, u4/u5} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {x/v, y/v} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -2.64) {\footnotesize $G$: $\deg(v) = 5$, és $x$, $y$ \\ \footnotesize nem szomszédos};
+  \end{scope}
+  \draw[arr] (-0.6, 0) -- node[midway, above=2pt] {\footnotesize összehúzás} (0.8, 0);
+  \begin{scope}[xshift=3.2cm]
+    \node[v] (u2) at (-1.19, 0.39) {$u_2$};
+    \node[v] (u4) at (0.73, -1.01) {$u_4$};
+    \node[v] (u5) at (1.19, 0.39) {$u_5$};
+    \node[vr] (s) at (0, 0) {$s$};
+    \node[pt] (p) at (0.9, 2) {};
+    \node[pt] (q) at (-1.7, -1.7) {};
+    \foreach \p/\q in {s/u2, s/u4, s/u5, s/p, s/q, u4/u5} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -2.64) {\footnotesize $G'$: $x$, $y$ és $v$ helyett egyetlen $s$ csúcs; \\ \footnotesize visszabontáskor $x$ és $y$ is $s$ színét kapja};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 Majd **visszacsináljuk a csúcs-összevonást**: $G$ minden $x$-től, $y$-tól és $v$-től különböző csúcsa megtartja a $G'$-beli színét, $x$ és $y$ pedig megkapja az $s$ színét. Ez jó (részleges) színezés:
 
 - a többi csúcs közti élek $G'$-ben is megvannak;
@@ -3917,6 +5597,35 @@ Kivéve az $xv$ és az $yv$ élt: $v$-t még nem színeztük ki. De $v$ öt szom
 
 ::: kiegeszites
 **Kiegészítés — miért nem működik ugyanez négy színnel?** Négy színnel a gond már egy $4$ fokú csúcsnál jelentkezik (a szomszédai mind a négy színt elhasználhatják), és két nem szomszédos szomszéd sem mindig létezik (a $K_4$-ben például nincs). Kempe 1879-ben az ún. **Kempe-láncokkal** próbálkozott: ha $v$ szomszédai között az $a$ és $c$ színű $u_1$ és $u_3$ nem köthető össze csupa $a$ és $c$ színű csúcson át vezető úttal, akkor az $u_1$-et tartalmazó $\{a, c\}$-színű komponensben a két színt felcserélve $u_1$ is $c$ színű lesz, és $v$-nek felszabadul az $a$; ha pedig összeköthetők, a síkbarajzolhatóság miatt ez a lánc „elzárja” $u_2$-t $u_4$-től a $\{b, d\}$ színekben, és ott lehet cserélni. Ez $4$ fokú csúcsra működik, $5$ fokúra azonban két cserét kellene egyszerre végrehajtani, és ezek elronthatják egymást — ezt a hibát vette észre Heawood. Az ötszín-tételt Heawood éppen Kempe-láncokkal bizonyította; a fenti, élösszehúzásos bizonyítás ennek egy egyszerűbb változata.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vb/.style={circle, draw=blue!70!black, fill=blue!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \node[v] (v) at (0, 0) {$v$};
+  \node[vr] (a) at (-1.3, 0) {$u_1$};
+  \node[vr] (c) at (1.3, 0) {$u_3$};
+  \node[vr] (p) at (-1.6, 1.5) {$a$};
+  \node[vr] (m) at (1.6, 1.5) {$a$};
+  \node[vr] (q) at (0, 2.1) {$c$};
+  \node[vb] (b) at (0, 1.1) {$u_2$};
+  \node[vb] (d) at (0, -1.1) {$u_4$};
+  \foreach \p/\q in {v/a, v/b, v/c, v/d} { \draw[edge] (\p) -- (\q); }
+  \foreach \p/\q in {a/p, p/q, q/m, m/c} { \draw[pe] (\p) -- (\q); }
+  \node at (-2, 0) {\footnotesize $a$};
+  \node at (2, 0) {\footnotesize $c$};
+  \node at (0.6, 1.1) {\footnotesize $b$};
+  \node at (0.6, -1.1) {\footnotesize $d$};
+  \node[align=center] at (0, -2.14) {\footnotesize Ha $u_1$-et és $u_3$-at $\{a, c\}$-színű lánc köti össze (piros), az a $v$-vel együtt \\ \footnotesize elzárja $u_2$-t $u_4$-től: a $\{b, d\}$-színű csúcsokon át nem érhetők el egymásból.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ### A Fáry-tétel
@@ -3926,6 +5635,36 @@ Az eddigi rajzainkon az élek gyakran görbék voltak. Kiderül, hogy erre egysz
 > **Tétel (Fáry István, 1948).** Minden egyszerű síkbarajzolható gráf lerajzolható úgy is, hogy az élei (egyenes) szakaszok legyenek.
 
 Az előadáson a tételt nem bizonyítottuk. Példa: minden szabályos test élgráfja ilyen — a kocka élgráfja például egy négyzetbe rajzolt kisebb négyzet, a csúcsaik összekötve (lásd a 42. szakasz ábráját), a tetraéderé egy háromszög a középpontjával. Ugyanez a gráf görbe élekkel is lerajzolható volna; a tétel szerint azonban mindig van „szép”, egyenes vonalú rajz.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick}
+]
+  \begin{scope}[xshift=-2.6cm]
+    \node[pt] (a) at (-1, -0.8) {};
+    \node[pt] (b) at (1, -0.8) {};
+    \node[pt] (c) at (1, 0.8) {};
+    \node[pt] (d) at (-1, 0.8) {};
+    \foreach \p/\q in {a/b, b/c, d/a} { \draw[edge] (\p) -- (\q); }
+    \draw[edge] (d) to[bend left=25] (c);
+    \draw[edge] (a) to[bend left=20] (c);
+    \draw[edge] (d) .. controls (1.6, 2.6) and (2.8, 1) .. (b);
+    \node[align=center] at (0, -1.6) {\footnotesize görbe élekkel};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm]
+    \node[pt] (a) at (-1.3, -0.8) {};
+    \node[pt] (b) at (1.3, -0.8) {};
+    \node[pt] (c) at (0, 1.4) {};
+    \node[pt] (d) at (0, -0.05) {};
+    \foreach \p/\q in {a/b, b/c, c/a, a/d, b/d, c/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.6) {\footnotesize egyenes élekkel};
+  \end{scope}
+  \node[align=center] at (0, -2.2) {\footnotesize A tetraéder élgráfjának ($K_4$) két síkrajza.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: kiegeszites
 **Kiegészítés — a Fáry-tétel bizonyítása.** Elég **maximális síkgráfokra** (triangulációkra) bizonyítani, hiszen minden egyszerű síkgráf élek hozzávételével trianguláció részgráfjává tehető, és a kész egyenes vonalú rajzból a hozzávett éleket egyszerűen kitöröljük. Egy legalább $3$ csúcsú trianguláció síkrajzában minden tartomány — a külső is — háromszög. Azt bizonyítjuk teljes indukcióval: *egy trianguláció síkrajza egyenes vonalú rajzzá alakítható úgy, hogy a külső háromszög tetszőleges előre megadott háromszög legyen.*
@@ -3939,6 +5678,45 @@ Töröljük $v$-t: egy $d$-szög alakú tartomány keletkezik. Bontsuk fel ezt $
 
 **Duális gráfok a természetben.** Síkbeli elektromos áramkörökben (ellenállásokkal, tekercsekkel, kondenzátorokkal) a duális hálózatban a **soros** kapcsolásokból **párhuzamosak** lesznek és fordítva: két tartomány között két párhuzamos él a duálisban két egymás utáni (soros) élnek felel meg. A villamosmérnököknél jól ismert **csillag–delta átalakítás** is lényegében a duális gráf gondolata: egy $3$ fokú csúcs körül álló „csillag” ($K_{1,3}$) duálisa egy háromszög („delta”).
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  ptr/.style={circle, draw=red!75!black, fill=red!75!black, inner sep=2.4pt},
+  pto/.style={circle, draw=black!50, fill=white, inner sep=1.8pt},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \begin{scope}[xshift=-3.3cm]
+    \node[pto] (u) at (-1.4, 0.3) {};
+    \node[pto] (w) at (1.4, 0.3) {};
+    \node[pto] (z) at (0, -1.6) {};
+    \foreach \p/\q in {u/w, u/z, z/w} { \draw[edge] (\p) -- (\q); }
+    \draw[edge] (u) to[bend left=65] (w);
+    \node[ptr] (d) at (0, 0.72) {};
+    \node[ptr] (t) at (0, -0.45) {};
+    \node[ptr] (o) at (0, 1.9) {};
+    \foreach \p/\q in {o/d, d/t} { \draw[pe] (\p) -- (\q); }
+    \draw[pe] (t) .. controls (-1.8, -1.1) and (-2.6, 0.9) .. (o);
+    \draw[pe] (t) .. controls (1.8, -1.1) and (2.6, 0.9) .. (o);
+    \node[align=center] at (0, -2.44) {\footnotesize a két párhuzamos felső él duálisa soros, \\ \footnotesize a két soros alsó élé párhuzamos};
+  \end{scope}
+  \begin{scope}[xshift=3.3cm]
+    \draw[draw=black!45, dashed] (0, 0) circle (1.5);
+    \node[pto] (c) at (0, 0) {};
+    \node[pto] (x) at (0, 1.5) {};
+    \node[pto] (y) at (-1.3, -0.75) {};
+    \node[pto] (z) at (1.3, -0.75) {};
+    \foreach \p/\q in {c/x, c/y, c/z} { \draw[edge] (\p) -- (\q); }
+    \node[ptr] (p) at (0.69, 0.4) {};
+    \node[ptr] (q) at (-0.69, 0.4) {};
+    \node[ptr] (r) at (0, -0.8) {};
+    \foreach \p/\q in {p/q, q/r, r/p} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -2.44) {\footnotesize csillag (fekete) és delta (piros): a csillag \\ \footnotesize három szára a körlapot három részre osztja};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 *Gondolkodjunk el rajta:* a matematika számtalan területén szerepel az, hogy **duális** — a lineáris algebrában a duális tér, a projektív geometriában a pontok és egyenesek szerepcseréje, az optimalizálásban a duális lineáris program. A közös bennük, hogy egy struktúrához egy „tükörképet” rendelünk, amelyben a szerepek felcserélődnek, és kétszer tükrözve visszakapjuk az eredetit.
 
 **Igaz-e, hogy $(G^*)^* = G$?** Tipikusan igaz, de lehetnek trükkök.
@@ -3947,6 +5725,51 @@ Töröljük $v$-t: egy $d$-szög alakú tartomány keletkezik. Bontsuk fel ezt $
 **Kiegészítés — mikor igaz, hogy $(G^*)^* = G$?** Ha $G$ összefüggő síkgráf, akkor igen. A $G^*$ minden tartományában pontosan egy $G$-csúcs van: a $G$ egy $u$ csúcsa körül a $G$-élek $e_1, \dots, e_d$ körüljárási sorrendben követik egymást, a nekik megfelelő $e_1^*, \dots, e_d^*$ duális élek pedig egy zárt vonalat alkotnak $u$ körül, amely egy $G^*$-tartományt határol, és ebben $u$ az egyetlen $G$-csúcs. Mivel a 43. szakasz szerint $G^*$-nak éppen $n$ tartománya van, ez kölcsönösen egyértelmű megfeleltetés $G$ csúcsai és $G^*$ tartományai között. Ha tehát $(G^*)^*$ csúcsait éppen $G$ csúcsaiba tesszük, akkor az $e^*$ élen átmenő $(e^*)^*$ él az $e^*$ két oldalán levő $G^*$-tartomány $G$-csúcsait, vagyis $e$ két végpontját köti össze: visszakaptuk $G$-t (egy síkrajzát).
 
 Ha $G$ **nem összefüggő**, a dolog elromlik: $G^*$ mindig összefüggő (bármely két tartomány között átmehetünk a közöttük levő éleken át), így $(G^*)^*$ is az, tehát nem lehet egyenlő $G$-vel. Például két diszjunkt háromszög duálisa egy $3$ csúcsú gráf (a két háromszög belseje és a közös külső tartomány), amelynek duálisa összefüggő.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  ptr/.style={circle, draw=red!75!black, fill=red!75!black, inner sep=2.4pt},
+  ptb/.style={circle, draw=blue!70!black, fill=blue!70!black, inner sep=1.8pt},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  kes/.style={draw=blue!70!black, thick}
+]
+  \begin{scope}[xshift=-4.2cm]
+    \node[pt] (a) at (-1.5, -0.5) {};
+    \node[pt] (b) at (-0.3, -0.5) {};
+    \node[pt] (c) at (-0.9, 0.6) {};
+    \node[pt] (d) at (0.3, -0.5) {};
+    \node[pt] (e) at (1.5, -0.5) {};
+    \node[pt] (g) at (0.9, 0.6) {};
+    \foreach \p/\q in {a/b, b/c, c/a, d/e, e/g, g/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.3) {\footnotesize $G$: két háromszög};
+  \end{scope}
+  \begin{scope}[xshift=0cm]
+    \node[ptr] (a) at (-1.2, 0) {};
+    \node[ptr] (k) at (0, 0) {};
+    \node[ptr] (b) at (1.2, 0) {};
+    \foreach \p/\q in {a/k, k/b} { \draw[pe] (\p) -- (\q); }
+    \draw[pe] (a) to[bend left=45] (k);
+    \draw[pe] (a) to[bend right=45] (k);
+    \draw[pe] (k) to[bend left=45] (b);
+    \draw[pe] (k) to[bend right=45] (b);
+    \node[align=center] at (0, -1.54) {\footnotesize $G^*$: a két belső tartomány \\ \footnotesize és a külső; $5$ tartománya van};
+  \end{scope}
+  \begin{scope}[xshift=4.2cm]
+    \node[ptb] (o) at (0, 0) {};
+    \node[ptb] (a) at (-1.2, 0.6) {};
+    \node[ptb] (b) at (-1.2, -0.6) {};
+    \node[ptb] (c) at (1.2, 0.6) {};
+    \node[ptb] (d) at (1.2, -0.6) {};
+    \foreach \p/\q in {o/a, a/b, b/o, o/c, c/d, d/o} { \draw[kes] (\p) -- (\q); }
+    \node[align=center] at (0, -1.54) {\footnotesize $(G^*)^*$: összefüggő, \\ \footnotesize tehát nem $G$};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 **Igaz-e, hogy ha $G$ és $H$ izomorf gráfok, akkor $G^*$ és $H^*$ is izomorf?** **Nem!** A duális nem csak a gráftól, hanem a **síkrajztól** is függ: ugyanannak a gráfnak lehetnek lényegesen különböző síkrajzai.
@@ -4073,6 +5896,90 @@ Egy független csúcshalmaz minden részhalmaza is független, egy párosítás 
 
 *Példák.* Az ötszögre ($C_5$): $\alpha = 2$, $\tau = 3$, $\nu = 2$, $\rho = 3$. A $3$ levelű csillagra ($K_{1,3}$, $n = 4$): $\alpha = 3$ (a levelek), $\tau = 1$ (a középpont), $\nu = 1$ (bármely két él közös csúcsban, a középpontban találkozik), $\rho = 3$ (minden levélhez kell a saját éle).
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  ptr/.style={circle, draw=red!75!black, fill=red!75!black, inner sep=2.4pt},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \begin{scope}[xshift=-4.2cm, yshift=0cm]
+    \node[pt] (p2) at (0.95, 0.31) {};
+    \node[pt] (p4) at (-0.59, -0.81) {};
+    \node[pt] (p5) at (-0.95, 0.31) {};
+    \node[ptr] (p1) at (0, 1) {};
+    \node[ptr] (p3) at (0.59, -0.81) {};
+    \foreach \p/\q in {p1/p2, p2/p3, p3/p4, p4/p5, p5/p1} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.45) {\footnotesize $\alpha = 2$};
+  \end{scope}
+  \begin{scope}[xshift=-1.4cm, yshift=0cm]
+    \node[pt] (p1) at (0, 1) {};
+    \node[pt] (p3) at (0.59, -0.81) {};
+    \node[ptr] (p2) at (0.95, 0.31) {};
+    \node[ptr] (p4) at (-0.59, -0.81) {};
+    \node[ptr] (p5) at (-0.95, 0.31) {};
+    \foreach \p/\q in {p1/p2, p2/p3, p3/p4, p4/p5, p5/p1} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.45) {\footnotesize $\tau = 3$};
+  \end{scope}
+  \begin{scope}[xshift=1.4cm, yshift=0cm]
+    \node[pt] (p1) at (0, 1) {};
+    \node[pt] (p2) at (0.95, 0.31) {};
+    \node[pt] (p3) at (0.59, -0.81) {};
+    \node[pt] (p4) at (-0.59, -0.81) {};
+    \node[pt] (p5) at (-0.95, 0.31) {};
+    \foreach \p/\q in {p2/p3, p4/p5, p5/p1} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {p1/p2, p3/p4} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.45) {\footnotesize $\nu = 2$};
+  \end{scope}
+  \begin{scope}[xshift=4.2cm, yshift=0cm]
+    \node[pt] (p1) at (0, 1) {};
+    \node[pt] (p2) at (0.95, 0.31) {};
+    \node[pt] (p3) at (0.59, -0.81) {};
+    \node[pt] (p4) at (-0.59, -0.81) {};
+    \node[pt] (p5) at (-0.95, 0.31) {};
+    \foreach \p/\q in {p2/p3, p5/p1} { \draw[edge] (\p) -- (\q); }
+    \foreach \p/\q in {p1/p2, p3/p4, p4/p5} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.45) {\footnotesize $\rho = 3$};
+  \end{scope}
+  \begin{scope}[xshift=-4.2cm, yshift=-3.1cm]
+    \node[pt] (p1) at (0, 0) {};
+    \node[ptr] (p2) at (0, 1) {};
+    \node[ptr] (p3) at (-0.87, -0.5) {};
+    \node[ptr] (p4) at (0.87, -0.5) {};
+    \foreach \p/\q in {p1/p2, p1/p3, p1/p4} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.45) {\footnotesize $\alpha = 3$};
+  \end{scope}
+  \begin{scope}[xshift=-1.4cm, yshift=-3.1cm]
+    \node[pt] (p2) at (0, 1) {};
+    \node[pt] (p3) at (-0.87, -0.5) {};
+    \node[pt] (p4) at (0.87, -0.5) {};
+    \node[ptr] (p1) at (0, 0) {};
+    \foreach \p/\q in {p1/p2, p1/p3, p1/p4} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.45) {\footnotesize $\tau = 1$};
+  \end{scope}
+  \begin{scope}[xshift=1.4cm, yshift=-3.1cm]
+    \node[pt] (p1) at (0, 0) {};
+    \node[pt] (p2) at (0, 1) {};
+    \node[pt] (p3) at (-0.87, -0.5) {};
+    \node[pt] (p4) at (0.87, -0.5) {};
+    \foreach \p/\q in {p1/p3, p1/p4} { \draw[edge] (\p) -- (\q); }
+    \draw[pe] (p1) -- (p2);
+    \node[align=center] at (0, -1.45) {\footnotesize $\nu = 1$};
+  \end{scope}
+  \begin{scope}[xshift=4.2cm, yshift=-3.1cm]
+    \node[pt] (p1) at (0, 0) {};
+    \node[pt] (p2) at (0, 1) {};
+    \node[pt] (p3) at (-0.87, -0.5) {};
+    \node[pt] (p4) at (0.87, -0.5) {};
+    \foreach \p/\q in {p1/p2, p1/p3, p1/p4} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.45) {\footnotesize $\rho = 3$};
+  \end{scope}
+  \node[align=center] at (0, -5.59) {\footnotesize Pirossal egy-egy optimális halmaz: független csúcsok ($\alpha$), lefogó csúcsok ($\tau$), \\ \footnotesize független élek ($\nu$), lefogó élek ($\rho$).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ### Nyilvánvaló egyenlőtlenségek
 
 > **Állítás.** Minden gráfra $\nu \le \tau$, és ha nincs izolált csúcs, $\alpha \le \rho$.
@@ -4115,6 +6022,35 @@ Az előző szakasz négy paramétere közül most a $\nu(G)$-vel foglalkozunk. E
 > - $M$ **teljes párosítás**, ha $G$ minden csúcsa lefedett. Ez az „ideális állapot”: ilyenkor $|M| = \frac{n}{2}$, tehát $\nu(G) = \frac{n}{2}$, és ez csak páros $n$-re lehetséges.
 
 Vigyázat: egy párosítás lehet úgy is **bővíthetetlen** (nem vehető hozzá újabb él), hogy nem maximális. Egy $3$ élű úton a középső él bővíthetetlen párosítás, a maximális párosítás viszont a két szélső él.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \begin{scope}[xshift=-2.6cm]
+    \node[pt] (a) at (-1.5, 0) {};
+    \node[pt] (b) at (-0.5, 0) {};
+    \node[pt] (c) at (0.5, 0) {};
+    \node[pt] (d) at (1.5, 0) {};
+    \draw[pe] (b) -- (c);
+    \foreach \p/\q in {a/b, c/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -0.89) {\footnotesize bővíthetetlen, de nem maximális \\ \footnotesize ($1$ él)};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm]
+    \node[pt] (a) at (-1.5, 0) {};
+    \node[pt] (b) at (-0.5, 0) {};
+    \node[pt] (c) at (0.5, 0) {};
+    \node[pt] (d) at (1.5, 0) {};
+    \foreach \p/\q in {a/b, c/d} { \draw[pe] (\p) -- (\q); }
+    \draw[edge] (b) -- (c);
+    \node[align=center] at (0, -0.89) {\footnotesize maximális \\ \footnotesize ($2$ él, $\nu = 2$)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ### Speciális eset: páros gráfok
 
@@ -4242,8 +6178,77 @@ Egy teljes párosítás minden sorból és minden oszlopból pontosan egy $1$-es
 
 > **Egy $N \times N$-es $0$–$1$ mátrixnak pontosan akkor van nem $0$ kifejtési tagja, ha a hozzá tartozó páros gráfban van teljes párosítás.**
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  thinedge/.style={draw=black!45, thin},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \begin{scope}[xshift=-2.8cm]
+    \foreach \t in {-1.05, -0.35, 0.35, 1.05} {
+      \draw[thinedge] (\t, -1.05) -- (\t, 1.05);
+      \draw[thinedge] (-1.05, \t) -- (1.05, \t);
+    }
+    \foreach \x/\y in {0/0.7, 0.7/0, -0.7/-0.7} { \draw[pe] (\x, \y) circle (0.27); }
+    \foreach \x/\y/\m in {-0.7/0.7/1, 0/0.7/1, 0.7/0.7/0, -0.7/0/0, 0/0/1, 0.7/0/1, -0.7/-0.7/1, 0/-0.7/0, 0.7/-0.7/1} { \node at (\x, \y) {\footnotesize $\m$}; }
+    \node at (-1.4, 0.7) {\footnotesize $a_1$};
+    \node at (-0.7, 1.35) {\footnotesize $b_1$};
+    \node at (-1.4, 0) {\footnotesize $a_2$};
+    \node at (0, 1.35) {\footnotesize $b_2$};
+    \node at (-1.4, -0.7) {\footnotesize $a_3$};
+    \node at (0.7, 1.35) {\footnotesize $b_3$};
+    \node[align=center] at (0, -1.99) {\footnotesize a párosítási mátrix és \\ \footnotesize egy bástyaelhelyezés};
+  \end{scope}
+  \begin{scope}[xshift=2.8cm]
+    \node[v] (a1) at (-1.3, -0.9) {$a_1$};
+    \node[v] (b1) at (-1.3, 0.9) {$b_1$};
+    \node[v] (a2) at (0, -0.9) {$a_2$};
+    \node[v] (b2) at (0, 0.9) {$b_2$};
+    \node[v] (a3) at (1.3, -0.9) {$a_3$};
+    \node[v] (b3) at (1.3, 0.9) {$b_3$};
+    \foreach \p/\q in {a1/b2, a2/b3, a3/b1} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {a1/b1, a2/b2, a3/b3} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.99) {\footnotesize ugyanez a páros gráfban: \\ \footnotesize teljes párosítás (piros)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: kiegeszites
 **Kiegészítés — determináns vagy permanens?** A nem nulla kifejtési tagok előjelesen összeadódva kiolthatják egymást: a csupa $1$-es $2 \times 2$-es mátrix determinánsa $0$, pedig a $K_{2,2}$-ben két teljes párosítás is van. Tehát $\det M \ne 0$-ból következik teljes párosítás létezése, de fordítva nem. Az előjelek nélküli összeg, a **permanens** $\operatorname{per} M = \sum_\sigma \prod_i m_{i\sigma(i)}$ viszont éppen a teljes párosítások **számát** adja meg. (Érdekesség: a determináns gyorsan, Gauss-eliminációval kiszámítható, a permanens kiszámítása viszont nehéz feladat.)
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \begin{scope}[xshift=-2.2cm]
+    \node[v] (a1) at (-0.7, -0.6) {$a_1$};
+    \node[v] (a2) at (0.7, -0.6) {$a_2$};
+    \node[v] (b1) at (-0.7, 0.6) {$b_1$};
+    \node[v] (b2) at (0.7, 0.6) {$b_2$};
+    \foreach \p/\q in {a1/b1, a2/b2} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {a1/b2, a2/b1} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.4) {\footnotesize a determinánsban: $+1$};
+  \end{scope}
+  \begin{scope}[xshift=2.2cm]
+    \node[v] (a1) at (-0.7, -0.6) {$a_1$};
+    \node[v] (a2) at (0.7, -0.6) {$a_2$};
+    \node[v] (b1) at (-0.7, 0.6) {$b_1$};
+    \node[v] (b2) at (0.7, 0.6) {$b_2$};
+    \foreach \p/\q in {a1/b2, a2/b1} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {a1/b1, a2/b2} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.4) {\footnotesize a determinánsban: $-1$};
+  \end{scope}
+  \node[align=center] at (0, -1.95) {\footnotesize A $K_{2,2}$ két teljes párosítása: a determinánsban kioltják egymást.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ### Általános gráfok teljes párosításai: a Tutte-tétel
@@ -4324,11 +6329,94 @@ azaz $|X| \le |N(X)|$. $\blacksquare$
 
 *Megjegyzés.* Kell, hogy $G$ páros gráf legyen: az ötszög ($C_5$) $2$-reguláris, de nincs benne teljes párosítás (páratlan sok csúcsa van).
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  pto/.style={circle, draw=black!50, fill=white, inner sep=1.8pt},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \node[pt] (v2) at (1.14, 0.37) {};
+  \node[pt] (v3) at (0.71, -0.97) {};
+  \node[pt] (v4) at (-0.71, -0.97) {};
+  \node[pt] (v5) at (-1.14, 0.37) {};
+  \node[pto] (v1) at (0, 1.2) {};
+  \foreach \p/\q in {v1/v2, v3/v4, v5/v1} { \draw[edge] (\p) -- (\q); }
+  \foreach \p/\q in {v2/v3, v4/v5} { \draw[pe] (\p) -- (\q); }
+  \node at (0, 1.6) {\footnotesize fedetlen};
+  \node[align=center] at (0, -1.55) {\footnotesize A $C_5$ egy maximális párosítása: egy csúcs mindig kimarad.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 **Mi köze ennek a gráfparaméterekhez?** A maximális párosítás élszáma $\nu(G)$, és teljes párosítás pontosan akkor van, ha $\nu(G) = \frac{n}{2}$. A tétel tehát azt mondja, hogy $r$-reguláris páros gráfra ($r \ge 1$) $\nu(G) = \frac{n}{2}$. Egy másik paraméterrel, az élkromatikus számmal is szoros a kapcsolat:
 
 > **Tétel.** Minden $r$-reguláris páros gráfban $\chi_e = r$.
 
 *Bizonyítás.* $\chi_e \ge \Delta = r$ mindig igaz (egy csúcs $r$ éle csupa különböző színt kap). A felső becsléshez élszínezést készítünk; ebben **minden színosztály egy párosítás**. Az előző tétel szerint létezik teljes párosítás: ennek éleit színezzük **pirossal**, és töröljük ki őket. Minden csúcsról pontosan egy él tűnt el, így egy $(r-1)$-reguláris páros gráf marad. Ha $r - 1 \ge 1$, ebben is van teljes párosítás: ennek éleit színezzük a **második** színnel, és így tovább. A harmadik, …, $r$-edik szín után minden él színt kap, és az azonos színű élek páronként diszjunktak. Tehát $\chi_e \le r$. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed},
+  se/.style={draw=orange!80!black, very thick, dotted}
+]
+  \begin{scope}[xshift=-2.6cm]
+    \node[v] (a0) at (-1.5, -0.8) {$a_1$};
+    \node[v] (b0) at (-1.5, 0.8) {$b_1$};
+    \node[v] (a1) at (-0.5, -0.8) {$a_2$};
+    \node[v] (b1) at (-0.5, 0.8) {$b_2$};
+    \node[v] (a2) at (0.5, -0.8) {$a_3$};
+    \node[v] (b2) at (0.5, 0.8) {$b_3$};
+    \node[v] (a3) at (1.5, -0.8) {$a_4$};
+    \node[v] (b3) at (1.5, 0.8) {$b_4$};
+    \foreach \p/\q in {a0/b0, a1/b1, a2/b2, a3/b3} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {a0/b1, a1/b2, a2/b3, a3/b0} { \draw[ke] (\p) -- (\q); }
+    \foreach \p/\q in {a0/b2, a1/b3, a2/b0, a3/b1} { \draw[se] (\p) -- (\q); }
+    \node[align=center] at (0, -1.5) {\footnotesize a $3$-reguláris gráf $3$ színnel};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm]
+    \node[v] (a0) at (-1.5, -0.8) {$a_1$};
+    \node[v] (b0) at (-1.5, 0.8) {$b_1$};
+    \node[v] (a1) at (-0.5, -0.8) {$a_2$};
+    \node[v] (b1) at (-0.5, 0.8) {$b_2$};
+    \node[v] (a2) at (0.5, -0.8) {$a_3$};
+    \node[v] (b2) at (0.5, 0.8) {$b_3$};
+    \node[v] (a3) at (1.5, -0.8) {$a_4$};
+    \node[v] (b3) at (1.5, 0.8) {$b_4$};
+    \foreach \p/\q in {a0/b0, a1/b1, a2/b2, a3/b3} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.5) {\footnotesize 1. teljes párosítás (piros)};
+  \end{scope}
+  \begin{scope}[xshift=-2.6cm, yshift=-3.2cm]
+    \node[v] (a0) at (-1.5, -0.8) {$a_1$};
+    \node[v] (b0) at (-1.5, 0.8) {$b_1$};
+    \node[v] (a1) at (-0.5, -0.8) {$a_2$};
+    \node[v] (b1) at (-0.5, 0.8) {$b_2$};
+    \node[v] (a2) at (0.5, -0.8) {$a_3$};
+    \node[v] (b2) at (0.5, 0.8) {$b_3$};
+    \node[v] (a3) at (1.5, -0.8) {$a_4$};
+    \node[v] (b3) at (1.5, 0.8) {$b_4$};
+    \foreach \p/\q in {a0/b1, a1/b2, a2/b3, a3/b0} { \draw[ke] (\p) -- (\q); }
+    \node[align=center] at (0, -1.5) {\footnotesize 2. teljes párosítás (kék)};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm, yshift=-3.2cm]
+    \node[v] (a0) at (-1.5, -0.8) {$a_1$};
+    \node[v] (b0) at (-1.5, 0.8) {$b_1$};
+    \node[v] (a1) at (-0.5, -0.8) {$a_2$};
+    \node[v] (b1) at (-0.5, 0.8) {$b_2$};
+    \node[v] (a2) at (0.5, -0.8) {$a_3$};
+    \node[v] (b2) at (0.5, 0.8) {$b_3$};
+    \node[v] (a3) at (1.5, -0.8) {$a_4$};
+    \node[v] (b3) at (1.5, 0.8) {$b_4$};
+    \foreach \p/\q in {a0/b2, a1/b3, a2/b0, a3/b1} { \draw[se] (\p) -- (\q); }
+    \node[align=center] at (0, -1.5) {\footnotesize 3. teljes párosítás (narancs)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 Ez Kőnig élszínezési tételének (36. szakasz: páros gráfra $\chi'(G) = \Delta(G)$) a reguláris speciális esete. Egy tetszőleges páros gráf egyébként kiegészíthető $\Delta$-reguláris páros (multi)gráffá, így a fenti bizonyításból a Kőnig-tétel is következik.
 
@@ -4354,9 +6442,64 @@ mert $d$ a hiányok maximuma. $G'$ tehát teljesíti a Hall-feltételt, így van
 
 *Példa.* Legyen $A = \{a_1, a_2, a_3, a_4\}$, $B = \{b_1, b_2, b_3\}$, és az élek $a_1b_1$, $a_2b_1$, $a_3b_1$, $a_4b_2$, $a_4b_3$. Az $X = \{a_1, a_2, a_3\}$ halmazra $N(X) = \{b_1\}$, a hiány $2$; nagyobb hiány nincs. A tétel szerint $\nu = 4 - 2 = 2$, és valóban: az $a_1b_1$, $a_4b_2$ párosítás maximális.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  set/.style={draw=black!45, dashed, rounded corners=6pt}
+]
+  \draw[set] (-2.75, -1.35) rectangle (0.75, -0.45);
+  \draw[set] (-1.45, 0.45) rectangle (-0.55, 1.35);
+  \node[v] (a1) at (-2.3, -0.9) {$a_1$};
+  \node[v] (a2) at (-1, -0.9) {$a_2$};
+  \node[v] (a3) at (0.3, -0.9) {$a_3$};
+  \node[v] (a4) at (2, -0.9) {$a_4$};
+  \node[v] (b1) at (-1, 0.9) {$b_1$};
+  \node[v] (b2) at (1.4, 0.9) {$b_2$};
+  \node[v] (b3) at (2.6, 0.9) {$b_3$};
+  \foreach \p/\q in {a1/b1, a4/b2} { \draw[pe] (\p) -- (\q); }
+  \foreach \p/\q in {a2/b1, a3/b1, a4/b3} { \draw[edge] (\p) -- (\q); }
+  \node at (-3.1, -0.9) {\footnotesize $X$};
+  \node at (-2.05, 0.9) {\footnotesize $N(X)$};
+  \node at (3.6, 0.9) {\footnotesize $B$};
+  \node at (3.6, -0.9) {\footnotesize $A$};
+  \node[align=center] at (0.2, -2.24) {\footnotesize Az $X$ három csúcsának összesen egy szomszédja van, ezért közülük kettő fedetlen marad: \\ \footnotesize $\nu = 4 - 2 = 2$ (egy maximális párosítás pirossal).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ### Kőnig tétele: $\nu = \tau$ páros gráfokban
 
 A 46. szakaszban láttuk, hogy minden gráfban $\nu \le \tau$ és (izolált csúcs nélkül) $\alpha \le \rho$. Általános gráfban itt nem mindig áll fenn egyenlőség: a háromszögben $\nu = 1$, de $\tau = 2$. Páros gráfokban azonban mindkét egyenlőtlenség egyenlőséggel teljesül.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  ptr/.style={circle, draw=red!75!black, fill=red!75!black, inner sep=2.4pt},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \begin{scope}[xshift=-2.2cm]
+    \node[pt] (a) at (-1, -0.6) {};
+    \node[pt] (b) at (1, -0.6) {};
+    \node[pt] (c) at (0, 1) {};
+    \draw[pe] (a) -- (b);
+    \foreach \p/\q in {b/c, c/a} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.39) {\footnotesize $\nu = 1$: bármely két élnek \\ \footnotesize van közös csúcsa};
+  \end{scope}
+  \begin{scope}[xshift=2.2cm]
+    \node[pt] (c) at (0, 1) {};
+    \node[ptr] (a) at (-1, -0.6) {};
+    \node[ptr] (b) at (1, -0.6) {};
+    \foreach \p/\q in {a/b, b/c, c/a} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.39) {\footnotesize $\tau = 2$: egy csúcs nem fogja \\ \footnotesize le a szemközti élt};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 > **Tétel (Kőnig Dénes, 1931).** Minden páros gráfban a független élek maximális száma egyenlő az éleket lefogó csúcsok minimális számával:
 > $$\nu(G) = \tau(G).$$
@@ -4517,6 +6660,61 @@ Ez ellentmond a $B >_X Y$ feltevésnek. Nincs tehát instabilitás ebben a rends
 4. kör: $Y_2$ az $X_3$-at kéri meg, akinek még nincs párja, és $X_3$ lebegteti. Ezzel mindenkinek van lebegtetett párja, így létrejönnek a házasságok.
 
 Az eredmény: $(X_1, Y_3)$, $(X_2, Y_1)$, $(X_3, Y_2)$. Ellenőrizzük: $Y_1$ jobban szeretné $X_1$-et, de $X_1$-nek $Y_3$ az első helyezettje; $Y_2$ is $X_1$-et szeretné, ugyanezért hiába; $Y_3$ az $X_2$-t szeretné, de $X_2$-nek $Y_1$ az első. Nincs instabilitás.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  gone/.style={draw=black!40, thick, dotted}
+]
+  \begin{scope}[xshift=-2.6cm]
+    \node[v] (x1) at (-1.3, 0.8) {$X_1$};
+    \node[v] (y1) at (-1.3, -0.8) {$Y_1$};
+    \node[v] (x2) at (0, 0.8) {$X_2$};
+    \node[v] (y2) at (0, -0.8) {$Y_2$};
+    \node[v] (x3) at (1.3, 0.8) {$X_3$};
+    \node[v] (y3) at (1.3, -0.8) {$Y_3$};
+    \foreach \p/\q in {y2/x1, y3/x2} { \draw[pe] (\p) -- (\q); }
+    \draw[gone] (y1) -- (x1);
+    \node[align=center] at (0, -1.5) {\footnotesize 1. kör: $X_1$ elutasítja $Y_1$-et};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm]
+    \node[v] (x1) at (-1.3, 0.8) {$X_1$};
+    \node[v] (y1) at (-1.3, -0.8) {$Y_1$};
+    \node[v] (x2) at (0, 0.8) {$X_2$};
+    \node[v] (y2) at (0, -0.8) {$Y_2$};
+    \node[v] (x3) at (1.3, 0.8) {$X_3$};
+    \node[v] (y3) at (1.3, -0.8) {$Y_3$};
+    \foreach \p/\q in {y2/x1, y1/x2} { \draw[pe] (\p) -- (\q); }
+    \draw[gone] (y3) -- (x2);
+    \node[align=center] at (0, -1.5) {\footnotesize 2. kör: $X_2$ elutasítja $Y_3$-at};
+  \end{scope}
+  \begin{scope}[xshift=-2.6cm, yshift=-3.2cm]
+    \node[v] (x1) at (-1.3, 0.8) {$X_1$};
+    \node[v] (y1) at (-1.3, -0.8) {$Y_1$};
+    \node[v] (x2) at (0, 0.8) {$X_2$};
+    \node[v] (y2) at (0, -0.8) {$Y_2$};
+    \node[v] (x3) at (1.3, 0.8) {$X_3$};
+    \node[v] (y3) at (1.3, -0.8) {$Y_3$};
+    \foreach \p/\q in {y3/x1, y1/x2} { \draw[pe] (\p) -- (\q); }
+    \draw[gone] (y2) -- (x1);
+    \node[align=center] at (0, -1.5) {\footnotesize 3. kör: $X_1$ elutasítja $Y_2$-t};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm, yshift=-3.2cm]
+    \node[v] (x1) at (-1.3, 0.8) {$X_1$};
+    \node[v] (y1) at (-1.3, -0.8) {$Y_1$};
+    \node[v] (x2) at (0, 0.8) {$X_2$};
+    \node[v] (y2) at (0, -0.8) {$Y_2$};
+    \node[v] (x3) at (1.3, 0.8) {$X_3$};
+    \node[v] (y3) at (1.3, -0.8) {$Y_3$};
+    \foreach \p/\q in {y3/x1, y1/x2, y2/x3} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.5) {\footnotesize 4. kör: mindenkinek van párja};
+  \end{scope}
+  \node[align=center] at (0, -5.5) {\footnotesize Piros: a kör végén lebegtetett kérők; pontozott: a körben elutasított kérő.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 > **Tétel.** A fenti algoritmus **férfi-optimális** ($Y$-optimális) — vagy ha a nők kérnek meg, nő-optimális. Az $Y$-optimalitás azt jelenti, hogy a kapott párosítás minden egyes férfi számára legalább olyan kedvező, mint ami egyáltalán számára kijöhet bármely stabil párosításból. Egyúttal az eredmény **nő-pesszimális** ($X$-pesszimális): minden nő a lehető legrosszabb olyan párt kapja, aki valamely stabil párosításban a párja lehet.
 
@@ -5035,12 +7233,86 @@ Menger tétele azt mondja ki, hogy ennél több igaz: a két érték **mindig eg
 
 > **Tétel (Menger, pontváltozat — irányítatlan és irányított gráfra).** Legyen $G$ irányítatlan vagy irányított gráf, és $s \ne t \in V(G)$ két olyan csúcsa, amelyek között **nincs közvetlen él** ($st \notin E(G)$, illetve irányított esetben $s \to t \notin E(G)$). Ekkor az $s$-ből $t$-be menő páronként belsőleg **csúcsdiszjunkt** (irányítatlan, illetve irányított) utak **maximális száma** egyenlő az $s$-ből $t$-be menő összes utat lefogó ($s$-től és $t$-től különböző) **csúcsok minimális számával**.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  thinedge/.style={draw=black!45, thin},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed},
+  se/.style={draw=orange!80!black, very thick, dotted}
+]
+  \begin{scope}[xshift=-3.2cm]
+    \node[v] (s) at (-2.6, 0) {$s$};
+    \node[v] (a) at (-1.5, 1.1) {$a$};
+    \node[v] (b) at (-1.5, 0) {$b$};
+    \node[v] (c) at (-1.5, -1.1) {$c$};
+    \node[v] (d) at (1.5, 1.1) {$d$};
+    \node[v] (e) at (1.5, 0) {$e$};
+    \node[v] (g) at (1.5, -1.1) {$f$};
+    \node[v] (t) at (2.6, 0) {$t$};
+    \node[vr] (m) at (0, 0.6) {$m$};
+    \node[vr] (n) at (0, -0.6) {$n$};
+    \foreach \p/\q in {s/b, b/m, b/n, m/e, n/e, e/t} { \draw[thinedge] (\p) -- (\q); }
+    \foreach \p/\q in {s/a, a/m, m/d, d/t} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {s/c, c/n, n/g, g/t} { \draw[ke] (\p) -- (\q); }
+    \node[align=center] at (0, -2.04) {\footnotesize $2$ csúcsdiszjunkt út; \\ \footnotesize az $\{m, n\}$ csúcshalmaz minden utat lefog};
+  \end{scope}
+  \begin{scope}[xshift=3.2cm]
+    \node[v] (s) at (-2.6, 0) {$s$};
+    \node[v] (a) at (-1.5, 1.1) {$a$};
+    \node[v] (b) at (-1.5, 0) {$b$};
+    \node[v] (c) at (-1.5, -1.1) {$c$};
+    \node[v] (d) at (1.5, 1.1) {$d$};
+    \node[v] (e) at (1.5, 0) {$e$};
+    \node[v] (g) at (1.5, -1.1) {$f$};
+    \node[v] (t) at (2.6, 0) {$t$};
+    \node[v] (m) at (0, 0.6) {$m$};
+    \node[v] (n) at (0, -0.6) {$n$};
+    \foreach \p/\q in {s/a, a/m, m/d, d/t} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {s/c, c/n, n/g, g/t} { \draw[ke] (\p) -- (\q); }
+    \foreach \p/\q in {s/b, b/m, m/e, e/t} { \draw[se] (\p) -- (\q); }
+    \foreach \p/\q in {b/n, n/e} { \draw[thinedge] (\p) -- (\q); }
+    \node[align=center] at (0, -2.04) {\footnotesize $3$ éldiszjunkt út; \\ \footnotesize az $\{sa, sb, sc\}$ élhalmaz minden utat lefog};
+  \end{scope}
+  \node[align=center] at (0, -2.85) {\footnotesize Példa: ugyanabban a gráfban a pontváltozat közös értéke $2$, az élváltozaté $3$.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 *(Miért kell a pontváltozatban kizárni a közvetlen $st$ — irányítottan $s \to t$ — élet? Mert egy közvetlen élet semmilyen közbenső csúcs törlésével nem lehet lefogni; magát $s$-et vagy $t$-t pedig nyilván nem engedhetjük törölni, hiszen akkor egyetlen csúcs minden utat lefogna, miközben akár sok belsőleg diszjunkt út is lehet. Irányított gráfban a fordított irányú $t \to s$ él természetesen megengedett, az nem akadályozza az állítást.)*
 
 A tételeket az előadáson nem bizonyítottuk.
 
 ::: kiegeszites
 **Kiegészítés — kapcsolat Kőnig tételével.** Érdemes észrevenni, hogy Kőnig tétele a páros gráfok párosításairól (48. szakasz: $\nu = \tau$) Menger tételének pontváltozatából származtatható speciális esetként. Ha egy $G(A, B)$ páros gráfhoz hozzáveszünk egy $s$ csúcsot, amelyet $A$ összes csúcsával, és egy $t$ csúcsot, amelyet $B$ összes csúcsával összekötünk — irányított változatban az éleket $s \to A \to B \to t$ irányba tájolva —, akkor az $s$-től $t$-be menő belsőleg csúcsdiszjunkt utak éppen a $G$-beli független éleknek (párosításoknak), az utakat lefogó csúcshalmazok pedig éppen a $G$ éleit lefogó csúcshalmazoknak felelnek meg. (A többszörös él nélküli $G$-ben $s$ és $t$ között nincs közvetlen él, így Menger ponttétele alkalmazható.)
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  arr/.style={-{Stealth[scale=0.9]}, draw=black!75, thick},
+  parr/.style={-{Stealth[scale=0.9]}, draw=red!75!black, very thick}
+]
+  \node[v] (s) at (-3.3, 0) {$s$};
+  \node[v] (t) at (3.3, 0) {$t$};
+  \node[v] (a1) at (-1.3, 1.1) {$a_1$};
+  \node[v] (a2) at (-1.3, 0) {$a_2$};
+  \node[v] (b2) at (1.3, 0) {$b_2$};
+  \node[v] (b3) at (1.3, -1.1) {$b_3$};
+  \node[vr] (a3) at (-1.3, -1.1) {$a_3$};
+  \node[vr] (b1) at (1.3, 1.1) {$b_1$};
+  \foreach \p/\q in {s/a2, a2/b1, a3/b3, b3/t} { \draw[arr] (\p) -- (\q); }
+  \foreach \p/\q in {s/a1, a1/b1, b1/t, s/a3, a3/b2, b2/t} { \draw[parr] (\p) -- (\q); }
+  \node at (-1.3, 1.65) {\footnotesize $A$};
+  \node at (1.3, 1.65) {\footnotesize $B$};
+  \node[align=center] at (0, -2.19) {\footnotesize A két csúcsdiszjunkt $s$-$t$ út (piros) az $\{a_1b_1, a_3b_2\}$ párosításnak, \\ \footnotesize a lefogó $\{a_3, b_1\}$ csúcshalmaz (piros csúcsok) a $G$ egy lefogó csúcshalmazának felel meg.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ## 51. Többszörös összefüggőség
@@ -5174,6 +7446,31 @@ A 3. következmény („a csúcsösszefüggőség erősebb”) számszerű alakj
 
 A két szám között a különbség **tetszőlegesen nagy** lehet (a fordított irány tehát nagyon nem igaz). *Példa:* ragasszunk össze két $K_6$-ot egyetlen közös csúcsban. A közös csúcs elvágó csúcs, tehát $\kappa = 1$. Az élösszefüggőség viszont $5$: ha egy élhalmaz törlése után a gráf szétesik, akkor valamelyik $K_6$ csúcsai két nemüres részre ($a$ és $6 - a$ csúcsra) esnek szét (ha egyik sem esne szét, a közös csúcs miatt mindkettő ugyanabba a részbe kerülne), és ehhez a $K_6$-ból legalább $a(6 - a) \ge 5$ élt kellett törölni. A gráf tehát $5$-szörösen élösszefüggő, de még $2$-szeresen sem csúcsösszefüggő.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  ptr/.style={circle, draw=red!75!black, fill=red!75!black, inner sep=2.4pt},
+  edge/.style={draw=black!75, thick}
+]
+  \node[pt] (a1) at (-0.6, 1.04) {};
+  \node[pt] (a2) at (-1.8, 1.04) {};
+  \node[pt] (a3) at (-2.4, 0) {};
+  \node[pt] (a4) at (-1.8, -1.04) {};
+  \node[pt] (a5) at (-0.6, -1.04) {};
+  \node[pt] (b1) at (0.6, -1.04) {};
+  \node[pt] (b2) at (1.8, -1.04) {};
+  \node[pt] (b3) at (2.4, 0) {};
+  \node[pt] (b4) at (1.8, 1.04) {};
+  \node[pt] (b5) at (0.6, 1.04) {};
+  \node[ptr] (c) at (0, 0) {};
+  \foreach \p/\q in {c/a1, c/a2, c/a3, c/a4, c/a5, a1/a2, a1/a3, a1/a4, a1/a5, a2/a3, a2/a4, a2/a5, a3/a4, a3/a5, a4/a5} { \draw[edge] (\p) -- (\q); }
+  \foreach \p/\q in {c/b1, c/b2, c/b3, c/b4, c/b5, b1/b2, b1/b3, b1/b4, b1/b5, b2/b3, b2/b4, b2/b5, b3/b4, b3/b5, b4/b5} { \draw[edge] (\p) -- (\q); }
+  \node[align=center] at (0, -1.89) {\footnotesize Két $K_6$ egy közös csúccsal: a piros csúcs törlése szétvágja \\ \footnotesize a gráfot ($\kappa = 1$), de ehhez élből legalább $5$ kell ($\kappa' = 5$).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 *További példák:*
 
 | gráf | $\kappa$ | $\kappa'$ | $\delta$ |
@@ -5184,6 +7481,63 @@ A két szám között a különbség **tetszőlegesen nagy** lehet (a fordított
 | teljes páros gráf, $K_{a,b}$ ($a \le b$) | $a$ | $a$ | $a$ |
 | két háromszög egy közös csúccsal | $1$ | $2$ | $2$ |
 | két $K_6$ egy közös csúccsal | $1$ | $5$ | $5$ |
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  ptr/.style={circle, draw=red!75!black, fill=red!75!black, inner sep=2.4pt},
+  edge/.style={draw=black!75, thick}
+]
+  \begin{scope}[xshift=-4.6cm]
+    \node[pt] (a) at (-0.9, 0.6) {};
+    \node[pt] (b) at (-0.9, -0.6) {};
+    \node[pt] (c) at (-0.2, 0) {};
+    \node[pt] (d) at (0.7, 0) {};
+    \node[pt] (e) at (1, 0.8) {};
+    \node[pt] (g) at (1, -0.8) {};
+    \foreach \p/\q in {a/c, b/c, c/d, d/e, d/g} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.69) {\footnotesize fa \\ \footnotesize $\kappa = \kappa' = 1$};
+  \end{scope}
+  \begin{scope}[xshift=-1.7cm]
+    \node[pt] (v1) at (0, 1) {};
+    \node[pt] (v2) at (0.87, 0.5) {};
+    \node[pt] (v3) at (0.87, -0.5) {};
+    \node[pt] (v4) at (0, -1) {};
+    \node[pt] (v5) at (-0.87, -0.5) {};
+    \node[pt] (v6) at (-0.87, 0.5) {};
+    \foreach \p/\q in {v1/v2, v2/v3, v3/v4, v4/v5, v5/v6, v6/v1} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.69) {\footnotesize $C_6$ \\ \footnotesize $\kappa = \kappa' = 2$};
+  \end{scope}
+  \begin{scope}[xshift=1.2cm]
+    \node[pt] (a) at (-0.8, -0.8) {};
+    \node[pt] (b) at (0.8, -0.8) {};
+    \node[pt] (c) at (0.8, 0.8) {};
+    \node[pt] (d) at (-0.8, 0.8) {};
+    \foreach \p/\q in {a/b, b/c, c/d, d/a, a/c, b/d} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.69) {\footnotesize $K_4$ \\ \footnotesize $\kappa = \kappa' = 3$};
+  \end{scope}
+  \begin{scope}[xshift=4cm]
+    \node[pt] (a) at (-0.5, 0.8) {};
+    \node[pt] (b) at (0.5, 0.8) {};
+    \node[pt] (c) at (-1, -0.8) {};
+    \node[pt] (d) at (0, -0.8) {};
+    \node[pt] (e) at (1, -0.8) {};
+    \foreach \p/\q in {a/c, a/d, a/e, b/c, b/d, b/e} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.69) {\footnotesize $K_{2,3}$ \\ \footnotesize $\kappa = \kappa' = 2$};
+  \end{scope}
+  \begin{scope}[xshift=6.9cm]
+    \node[pt] (a) at (-1, 0.7) {};
+    \node[pt] (b) at (-1, -0.7) {};
+    \node[pt] (d) at (1, 0.7) {};
+    \node[pt] (e) at (1, -0.7) {};
+    \node[ptr] (c) at (0, 0) {};
+    \foreach \p/\q in {a/b, b/c, c/a, c/d, d/e, e/c} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.69) {\footnotesize két háromszög \\ \footnotesize $\kappa = 1$, $\ \kappa' = 2$};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: kiegeszites
 **Kiegészítés — a $\kappa(G) \le \kappa'(G) \le \delta(G)$ egyenlőtlenség bizonyítása.**
@@ -5199,6 +7553,33 @@ $$\sum_{v \in S}\deg(v) = 2\,e(S) + e(S, V \setminus S),$$
 ahol $e(S)$ az $S$-en belüli, $e(S, V \setminus S)$ az $S$-ből kifutó élek száma. A bal oldal páros, így $e(S, V \setminus S)$ is páros. Minden elvágó élhalmaz tartalmaz egy ilyen „$S$ és a komplementere közötti” élhalmazt, a legkisebb pedig éppen ilyen, tehát **páros fokú gráfban $\kappa'$ páros**. Egy $4$-reguláris gráfban így $\kappa' \in \{0, 2, 4\}$.
 
 Ha a fokszámokra csak alsó korlátot írunk elő ($\delta \ge 4$), a kívánt viselkedés már előállítható. Vegyünk két $K_5$-öt, $a_1, \dots, a_5$ és $b_1, \dots, b_5$ csúcsokkal, és kössük össze őket az $a_1b_1$, $a_1b_2$, $a_2b_3$ élekkel. A minimális fokszám $4$. A három összekötő él elvágó élhalmaz, és kisebb nincs (egy $K_5$ kettévágásához legalább $4$ él kell), tehát $\kappa' = 3$. Az $\{a_1, a_2\}$ csúcsok elhagyása szétvágja a gráfot, egyetlen csúcsé nem, tehát $\kappa = 2$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \node[vr] (a1) at (-1.31, 0.79) {$a_1$};
+  \node[vr] (a2) at (-1.31, -0.79) {$a_2$};
+  \node[v] (a3) at (-2.82, -1.28) {$a_3$};
+  \node[v] (a4) at (-3.75, 0) {$a_4$};
+  \node[v] (a5) at (-2.82, 1.28) {$a_5$};
+  \node[v] (b1) at (1.98, 1.28) {$b_1$};
+  \node[v] (b2) at (1.05, 0) {$b_2$};
+  \node[v] (b3) at (1.98, -1.28) {$b_3$};
+  \node[v] (b4) at (3.49, -0.79) {$b_4$};
+  \node[v] (b5) at (3.49, 0.79) {$b_5$};
+  \foreach \p/\q in {a1/a2, a1/a3, a1/a4, a1/a5, a2/a3, a2/a4, a2/a5, a3/a4, a3/a5, a4/a5} { \draw[edge] (\p) -- (\q); }
+  \foreach \p/\q in {b1/b2, b1/b3, b1/b4, b1/b5, b2/b3, b2/b4, b2/b5, b3/b4, b3/b5, b4/b5} { \draw[edge] (\p) -- (\q); }
+  \foreach \p/\q in {a1/b1, a1/b2, a2/b3} { \draw[pe] (\p) -- (\q); }
+  \node[align=center] at (0, -2.24) {\footnotesize A három piros él elhagyása szétvágja a gráfot ($\kappa' = 3$), \\ \footnotesize de ehhez a két piros csúcs, $a_1$ és $a_2$ törlése is elég ($\kappa = 2$).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 :::
 
 ### A többszörös összefüggőség útjellemzése
@@ -5228,6 +7609,30 @@ Tehát $G'$-ben $s$ és $t$ nem szomszédosak (ha $G$-ben többszörös élek is
 
 A $k = 2$ eset különösen szemléletes, mert két belsőleg csúcsdiszjunkt $s$-$t$ út együtt egy **kört** alkot.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed},
+  gone/.style={draw=black!40, thick, dotted}
+]
+  \node[v] (s) at (-2.2, 0) {$s$};
+  \node[v] (t) at (2.2, 0) {$t$};
+  \node[pt] (a) at (-1.2, 0.9) {};
+  \node[pt] (b) at (0, 1.1) {};
+  \node[pt] (c) at (1.2, 0.9) {};
+  \node[pt] (d) at (-0.8, -0.9) {};
+  \node[pt] (e) at (0.8, -0.9) {};
+  \foreach \p/\q in {s/a, a/b, b/c, c/t} { \draw[pe] (\p) -- (\q); }
+  \foreach \p/\q in {s/d, d/e, e/t} { \draw[ke] (\p) -- (\q); }
+  \foreach \p/\q in {a/d, b/e} { \draw[gone] (\p) -- (\q); }
+  \node[align=center] at (0, -1.6) {\footnotesize Két belsőleg csúcsdiszjunkt $s$-$t$ út együtt egy kör.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 > **Tétel.** Legyen $G$ legalább $3$ csúcsú egyszerű gráf. A következők ekvivalensek:
 >
 > 1. $G$ $2$-szeresen (csúcs)összefüggő;
@@ -5246,6 +7651,30 @@ A $k = 2$ eset különösen szemléletes, mert két belsőleg csúcsdiszjunkt $s
 
 Hasonlóan: egy összefüggő gráf pontosan akkor $2$-szeresen **élösszefüggő**, ha minden éle rajta van egy körön (nincs hídja), és ez pontosan akkor teljesül, ha bármely két csúcsa rajta van egy közös **zárt vonalon** (a két éldiszjunkt út egymás után fűzve zárt vonal, de csúcsok ismétlődhetnek benne).
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  arr/.style={-{Stealth[scale=0.9]}, draw=black!75, thick},
+  num/.style={midway, fill=white, inner sep=1pt, font=\scriptsize}
+]
+  \node[v] (u) at (-1.6, 0.8) {$u$};
+  \node[v] (b) at (-1.6, -0.8) {};
+  \node[v] (d) at (1.6, 0.8) {};
+  \node[v] (v) at (1.6, -0.8) {$v$};
+  \node[vr] (c) at (0, 0) {};
+  \draw[arr] (u) -- node[num] {1} (c);
+  \draw[arr] (c) -- node[num] {2} (d);
+  \draw[arr] (d) -- node[num] {3} (v);
+  \draw[arr] (v) -- node[num] {4} (c);
+  \draw[arr] (c) -- node[num] {5} (b);
+  \draw[arr] (b) -- node[num] {6} (u);
+  \node[align=center] at (0, -1.94) {\footnotesize Nincs híd, ezért $u$ és $v$ közös zárt vonalon van (a számok a bejárás sorrendjét mutatják), \\ \footnotesize de közös körön nincs: a vonal a piros elvágó csúcson kétszer halad át.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ## 52. Ramsey tétele
 
 > **Algoritmikus példa:** [Ramsey-számok (K₅, K₈, Paley(17)) & Schur-tétel](../../algorithms/ramsey-schur.html)
@@ -5258,6 +7687,47 @@ Fogalmazzuk át gráfokra: a csúcsok a társaság $6$ tagja, az élek a kedvel�
 
 - ha közöttük van legalább egy piros él, akkor az a kiinduló csúccsal együtt **piros háromszöget** alkot;
 - ha közöttük nincs piros él, akkor mind a három összekötő él kék, tehát **kék háromszöget** kapunk. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pto/.style={circle, draw=black!50, fill=white, inner sep=1.8pt},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed},
+  gone/.style={draw=black!40, thick, dotted}
+]
+  \begin{scope}[xshift=-4.5cm]
+    \node[v] (v) at (0, -1.2) {$v$};
+    \node[v] (a) at (-1.2, 0.6) {$a$};
+    \node[v] (b) at (0, 1.1) {$b$};
+    \node[v] (c) at (1.2, 0.6) {$c$};
+    \foreach \p/\q in {v/a, v/b, v/c} { \draw[pe] (\p) -- (\q); }
+    \node[pto] (x) at (-1.4, -0.7) {};
+    \node[pto] (y) at (1.4, -0.7) {};
+    \foreach \p/\q in {v/x, v/y} { \draw[gone] (\p) -- (\q); }
+    \node[align=center] at (0, -1.85) {\footnotesize legalább $3$ piros él indul $v$-ből};
+  \end{scope}
+  \begin{scope}[xshift=0cm]
+    \node[v] (v) at (0, -1.2) {$v$};
+    \node[v] (a) at (-1.2, 0.6) {$a$};
+    \node[v] (b) at (0, 1.1) {$b$};
+    \node[v] (c) at (1.2, 0.6) {$c$};
+    \foreach \p/\q in {v/a, v/b, v/c, a/b} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -2.09) {\footnotesize ha $a, b, c$ között van piros él: \\ \footnotesize piros háromszög ($v, a, b$)};
+  \end{scope}
+  \begin{scope}[xshift=4.5cm]
+    \node[v] (v) at (0, -1.2) {$v$};
+    \node[v] (a) at (-1.2, 0.6) {$a$};
+    \node[v] (b) at (0, 1.1) {$b$};
+    \node[v] (c) at (1.2, 0.6) {$c$};
+    \foreach \p/\q in {v/a, v/b, v/c} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {a/b, b/c, c/a} { \draw[ke] (\p) -- (\q); }
+    \node[align=center] at (0, -2.09) {\footnotesize ha nincs piros él: \\ \footnotesize kék háromszög ($a, b, c$)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 Mivel $K_6 \subset K_7 \subset K_8 \subset \dots$, az állítás automatikusan igaz minden $n \ge 6$ csúcsú teljes gráfra is. **$K_5$-ben azonban még nem igaz:** a $K_5$ éleit színezzük úgy, hogy egy ötszög ($C_5$) élei legyenek pirosak, az átlók (egy ötágú csillag élei) pedig kékek. Mindkét színosztály egy-egy ötszög, így nincs egyszínű háromszög (a piros kör komplementere ugyanilyen ötszög).
 
@@ -5308,6 +7778,48 @@ $$R(3, 4) \le R(2, 4) + R(3, 3) = 4 + 6 = 10.$$
   Ekkor a maradék (kék éllel elért) oldalon legalább $9 - 3 = 6 = R(3, 3)$ csúcs van. (A legfeljebb $3$ piros szomszédból itt nem jutnánk $K_4$-ig, ha nincs közöttük piros él — a másik oldalon viszont elég csúcs van!) Ezen a legalább $6$ kék szomszédban $R(3, 3) = 6$ miatt vagy van piros $K_3$ ($\checkmark$), vagy van kék $\triangle$, amely a kedvenc csúccsal együtt **kék $K_4$-et** alkot ($\checkmark$).
 - **II. eset: a kedvenc csúcsból legalább $4$ piros él indul.**
   Ha e legalább $4$ csúcs között van piros él, az a kedvenc csúccsal **piros $K_3$-at** ad ($\checkmark$). Ha nincs közöttük piros él, akkor mind a négy (vagy több) csúcs között csupa kék él fut, tehát van **kék $K_4$** ($\checkmark$).
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed},
+  set/.style={draw=black!45, dashed, rounded corners=6pt}
+]
+  \begin{scope}[xshift=-3.2cm]
+    \node[v] (v) at (0, -1.4) {$v$};
+    \draw[set] (-2.6, 0.2) rectangle (-0.7, 1.4);
+    \draw[set] (-0.4, 0.2) rectangle (2.6, 1.4);
+    \node[pt] (a1) at (-2.2, 0.5) {};
+    \node[pt] (a2) at (-1.65, 0.5) {};
+    \node[pt] (a3) at (-1.1, 0.5) {};
+    \node[pt] (b0) at (0, 0.5) {};
+    \node[pt] (b1) at (0.44, 0.5) {};
+    \node[pt] (b2) at (0.88, 0.5) {};
+    \node[pt] (b3) at (1.32, 0.5) {};
+    \node[pt] (b4) at (1.76, 0.5) {};
+    \node[pt] (b5) at (2.2, 0.5) {};
+    \foreach \p/\q in {v/a1, v/a2, v/a3} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {v/b0, v/b1, v/b2, v/b3, v/b4, v/b5} { \draw[ke] (\p) -- (\q); }
+    \node at (-1.65, 1.05) {\footnotesize $\le 3$ csúcs};
+    \node at (1.1, 1.05) {\footnotesize $\ge 6 = R(3, 3)$ csúcs};
+    \node[align=center] at (0, -2.34) {\footnotesize I. eset: a kék szomszédok között piros $K_3$ \\ \footnotesize vagy kék $K_3$ van; ez utóbbi $v$-vel kék $K_4$};
+  \end{scope}
+  \begin{scope}[xshift=3.2cm]
+    \node[v] (v) at (0, -1.4) {$v$};
+    \node[v] (a) at (-1.5, 0.3) {$a$};
+    \node[v] (b) at (-0.5, 1.1) {$b$};
+    \node[v] (c) at (0.5, 1.1) {$c$};
+    \node[v] (d) at (1.5, 0.3) {$d$};
+    \foreach \p/\q in {v/a, v/b, v/c, v/d} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {a/b, a/c, a/d, b/c, b/d, c/d} { \draw[ke] (\p) -- (\q); }
+    \node[align=center] at (0, -2.34) {\footnotesize II. eset: ha $a, b, c, d$ között nincs \\ \footnotesize piros él, akkor kék $K_4$-et alkotnak};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 Ez bizonyítja, hogy $10$ csúcsra biztosan teljesül, de **lehet, hogy kevesebb is elég**. Nézzük meg $n = 9$-re!
 
@@ -5427,6 +7939,38 @@ Kiemelendő, hogy $R(3, 6) = 18$-at magyar matematikus, **Kéry Gerzson** (1964;
 
 *(Megjegyzés: az előadáson e téma kapcsán **Nagy Zoltán Lóránt** is említésre került. A Paley-gráfban sem piros $K_4$, sem kék $K_4$ nincs, így $R(4, 4) > 17$, tehát $R(4, 4) = 18$.)*
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  pt1/.style={draw=red!75!black, thin},
+  pt2/.style={draw=blue!70!black, thin}
+]
+  \begin{scope}[xshift=-2.9cm]
+    \foreach \i in {0, 1, ..., 16} {
+      \foreach \s in {1, 2, 4, 8} {
+        \draw[pt1] ({90 - 360/17*\i}:2) -- ({90 - 360/17*(\i + \s)}:2);
+      }
+    }
+    \foreach \i in {0, 1, ..., 16} { \node[pt] at ({90 - 360/17*\i}:2) {}; }
+    \foreach \i in {0, 1, ..., 16} { \node at ({90 - 360/17*\i}:2.3) {\scriptsize $\i$}; }
+    \node[align=center] at (0, -2.99) {\footnotesize piros élek: a különbség \\ \footnotesize $\pm 1, \pm 2, \pm 4, \pm 8$};
+  \end{scope}
+  \begin{scope}[xshift=2.9cm]
+    \foreach \i in {0, 1, ..., 16} {
+      \foreach \s in {3, 5, 6, 7} {
+        \draw[pt2] ({90 - 360/17*\i}:2) -- ({90 - 360/17*(\i + \s)}:2);
+      }
+    }
+    \foreach \i in {0, 1, ..., 16} { \node[pt] at ({90 - 360/17*\i}:2) {}; }
+    \foreach \i in {0, 1, ..., 16} { \node at ({90 - 360/17*\i}:2.3) {\scriptsize $\i$}; }
+    \node[align=center] at (0, -2.99) {\footnotesize kék élek: a különbség \\ \footnotesize $\pm 3, \pm 5, \pm 6, \pm 7$};
+  \end{scope}
+  \node[align=center] at (0, -3.95) {\footnotesize A $17$ csúcsú Paley-gráf és a komplementere: egyikben sincs $K_4$.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: kiegeszites
 **Kiegészítés — miért nincs egyszínű $K_4$ a $17$-csúcsú Paley-gráfban?** A nemnulla kvadratikus maradékok halmaza modulo $17$:
 $$Q = \{1, 2, 4, 8, 9, 13, 15, 16\}$$
@@ -5442,6 +7986,42 @@ $$2 - 1 = 1 \in Q, \qquad 9 - 1 = 8 \in Q, \qquad 16 - 1 = 15 \in Q$$
 - **Konstruktívan ($K_8$ színezése):** A $K_8$ csúcsait számozzuk körbe $0, 1, \dots, 7$-tel, és kössük össze $i$-t $j$-vel **piros** éllel, ha a nyolcszög oldaláról vagy hosszú (fő) átlójáról van szó — vagyis $j - i \equiv \pm 1$ vagy $4 \pmod 8$ —, a többi él legyen kék. Piros háromszög nincs (két különböző piros szomszéd különbsége modulo $8$ csak $\pm 2$ vagy $\pm 3$ lehet — egyik sem piros). Kék $K_4$ sincs, mert az $\{0, \dots, 7\}$ halmaznak csak két olyan $4$ elemű részhalmaza van, amelyben semelyik két elem nem szomszédos a körön: $\{0, 2, 4, 6\}$ és $\{1, 3, 5, 7\}$, és mindkettőben van $4$ különbségű, azaz piros pár. Tehát $R(3, 4) > 8$.
 - **Közvetve, a Paley-gráfból:** A $17$ csúcsú Paley-gráf szerint $R(4, 4) \ge 18$ (ehhez az $R(3, 4)$ értékét nem használtuk). Ezért $18 \le R(4, 4) \le R(3, 4) + R(4, 3) = 2\,R(3, 4)$, vagyis $R(3, 4) \ge 9$. Az $R(3, 4) \le 9$ becsléssel együtt tehát ismét $R(3, 4) = 9$ adódik.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed}
+]
+  \begin{scope}[xshift=-2.7cm]
+    \node[v] (p1) at (0, 1.6) {$0$};
+    \node[v] (p2) at (1.13, 1.13) {$1$};
+    \node[v] (p3) at (1.6, 0) {$2$};
+    \node[v] (p4) at (1.13, -1.13) {$3$};
+    \node[v] (p5) at (0, -1.6) {$4$};
+    \node[v] (p6) at (-1.13, -1.13) {$5$};
+    \node[v] (p7) at (-1.6, 0) {$6$};
+    \node[v] (p8) at (-1.13, 1.13) {$7$};
+    \foreach \p/\q in {p1/p2, p2/p3, p3/p4, p4/p5, p5/p6, p6/p7, p7/p8, p8/p1, p1/p5, p2/p6, p3/p7, p4/p8} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -2.49) {\footnotesize piros: különbség $\pm 1$ vagy $4$ \\ \footnotesize nincs piros $K_3$};
+  \end{scope}
+  \begin{scope}[xshift=2.7cm]
+    \node[v] (p1) at (0, 1.6) {$0$};
+    \node[v] (p2) at (1.13, 1.13) {$1$};
+    \node[v] (p3) at (1.6, 0) {$2$};
+    \node[v] (p4) at (1.13, -1.13) {$3$};
+    \node[v] (p5) at (0, -1.6) {$4$};
+    \node[v] (p6) at (-1.13, -1.13) {$5$};
+    \node[v] (p7) at (-1.6, 0) {$6$};
+    \node[v] (p8) at (-1.13, 1.13) {$7$};
+    \foreach \p/\q in {p1/p3, p2/p4, p3/p5, p4/p6, p5/p7, p6/p8, p7/p1, p8/p2, p1/p4, p2/p5, p3/p6, p4/p7, p5/p8, p6/p1, p7/p2, p8/p3} { \draw[ke] (\p) -- (\q); }
+    \node[align=center] at (0, -2.49) {\footnotesize kék: különbség $\pm 2$ vagy $\pm 3$ \\ \footnotesize nincs kék $K_4$};
+  \end{scope}
+  \node[align=center] at (0, -3.35) {\footnotesize A $K_8$ színezése a két színre szétválasztva.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ### Végtelen Ramsey-tétel és gráf-Ramsey
 
 **Végtelen sok csúcsú teljes gráfra.** Mi történik, ha egy megszámlálhatóan végtelen teljes gráf ($K_\infty$) éleit színezzük pirosra és kékre?
@@ -5453,6 +8033,35 @@ $$2 - 1 = 1 \in Q, \qquad 9 - 1 = 8 \in Q, \qquad 16 - 1 = 15 \in Q$$
 Most $A_1$-ből válasszunk egy újabb kedvenc $v_2 \in A_1$ csúcsot. Ebből $A_1$ többi csúcsába ismét végtelen sok él indul, így valamelyik színből (például a kékből) végtelen sok; legyen ezek végpontjainak halmaza $A_2 \subset A_1$ ($|A_2| = \infty$). Folytassuk ezt minden $i \ge 1$-re: kapunk egy $v_1, v_2, v_3, \dots$ csúcssorozatot és egymásba skatulyázott végtelen halmazokat ($A_1 \supset A_2 \supset A_3 \supset \dots$) úgy, hogy minden $i$-re a $v_i$-ből $A_i$ összes csúcsába vezető él azonos színű ($P$ vagy $K$).
 
 Mivel minden $j > i$ esetén $v_j \in A_i$, a $v_i v_j$ él színe csak az $i$ csúcstól függ (például ha $v_1$-nél piros volt, $v_2$-nél kék, akkor $v_2 v_3$ kék, de $v_1 v_3$ biztos piros, mert $v_3 \in A_2 \subset A_1$, és $v_1$-ből $A_1$-be csak piros él megy). Minden $v_i$ csúcshoz rendeljünk hozzá egy $P$ vagy $K$ betűt aszerint, milyen színű élek indulnak belőle előre. Mivel végtelen sok $v_i$ csúcsunk van és csak $2$ szín, a skatulyaelv végtelen változata szerint valamelyik szín — legyen mondjuk a $P$ — végtelen sokszor előfordul. A $P$ betűt viselő végtelen sok $v_i$ csúcs között minden él piros, tehát egy **végtelen piros teljes részgráfot** alkotnak. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed}
+]
+  \draw[draw=black!55] (1.2, 0) ellipse (3.6 and 1.6);
+  \draw[draw=black!55] (2, 0) ellipse (2.6 and 1.15);
+  \draw[draw=black!55] (2.8, 0) ellipse (1.6 and 0.7);
+  \node[v] (v1) at (-3.6, 0) {$v_1$};
+  \node[v] (v2) at (-1.5, 0) {$v_2$};
+  \node[v] (v3) at (0.2, 0) {$v_3$};
+  \node[v] (v4) at (2, 0) {$v_4$};
+  \draw[pe] (v1) -- (v2);
+  \draw[ke] (v2) -- (v3);
+  \draw[pe] (v3) -- (v4);
+  \draw[pe] (v1) to[bend left=28] (v3);
+  \draw[pe] (v1) to[bend left=36] (v4);
+  \draw[ke] (v2) to[bend right=28] (v4);
+  \node at (2.9, 0) {\footnotesize $\dots$};
+  \node at (1.2, -1.38) {\footnotesize $A_1$};
+  \node at (2, -0.93) {\footnotesize $A_2$};
+  \node at (3.4, -0.3) {\footnotesize $A_3$};
+  \node[align=center] at (0, -2.44) {\footnotesize Minden $v_i$-ből egyetlen színű él megy előre: $v_1$ betűje $P$, $v_2$-é $K$, $v_3$-é $P$. \\ \footnotesize A $P$ betűs csúcsok ($v_1, v_3, \dots$) között minden él piros.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 *(Ezzel a területtel — a végtelen Ramsey-gráfokkal — kiemelten **Komjáth Péter** foglalkozott.)*
 
@@ -5474,6 +8083,47 @@ Mi történik, ha nem két, hanem $s \ge 3$ színnel színezzük a teljes gráf 
 
 - ha közöttük van piros él, akkor az a kedvenc csúccsal **piros háromszöget** ad;
 - ha nincs közöttük piros él, akkor ez a legalább $6$ csúcs csak két színnel (kékkel és sárgával) van színezve, és mivel $R(3, 3) = 6$, biztosan van köztük kék vagy sárga háromszög. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed},
+  se/.style={draw=orange!80!black, very thick, dotted},
+  set/.style={draw=black!45, dashed, rounded corners=6pt}
+]
+  \draw[set] (-3.9, 0.2) rectangle (-0.9, 1.3);
+  \draw[set] (-0.5, 0.2) rectangle (1.5, 1.3);
+  \draw[set] (1.9, 0.2) rectangle (3.9, 1.3);
+  \node[v] (v) at (0, -1.5) {$v$};
+  \node[pt] (a0) at (-3.65, 0.45) {};
+  \node[pt] (a1) at (-3.15, 0.45) {};
+  \node[pt] (a2) at (-2.65, 0.45) {};
+  \node[pt] (a3) at (-2.15, 0.45) {};
+  \node[pt] (a4) at (-1.65, 0.45) {};
+  \node[pt] (a5) at (-1.15, 0.45) {};
+  \node[pt] (b0) at (-0.3, 0.45) {};
+  \node[pt] (b1) at (0.1, 0.45) {};
+  \node[pt] (b2) at (0.5, 0.45) {};
+  \node[pt] (b3) at (0.9, 0.45) {};
+  \node[pt] (b4) at (1.3, 0.45) {};
+  \node[pt] (c0) at (2.1, 0.45) {};
+  \node[pt] (c1) at (2.5, 0.45) {};
+  \node[pt] (c2) at (2.9, 0.45) {};
+  \node[pt] (c3) at (3.3, 0.45) {};
+  \node[pt] (c4) at (3.7, 0.45) {};
+  \foreach \p/\q in {v/a0, v/a1, v/a2, v/a3, v/a4, v/a5} { \draw[pe] (\p) -- (\q); }
+  \foreach \p/\q in {v/b0, v/b1, v/b2, v/b3, v/b4} { \draw[ke] (\p) -- (\q); }
+  \foreach \p/\q in {v/c0, v/c1, v/c2, v/c3, v/c4} { \draw[se] (\p) -- (\q); }
+  \node at (-2.4, 0.95) {\footnotesize $\ge 6 = R(3, 3)$ csúcs};
+  \node at (0.5, 0.95) {\footnotesize kék};
+  \node at (2.9, 0.95) {\footnotesize sárga};
+  \node[align=center] at (0, -2.44) {\footnotesize A $16$ él egyik színből (itt a pirosból) legalább $6$-ot tartalmaz. A hat végpont között vagy van \\ \footnotesize piros él (piros háromszög $v$-vel), vagy csak két szín marad, és $R(3, 3) = 6$ alkalmazható.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 *(Ismert, hogy valójában $R(3, 3, 3) = 17$, vagyis $16$ csúcson még létezik egyszínű háromszög nélküli háromszínezés — Greenwood és Gleason, 1955.)*
 
@@ -5535,11 +8185,74 @@ Ezek a háromszög három élének színét viselik, tehát egyszínűek, és $x
 
 *Példa.* Két színre $R_2 - 1 = 5$: az $\{1, \dots, 5\}$ bármely kétszínezésében van egyszínű megoldás. Az $\{1, 2, 3, 4\}$ viszont kiszínezhető jól: az $\{1, 4\}$ legyen piros, a $\{2, 3\}$ kék ($1 + 1 = 2$, $1 + 3 = 4$, $2 + 2 = 4$ mind vegyes színű). Az $5$ tehát a legkisebb jó $n$ két színre.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vb/.style={circle, draw=blue!70!black, fill=blue!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed}
+]
+  \begin{scope}[xshift=-2.8cm]
+    \node[vr] (n1) at (-1.35, 0) {$1$};
+    \node[vr] (n4) at (1.35, 0) {$4$};
+    \node[vb] (n2) at (-0.45, 0) {$2$};
+    \node[vb] (n3) at (0.45, 0) {$3$};
+    \node[align=center] at (0, -0.75) {\footnotesize az $\{1, 2, 3, 4\}$ jó színezése};
+  \end{scope}
+  \begin{scope}[xshift=2.4cm]
+    \node[v] (p1) at (0, 1.4) {$1$};
+    \node[v] (p2) at (1.33, 0.43) {$2$};
+    \node[v] (p3) at (0.82, -1.13) {$3$};
+    \node[v] (p4) at (-0.82, -1.13) {$4$};
+    \node[v] (p5) at (-1.33, 0.43) {$5$};
+    \foreach \p/\q in {p1/p2, p2/p3, p3/p4, p4/p5, p1/p5} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {p1/p3, p2/p4, p3/p5, p1/p4, p2/p5} { \draw[ke] (\p) -- (\q); }
+    \node[align=center] at (0, -2.04) {\footnotesize a $K_5$ megfelelő színezése: az $\{i, j\}$ él \\ \footnotesize színe az $|i - j|$ szám színe};
+  \end{scope}
+  \node[align=center] at (0, -3) {\footnotesize Piros: a különbség $1$ vagy $4$; kék: $2$ vagy $3$. Nincs egyszínű háromszög, így egyszínű $x + y = z$ sincs.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ## 54. Extremális kérdések: a Mantel-tétel
 
 A Ramsey-tétel azt mondja, hogy elég nagy gráfban (vagy a komplementerében) **mindig** van nagy teljes részgráf. Most egy rokon, de másfajta kérdést teszünk fel: adottak a $H_1, H_2, \dots$ **tiltott részgráfok**; legfeljebb **hány éle lehet** egy $n$ csúcsú egyszerű gráfnak, ha egyiket sem tartalmazza? (Hasonló kérdéssel már találkoztunk a fáknál, ahol a kör volt a tiltott részgráf, és a maximum $n - 1$ volt.) Az ilyen kérdéseket **extremális gráfelméleti** (Turán-típusú) kérdéseknek nevezzük, a maximális élszámot pedig $\mathrm{ex}(n, H)$-val jelöljük — azt vizsgáljuk, milyen ez a maximum a teljes gráf $\binom{n}{2} \approx \frac{1}{2}n^2$ élszámához képest. Az első és legegyszerűbb eset: a tiltott részgráf a háromszög ($\triangle$).
 
 Egy háromszögmentes gráfra természetes példa a páros gráf; közülük páros $n$ esetén a $K_{n/2, n/2}$ teljes páros gráfnak $(n/2)^2 = \frac{n^2}{4}$ éle van (általánosan a $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$-nek $\lfloor n/2 \rfloor \cdot \lceil n/2 \rceil = \lfloor n^2/4 \rfloor$ éle van), és háromszög biztosan nincs benne. Kiderül, hogy ennél több él nem lehet, és az egyenlőség is lényegében csak ekkor áll fenn.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vb/.style={circle, draw=blue!70!black, fill=blue!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick}
+]
+  \begin{scope}[xshift=-2.6cm]
+    \node[vr] (x0) at (-0.9, 0.8) {};
+    \node[vr] (x1) at (0, 0.8) {};
+    \node[vr] (x2) at (0.9, 0.8) {};
+    \node[vb] (y0) at (-0.9, -0.8) {};
+    \node[vb] (y1) at (0, -0.8) {};
+    \node[vb] (y2) at (0.9, -0.8) {};
+    \foreach \p/\q in {x0/y0, x0/y1, x0/y2, x1/y0, x1/y1, x1/y2, x2/y0, x2/y1, x2/y2} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.69) {\footnotesize $n = 6$: $K_{3,3}$ \\ \footnotesize $3 \cdot 3 = 9 = \frac{6^2}{4}$ él};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm]
+    \node[vr] (x0) at (-0.9, 0.8) {};
+    \node[vr] (x1) at (0, 0.8) {};
+    \node[vr] (x2) at (0.9, 0.8) {};
+    \node[vb] (y0) at (-1.35, -0.8) {};
+    \node[vb] (y1) at (-0.45, -0.8) {};
+    \node[vb] (y2) at (0.45, -0.8) {};
+    \node[vb] (y3) at (1.35, -0.8) {};
+    \foreach \p/\q in {x0/y0, x0/y1, x0/y2, x0/y3, x1/y0, x1/y1, x1/y2, x1/y3, x2/y0, x2/y1, x2/y2, x2/y3} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.69) {\footnotesize $n = 7$: $K_{3,4}$ \\ \footnotesize $3 \cdot 4 = 12 = \lfloor \frac{7^2}{4} \rfloor$ él};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 > **Tétel (Mantel, 1907).** Ha egy $n$ csúcsú egyszerű $G$ gráf nem tartalmaz háromszöget ($\triangle$), akkor élszáma
 > $$|E(G)| \le \frac{n^2}{4}$$
@@ -5554,6 +8267,35 @@ Egyenlőség pontosan akkor áll fenn, ha az $a_i$ számok mind egyenlők.
 *Bizonyítás.* Legyen $G$ egy $n$ csúcsú, $e = |E(G)|$ élű gráf, amelyben nincs háromszög. Ha két $x \ne y$ csúcs össze van kötve egy éllel, akkor **nincs közös szomszédjuk** (egy közös szomszéd $x$-szel és $y$-nal háromszöget alkotna), tehát a szomszédaik száma együtt legfeljebb $n$:
 $$\deg(x) + \deg(y) \le n \qquad \text{minden } xy \in E(G) \text{ élre.}$$
 Annyi ilyen egyenlőtlenségünk van, ahány él ($e$ darab). Adjuk össze ezeket az összes $xy \in E(G)$ élre! A jobb oldalon $e \cdot n$ áll. A bal oldalon minden egyes $x \in V(G)$ csúcs $\deg(x)$ foka pontosan annyiszor fordul elő, ahány él illeszkedik $x$-re, vagyis $\deg(x)$-szer! Így a bal oldal összege $\sum_{x \in V(G)} \deg(x)^2$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  pe/.style={draw=red!75!black, very thick},
+  gone/.style={draw=black!40, thick, dotted},
+  set/.style={draw=black!45, dashed, rounded corners=6pt}
+]
+  \draw[set] (-3.6, -0.95) rectangle (-1.8, 0.95);
+  \draw[set] (1.6, -0.95) rectangle (3.2, 0.95);
+  \node[v] (x) at (-0.7, 0) {$x$};
+  \node[v] (y) at (0.7, 0) {$y$};
+  \node[pt] (a) at (-2.6, 0.6) {};
+  \node[pt] (b) at (-2.6, 0) {};
+  \node[pt] (c) at (-2.6, -0.6) {};
+  \node[pt] (d) at (2.4, 0.5) {};
+  \node[pt] (e) at (2.4, -0.5) {};
+  \foreach \p/\q in {x/a, x/b, x/c, y/d, y/e} { \draw[edge] (\p) -- (\q); }
+  \draw[pe] (x) -- (y);
+  \draw[gone] (a) to[bend left=22] (y);
+  \node at (-2.7, 1.25) {\footnotesize $N(x) \setminus \{y\}$};
+  \node at (2.4, 1.25) {\footnotesize $N(y) \setminus \{x\}$};
+  \node[align=center] at (0, -1.89) {\footnotesize Ha $xy$ él, a két szomszédhalmaz diszjunkt: a pontozott él már háromszöget hozna létre. \\ \footnotesize Ezért $\deg(x) + \deg(y) \le n$.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 Alkalmazzuk most a $(*)$ számtani–négyzetes közép egyenlőtlenséget az $a_x = \deg(x)$ számokra, és használjuk a kézfogási lemmát ($\sum_{x \in V(G)} \deg(x) = 2e$):
 $$\frac{1}{n}(2e)^2 = \frac{1}{n}\left(\sum_{x \in V(G)} \deg(x)\right)^2 \le \sum_{x \in V(G)} \deg(x)^2 \le e \cdot n.$$
@@ -5589,6 +8331,33 @@ A háromszög ($\triangle$) kétféleképpen is természetesen általánosíthat
    $$\sum_{x \in V(G)} \binom{\deg(x)}{2}.$$
 2. **Csúcspáronként számolva:** négyszögmentes gráfban egy $\{u, v\}$ csúcspárnak **legfeljebb egy** közös szomszédja lehet — ha ugyanis két különböző $x$ és $x'$ is szomszédja volna $u$-nak és $v$-nek is, akkor $u\,x\,v\,x'$ egy $4$ hosszú kör volna. Így minden csúcspárhoz legfeljebb egy cseresznye tartozik, tehát a cseresznyék száma legfeljebb $\binom{n}{2}$.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick},
+  ke/.style={draw=blue!70!black, thick, dashed}
+]
+  \begin{scope}[xshift=-2.6cm]
+    \node[v] (x) at (0, 0.9) {$x$};
+    \node[v] (u) at (-1, -0.6) {$u$};
+    \node[v] (v) at (1, -0.6) {$v$};
+    \foreach \p/\q in {x/u, x/v} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.3) {\footnotesize egy cseresznye: $(x, \{u, v\})$};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm]
+    \node[v] (x) at (0, 0.9) {$x$};
+    \node[v] (u) at (-1.1, 0) {$u$};
+    \node[v] (v) at (1.1, 0) {$v$};
+    \node[v] (y) at (0, -0.9) {$x'$};
+    \foreach \p/\q in {x/u, x/v} { \draw[pe] (\p) -- (\q); }
+    \foreach \p/\q in {y/u, y/v} { \draw[ke] (\p) -- (\q); }
+    \node[align=center] at (0, -1.74) {\footnotesize két cseresznye ugyanazon az $\{u, v\}$ páron: \\ \footnotesize az $u\,x\,v\,x'$ négyszög};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 A kettőt összevetve:
 $$\sum_{x \in V(G)} \binom{\deg(x)}{2} \le \binom{n}{2}.$$
 Szorozzuk meg mindkét oldalt $2$-vel:
@@ -5621,6 +8390,36 @@ $$e\big(T(n, r)\big) = \binom{n}{2} - \sum_{i=1}^{r}\binom{n_i}{2},$$
 hiszen a teljes gráfból éppen az osztályokon belüli éleket hagyjuk el.
 
 *Példák.* A $T(n, 2)$ éppen a $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$, a Mantel-tétel ($r = 2$) extremális gráfja. A $T(10, 5)$ öt kételemű osztályból áll: élszáma $\binom{10}{2} - 5 \cdot 1 = 45 - 5 = 40$. A $T(11, 4)$ osztályai $3, 3, 3, 2$ eleműek: élszáma $\binom{11}{2} - 3\binom{3}{2} - \binom{2}{2} = 55 - 9 - 1 = 45$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.6pt},
+  thinedge2/.style={draw=black!60, thin}
+]
+  \node[pt] (c00) at (0.4, 1.75) {};
+  \node[pt] (c01) at (-0.4, 1.75) {};
+  \node[pt] (c10) at (1.79, 0.16) {};
+  \node[pt] (c11) at (1.54, 0.93) {};
+  \node[pt] (c20) at (0.7, -1.66) {};
+  \node[pt] (c21) at (1.36, -1.18) {};
+  \node[pt] (c30) at (-1.36, -1.18) {};
+  \node[pt] (c31) at (-0.7, -1.66) {};
+  \node[pt] (c40) at (-1.54, 0.93) {};
+  \node[pt] (c41) at (-1.79, 0.16) {};
+  \foreach \p/\q in {c00/c10, c00/c11, c01/c10, c01/c11, c00/c20, c00/c21, c01/c20, c01/c21, c00/c30, c00/c31, c01/c30, c01/c31, c00/c40, c00/c41, c01/c40, c01/c41} { \draw[thinedge2] (\p) -- (\q); }
+  \foreach \p/\q in {c10/c20, c10/c21, c11/c20, c11/c21, c10/c30, c10/c31, c11/c30, c11/c31, c10/c40, c10/c41, c11/c40, c11/c41} { \draw[thinedge2] (\p) -- (\q); }
+  \foreach \p/\q in {c20/c30, c20/c31, c21/c30, c21/c31, c20/c40, c20/c41, c21/c40, c21/c41} { \draw[thinedge2] (\p) -- (\q); }
+  \foreach \p/\q in {c30/c40, c30/c41, c31/c40, c31/c41} { \draw[thinedge2] (\p) -- (\q); }
+  \draw[draw=red!75!black, dashed] (0, 1.76) circle (0.58);
+  \draw[draw=red!75!black, dashed] (1.67, 0.54) circle (0.58);
+  \draw[draw=red!75!black, dashed] (1.03, -1.42) circle (0.58);
+  \draw[draw=red!75!black, dashed] (-1.03, -1.42) circle (0.58);
+  \draw[draw=red!75!black, dashed] (-1.67, 0.54) circle (0.58);
+  \node[align=center] at (0, -2.74) {\footnotesize A $T(10, 5)$: öt kételemű osztály (piros körök), az osztályokon belül nincs él, \\ \footnotesize két különböző osztály között minden él be van húzva ($40$ él).};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 \begin{center}
 \begin{adjustbox}{max width=\linewidth}
@@ -5669,6 +8468,39 @@ hiszen a teljes gráfból éppen az osztályokon belüli éleket hagyjuk el.
   - áthelyezés után $(n_1 + 1)(n_2 - 1) = n_1 n_2 + (n_2 - n_1) - 1$ darab él van.
 
 Mivel $n_2 \ge n_1 + 2$, fennáll, hogy $n_2 - n_1 \ge 2$, tehát $(n_2 - n_1) - 1 \ge 1$, vagyis az élszám **legalább eggyel nőtt**.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  vr/.style={circle, draw=red!75!black, fill=red!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  vb/.style={circle, draw=blue!70!black, fill=blue!20, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  edge/.style={draw=black!75, thick},
+  arr/.style={-{Stealth[scale=0.9]}, draw=black!75, thick}
+]
+  \begin{scope}[xshift=-2.7cm]
+    \node[vr] (x0) at (-0.4, 0.8) {};
+    \node[vr] (x1) at (0.4, 0.8) {};
+    \node[vb] (y0) at (-1.2, -0.8) {};
+    \node[vb] (y1) at (-0.4, -0.8) {};
+    \node[vb] (y2) at (0.4, -0.8) {};
+    \node[vb] (y3) at (1.2, -0.8) {};
+    \foreach \p/\q in {x0/y0, x0/y1, x0/y2, x0/y3, x1/y0, x1/y1, x1/y2, x1/y3} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.69) {\footnotesize $n_1 = 2$, $n_2 = 4$: \\ \footnotesize $2 \cdot 4 = 8$ él};
+  \end{scope}
+  \draw[arr] (-0.6, 0) -- (0.6, 0);
+  \begin{scope}[xshift=2.7cm]
+    \node[vr] (x0) at (-0.8, 0.8) {};
+    \node[vr] (x1) at (0, 0.8) {};
+    \node[vr] (x2) at (0.8, 0.8) {};
+    \node[vb] (y0) at (-0.8, -0.8) {};
+    \node[vb] (y1) at (0, -0.8) {};
+    \node[vb] (y2) at (0.8, -0.8) {};
+    \foreach \p/\q in {x0/y0, x0/y1, x0/y2, x1/y0, x1/y1, x1/y2, x2/y0, x2/y1, x2/y2} { \draw[edge] (\p) -- (\q); }
+    \node[align=center] at (0, -1.69) {\footnotesize egy csúcsot áttéve $3$ és $3$: \\ \footnotesize $3 \cdot 3 = 9$ él};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 Ezt ismételve elérhető, hogy az osztályok közötti méretkülönbség legfeljebb $1$ legyen, miközben az élszám minden lépésben szigorúan nő — ez a kiegyenlített osztályelosztás pedig éppen a $T(n, r)$ Turán-gráf. $\blacksquare$
 
@@ -5885,6 +8717,33 @@ ahonnan osztással:
 $$m \le \frac{(n - 1)!\,k}{k!\,(n - k)!} = \frac{(n - 1)!}{(k - 1)!\,(n - k)!} = \binom{n - 1}{k - 1}. \ \blacksquare$$
 
 ($k < n/2$ esetén a csillagok az egyetlen maximális rendszerek; $n = 4$, $k = 2$ esetén viszont a korlátot ($\binom{3}{1} = 3$) a $\{12, 13, 14\}$ csillag mellett a $\{12, 13, 23\}$ „háromszög” is eléri.)
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, thick, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+  pe/.style={draw=red!75!black, very thick}
+]
+  \begin{scope}[xshift=-2.4cm]
+    \node[v] (a) at (-0.8, 0.8) {$1$};
+    \node[v] (b) at (0.8, 0.8) {$2$};
+    \node[v] (c) at (0.8, -0.8) {$3$};
+    \node[v] (d) at (-0.8, -0.8) {$4$};
+    \foreach \p/\q in {a/b, a/c, a/d} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.4) {\footnotesize csillag: $\{12, 13, 14\}$};
+  \end{scope}
+  \begin{scope}[xshift=2.4cm]
+    \node[v] (a) at (-0.8, 0.8) {$1$};
+    \node[v] (b) at (0.8, 0.8) {$2$};
+    \node[v] (c) at (0.8, -0.8) {$3$};
+    \node[v] (d) at (-0.8, -0.8) {$4$};
+    \foreach \p/\q in {a/b, b/c, a/c} { \draw[pe] (\p) -- (\q); }
+    \node[align=center] at (0, -1.4) {\footnotesize háromszög: $\{12, 13, 23\}$};
+  \end{scope}
+  \node[align=center] at (0, -2.29) {\footnotesize A kételemű klubok az $\{1, 2, 3, 4\}$ csúcshalmazú gráf élei: metsző rendszerben \\ \footnotesize bármely két élnek van közös csúcsa.};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ## 59. Keresztben metsző halmazrendszerek: Bollobás tétele
 
